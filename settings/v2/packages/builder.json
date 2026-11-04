@@ -82,6 +82,8 @@
     }
   },
   "splash-setting": {
-    "url": "project://settings/splash.png"
+    "url": "project://settings/splash.png",
+    "displayWatermark": false,
+    "totalTime": 500
   }
 }

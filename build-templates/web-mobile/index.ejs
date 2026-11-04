@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+
+  <title><%= projectName %></title>
+
+  <!--http://www.html5rocks.com/en/mobile/mobifying/-->
+  <meta name="viewport"
+        content="width=device-width,user-scalable=no,initial-scale=1,minimum-scale=1,maximum-scale=1,minimal-ui=true,viewport-fit=cover"/>
+
+  <!--https://developer.apple.com/library/safari/documentation/AppleApplications/Reference/SafariHTMLRef/Articles/MetaTags.html-->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- force webkit on 360 -->
+  <meta name="renderer" content="webkit"/>
+  <meta name="force-rendering" content="webkit"/>
+  <!-- force edge on IE -->
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+  <meta name="msapplication-tap-highlight" content="no">
+
+  <!-- force full screen on some browser -->
+  <meta name="full-screen" content="yes"/>
+  <meta name="x5-fullscreen" content="true"/>
+  <meta name="360-fullscreen" content="true"/>
+
+  <!--fix fireball/issues/3568 -->
+  <!--<meta name="browsermode" content="application">-->
+  <meta name="x5-page-mode" content="app">
+
+  <!--<link rel="apple-touch-icon" href=".png" />-->
+  <!--<link rel="apple-touch-icon-precomposed" href=".png" />-->
+
+  <link rel="stylesheet" type="text/css" href="<%= cssUrl %>"/>
+
+  <style>
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(137, 222, 99, 0.5), transparent 30%),
+        radial-gradient(circle at 82% 78%, rgba(255, 148, 111, 0.42), transparent 32%),
+        linear-gradient(135deg, #163c2c 0%, #265f45 48%, #153a2a 100%);
+    }
+
+    body::before,
+    body::after {
+      position: fixed;
+      width: 42vmax;
+      height: 42vmax;
+      border-radius: 50%;
+      content: "";
+      filter: blur(72px);
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    body::before {
+      top: -24vmax;
+      left: -18vmax;
+      background: #d8ff76;
+    }
+
+    body::after {
+      right: -18vmax;
+      bottom: -24vmax;
+      background: #ff8e91;
+    }
+
+    #GameDiv {
+      position: relative;
+      z-index: 1;
+      flex: none;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #15291f;
+    }
+
+    #Cocos3dGameContainer,
+    #GameCanvas {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Keep the portrait game intact on desktop instead of stretching it to 16:9. */
+    @media (min-width: 900px) and (min-aspect-ratio: 1/1) {
+      #GameDiv {
+        width: 56.25vh;
+        height: 100vh;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.16),
+          0 26px 80px rgba(0, 0, 0, 0.5);
+      }
+    }
+  </style>
+
+</head>
+<body>
+  <div id="GameDiv" cc_exact_fit_screen="false">
+      <div id="Cocos3dGameContainer">
+        <canvas id="GameCanvas" oncontextmenu="event.preventDefault()" tabindex="99"></canvas>
+      </div>
+    </div>
+  <% if (webDebuggerSrc) { %>
+  <script src="<%=webDebuggerSrc%>"></script>
+  <script>
+    window.VConsole && (window.vConsole = new VConsole());
+  </script>
+  <% } %>
+
+  <script src="<%= polyfillsBundleFile %>" charset="utf-8"></script>
+  <script src="<%= systemJsBundleFile %>" charset="utf-8"></script>
+  <script src="<%= importMapFile %>" type="systemjs-importmap" charset="utf-8"></script>
+
+  <script>
+    // Web Mobile normally forces the engine viewport to the full browser window.
+    // Use the CSS-sized frame instead so desktop keeps the same 9:16 layout as mobile.
+    System.import('cc').then(function (engine) {
+      // Cocos Creator 3.8.0 still renders its watermark even when the project
+      // splash setting has displayWatermark disabled. Keep the branded splash
+      // image and loading progress, but skip the engine watermark texture.
+      if (engine.internal && engine.internal.SplashScreen) {
+        engine.internal.SplashScreen.prototype.initWaterMark = function () {};
+      }
+
+      var originalGameInit = engine.game.init.bind(engine.game);
+
+      engine.game.init = function (options) {
+        options = options || {};
+        options.overrideSettings = options.overrideSettings || {};
+        options.overrideSettings.screen = Object.assign(
+          {},
+          options.overrideSettings.screen,
+          { exactFitScreen: false }
+        );
+        return originalGameInit(options);
+      };
+
+      return System.import('./<%= indexJsName %>');
+    }).catch(function (err) {
+      console.error(err);
+    });
+  </script>
+</body>
+</html>
