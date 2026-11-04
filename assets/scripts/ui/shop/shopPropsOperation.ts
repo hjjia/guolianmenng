@@ -28,8 +28,8 @@ export class ShopPropsOperation extends Component {
 
     refreshUI() {
         let prop = localConfig.instance.queryByID('prop', this.type);
-        this.lbTitle.string = i18n.t('table_prop.' + prop.name);
-        this.lbDesc.string = i18n.t('table_prop.' + prop.desc);
+        this.lbTitle.string = i18n.t('props.' + prop.ID + '.name');
+        this.lbDesc.string = i18n.t('props.' + prop.ID + '.desc');
         this.spTip.spriteFrame = this.arrSftip[this.type - 1];
     }
 

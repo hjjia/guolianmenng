@@ -36,6 +36,10 @@ export class OffLineReward extends Component {
         this.itemType = itemInfo["itemType"];
         this.itemAmount = itemInfo["itemAmount"];
         this.itemSubType = itemInfo["itemSubType"];
+        i18n.setLabel(this.node, 'titleBg/txt', 'common.welcomeBack');
+        i18n.setLabel(this.node, 'titleBg/desc', 'common.offlineEarnings');
+        i18n.setLabel(this.node, 'btnMenu/btnThreeReceive/txt', 'common.claimTriple');
+        i18n.setRichText(this.node, 'btnMenu/btnNormal', 'common.claim');
         this.aniGetItem.play('getItemShow');
         this.aniGetItem.once(Animation.EventType.FINISHED, () => {
             this.aniGetItem.play('getItemIdle');
@@ -66,8 +70,8 @@ export class OffLineReward extends Component {
                 uiTraSpIcon.width = 168;
                 uiTraSpIcon.height = 168;
                 resourceUtil.setPropIcon(propId, this.spIcon, () => { });
-                let txt = i18n.t('table_prop.' + propData.name);
-                this.lbRewardValue.string = txt + i18n.t('') + ' x ' + this.itemAmount;
+                let txt = i18n.t('props.' + propData.ID + '.name');
+                this.lbRewardValue.string = txt + ' x ' + this.itemAmount;
                 break;
         }
         GameLogic.instance.getOpenRewardType(constants.SHARE_FUNCTION.OFFLINE, (err: any, type: any) => {

@@ -499,7 +499,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "14c3b24a-64b7-46ef-940d-0d1210126019@f9941",
+      "__uuid__": "e748774a-5331-4cb1-a0e1-cd5a53b3a87e@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -942,7 +942,7 @@
       "a": 255
     },
     "_normalSprite": {
-      "__uuid__": "c8012a82-a866-480a-87e7-368344a01481@f9941",
+      "__uuid__": "6d0d2786-ae77-40ed-b5b1-55bbc7d34d53@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_hoverSprite": null,
@@ -993,7 +993,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "c8012a82-a866-480a-87e7-368344a01481@f9941",
+      "__uuid__": "6d0d2786-ae77-40ed-b5b1-55bbc7d34d53@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,

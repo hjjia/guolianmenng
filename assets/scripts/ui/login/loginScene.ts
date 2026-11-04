@@ -18,7 +18,10 @@ export class LoginScene extends Component {
     isLoadCsvFinishd: any = false;
 
     onLoad () {
-        i18n.init('zh');
+        i18n.init();
+        i18n.setLabel(this.node, 'tips', 'login.healthyGamingNotice');
+        // Some LocalizedSprite components may load before LoginScene. Refresh once all onLoad calls finish.
+        this.scheduleOnce(() => i18n.updateSceneRenderers(), 0);
 
         profiler.hideStats();
 
@@ -53,7 +56,7 @@ export class LoginScene extends Component {
         var _this = this;
         this.currentStep = 0;
         var loginTimeOut = function () {
-            uiManager.instance.showTips(i18n.t("login/timeout"), function () {
+            uiManager.instance.showTips(i18n.t('login.timeout'), function () {
                 _this.showLoadingUI();
             })
         };

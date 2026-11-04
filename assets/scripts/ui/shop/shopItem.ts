@@ -7,6 +7,7 @@ import { resourceUtil } from '../../frameworks/resourceUtil';
 import { uiManager } from '../../frameworks/uiManager';
 import { constants } from '../../shared/constants';
 import { ButtonEx } from '../common/buttonEx';
+import * as i18n from '../../../../extensions/i18n/assets/LanguageData';
 
 const { ccclass, property } = _decorator;
 
@@ -38,6 +39,8 @@ export class ShopItem extends Component {
     public sfAd: SpriteFrame = null!;
     @property
     public sfReceive: SpriteFrame = null!;
+    @property
+    public sfReceiveEn: SpriteFrame = null!;
 
     public info: any;
     public parent: any;
@@ -100,7 +103,7 @@ export class ShopItem extends Component {
                             this.updateInfiniteShareTimes();
                             break;
                         case constants.OPEN_REWARD_TYPE.NULL:
-                            this.spBtnBuy.spriteFrame = this.sfBuy;
+                            this.updateLocalizedBuySprite();
                             this.lbProcess.node.active = false;
                             this.lbPrise.string = this.totalPrice;
                             break;
@@ -147,9 +150,18 @@ export class ShopItem extends Component {
     updateInfiniteShareTimes() {
         this.spBtnBuy.node.setScale(1, 1, 1);
         if (this.id === constants.PROP_ID.INFINITE) {
-            this.spBtnBuy.spriteFrame = this.sfReceive;
+            this.spBtnBuy.spriteFrame = i18n.getLanguage() === 'en' ? this.sfReceiveEn : this.sfReceive;
             this.spBtnBuy.node.setScale(1.3, 1.3, 1.3);
         }
+    }
+
+    private updateLocalizedBuySprite() {
+        const localizedSprite = this.spBtnBuy.node.getComponent('LocalizedSprite') as any;
+        if (localizedSprite) {
+            localizedSprite.fetchRender();
+            return;
+        }
+        this.spBtnBuy.spriteFrame = this.sfBuy;
     }
 
 }

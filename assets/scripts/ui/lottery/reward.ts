@@ -38,6 +38,7 @@ export class Reward extends Component {
         this.itemAmount = itemInfo["itemAmount"];
         this.itemSubType = itemInfo["itemSubType"];
         this.shareFunction = shareFunction;
+        i18n.setRichText(this.node, 'menu/btnNormalReceive', 'common.claim');
         this.aniGetItem.play('getItemShow');
         this.aniGetItem.once(Animation.EventType.FINISHED, () => {
             this.aniGetItem.play('getItemIdle');
@@ -94,8 +95,8 @@ export class Reward extends Component {
                 uiTraSpIcon.width = 168;
                 uiTraSpIcon.height = 168;
                 resourceUtil.setPropIcon(propData.icon, this.spIcon, () => { });
-                let txt = i18n.t('table_prop.' + propData.name);
-                this.lbRewardValue.string = txt + i18n.t('') + ' x ' + this.itemAmount;
+                let txt = i18n.t('props.' + propData.ID + '.name');
+                this.lbRewardValue.string = txt + ' x ' + this.itemAmount;
                 break;
         }
     }

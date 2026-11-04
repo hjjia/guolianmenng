@@ -4,6 +4,7 @@ import { playerData } from '../../frameworks/playerData';
 import { uiManager } from '../../frameworks/uiManager';
 import { constants } from '../../shared/constants';
 import { AdStepItem } from './adStepItem';
+import * as i18n from '../../../../extensions/i18n/assets/LanguageData';
 
 const { ccclass, property } = _decorator;
 
@@ -27,6 +28,8 @@ export class AdStep extends Component {
 
     show(callback: any) {
         this.callback = callback;
+        i18n.setLabel(this.node, 'main/desc', 'fight.needCollect');
+        i18n.setRichText(this.node, 'btnPlayAgain', 'common.playAgain');
         GameLogic.instance.getOpenRewardType(constants.SHARE_FUNCTION.LACK_STEP, (err: any, type: any) => {
             if (!err) {
                 this.rewardType = type;

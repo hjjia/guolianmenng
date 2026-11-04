@@ -21,6 +21,25 @@ const platformFiles = {
         profile: 'profiles/v2/packages/bytedance-mini-game.json',
     },
 };
+const localizedEnglishThemeFiles = [
+    'branding/logo-en.png',
+    'branding/login-loginButton04.png',
+    'ui/daily-dailyBtnCheck1.png',
+    'ui/daily-dailyBtnReceive1.png',
+    'ui/daily-dailyImgReceive1.png',
+    'ui/daily-dailyImgReceive3.png',
+    'ui/daily-dailyTitle.png',
+    'ui/home-homeBoosters02.png',
+    'ui/home-homeMoves02.png',
+    'ui/home-homeMoves04.png',
+    'ui/home-homeMoves06.png',
+    'ui/home-homeMoves08.png',
+    'ui/home-homeScore02.png',
+    'ui/home-homeSetting02.png',
+    'ui/lottery-lotteryImgGo1.png',
+    'ui/lottery-lotteryTitle02.png',
+    'ui/shop-shopImgBuy02.png',
+];
 
 function fail(message) {
     console.error(`\n错误：${message}`);
@@ -94,6 +113,12 @@ function getTheme(themeId) {
     }
     if (!config.displayName || !config.shareTitle || !config.projectName) {
         fail(`${themeId}/theme.json 需要 displayName、shareTitle 和 projectName`);
+    }
+    for (const language of ['zh', 'en']) {
+        const locale = config.locales?.[language];
+        if (!locale?.displayName || !locale?.shareTitle || !locale?.pieceName) {
+            fail(`${themeId}/theme.json 需要 locales.${language} 的 displayName、shareTitle 和 pieceName`);
+        }
     }
     for (const platform of Object.keys(platformFiles)) {
         const appId = config.platforms?.[platform]?.appId;
@@ -256,16 +281,26 @@ function writeTextIfChanged(filePath, content) {
 }
 
 function updateGameIdentity(theme) {
-    const { gameId, displayName, shareTitle, projectName, pieceCount, pieceName, platforms } = theme.config;
+    const { gameId, displayName, shareTitle, projectName, pieceCount, pieceName, platforms, locales } = theme.config;
     const brandSource = [
         '// 由 npm run select:<主题> 根据 game-themes/<主题>/theme.json 更新。',
-        'export const gameBrand: { id: string; displayName: string; shareTitle: string; pieceCount: number; pieceName: string } = {',
+        "export type GameBrandLanguage = 'zh' | 'en';",
+        'export type GameBrandLocale = { displayName: string; shareTitle: string; pieceName: string };',
+        'export const gameBrand: { id: string; displayName: string; shareTitle: string; pieceCount: number; pieceName: string; locales: Record<GameBrandLanguage, GameBrandLocale> } = {',
         `    id: ${JSON.stringify(gameId)},`,
         `    displayName: ${JSON.stringify(displayName)},`,
         `    shareTitle: ${JSON.stringify(shareTitle)},`,
         `    pieceCount: ${pieceCount},`,
         `    pieceName: ${JSON.stringify(pieceName.trim())},`,
+        '    locales: {',
+        `        zh: ${JSON.stringify(locales.zh)},`,
+        `        en: ${JSON.stringify(locales.en)},`,
+        '    },',
         '};',
+        '',
+        'export function getGameBrandLocale(language: string): GameBrandLocale {',
+        "    return gameBrand.locales[language.toLowerCase().startsWith('zh') ? 'zh' : 'en'];",
+        '}',
         '',
     ].join('\n');
     writeTextIfChanged(brandSourcePath, brandSource);
@@ -310,7 +345,11 @@ function syncExtraPieces(theme, extraFiles, stateDirectory) {
     }
     for (const target of desired.keys()) {
         if (!previous.has(target) && fs.existsSync(path.join(projectRoot, target))) {
-            fail(`附加棋子目标已存在，未覆盖：${target}`);
+            const existing = path.join(projectRoot, target);
+            const incoming = desired.get(target);
+            if (sha256(existing) !== sha256(incoming.source)) {
+                fail(`附加棋子目标已存在且内容不同，未覆盖：${target}`);
+            }
         }
     }
 
@@ -360,6 +399,14 @@ function listThemes() {
     }
 }
 
+function reportMissingLocalizedThemeFiles(theme) {
+    if (theme.id === baseThemeId) return;
+    const missing = localizedEnglishThemeFiles.filter((file) => !fs.existsSync(path.join(theme.directory, file)));
+    if (!missing.length) return;
+    console.warn(`提醒：${theme.config.locales.en.displayName} 缺少 ${missing.length} 张主题化英文 UI，当前会回退到 ${baseThemeId} 素材：`);
+    for (const file of missing) console.warn(`- ${file}`);
+}
+
 const args = process.argv.slice(2);
 if (args.includes('--list')) {
     listThemes();
@@ -386,11 +433,17 @@ const baseTheme = getTheme(baseThemeId);
 const selectedTheme = getTheme(themeId);
 validateUniqueIdentity(selectedTheme);
 const baseFiles = validateTheme(baseTheme, slots, true);
-const selectedFiles = themeId === baseThemeId ? [] : validateTheme(selectedTheme, slots, false);
-const extraFiles = selectedFiles.filter((file) => file.extra);
-const regularFiles = selectedFiles.filter((file) => !file.extra);
+const baseRegularFiles = baseFiles.filter((file) => !file.extra);
+const baseExtraFiles = baseFiles.filter((file) => file.extra);
+const selectedFiles = themeId === baseThemeId ? baseFiles : validateTheme(selectedTheme, slots, false);
+const extraFiles = themeId === baseThemeId
+    ? baseExtraFiles
+    : selectedFiles.filter((file) => file.extra);
+const regularFiles = themeId === baseThemeId
+    ? []
+    : selectedFiles.filter((file) => !file.extra);
 const selectedByTarget = new Map(regularFiles.map((file) => [file.target, file]));
-const selectedMediaFiles = baseFiles.map((baseFile) => selectedByTarget.get(baseFile.target) || baseFile).concat(extraFiles);
+const selectedMediaFiles = baseRegularFiles.map((baseFile) => selectedByTarget.get(baseFile.target) || baseFile).concat(extraFiles);
 const sourceMediaBytes = selectedMediaFiles.reduce((bytes, file) => bytes + fs.statSync(file.source).size, 0);
 
 for (const slot of slots) {
@@ -407,6 +460,7 @@ if (checkOnly) {
     console.log(`主题校验通过：${selectedTheme.config.displayName || themeId}`);
     console.log(`基础资源 ${baseFiles.length} 个，主题覆盖 ${themeId === baseThemeId ? baseFiles.length : regularFiles.length} 个，附加棋子 ${extraFiles.length} 张`);
     console.log(`所选图片/音频原图合计 ${(sourceMediaBytes / 1024 / 1024).toFixed(2)} MiB（不含引擎和代码；实际同步时会自动压缩）`);
+    reportMissingLocalizedThemeFiles(selectedTheme);
     process.exit(0);
 }
 
@@ -427,7 +481,7 @@ try {
     const extraResult = syncExtraPieces(selectedTheme,
         extraFiles.map((file) => ({ ...file, source: selectedSource(file) })), stateDirectory);
     updatedFiles += extraResult.updated;
-    for (const file of selectedMediaFiles.slice(0, baseFiles.length)) {
+    for (const file of selectedMediaFiles.slice(0, baseRegularFiles.length)) {
         if (copyIfChanged(selectedSource(file), path.join(projectRoot, file.target))) updatedFiles++;
     }
     updateGameIdentity(selectedTheme);
@@ -448,6 +502,7 @@ console.log(`图片自动压缩 ${optimizedResult.optimizedFiles.length} 张；�
 console.log(`已检查 ${baseFiles.length} 个基础槽位；主题覆盖 ${regularFiles.length} 个，另有 ${extraFiles.length} 张附加棋子，实际更新 ${updatedFiles} 个文件`);
 console.log(`建议在 Cocos Build Path 右侧填写输出名：${Object.keys(platformFiles).map((platform) => outputNameFor(themeId, platform)).join('、')}（默认位于 build/）`);
 console.log('最终包体以 Cocos 构建结果为准。');
+reportMissingLocalizedThemeFiles(selectedTheme);
 for (const [platform, config] of Object.entries(selectedTheme.config.platforms)) {
     if (!config.appId) console.warn(`提醒：${platform} AppID 尚未填写，正式构建前请填写 ${themeId}/theme.json`);
 }

@@ -5,7 +5,8 @@ import { clientEvent } from './clientEvent';
 import { constants } from '../shared/constants';
 import { uiManager } from './uiManager';
 import { SceneManager } from '../ui/loading/sceneManager';
-import { gameBrand } from '../shared/gameBrand';
+import { getGameBrandLocale } from '../shared/gameBrand';
+import * as i18n from '../../../extensions/i18n/assets/LanguageData';
 const { ccclass, property } = _decorator;
 
 @ccclass('GameLogic')
@@ -43,7 +44,7 @@ export class GameLogic {
         this._isShareInitialized = true;
 
         const getShareInfo = () => ({
-            title: gameBrand.shareTitle,
+            title: getGameBrandLocale(i18n.getLanguage()).shareTitle,
         });
 
         // 设置分享给好友的内容。
@@ -187,7 +188,7 @@ export class GameLogic {
     share(funStr: any, objQuery: any, callback: any, isShowConfirmAfterFailed?: any) {
         if (typeof wx !== 'undefined') {
             wx.shareAppMessage({
-                title: gameBrand.shareTitle,
+                title: getGameBrandLocale(i18n.getLanguage()).shareTitle,
                 query: objQuery ? Object.keys(objQuery).map((k: string) => k + '=' + objQuery[k]).join('&') : '',
             });
         }

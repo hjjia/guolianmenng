@@ -71,10 +71,10 @@ export class Buy extends Component {
             return;
         }
         this.countPerBuy = prop.countPerBuy;
-        this.lbTitle.string = i18n.t('table_prop.' + prop.name);
+        this.lbTitle.string = i18n.t('props.' + prop.ID + '.name');
         this.propNum = prop.countPerBuy;
         this.lbNum.string = 'X ' + this.propNum;
-        this.lbDesc.string = i18n.t('table_prop.' + prop.desc);
+        this.lbDesc.string = i18n.t('props.' + prop.ID + '.desc');
         this.cost = prop.countPerBuy * prop.price;
         this.lbGold.string = this.cost;
         if (this.cost > playerData.instance.getGold()) {

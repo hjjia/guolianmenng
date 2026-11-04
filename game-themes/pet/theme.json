@@ -6,6 +6,18 @@
   "pieceCount": 8,
   "pieceName": "萌宠图案",
   "shareTitle": "萌宠消消岛 - 一起来消除吧！",
+  "locales": {
+    "zh": {
+      "displayName": "萌宠消消岛",
+      "pieceName": "萌宠图案",
+      "shareTitle": "萌宠消消岛 - 一起来消除吧！"
+    },
+    "en": {
+      "displayName": "Pet Pop Island",
+      "pieceName": "pet",
+      "shareTitle": "Pet Pop Island — Connect cute pets and clear the board!"
+    }
+  },
   "platforms": {
     "wechatgame": { "appId": "wx7bb2ef591ae44305" },
     "bytedance-mini-game": { "appId": null }

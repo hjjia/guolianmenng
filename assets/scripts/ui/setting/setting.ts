@@ -1,7 +1,9 @@
 import { _decorator, Component, Label, Node, Sprite, SpriteFrame } from 'cc';
 import { AudioManager } from '../../frameworks/audioManager';
-import { localConfig } from '../../frameworks/localConfig';
 import { uiManager } from '../../frameworks/uiManager';
+import { constants } from '../../shared/constants';
+import { clientEvent } from '../../frameworks/clientEvent';
+import * as i18n from '../../../../extensions/i18n/assets/LanguageData';
 const { ccclass, property } = _decorator;
 
 @ccclass('Setting')
@@ -37,7 +39,7 @@ export class Setting extends Component {
         this.ndMusicClose.active = isMusicOpen;
         this.ndSoundOpen.active = !isSoundOpen;
         this.ndSoundClose.active = isSoundOpen;
-        // this.versionLabel.string = 'Ver: ' + localConfig.instance.getVersion();
+        if (this.versionLabel) this.versionLabel.string = i18n.t('common.version', { version: constants.VERSION });
         this.spMusicIcon.spriteFrame = this.ndMusicOpen.active === true ? this.sfMusicOff : this.sfMusicOn;
         this.spSoundIcon.spriteFrame = this.ndSoundOpen.active === true ? this.sfSoundOff : this.sfSoundOn;
     }
@@ -64,6 +66,18 @@ export class Setting extends Component {
 
     onBtnCloseClick() {
         uiManager.instance.hideDialog('dialog/setting');
+    }
+
+    onBtnChineseClick() {
+        i18n.setLanguage('zh');
+        clientEvent.dispatchEvent('languageChanged');
+        this.show();
+    }
+
+    onBtnEnglishClick() {
+        i18n.setLanguage('en');
+        clientEvent.dispatchEvent('languageChanged');
+        this.show();
     }
 
 }

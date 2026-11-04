@@ -6,6 +6,18 @@
   "pieceCount": 32,
   "pieceName": "水果",
   "shareTitle": "果连萌 - 一起来消除吧！",
+  "locales": {
+    "zh": {
+      "displayName": "果连萌",
+      "pieceName": "水果",
+      "shareTitle": "果连萌 - 一起来消除吧！"
+    },
+    "en": {
+      "displayName": "Fruit Crash",
+      "pieceName": "fruit",
+      "shareTitle": "Fruit Crash — Connect, match, and have fun!"
+    }
+  },
   "platforms": {
     "wechatgame": { "appId": "wx12a0d05cd5701cf0" },
     "bytedance-mini-game": { "appId": null }

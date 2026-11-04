@@ -4998,6 +4998,14 @@
     "lbLevel": {
       "__id__": 114
     },
+    "sfLevelZh": {
+      "__uuid__": "780c6897-28ec-4cc3-a779-f52a9b2be4b8@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "sfLevelEn": {
+      "__uuid__": "64f01bdd-67ed-4b10-a14a-f56b9e5b702f@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
     "lbScore": {
       "__id__": 51
     },

@@ -48,8 +48,8 @@ export class FightPropsOperation extends Component {
         this.closeCallback = closeCallback;
         this.nodeProp.position = propPos;
         this.nodeProp.getComponent(FightProp)!.show(propInfo);
-        this.lbTips.string = i18n.t('table_prop.' + propInfo.desc);
-        this.lbName.string = i18n.t('table_prop.' + propInfo.name);
+        this.lbTips.string = i18n.t('props.' + propInfo.ID + '.desc');
+        this.lbName.string = i18n.t('props.' + propInfo.ID + '.name');
         this._fightScene = fightScene;
         this.nodeMask.position = new Vec3(linkRect.x + linkRect.width / 2, linkRect.y + linkRect.height / 2, 0);
         this.nodeTouch.position = this.nodeMask.position;

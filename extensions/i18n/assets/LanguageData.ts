@@ -1,6 +1,13 @@
-import { director } from 'cc';
+import { director, find, Label, Node, RichText, sys } from 'cc';
+import '../../../assets/resources/i18n/zh';
+import '../../../assets/resources/i18n/en';
 
-export let _language = 'zh';
+export type SupportedLanguage = 'zh' | 'en';
+
+const DEFAULT_LANGUAGE: SupportedLanguage = 'en';
+const LANGUAGE_STORAGE_KEY = 'game-language';
+
+export let _language: SupportedLanguage = DEFAULT_LANGUAGE;
 
 export let ready: boolean = false;
 
@@ -8,9 +15,68 @@ export let ready: boolean = false;
  * 初始化
  * @param language 
  */
-export function init(language: string) {
+export function normalizeLanguage(language?: string | null): SupportedLanguage {
+    return language && language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+}
+
+function getSavedLanguage(): SupportedLanguage | null {
+    try {
+        const language = sys.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+        return language ? normalizeLanguage(language) : null;
+    } catch (error) {
+        return null;
+    }
+}
+
+function getLaunchLanguage(): SupportedLanguage | null {
+    const globalScope = window as any;
+    try {
+        const requested = globalScope.wx?.getLaunchOptionsSync?.().query?.lang
+            || new URLSearchParams(globalScope.location?.search || '').get('lang');
+        if (requested && /^(zh|en)([-_].*)?$/i.test(requested)) return normalizeLanguage(requested);
+    } catch (error) {
+        // Launch options are unavailable on some platforms and in editor mode.
+    }
+    return null;
+}
+
+function getSystemLanguage(): SupportedLanguage {
+    const globalScope = window as any;
+    try {
+        const platformLanguage = globalScope.wx?.getSystemInfoSync?.().language;
+        if (platformLanguage) return normalizeLanguage(platformLanguage);
+    } catch (error) {
+        // Fall back to the Cocos/browser language below.
+    }
+
+    return normalizeLanguage((sys as any).language || globalScope.navigator?.language);
+}
+
+/** Initialize the locale. Saved user preference wins over the system locale. */
+export function init(language?: string | null) {
     ready = true;
-    _language = language;
+    _language = language
+        ? normalizeLanguage(language)
+        : (getLaunchLanguage() || getSavedLanguage() || getSystemLanguage());
+    return _language;
+}
+
+export function getLanguage(): SupportedLanguage {
+    return _language;
+}
+
+export function setLanguage(language: string, persist: boolean = true) {
+    _language = normalizeLanguage(language);
+    ready = true;
+    if (persist) {
+        try {
+            sys.localStorage.setItem(LANGUAGE_STORAGE_KEY, _language);
+        } catch (error) {
+            // Storage may be unavailable in editor preview or privacy-restricted browsers.
+        }
+    }
+    updateSceneRenderers();
+    return _language;
 }
 
 /**
@@ -22,28 +88,46 @@ export function init(language: string) {
 export function t(key: string, changeData?: any) {
     const win: any = window;
 
-    if (!win.languages) {
+    if (!key || !win.languages) {
         return key;
     }
     const searcher = key.split('.');
 
-    let data = win.languages[_language];
-    for (let i = 0; i < searcher.length; i++) {
-        data = data[searcher[i]];
-        if (!data) {
-            return '';
+    const lookup = (language: SupportedLanguage) => {
+        let data = win.languages[language];
+        for (let i = 0; i < searcher.length; i++) {
+            if (!data || typeof data !== 'object') return undefined;
+            data = data[searcher[i]];
         }
-    }
+        return data;
+    };
+
+    let data = lookup(_language);
+    if (data === undefined || data === null) data = lookup(DEFAULT_LANGUAGE);
+    if (data === undefined || data === null) data = lookup('zh');
+    if (data === undefined || data === null) return key;
     if (changeData) {
         for (let j in changeData) {
-            data = data.replace('%{' + j + '}', changeData[j]);
+            data = String(data).split('%{' + j + '}').join(changeData[j]);
         }
     }
-    return data || '';
+    return String(data);
+}
+
+export function setLabel(root: Node, path: string, key: string, changeData?: any) {
+    const label = find(path, root)?.getComponent(Label);
+    if (label) label.string = t(key, changeData);
+}
+
+export function setRichText(root: Node, path: string, key: string, changeData?: any) {
+    const richText = find(path, root)?.getComponent(RichText);
+    if (richText) richText.string = `<color=#ffffff><u>${t(key, changeData)}</u></color>`;
 }
 
 export function updateSceneRenderers() { // very costly iterations
-    const rootNodes = director.getScene()!.children;
+    const scene = director.getScene();
+    if (!scene) return;
+    const rootNodes = scene.children;
     // walk all nodes with localize label and update
     const allLocalizedLabels: any[] = [];
     const allLocalizedSprites: any[] = [];
@@ -87,7 +171,7 @@ win._languageData = {
         return _language;
     },
     init(lang: string) {
-        init(lang);
+        setLanguage(lang);
     },
     updateSceneRenderers() {
         updateSceneRenderers();

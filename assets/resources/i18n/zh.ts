@@ -5,7 +5,21 @@ const win = window as any;
 export const languages = {
     // write your key value pairs here
     "login": {
-        "noAccount": "没有账户,请创建"
+        "noAccount": "没有账户，请创建",
+        "timeout": "加载超时，请重试",
+        "healthyGamingNotice": "健康游戏忠告\n抵制不良游戏  拒绝盗版游戏  注意自我保护  谨防受骗上当\n适度游戏益脑  沉迷游戏伤身  合理安排时间  享受健康生活"
+    },
+
+    "common": {
+        "version": "版本 %{version}",
+        "startNow": "直接开始",
+        "playAgain": "重新开始",
+        "claim": "普通领取",
+        "close": "关闭",
+        "welcomeBack": "欢迎回来",
+        "offlineEarnings": "离线期间获得收益！",
+        "claimTriple": "3倍领取",
+        "unlockProp": "解锁道具"
     },
 
     "sign": {
@@ -25,7 +39,7 @@ export const languages = {
     "lottery": {
         "lotteryNotEnoughGetLotteries": "奖券不足!点击下方按钮获得更多奖券",
         "noChargePleaseWait": "暂未开放充值功能，敬请期待",
-        "waitForLoadingAds": "正在加载广告，请骚等",
+        "waitForLoadingAds": "正在加载广告，请稍等",
         "still%{value}winLottery": "<color=#ffffff>还有<color=#7dd5ff>%{value}</color>次获得奖券的机会</color>",
     },
 
@@ -62,8 +76,15 @@ export const languages = {
         "使用后本关不再限制游戏步数,每局限用1个": "使用后本关不再限制游戏步数,每局限用1个",
     },
 
+    "props": {
+        "1": { "name": "锤子", "desc": `消除选中的1个${gameBrand.locales.zh.pieceName}，每局最多使用3次` },
+        "2": { "name": "魔法棒", "desc": `为选中的1个${gameBrand.locales.zh.pieceName}添加直线消除效果，每局最多使用1次` },
+        "3": { "name": "刷新", "desc": `重新排列棋盘上的所有${gameBrand.locales.zh.pieceName}，每局最多使用3次` },
+        "4": { "name": "无限", "desc": "本关不再限制步数，每局最多使用1次" }
+    },
+
     "rank": {
-        "shareTitle": "果连萌",
+        "shareTitle": gameBrand.locales.zh.shareTitle,
     },
 
     "onlineReward": {

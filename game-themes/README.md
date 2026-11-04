@@ -33,6 +33,10 @@ game-themes/pet/
 
 `theme.json` 的 `pieceCount` 决定随机生成的关卡可使用前多少种棋子，当前两套主题都设为 8，以保持原玩法。需要让未来关卡使用全部萌宠棋子时，把萌宠主题的 `pieceCount` 改为 32，并在编辑器重新导入后测试关卡。CSV 中已有的前 50 关仍按关卡表使用前 8 种。
 
+主题同时必须在 `theme.json.locales.zh` 和 `theme.json.locales.en` 中提供游戏名、分享标题和棋子称呼。运行时语言会按玩家已保存选择或系统语言在中英文之间切换；未支持的系统语言默认使用英文。`npm run i18n:validate` 会检查中英文键是否一致、英文值是否残留中文，以及代码中的静态文案键是否存在。
+
+测试 Web 预览时可在地址后加 `?lang=en` 或 `?lang=zh`；小游戏也可使用启动参数 `lang=en` 强制本次语言。启动参数优先于已保存选择和系统语言，便于回归测试。
+
 替换图片必须保持映射表里的像素尺寸和文件格式。九宫格边距、图集内透明留白、序列帧画面顺序应与原图兼容。音频文件名及格式保持一致。不要交付或覆盖 `.meta`、Prefab、Scene。`npm run theme:validate -- pet` 会检查尺寸、缺失的基础文件和未登记的文件；九宫格拉伸效果仍需在 Cocos 中人工预览。
 
 ## 游戏身份
@@ -48,6 +52,18 @@ game-themes/pet/
   "pieceCount": 8,
   "pieceName": "萌宠图案",
   "shareTitle": "萌宠消消岛 - 一起来消除吧！",
+  "locales": {
+    "zh": {
+      "displayName": "萌宠消消岛",
+      "pieceName": "萌宠图案",
+      "shareTitle": "萌宠消消岛 - 一起来消除吧！"
+    },
+    "en": {
+      "displayName": "Pet Pop Island",
+      "pieceName": "pet",
+      "shareTitle": "Pet Pop Island — Connect cute pets and clear the board!"
+    }
+  },
   "platforms": {
     "wechatgame": { "appId": null },
     "bytedance-mini-game": { "appId": null }

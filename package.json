@@ -5,6 +5,7 @@
     "theme:optimize": "node tools/optimize-theme.js",
     "theme:import": "node tools/import-theme.js",
     "theme:update": "node tools/update-theme.js",
+    "i18n:validate": "node tools/validate-i18n.js",
     "select": "node tools/select-game.js",
     "select:fruit": "node tools/select-game.js fruit",
     "select:pet": "node tools/select-game.js pet"

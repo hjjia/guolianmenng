@@ -64,7 +64,16 @@ export class Shop extends Component {
         this.animState = 'shopPropertyIdle';
         this.aniLight.play(this.animState);
         this.showShopProp();
-        this.spReceive.spriteFrame = this.sfReceive;
+        this.updateLocalizedSprite(this.spReceive, this.sfReceive);
+    }
+
+    private updateLocalizedSprite(sprite: Sprite, fallback: SpriteFrame) {
+        const localizedSprite = sprite.node.getComponent('LocalizedSprite') as any;
+        if (localizedSprite) {
+            localizedSprite.fetchRender();
+            return;
+        }
+        sprite.spriteFrame = fallback;
     }
 
     showShopProp() {

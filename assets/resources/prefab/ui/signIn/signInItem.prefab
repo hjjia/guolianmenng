@@ -1933,7 +1933,10 @@
   {
     "__type__": "LocalizedSpriteItem",
     "language": "zh",
-    "spriteFrame": null
+    "spriteFrame": {
+      "__uuid__": "15800628-922c-40f6-8a1f-da0dc3369b90@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    }
   },
   {
     "__type__": "LocalizedSpriteItem",

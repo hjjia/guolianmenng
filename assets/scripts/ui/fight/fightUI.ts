@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, Prefab, Label, ProgressBar, UITransform, Vec3, instantiate, Animation } from 'cc';
+import { _decorator, Component, Node, Prefab, Label, ProgressBar, UITransform, Vec3, instantiate, Animation, Sprite, SpriteFrame } from 'cc';
 import { AudioManager } from '../../frameworks/audioManager';
 import { clientEvent } from '../../frameworks/clientEvent';
 import { localConfig } from '../../frameworks/localConfig';
@@ -22,6 +22,10 @@ export class FightUI extends Component {
     public lbStep: Label = null!;
     @property
     public lbLevel: Label = null!;
+    @property(SpriteFrame)
+    public sfLevelZh: SpriteFrame = null!;
+    @property(SpriteFrame)
+    public sfLevelEn: SpriteFrame = null!;
     @property
     public lbScore: Label = null!;
     @property
@@ -50,11 +54,13 @@ export class FightUI extends Component {
     onEnable() {
         clientEvent.on('updateStep', this.updateStepInfo, this);
         clientEvent.on('updateScore', this.updateScore, this);
+        clientEvent.on('languageChanged', this.updateLevelInfo, this);
     }
 
     onDisable() {
         clientEvent.off('updateStep', this.updateStepInfo, this);
         clientEvent.off('updateScore', this.updateScore, this);
+        clientEvent.off('languageChanged', this.updateLevelInfo, this);
     }
 
     show(fightScene: any) {
@@ -76,6 +82,25 @@ export class FightUI extends Component {
 
     updateLevelInfo() {
         this.lbLevel.string = playerData.instance.level;
+        const levelNode = this.lbLevel.node.parent;
+        const titleNode = levelNode?.getChildByName('title');
+        const suffixNode = levelNode?.getChildByName('suffix');
+        if (!titleNode || !suffixNode) return;
+
+        const isEnglish = i18n.getLanguage() === 'en';
+        const titleTransform = titleNode.getComponent(UITransform)!;
+        titleNode.getComponent(Sprite)!.spriteFrame = isEnglish ? this.sfLevelEn : this.sfLevelZh;
+        suffixNode.active = !isEnglish;
+
+        if (isEnglish) {
+            titleTransform.setContentSize(137, 62);
+            titleNode.setPosition(-36, 10, 0);
+            this.lbLevel.node.setPosition(34, 10, 0);
+        } else {
+            titleTransform.setContentSize(58, 56);
+            titleNode.setPosition(-64, 10, 0);
+            this.lbLevel.node.setPosition(1, 10, 0);
+        }
     }
 
     updateStepInfo(isInfinite?: any) {

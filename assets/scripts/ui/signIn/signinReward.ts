@@ -64,8 +64,8 @@ export class signInReward extends Component {
                 resourceUtil.setPropIcon("00" + propId, this.spIcon, () => { });
                 uiTraSpIcon.width = 168;
                 uiTraSpIcon.height = 168;
-                let txt = i18n.t('table_prop.' + propData.name);
-                this.lbRewardValue.string = txt + i18n.t('') + ' x ' + this.itemAmount;
+                let txt = i18n.t('props.' + propData.ID + '.name');
+                this.lbRewardValue.string = txt + ' x ' + this.itemAmount;
                 break;
         }
     }

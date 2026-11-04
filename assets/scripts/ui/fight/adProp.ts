@@ -2,6 +2,7 @@ import { _decorator, Component, SpriteFrame, Node, Sprite } from 'cc';
 import { constants } from '../../shared/constants';
 import { GameLogic } from '../../frameworks/gameLogic';
 import { uiManager } from '../../frameworks/uiManager';
+import * as i18n from '../../../../extensions/i18n/assets/LanguageData';
 const { ccclass, property } = _decorator;
 
 @ccclass('AdProp')
@@ -20,6 +21,7 @@ export class AdProp extends Component {
 
     show(callback: any) {
         this.callback = callback;
+        i18n.setRichText(this.node, 'btnGoStart', 'common.startNow');
         this.rewardType = constants.OPEN_REWARD_TYPE.AD;
         GameLogic.instance.getOpenRewardType(constants.SHARE_FUNCTION.START_REWARD, (err: any, type: any) => {
             if (!err) {
