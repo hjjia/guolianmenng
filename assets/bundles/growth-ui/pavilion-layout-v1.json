@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "design": "docs/game-renewal/designs/fairyland-shared-ui-v1",
+  "nativePages": [
+    "ShopCatalog",
+    "WorkshopPage",
+    "CollectionPage",
+    "GiftsPage",
+    "MilestonePage",
+    "CampServicesPage"
+  ],
+  "sharedIconAtlas": "art-handoff/fairyland-shared-ui-implementation-2026-11-26/asset-manifest.json"
+}

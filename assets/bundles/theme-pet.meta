@@ -1,0 +1,13 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "d36795ef-61e8-440b-aeec-6a7d3d2fabe5",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "theme-pet",
+    "priority": 1
+  }
+}

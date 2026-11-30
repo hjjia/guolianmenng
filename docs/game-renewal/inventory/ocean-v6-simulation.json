@@ -1,0 +1,524 @@
+{
+  "note": "独立有界搜索，无道具，不代表真人通关率。",
+  "games": 504,
+  "sourceSha256": {
+    "tools/check-ocean-coral.cjs": "a9217efc0ba7792897589376576f07d1e1477422d1bd90c782c9647a8d3fa8e8",
+    "tests/gameplay/helpers/garden-mechanics-autoplay.cjs": "1e639b6f391fdfe198fc814ba93ebc9cf2109b3c95bb04a3d6727e3ac0df908d",
+    "assets/scripts/gameplay/levels/ocean/OceanCampaignV6.ts": "9059ea521999e546bdcd4421d86e2dd2b420991d02000bceb9c315f089a05c0a",
+    "assets/scripts/gameplay/mechanics/ocean/OceanCoralRules.ts": "9ac7e80ff0a30385f4fe9226bf86f95b71cc61a300c270aec63e32daba5620bc",
+    "assets/scripts/gameplay/mechanics/ocean/OceanDeliveryRules.ts": "67da5554f51b5ce90e22095eb70b82750d6a66f90fb434954c9a6c82b128d0c9",
+    "assets/scripts/gameplay/mechanics/ocean/OceanRoutes.ts": "565bdf0f44697f97e21b220b662f984c2012229ff37c7d33ac691eb0efe0b22f"
+  },
+  "results": [
+    {
+      "ordinal": 10,
+      "tier": "intro",
+      "games": 24,
+      "wins": 23,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 7
+        },
+        "4": {
+          "games": 8,
+          "wins": 8
+        },
+        "8": {
+          "games": 8,
+          "wins": 8
+        }
+      },
+      "meanTurns": 12.833333333333334
+    },
+    {
+      "ordinal": 10,
+      "tier": "advanced",
+      "games": 24,
+      "wins": 23,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 7
+        },
+        "4": {
+          "games": 8,
+          "wins": 8
+        },
+        "8": {
+          "games": 8,
+          "wins": 8
+        }
+      },
+      "meanTurns": 11.458333333333334
+    },
+    {
+      "ordinal": 10,
+      "tier": "master",
+      "games": 24,
+      "wins": 24,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 8
+        },
+        "4": {
+          "games": 8,
+          "wins": 8
+        },
+        "8": {
+          "games": 8,
+          "wins": 8
+        }
+      },
+      "meanTurns": 12.041666666666666
+    },
+    {
+      "ordinal": 12,
+      "tier": "intro",
+      "games": 24,
+      "wins": 23,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 7
+        },
+        "4": {
+          "games": 8,
+          "wins": 8
+        },
+        "8": {
+          "games": 8,
+          "wins": 8
+        }
+      },
+      "meanTurns": 12.416666666666666
+    },
+    {
+      "ordinal": 12,
+      "tier": "advanced",
+      "games": 24,
+      "wins": 24,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 8
+        },
+        "4": {
+          "games": 8,
+          "wins": 8
+        },
+        "8": {
+          "games": 8,
+          "wins": 8
+        }
+      },
+      "meanTurns": 11.791666666666666
+    },
+    {
+      "ordinal": 12,
+      "tier": "master",
+      "games": 24,
+      "wins": 24,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 8
+        },
+        "4": {
+          "games": 8,
+          "wins": 8
+        },
+        "8": {
+          "games": 8,
+          "wins": 8
+        }
+      },
+      "meanTurns": 12.875
+    },
+    {
+      "ordinal": 14,
+      "tier": "intro",
+      "games": 24,
+      "wins": 18,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 7
+        },
+        "4": {
+          "games": 8,
+          "wins": 5
+        },
+        "8": {
+          "games": 8,
+          "wins": 6
+        }
+      },
+      "meanTurns": 23.708333333333332
+    },
+    {
+      "ordinal": 14,
+      "tier": "advanced",
+      "games": 24,
+      "wins": 18,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 6
+        },
+        "4": {
+          "games": 8,
+          "wins": 5
+        },
+        "8": {
+          "games": 8,
+          "wins": 7
+        }
+      },
+      "meanTurns": 20.166666666666668
+    },
+    {
+      "ordinal": 14,
+      "tier": "master",
+      "games": 24,
+      "wins": 22,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 7
+        },
+        "4": {
+          "games": 8,
+          "wins": 7
+        },
+        "8": {
+          "games": 8,
+          "wins": 8
+        }
+      },
+      "meanTurns": 19.458333333333332
+    },
+    {
+      "ordinal": 20,
+      "tier": "intro",
+      "games": 24,
+      "wins": 19,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 7
+        },
+        "4": {
+          "games": 8,
+          "wins": 6
+        },
+        "8": {
+          "games": 8,
+          "wins": 6
+        }
+      },
+      "meanTurns": 22.375
+    },
+    {
+      "ordinal": 20,
+      "tier": "advanced",
+      "games": 24,
+      "wins": 19,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 5
+        },
+        "4": {
+          "games": 8,
+          "wins": 7
+        },
+        "8": {
+          "games": 8,
+          "wins": 7
+        }
+      },
+      "meanTurns": 22.458333333333332
+    },
+    {
+      "ordinal": 20,
+      "tier": "master",
+      "games": 24,
+      "wins": 14,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 4
+        },
+        "4": {
+          "games": 8,
+          "wins": 5
+        },
+        "8": {
+          "games": 8,
+          "wins": 5
+        }
+      },
+      "meanTurns": 23.541666666666668
+    },
+    {
+      "ordinal": 40,
+      "tier": "intro",
+      "games": 24,
+      "wins": 14,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 5
+        },
+        "4": {
+          "games": 8,
+          "wins": 5
+        },
+        "8": {
+          "games": 8,
+          "wins": 4
+        }
+      },
+      "meanTurns": 24.041666666666668
+    },
+    {
+      "ordinal": 40,
+      "tier": "advanced",
+      "games": 24,
+      "wins": 19,
+      "corals": [
+        1,
+        2
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 5
+        },
+        "4": {
+          "games": 8,
+          "wins": 6
+        },
+        "8": {
+          "games": 8,
+          "wins": 8
+        }
+      },
+      "meanTurns": 25.458333333333332
+    },
+    {
+      "ordinal": 40,
+      "tier": "master",
+      "games": 24,
+      "wins": 18,
+      "corals": [
+        1,
+        2
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 6
+        },
+        "4": {
+          "games": 8,
+          "wins": 7
+        },
+        "8": {
+          "games": 8,
+          "wins": 5
+        }
+      },
+      "meanTurns": 25.5
+    },
+    {
+      "ordinal": 80,
+      "tier": "intro",
+      "games": 24,
+      "wins": 16,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 5
+        },
+        "4": {
+          "games": 8,
+          "wins": 6
+        },
+        "8": {
+          "games": 8,
+          "wins": 5
+        }
+      },
+      "meanTurns": 22.125
+    },
+    {
+      "ordinal": 80,
+      "tier": "advanced",
+      "games": 24,
+      "wins": 17,
+      "corals": [
+        1,
+        2
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 8
+        },
+        "4": {
+          "games": 8,
+          "wins": 7
+        },
+        "8": {
+          "games": 8,
+          "wins": 2
+        }
+      },
+      "meanTurns": 25.791666666666668
+    },
+    {
+      "ordinal": 80,
+      "tier": "master",
+      "games": 24,
+      "wins": 11,
+      "corals": [
+        1,
+        2
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 6
+        },
+        "4": {
+          "games": 8,
+          "wins": 2
+        },
+        "8": {
+          "games": 8,
+          "wins": 3
+        }
+      },
+      "meanTurns": 29.125
+    },
+    {
+      "ordinal": 1000,
+      "tier": "intro",
+      "games": 24,
+      "wins": 19,
+      "corals": [
+        1
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 7
+        },
+        "4": {
+          "games": 8,
+          "wins": 5
+        },
+        "8": {
+          "games": 8,
+          "wins": 7
+        }
+      },
+      "meanTurns": 21.416666666666668
+    },
+    {
+      "ordinal": 1000,
+      "tier": "advanced",
+      "games": 24,
+      "wins": 18,
+      "corals": [
+        1,
+        2
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 5
+        },
+        "4": {
+          "games": 8,
+          "wins": 7
+        },
+        "8": {
+          "games": 8,
+          "wins": 6
+        }
+      },
+      "meanTurns": 23.291666666666668
+    },
+    {
+      "ordinal": 1000,
+      "tier": "master",
+      "games": 24,
+      "wins": 16,
+      "corals": [
+        1,
+        2
+      ],
+      "layouts": {
+        "0": {
+          "games": 8,
+          "wins": 5
+        },
+        "4": {
+          "games": 8,
+          "wins": 7
+        },
+        "8": {
+          "games": 8,
+          "wins": 4
+        }
+      },
+      "meanTurns": 26.375
+    }
+  ]
+}

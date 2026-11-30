@@ -1,0 +1,4433 @@
+{
+  "humanData": false,
+  "economyVersion": 2,
+  "source": "temp/gameplay-checks/fruit-current/fresh-all-gardens-planning.json",
+  "sourceIdentity": {
+    "recipeVersion": 10,
+    "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+    "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+    "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+  },
+  "measuredG": 180.56603773584905,
+  "referenceG": 180,
+  "sampleCount": 106,
+  "assumptions": {
+    "demandProfiles": {
+      "light": {
+        "hint": 0.1,
+        "shuffle": 0.02,
+        "hammer": 0.005
+      },
+      "regular": {
+        "hint": 0.2,
+        "shuffle": 0.08,
+        "hammer": 0.02
+      },
+      "stress": {
+        "hint": 0.5,
+        "shuffle": 0.4,
+        "hammer": 0.2
+      }
+    },
+    "openingGiftsAt": [
+      6,
+      66,
+      176
+    ],
+    "measuredRouteLength": 230,
+    "partial": "Odd days: sign-in, one free spin, ready gifts",
+    "full": "Daily sign-in, free spin, one ticket spin, ready gifts",
+    "income": "Measured full-route first-clear receipts first; then ordinary reference receipts cycle. No replay farming, adverts or real-money purchases",
+    "buying": "Only cover demand; packs require a seven-day forecast and one G coin reserve",
+    "valuation": "Both pools use current single-item prices for replacement value; it is diagnostic, not credited coins"
+  },
+  "spinExpected": {
+    "current": {
+      "coins": 41.7,
+      "hint": 0,
+      "shuffle": 0.12,
+      "hammer": 0.04
+    },
+    "legacy": {
+      "coins": 52.5,
+      "hint": 0,
+      "shuffle": 0.2,
+      "hammer": 0.1
+    }
+  },
+  "offers": [
+    {
+      "id": "hint.single",
+      "coins": 90,
+      "reward": {
+        "hint": 1
+      }
+    },
+    {
+      "id": "hint.pack",
+      "coins": 405,
+      "reward": {
+        "hint": 5
+      }
+    },
+    {
+      "id": "hammer.single",
+      "coins": 1080,
+      "reward": {
+        "hammer": 1
+      }
+    },
+    {
+      "id": "hammer.pack",
+      "coins": 2880,
+      "reward": {
+        "hammer": 3
+      }
+    },
+    {
+      "id": "shuffle.single",
+      "coins": 360,
+      "reward": {
+        "shuffle": 1
+      }
+    },
+    {
+      "id": "shuffle.pack",
+      "coins": 1620,
+      "reward": {
+        "shuffle": 5
+      }
+    },
+    {
+      "id": "explorer.pack",
+      "coins": 4320,
+      "reward": {
+        "hammer": 3,
+        "shuffle": 5
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 5830,
+          "hint": 0,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 5830,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 350,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 350,
+        "spent": 0,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 6110,
+          "hint": 0,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 6110,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 630,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 630,
+        "spent": 0,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 5470,
+          "hint": 0,
+          "hammer": 3,
+          "shuffle": 1
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 5830,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 350,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 350,
+        "spent": 360,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 5990,
+          "hint": 0,
+          "hammer": 3,
+          "shuffle": 1
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 6110,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 630,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 630,
+        "spent": 120,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 115,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 5830,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 350,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 350,
+        "spent": 5715,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 1,
+          "hammer": 3
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 4400,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 6110,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 630,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 630,
+        "spent": 1710,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 6900,
+          "hint": 1,
+          "hammer": 4,
+          "shuffle": 6
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 6900,
+          "hint": 1,
+          "shuffle": 3,
+          "hammer": 1
+        },
+        "campSupply": {
+          "coins": 1420,
+          "hint": 1,
+          "shuffle": 3,
+          "hammer": 1
+        },
+        "campReplacementValue": 3670,
+        "spent": 0,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 7110,
+          "hint": 0,
+          "hammer": 5,
+          "shuffle": 7
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 7110,
+          "hint": 0,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campSupply": {
+          "coins": 1630,
+          "hint": 0,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campReplacementValue": 5230,
+        "spent": 0,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 6630,
+          "hint": 0,
+          "hammer": 4,
+          "shuffle": 4
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 6900,
+          "hint": 1,
+          "shuffle": 3,
+          "hammer": 1
+        },
+        "campSupply": {
+          "coins": 1420,
+          "hint": 1,
+          "shuffle": 3,
+          "hammer": 1
+        },
+        "campReplacementValue": 3670,
+        "spent": 270,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 6990,
+          "hint": 0,
+          "hammer": 5,
+          "shuffle": 5
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 7110,
+          "hint": 0,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campSupply": {
+          "coins": 1630,
+          "hint": 0,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campReplacementValue": 5230,
+        "spent": 120,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 825,
+          "hint": 2,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 6900,
+          "hint": 1,
+          "shuffle": 3,
+          "hammer": 1
+        },
+        "campSupply": {
+          "coins": 1420,
+          "hint": 1,
+          "shuffle": 3,
+          "hammer": 1
+        },
+        "campReplacementValue": 3670,
+        "spent": 6075,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 1
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 5810,
+          "hint": 1,
+          "hammer": 1,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 7110,
+          "hint": 0,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campSupply": {
+          "coins": 1630,
+          "hint": 0,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campReplacementValue": 5230,
+        "spent": 1300,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 7470,
+          "hint": 3,
+          "hammer": 5,
+          "shuffle": 7
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 7470,
+          "hint": 3,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campSupply": {
+          "coins": 1990,
+          "hint": 3,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campReplacementValue": 5860,
+        "spent": 0,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 7970,
+          "hint": 0,
+          "hammer": 7,
+          "shuffle": 10
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 7970,
+          "hint": 0,
+          "shuffle": 7,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 2490,
+          "hint": 0,
+          "shuffle": 7,
+          "hammer": 4
+        },
+        "campReplacementValue": 9330,
+        "spent": 0,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 7380,
+          "hint": 0,
+          "hammer": 5,
+          "shuffle": 5
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 7470,
+          "hint": 3,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campSupply": {
+          "coins": 1990,
+          "hint": 3,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campReplacementValue": 5860,
+        "spent": 90,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 7850,
+          "hint": 0,
+          "hammer": 7,
+          "shuffle": 8
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 7970,
+          "hint": 0,
+          "shuffle": 7,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 2490,
+          "hint": 0,
+          "shuffle": 7,
+          "hammer": 4
+        },
+        "campReplacementValue": 9330,
+        "spent": 120,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 1350,
+          "hint": 0,
+          "hammer": 1,
+          "shuffle": 0
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 7470,
+          "hint": 3,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campSupply": {
+          "coins": 1990,
+          "hint": 3,
+          "shuffle": 4,
+          "hammer": 2
+        },
+        "campReplacementValue": 5860,
+        "spent": 6120,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 7310,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 1
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 7970,
+          "hint": 0,
+          "shuffle": 7,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 2490,
+          "hint": 0,
+          "shuffle": 7,
+          "hammer": 4
+        },
+        "campReplacementValue": 9330,
+        "spent": 660,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 16225,
+          "hint": 0,
+          "hammer": 3,
+          "shuffle": 1
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 16810,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 350,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 350,
+        "spent": 585,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 16910,
+          "hint": 0,
+          "hammer": 3,
+          "shuffle": 1
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 17090,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 630,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 630,
+        "spent": 180,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 13525,
+          "hint": 0,
+          "hammer": 1,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 16810,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 350,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 350,
+        "spent": 3285,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 16290,
+          "hint": 0,
+          "hammer": 1,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 17090,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 630,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 630,
+        "spent": 800,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 520,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 16810,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 350,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 350,
+        "spent": 16290,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 2,
+          "hammer": 18
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 10490,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 1
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 17090,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 630,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 630,
+        "spent": 6600,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 18485,
+          "hint": 0,
+          "hammer": 6,
+          "shuffle": 9
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 18980,
+          "hint": 1,
+          "shuffle": 8,
+          "hammer": 3
+        },
+        "campSupply": {
+          "coins": 2520,
+          "hint": 1,
+          "shuffle": 8,
+          "hammer": 3
+        },
+        "campReplacementValue": 8730,
+        "spent": 495,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 19010,
+          "hint": 0,
+          "hammer": 7,
+          "shuffle": 10
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 19190,
+          "hint": 0,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 2730,
+          "hint": 0,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campReplacementValue": 10290,
+        "spent": 180,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 17585,
+          "hint": 0,
+          "hammer": 4,
+          "shuffle": 3
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 18980,
+          "hint": 1,
+          "shuffle": 8,
+          "hammer": 3
+        },
+        "campSupply": {
+          "coins": 2520,
+          "hint": 1,
+          "shuffle": 8,
+          "hammer": 3
+        },
+        "campReplacementValue": 8730,
+        "spent": 1395,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 18740,
+          "hint": 0,
+          "hammer": 5,
+          "shuffle": 4
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 19190,
+          "hint": 0,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 2730,
+          "hint": 0,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campReplacementValue": 10290,
+        "spent": 450,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 890,
+          "hint": 2,
+          "hammer": 0,
+          "shuffle": 2
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 18980,
+          "hint": 1,
+          "shuffle": 8,
+          "hammer": 3
+        },
+        "campSupply": {
+          "coins": 2520,
+          "hint": 1,
+          "shuffle": 8,
+          "hammer": 3
+        },
+        "campReplacementValue": 8730,
+        "spent": 18090,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 12
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 13690,
+          "hint": 1,
+          "hammer": 1,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 19190,
+          "hint": 0,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 2730,
+          "hint": 0,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campReplacementValue": 10290,
+        "spent": 5500,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 19145,
+          "hint": 1,
+          "hammer": 7,
+          "shuffle": 10
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 19550,
+          "hint": 3,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 3090,
+          "hint": 3,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campReplacementValue": 10920,
+        "spent": 405,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 19870,
+          "hint": 0,
+          "hammer": 9,
+          "shuffle": 13
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 20050,
+          "hint": 0,
+          "shuffle": 12,
+          "hammer": 6
+        },
+        "campSupply": {
+          "coins": 3590,
+          "hint": 0,
+          "shuffle": 12,
+          "hammer": 6
+        },
+        "campReplacementValue": 14390,
+        "spent": 180,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 18335,
+          "hint": 0,
+          "hammer": 5,
+          "shuffle": 4
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 19550,
+          "hint": 3,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 3090,
+          "hint": 3,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campReplacementValue": 10920,
+        "spent": 1215,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 19600,
+          "hint": 0,
+          "hammer": 7,
+          "shuffle": 7
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 20050,
+          "hint": 0,
+          "shuffle": 12,
+          "hammer": 6
+        },
+        "campSupply": {
+          "coins": 3590,
+          "hint": 0,
+          "shuffle": 12,
+          "hammer": 6
+        },
+        "campReplacementValue": 14390,
+        "spent": 450,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 380,
+          "hint": 4,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 19550,
+          "hint": 3,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 3090,
+          "hint": 3,
+          "shuffle": 9,
+          "hammer": 4
+        },
+        "campReplacementValue": 10920,
+        "spent": 19170,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 9
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 15050,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 3
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 20050,
+          "hint": 0,
+          "shuffle": 12,
+          "hammer": 6
+        },
+        "campSupply": {
+          "coins": 3590,
+          "hint": 0,
+          "shuffle": 12,
+          "hammer": 6
+        },
+        "campReplacementValue": 14390,
+        "spent": 5000,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 35545,
+          "hint": 0,
+          "hammer": 2,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 37390,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 350,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 350,
+        "spent": 1845,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 37150,
+          "hint": 0,
+          "hammer": 2,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 37670,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 630,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 630,
+        "spent": 520,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 28750,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 37390,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 350,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 350,
+        "spent": 8640,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 35720,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 37670,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 630,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 630,
+        "spent": 1950,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 445,
+          "hint": 3,
+          "hammer": 0,
+          "shuffle": 1
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 37390,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 350,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 350,
+        "spent": 36945,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 2,
+          "hammer": 37
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 23550,
+          "hint": 3,
+          "hammer": 0,
+          "shuffle": 4
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 37670,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 630,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 630,
+        "spent": 14120,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 38315,
+          "hint": 0,
+          "hammer": 5,
+          "shuffle": 8
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 39710,
+          "hint": 1,
+          "shuffle": 9,
+          "hammer": 3
+        },
+        "campSupply": {
+          "coins": 2670,
+          "hint": 1,
+          "shuffle": 9,
+          "hammer": 3
+        },
+        "campReplacementValue": 9240,
+        "spent": 1395,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 39470,
+          "hint": 0,
+          "hammer": 6,
+          "shuffle": 9
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 39920,
+          "hint": 0,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 2880,
+          "hint": 0,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campReplacementValue": 10800,
+        "spent": 450,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 34850,
+          "hint": 2,
+          "hammer": 2,
+          "shuffle": 1
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 39710,
+          "hint": 1,
+          "shuffle": 9,
+          "hammer": 3
+        },
+        "campSupply": {
+          "coins": 2670,
+          "hint": 1,
+          "shuffle": 9,
+          "hammer": 3
+        },
+        "campReplacementValue": 9240,
+        "spent": 4860,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 38750,
+          "hint": 1,
+          "hammer": 3,
+          "shuffle": 0
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 39920,
+          "hint": 0,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 2880,
+          "hint": 0,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campReplacementValue": 10800,
+        "spent": 1170,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 965,
+          "hint": 4,
+          "hammer": 0,
+          "shuffle": 2
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 39710,
+          "hint": 1,
+          "shuffle": 9,
+          "hammer": 3
+        },
+        "campSupply": {
+          "coins": 2670,
+          "hint": 1,
+          "shuffle": 9,
+          "hammer": 3
+        },
+        "campReplacementValue": 9240,
+        "spent": 38745,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 1,
+          "hammer": 30
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 26900,
+          "hint": 3,
+          "hammer": 1,
+          "shuffle": 4
+        },
+        "tickets": 7,
+        "incoming": {
+          "coins": 39920,
+          "hint": 0,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 2880,
+          "hint": 0,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campReplacementValue": 10800,
+        "spent": 13020,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 39065,
+          "hint": 0,
+          "hammer": 6,
+          "shuffle": 9
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 40280,
+          "hint": 3,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 3240,
+          "hint": 3,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campReplacementValue": 11430,
+        "spent": 1215,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 40330,
+          "hint": 0,
+          "hammer": 8,
+          "shuffle": 12
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 40780,
+          "hint": 0,
+          "shuffle": 13,
+          "hammer": 6
+        },
+        "campSupply": {
+          "coins": 3740,
+          "hint": 0,
+          "shuffle": 13,
+          "hammer": 6
+        },
+        "campReplacementValue": 14900,
+        "spent": 450,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 35960,
+          "hint": 4,
+          "hammer": 3,
+          "shuffle": 0
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 40280,
+          "hint": 3,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 3240,
+          "hint": 3,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campReplacementValue": 11430,
+        "spent": 4320,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 39820,
+          "hint": 1,
+          "hammer": 5,
+          "shuffle": 0
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 40780,
+          "hint": 0,
+          "shuffle": 13,
+          "hammer": 6
+        },
+        "campSupply": {
+          "coins": 3740,
+          "hint": 0,
+          "shuffle": 13,
+          "hammer": 6
+        },
+        "campReplacementValue": 14900,
+        "spent": 960,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 140,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 1
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 40280,
+          "hint": 3,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campSupply": {
+          "coins": 3240,
+          "hint": 3,
+          "shuffle": 10,
+          "hammer": 4
+        },
+        "campReplacementValue": 11430,
+        "spent": 40140,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 27
+        }
+      },
+      "legacy": {
+        "days": 7,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 28560,
+          "hint": 3,
+          "hammer": 0,
+          "shuffle": 2
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 40780,
+          "hint": 0,
+          "shuffle": 13,
+          "hammer": 6
+        },
+        "campSupply": {
+          "coins": 3740,
+          "hint": 0,
+          "shuffle": 13,
+          "hammer": 6
+        },
+        "campReplacementValue": 14900,
+        "spent": 12220,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 24860,
+          "hint": 0,
+          "hammer": 3,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 25940,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 1500,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 1500,
+        "spent": 1080,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 26780,
+          "hint": 0,
+          "hammer": 3,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 27140,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 2700,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 2700,
+        "spent": 360,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 20495,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 25940,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 1500,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 1500,
+        "spent": 5445,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 25850,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 27140,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 2700,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 2700,
+        "spent": 1290,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 830,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 25940,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 1500,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 1500,
+        "spent": 25110,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 6,
+          "hammer": 26
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 17460,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 27140,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 2700,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 2700,
+        "spent": 9680,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 28450,
+          "hint": 0,
+          "hammer": 8,
+          "shuffle": 10
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 28990,
+          "hint": 6,
+          "shuffle": 10,
+          "hammer": 5
+        },
+        "campSupply": {
+          "coins": 4550,
+          "hint": 6,
+          "shuffle": 10,
+          "hammer": 5
+        },
+        "campReplacementValue": 14090,
+        "spent": 540,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 30230,
+          "hint": 0,
+          "hammer": 11,
+          "shuffle": 15
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 30590,
+          "hint": 0,
+          "shuffle": 15,
+          "hammer": 8
+        },
+        "campSupply": {
+          "coins": 6150,
+          "hint": 0,
+          "shuffle": 15,
+          "hammer": 8
+        },
+        "campReplacementValue": 20190,
+        "spent": 360,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 27280,
+          "hint": 0,
+          "hammer": 5,
+          "shuffle": 1
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 28990,
+          "hint": 6,
+          "shuffle": 10,
+          "hammer": 5
+        },
+        "campSupply": {
+          "coins": 4550,
+          "hint": 6,
+          "shuffle": 10,
+          "hammer": 5
+        },
+        "campReplacementValue": 14090,
+        "spent": 1710,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 29930,
+          "hint": 0,
+          "hammer": 8,
+          "shuffle": 6
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 30590,
+          "hint": 0,
+          "shuffle": 15,
+          "hammer": 8
+        },
+        "campSupply": {
+          "coins": 6150,
+          "hint": 0,
+          "shuffle": 15,
+          "hammer": 8
+        },
+        "campReplacementValue": 20190,
+        "spent": 660,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 55,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 28990,
+          "hint": 6,
+          "shuffle": 10,
+          "hammer": 5
+        },
+        "campSupply": {
+          "coins": 4550,
+          "hint": 6,
+          "shuffle": 10,
+          "hammer": 5
+        },
+        "campReplacementValue": 14090,
+        "spent": 28935,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 15
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 23130,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 30590,
+          "hint": 0,
+          "shuffle": 15,
+          "hammer": 8
+        },
+        "campSupply": {
+          "coins": 6150,
+          "hint": 0,
+          "shuffle": 15,
+          "hammer": 8
+        },
+        "campReplacementValue": 20190,
+        "spent": 7460,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 31340,
+          "hint": 1,
+          "hammer": 12,
+          "shuffle": 18
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 31340,
+          "hint": 13,
+          "shuffle": 18,
+          "hammer": 9
+        },
+        "campSupply": {
+          "coins": 6900,
+          "hint": 13,
+          "shuffle": 18,
+          "hammer": 9
+        },
+        "campReplacementValue": 24270,
+        "spent": 0,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 33250,
+          "hint": 0,
+          "hammer": 20,
+          "shuffle": 32
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 33610,
+          "hint": 0,
+          "shuffle": 32,
+          "hammer": 17
+        },
+        "campSupply": {
+          "coins": 9170,
+          "hint": 0,
+          "shuffle": 32,
+          "hammer": 17
+        },
+        "campReplacementValue": 39050,
+        "spent": 360,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 30125,
+          "hint": 1,
+          "hammer": 9,
+          "shuffle": 9
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 31340,
+          "hint": 13,
+          "shuffle": 18,
+          "hammer": 9
+        },
+        "campSupply": {
+          "coins": 6900,
+          "hint": 13,
+          "shuffle": 18,
+          "hammer": 9
+        },
+        "campReplacementValue": 24270,
+        "spent": 1215,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 32950,
+          "hint": 0,
+          "hammer": 17,
+          "shuffle": 23
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 33610,
+          "hint": 0,
+          "shuffle": 32,
+          "hammer": 17
+        },
+        "campSupply": {
+          "coins": 9170,
+          "hint": 0,
+          "shuffle": 32,
+          "hammer": 17
+        },
+        "campReplacementValue": 39050,
+        "spent": 660,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 20,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 31340,
+          "hint": 13,
+          "shuffle": 18,
+          "hammer": 9
+        },
+        "campSupply": {
+          "coins": 6900,
+          "hint": 13,
+          "shuffle": 18,
+          "hammer": 9
+        },
+        "campReplacementValue": 24270,
+        "spent": 31320,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 5
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 5,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 28370,
+          "hint": 0,
+          "hammer": 2,
+          "shuffle": 0
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 33610,
+          "hint": 0,
+          "shuffle": 32,
+          "hammer": 17
+        },
+        "campSupply": {
+          "coins": 9170,
+          "hint": 0,
+          "shuffle": 32,
+          "hammer": 17
+        },
+        "campReplacementValue": 39050,
+        "spent": 5240,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 76880,
+          "hint": 0,
+          "hammer": 1,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 82460,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 1500,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 1500,
+        "spent": 5580,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 82220,
+          "hint": 0,
+          "hammer": 1,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 83660,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 2700,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 2700,
+        "spent": 1440,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 58115,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 82460,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 1500,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 1500,
+        "spent": 24345,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 78470,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 83660,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 2700,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 2700,
+        "spent": 5190,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 1055,
+          "hint": 3,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 82460,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 1500,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 1500,
+        "spent": 81405,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 5,
+          "hammer": 81
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 52960,
+          "hint": 3,
+          "hammer": 0,
+          "shuffle": 3
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 83660,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 2700,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 2700,
+        "spent": 30700,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 82735,
+          "hint": 0,
+          "hammer": 6,
+          "shuffle": 5
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 85660,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campSupply": {
+          "coins": 4700,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campReplacementValue": 14600,
+        "spent": 2925,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 86240,
+          "hint": 0,
+          "hammer": 9,
+          "shuffle": 10
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 87260,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campSupply": {
+          "coins": 6300,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campReplacementValue": 20700,
+        "spent": 1020,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 70810,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 85660,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campSupply": {
+          "coins": 4700,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campReplacementValue": 14600,
+        "spent": 14850,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 84120,
+          "hint": 0,
+          "hammer": 2,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 87260,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campSupply": {
+          "coins": 6300,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campReplacementValue": 20700,
+        "spent": 3140,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 160,
+          "hint": 4,
+          "hammer": 0,
+          "shuffle": 3
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 85660,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campSupply": {
+          "coins": 4700,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campReplacementValue": 14600,
+        "spent": 85500,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 2,
+          "hammer": 70
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 58460,
+          "hint": 3,
+          "hammer": 2,
+          "shuffle": 4
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 87260,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campSupply": {
+          "coins": 6300,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campReplacementValue": 20700,
+        "spent": 28800,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 85625,
+          "hint": 0,
+          "hammer": 10,
+          "shuffle": 13
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 88010,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campSupply": {
+          "coins": 7050,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campReplacementValue": 24780,
+        "spent": 2385,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 89260,
+          "hint": 0,
+          "hammer": 18,
+          "shuffle": 27
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 90280,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campSupply": {
+          "coins": 9320,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campReplacementValue": 39560,
+        "spent": 1020,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 77075,
+          "hint": 1,
+          "hammer": 3,
+          "shuffle": 1
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 88010,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campSupply": {
+          "coins": 7050,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campReplacementValue": 24780,
+        "spent": 10935,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 88180,
+          "hint": 0,
+          "hammer": 11,
+          "shuffle": 0
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 90280,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campSupply": {
+          "coins": 9320,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campReplacementValue": 39560,
+        "spent": 2100,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 800,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 1
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 88010,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campSupply": {
+          "coins": 7050,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campReplacementValue": 24780,
+        "spent": 87210,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 61
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 15,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 64180,
+          "hint": 3,
+          "hammer": 2,
+          "shuffle": 1
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 90280,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campSupply": {
+          "coins": 9320,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campReplacementValue": 39560,
+        "spent": 26100,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 149215,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 162760,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 1500,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 1500,
+        "spent": 13545,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 160630,
+          "hint": 0,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 163960,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 2700,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 2700,
+        "spent": 3330,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 110920,
+          "hint": 3,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 162760,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 1500,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 1500,
+        "spent": 51840,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 152920,
+          "hint": 3,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 163960,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 2700,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 2700,
+        "spent": 11040,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 310,
+          "hint": 3,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 162760,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 1500,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 1500,
+        "spent": 162450,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 4,
+          "hammer": 167
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "none",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 102060,
+          "hint": 3,
+          "hammer": 0,
+          "shuffle": 3
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 163960,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campSupply": {
+          "coins": 2700,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        },
+        "campReplacementValue": 2700,
+        "spent": 61900,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 157950,
+          "hint": 0,
+          "hammer": 4,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 165960,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campSupply": {
+          "coins": 4700,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campReplacementValue": 14600,
+        "spent": 8010,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 165460,
+          "hint": 0,
+          "hammer": 7,
+          "shuffle": 1
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 167560,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campSupply": {
+          "coins": 6300,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campReplacementValue": 20700,
+        "spent": 2100,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 123165,
+          "hint": 4,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 165960,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campSupply": {
+          "coins": 4700,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campReplacementValue": 14600,
+        "spent": 42795,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 158850,
+          "hint": 3,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 167560,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campSupply": {
+          "coins": 6300,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campReplacementValue": 20700,
+        "spent": 8710,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 315,
+          "hint": 4,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 165960,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campSupply": {
+          "coins": 4700,
+          "hint": 6,
+          "shuffle": 11,
+          "hammer": 5
+        },
+        "campReplacementValue": 14600,
+        "spent": 165645,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 1,
+          "hammer": 156
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "partial",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 107560,
+          "hint": 3,
+          "hammer": 2,
+          "shuffle": 4
+        },
+        "tickets": 30,
+        "incoming": {
+          "coins": 167560,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campSupply": {
+          "coins": 6300,
+          "hint": 0,
+          "shuffle": 16,
+          "hammer": 8
+        },
+        "campReplacementValue": 20700,
+        "spent": 60000,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 162235,
+          "hint": 1,
+          "hammer": 8,
+          "shuffle": 4
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 168310,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campSupply": {
+          "coins": 7050,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campReplacementValue": 24780,
+        "spent": 6075,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "light",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 168480,
+          "hint": 0,
+          "hammer": 16,
+          "shuffle": 18
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 170580,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campSupply": {
+          "coins": 9320,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campReplacementValue": 39560,
+        "spent": 2100,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 132805,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 0
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 168310,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campSupply": {
+          "coins": 7050,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campReplacementValue": 24780,
+        "spent": 35505,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "regular",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 164090,
+          "hint": 3,
+          "hammer": 2,
+          "shuffle": 0
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 170580,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campSupply": {
+          "coins": 9320,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campReplacementValue": 39560,
+        "spent": 6490,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    },
+    {
+      "current": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 235,
+          "hint": 1,
+          "hammer": 0,
+          "shuffle": 1
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 168310,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campSupply": {
+          "coins": 7050,
+          "hint": 13,
+          "shuffle": 19,
+          "hammer": 9
+        },
+        "campReplacementValue": 24780,
+        "spent": 168075,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 147
+        }
+      },
+      "legacy": {
+        "days": 30,
+        "dailyClears": 30,
+        "camp": "full",
+        "demand": "stress",
+        "opening": {
+          "coins": 0,
+          "hint": 3,
+          "hammer": 3,
+          "shuffle": 3
+        },
+        "closing": {
+          "coins": 113280,
+          "hint": 3,
+          "hammer": 2,
+          "shuffle": 1
+        },
+        "tickets": 0,
+        "incoming": {
+          "coins": 170580,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campSupply": {
+          "coins": 9320,
+          "hint": 0,
+          "shuffle": 33,
+          "hammer": 17
+        },
+        "campReplacementValue": 39560,
+        "spent": 57300,
+        "unmet": {
+          "coins": 0,
+          "hint": 0,
+          "shuffle": 0,
+          "hammer": 0
+        }
+      }
+    }
+  ],
+  "fullLedger": "temp/gameplay-checks/fruit-current/economy-ledger.json"
+}

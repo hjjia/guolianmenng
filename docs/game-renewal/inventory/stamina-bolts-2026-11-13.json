@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-13",
+  "method": "built-in image_gen.imagegen",
+  "assets": [
+    {
+      "state": "full",
+      "file": "assets/bundles/gameplay-ui/global/stamina_full.webp",
+      "backup": "art-handoff/stamina-bolts-2026-11-13/full.png",
+      "original": "/Users/jia/.codex/generated_images/01a1cf1e-eaf9-79e3-ac4f-4a3720de4b05/exec-e237d567-73c7-4613-a758-f27892663fb9.png",
+      "prompt": "Use case: stylized-concept. Asset type: one production-ready FULL STAMINA lightning-bolt sprite for a polished fantasy orchard casual mobile puzzle game with emerald-green and warm-gold UI. Subject: exactly ONE bold classic lightning bolt / energy zigzag, with the recognizable thick upper diagonal and middle notch and pointed lower diagonal, compact broad silhouette rather than a long skinny line, slightly softened safe corners. Vibrant golden-yellow core, warm orange-amber bevel at edges, subtle pale yellow glossy highlight on upper left, dimensional illustrated enamel rendering, very clear at 24–40 pixels. This is the AVAILABLE / FULL stamina icon; an identical-shape gray empty version will follow. Front-facing, centered on a square canvas, bolt occupies 84 percent of canvas height and about 60–65 percent width, all edges comfortably inside canvas. Clean beautiful high-quality 3D casual game asset with large simple color regions and crisp silhouette. Genuinely transparent alpha background, fully transparent outside the bolt; no floor, no halo, no shadow outside the silhouette, no sparkles, no leaves, no heart, no surrounding badge or medallion, no text or numbers or watermark, no checkerboard pattern. Only the one isolated gold energy lightning bolt.",
+      "sha256": "3be58e1baba1c2fa9786c8cbdec8617625a65552f86512230efb98d319499388"
+    },
+    {
+      "state": "empty",
+      "file": "assets/bundles/gameplay-ui/global/stamina_empty.webp",
+      "backup": "art-handoff/stamina-bolts-2026-11-13/empty.png",
+      "original": "/Users/jia/.codex/generated_images/01a1cf1e-eaf9-79e3-ac4f-4a3720de4b05/exec-0308c0e3-21e7-4b97-a307-e8c84a92e855.png",
+      "prompt": "Use case: precise-object-edit. Input image is the exact FULL golden lightning-bolt stamina sprite. Create its EMPTY / DEPLETED stamina state. Change ONLY the colors of the entire bolt from vivid yellow/orange/gold to muted cool medium slate-gray and soft silver-gray, with restrained neutral gray bevel and subdued pale gray highlights. The gray empty icon must be visibly inactive and much less luminous than the gold full icon. Preserve exactly the same lightning silhouette, dimensions, orientation, corner geometry, edge thickness, highlight placement, framing, position, and transparent canvas; do not redraw or move the bolt or change its aspect ratio. Preserve actual alpha transparency around the silhouette. No text, numbers, hearts, leaves, added borders, glows, extra objects, background, floor, shadows outside the icon, or watermark. Output only this same isolated lightning bolt recolored in neutral gray/silver as a matched empty-state game sprite.",
+      "sha256": "efb5ee5bbb10587966746dbc01d5c5730df58ec139e856751c202da83c33d245"
+    }
+  ],
+  "format": "WebP RGBA 256x384, quality 92, alpha quality 100, source aspect ratio preserved"
+}

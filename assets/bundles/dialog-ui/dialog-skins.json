@@ -1,0 +1,159 @@
+{
+  "version": 2,
+  "panelWidth": 700,
+  "defaultBodyHeight": 520,
+  "titleFontSize": 48,
+  "titleLineHeight": 60,
+  "skins": [
+    {
+      "key": "adventure",
+      "name": "全局冒险",
+      "frame": "assets/bundles/dialog-ui/adventure/frame.png",
+      "frameWidth": 640,
+      "frameHeight": 960,
+      "top": 288,
+      "bottom": 172,
+      "borders": [
+        96,
+        300,
+        96,
+        260
+      ],
+      "titleRect": [
+        194,
+        179,
+        252,
+        78
+      ],
+      "closePoint": [
+        550,
+        175
+      ],
+      "palette": {
+        "title": "#5A2410",
+        "ink": "#633C24",
+        "muted": "#967647",
+        "accent": "#368E48",
+        "close": "#A95023",
+        "closeInk": "#FFF3CF",
+        "rim": "#D4A34F"
+      },
+      "primary": "assets/bundles/world-map-ui/ui/button_plate.png",
+      "secondary": "assets/bundles/dialog-ui/common/button_secondary.png",
+      "star": "assets/bundles/theme-fruit/ui/star.png"
+    },
+    {
+      "key": "fruit",
+      "name": "晴风果乡",
+      "frame": "assets/bundles/dialog-ui/fruit/frame.png",
+      "frameWidth": 640,
+      "frameHeight": 960,
+      "top": 300,
+      "bottom": 198,
+      "borders": [
+        96,
+        330,
+        96,
+        280
+      ],
+      "titleRect": [
+        194,
+        192,
+        252,
+        78
+      ],
+      "closePoint": [
+        550,
+        175
+      ],
+      "palette": {
+        "title": "#5A1E0B",
+        "ink": "#633C24",
+        "muted": "#967647",
+        "accent": "#56A623",
+        "close": "#AA4525",
+        "closeInk": "#FFF3CF",
+        "rim": "#D4A34F"
+      },
+      "primary": "assets/bundles/theme-fruit/ui/primary.png",
+      "secondary": "assets/bundles/dialog-ui/common/button_secondary.png",
+      "star": "assets/bundles/theme-fruit/ui/star.png"
+    },
+    {
+      "key": "forest",
+      "name": "绒绒森境",
+      "frame": "assets/bundles/dialog-ui/forest/frame.png",
+      "frameWidth": 640,
+      "frameHeight": 960,
+      "top": 350,
+      "bottom": 222,
+      "borders": [
+        96,
+        390,
+        96,
+        320
+      ],
+      "titleRect": [
+        175,
+        175,
+        290,
+        88
+      ],
+      "closePoint": [
+        529,
+        169
+      ],
+      "palette": {
+        "title": "#FFF0C5",
+        "ink": "#583E2C",
+        "muted": "#8A7656",
+        "accent": "#245F4E",
+        "close": "#714323",
+        "closeInk": "#FFF0C5",
+        "rim": "#AF8A51"
+      },
+      "primary": "assets/bundles/dialog-ui/forest/primary.png",
+      "secondary": "assets/bundles/dialog-ui/common/button_secondary.png",
+      "star": "assets/bundles/theme-pet/ui/star.png"
+    },
+    {
+      "key": "ocean",
+      "name": "珊瑚幻海",
+      "frame": "assets/bundles/dialog-ui/ocean/frame.png",
+      "frameWidth": 640,
+      "frameHeight": 960,
+      "top": 294,
+      "bottom": 210,
+      "borders": [
+        96,
+        390,
+        96,
+        280
+      ],
+      "titleRect": [
+        181,
+        135,
+        278,
+        89
+      ],
+      "closePoint": [
+        550,
+        169
+      ],
+      "palette": {
+        "title": "#5B1720",
+        "ink": "#183F63",
+        "muted": "#718A9D",
+        "accent": "#1BAAAD",
+        "close": "#E9C0DA",
+        "closeInk": "#5B1720",
+        "rim": "#D7AA80"
+      },
+      "primary": "assets/bundles/theme-ocean/ui/primary.png",
+      "secondary": "assets/bundles/dialog-ui/common/button_secondary.png",
+      "star": "assets/bundles/theme-ocean/ui/star.png"
+    }
+  ],
+  "note": "Shared width/height live on DialogShell. top/bottom are body-layout anchors; borders independently protect complete crown/footer artwork. Full source width is always rendered with uniform scale.",
+  "maxPanelHeight": 1180
+}

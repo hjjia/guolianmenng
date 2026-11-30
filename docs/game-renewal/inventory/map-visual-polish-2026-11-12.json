@@ -1,0 +1,88 @@
+{
+  "date": "2026-11-12",
+  "generator": "built-in image_gen",
+  "transparentBackground": true,
+  "processing": "Trim transparent margins, keep natural proportions, resize to 640 px wide, encode lossless WebP; preserve alpha.",
+  "originals": "art-handoff/ui-polish-2026-11-12/",
+  "assets": [
+    {
+      "theme": "fruit",
+      "path": "assets/bundles/world-map-ui/ui/name_flourish_fruit_v2.webp",
+      "width": 640,
+      "height": 53,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "alphaCrop": [
+        106,
+        264,
+        2064,
+        426
+      ],
+      "bytes": 24672,
+      "prompt": "Use case: stylized-concept. Asset type: production 2D transparent ornament sprite beneath a small garden title in a polished Cocos fantasy match game. Match the visible game's fine gilded botanical / pearl details and painted dimensional finish. Make ONE slender horizontal symmetrical underline flourish, aspect about 6:1, floating isolated on a genuinely transparent background. It must read crisply at 210 by 36 screen pixels. Delicate champagne-gold twin curving stems, lightly polished highlights, very small central jewel, minimal sparse motifs at the two tips. Keep the central two thirds mostly thin open lines and transparent negative space. No plaque, panel, dark haze, drop shadow, background rectangle, words, letters, logo or UI mockup. Keep the silhouette graceful and subtle, not chunky, not a wreath, never a full frame. Fruit orchard version: two fresh small spring-green leaves and a tiny ivory blossom at each outer tip, a small warm gold seed at the center. Warm champagne gold, soft leaf green, ivory. The leaf clusters occupy only the outer ends."
+    },
+    {
+      "theme": "forest",
+      "path": "assets/bundles/world-map-ui/ui/name_flourish_forest_v2.webp",
+      "width": 640,
+      "height": 64,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "alphaCrop": [
+        11,
+        229,
+        2161,
+        444
+      ],
+      "bytes": 29654,
+      "prompt": "Use case: stylized-concept. Asset type: production 2D transparent ornament sprite beneath a small garden title in a polished Cocos fantasy match game. Match the visible game's fine gilded botanical / pearl details and painted dimensional finish. Make ONE slender horizontal symmetrical underline flourish, aspect about 6:1, floating isolated on a genuinely transparent background. It must read crisply at 210 by 36 screen pixels. Delicate champagne-gold twin curving stems, lightly polished highlights, very small central jewel, minimal sparse motifs at the two tips. Keep the central two thirds mostly thin open lines and transparent negative space. No plaque, panel, dark haze, drop shadow, background rectangle, words, letters, logo or UI mockup. Keep the silhouette graceful and subtle, not chunky, not a wreath, never a full frame. Enchanted forest version: two small deep jade ivy leaves and one tiny amber pinecone at each outer tip, a small amber drop at center. Fine champagne-gold twining vine lines. Compact elegant forest motif, luminous tips with restraint, no large branches."
+    },
+    {
+      "theme": "ocean",
+      "path": "assets/bundles/world-map-ui/ui/name_flourish_ocean_v2.webp",
+      "width": 640,
+      "height": 46,
+      "sourceSize": [
+        2172,
+        724
+      ],
+      "alphaCrop": [
+        79,
+        280,
+        2095,
+        424
+      ],
+      "bytes": 24440,
+      "prompt": "Use case: stylized-concept. Asset type: production 2D transparent ornament sprite beneath a small garden title in a polished Cocos fantasy match game. Match the visible game's fine gilded botanical / pearl details and painted dimensional finish. Make ONE slender horizontal symmetrical underline flourish, aspect about 6:1, floating isolated on a genuinely transparent background. It must read crisply at 210 by 36 screen pixels. Delicate champagne-gold twin curving stems, lightly polished highlights, very small central jewel, minimal sparse motifs at the two tips. Keep the central two thirds mostly thin open lines and transparent negative space. No plaque, panel, dark haze, drop shadow, background rectangle, words, letters, logo or UI mockup. Keep the silhouette graceful and subtle, not chunky, not a wreath, never a full frame. Dreamy pearl ocean version: two small ivory pearls and a tiny pale pink shell fan at each outer tip, a single small luminous pearl at center. Fine champagne-gold curving sea tendril lines, pearl ivory and very pale aqua highlights. Elegant underwater ornament, no land leaves."
+    }
+  ],
+  "implementation": {
+    "atlasTitles": "Soft olive backdrop at 52/255 opacity, a light 1px outline and soft text shadow. Each theme has its own ornament.",
+    "levelPortrait": {
+      "scale": 1.24,
+      "pedestalWidthRatio": 0.8783333333333334,
+      "offsetX": 0,
+      "offsetY": -46
+    },
+    "mapStars": {
+      "size": 25,
+      "previousSize": 18,
+      "sharedBrightGold": true
+    },
+    "harvest": {
+      "font": "Ma Shan Zheng (existing game title font)",
+      "preservePlaqueAspect": true,
+      "uniformIntroScale": true,
+      "opticalWritingCenter": {
+        "fruit": -0.14,
+        "pet": 0.02,
+        "ocean": -0.1
+      }
+    }
+  },
+  "runtimeReview": "temp/ui-polish-review/report.json"
+}

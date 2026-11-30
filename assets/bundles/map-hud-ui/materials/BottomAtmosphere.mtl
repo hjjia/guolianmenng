@@ -1,0 +1,40 @@
+{
+  "__type__": "cc.Material",
+  "_name": "BottomAtmosphere",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "88da7ae0-cf9f-5e66-a505-1f127429f6de",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true,
+      "IS_GRAY": false,
+      "CC_USE_EMBEDDED_ALPHA": false
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "shadeParams": {
+        "__type__": "cc.Vec4",
+        "x": 0,
+        "y": 0.62,
+        "z": 1.2,
+        "w": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "result": "passed",
+  "source": "https://github.com/google/fonts/blob/main/ofl/mashanzheng/MaShanZheng-Regular.ttf",
+  "sourceSha256": "6d2546bb189c732a8ca29af9e22457b152387d158aa459e4ac2ce1e51788b7fb",
+  "target": "assets/bundles/gameplay-ui/fonts/title.ttf",
+  "targetSha256": "73e8a58a010d490af4f0f9585df9ea55953c17bd85cce8b886639e1695230c9a",
+  "beforeCodepoints": 1106,
+  "afterCodepoints": 1109,
+  "preservedUsedOutlinesAndMetrics": 1104,
+  "addedCharacters": "万型慢扮盒",
+  "symbolAliasesFromSameFont": {
+    "·": "•",
+    "‹": "<",
+    "›": ">"
+  },
+  "derivedSymbolsFromSameFontStrokes": {
+    "→": "minus + greater",
+    "∞": "rotated eight"
+  },
+  "missingShopChineseCharacters": [],
+  "missingAuthoredLabelChineseCharacters": [],
+  "upstreamUnavailableCharactersInSource": "✓✨鮟鱇鲀🌊🌿🍃🍎🍓💡😂",
+  "bytes": 768492,
+  "license": "assets/bundles/gameplay-ui/fonts/OFL-MaShanZheng.txt"
+}

@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checkedDefinitions": 660,
+  "holdoutCases": 330,
+  "holdoutRuns": 10560,
+  "sourceFingerprints": {
+    "assets/scripts/gameplay/levels/forest/ForestCampaignV9.ts": "717508eec8654844c4287cd09d71ed8e0de8cb6049b1129232bb82c3a0cbc53c",
+    "assets/scripts/gameplay/levels/forest/ForestStagePlanner.ts": "e4cf42cefa863a325c5c5f457f8f35ef014a1d993c2e1ecded2985e85ab2d90e",
+    "assets/scripts/gameplay/levels/CampaignRhythm.ts": "1e39806c9329b4e8392035cb1f5c3e919feb248cd68dcbb4fe0bc7bd1ccd7b16",
+    "tools/lib/forest-planning-player.cjs": "63d4e3c08669f8552766a2cc0c8fdbe4fce4ed2c2adc50d1141919b423a9503d",
+    "tools/evaluate-forest-campaign.cjs": "49e234e58d7d9cd302df469f2992b0ae09d8ee85ae699e790f4f43f4bca68436"
+  },
+  "artifactFingerprints": {
+    "docs/game-renewal/inventory/forest-v9-fit.json": "79b0aa7ec65c83bfb38e23bae35679e926af071a6f77ed4e5abfc2488500b7f7",
+    "docs/game-renewal/inventory/forest-v9-holdout.json": "d88126f9925e0209f8927892813cd176e96c5c137cc66f921b5f1eea713ae45c",
+    "docs/game-renewal/inventory/forest-v9-route.json": "cafe8d6d472d54c03ede4e35b29de7fb976922155632d77a31fa1560f05767c6",
+    "temp/gameplay-checks/forest-v9/browser/official-report.json": "5c8ecc6e55158da5b1a81a48dd3537508851c4a204ac19f351b2b3bf7d74e31a",
+    "temp/gameplay-checks/fruit-current/model-parity-official.json": "d111cbff6c5febd5b70191ec1b58319fbc2baec2f6b0bea488da76e88efaa363"
+  },
+  "officialBusinessSha256": "b6a6c5e588cdb0b682261b04ba3a7a0ef589dfd7adee89d97a1bfd6ff00b41df",
+  "archiveSha256": "12aa54be10d8a93feec1f483744cdac02f3f25885e65e5143569eb14bc031863",
+  "mainMiB": 3.76,
+  "totalMiB": 27.09,
+  "forestParityCases": 183,
+  "fruitParityCases": 368,
+  "deviceTestingPending": true
+}

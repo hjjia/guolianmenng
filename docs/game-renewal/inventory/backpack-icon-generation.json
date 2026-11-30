@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-12",
+  "method": "Built-in image_gen.imagegen",
+  "transparentBackground": true,
+  "prompt": "Use case: stylized-concept. Asset type: transparent mobile fantasy puzzle game navigation icon. Create one exquisitely hand-painted adventurer's backpack, upright, front three-quarter view, isolated on a genuinely transparent background. Match a warm storybook garden adventure game with ornate golden-edged wooden shop and tent icons: honey-brown leather satchel, deep emerald green canvas flap, small polished brass clasp with leaf motif, curved shoulder straps visible at sides, tiny rolled cream map tucked at one side, two small leaves at the base. Friendly compact chunky silhouette, rich painterly texture, warm golden rim light, crisp dark warm outer silhouette readable at 48 px. Center the single backpack with 12 percent transparent margin. No ground or scenery, no square tile, no surrounding frame, no letters, no text, no numbers, no watermark. Production-quality inventory menu game sprite.",
+  "master": "art-handoff/backpack-2026-11-12/backpack-master.png",
+  "asset": "assets/bundles/map-features/icons/backpack.webp",
+  "width": 256,
+  "height": 234,
+  "encoding": "WebP lossless with alpha",
+  "conversion": "cwebp -resize 256 0 -lossless"
+}

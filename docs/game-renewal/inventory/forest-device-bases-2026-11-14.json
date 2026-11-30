@@ -1,0 +1,106 @@
+{
+  "date": "2026-11-14",
+  "purpose": "森林机关独立底座、整格叶子开关、头部说明防遮挡与水洼规则说明",
+  "generator": "built-in image_gen",
+  "assets": [
+    {
+      "key": "device_ground",
+      "asset": "assets/bundles/theme-pet/ui/forest_device_ground.webp",
+      "source": "art-handoff/forest-device-bases-2026-11-14/forest_device_ground.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP with alpha",
+      "bytes": 74480,
+      "sha256": "b64b933be508f8251a9b3019bca3377988c7797178c721dd7a15dcd40d499df9",
+      "uuid": "fd92c25b-c4e3-577a-a6ff-78df7b0afda8",
+      "prompt": "Use case: stylized-concept. ONE production-ready 2D forest mobile puzzle tile BACKGROUND sprite, not a screenshot or an art sheet. Match the supplied warm hand-painted woodland game assets: soft carved wood, green plants, restrained golden metal, clean confident shapes readable at 50px. Square canvas, the complete single tile fills96%, genuine transparent alpha outside its gently rounded square silhouette. Center must stay quiet and clear to place a separate foreground object. NO text, letters, numbers, arrows, animals, mushroom, doors, treasure chest, watermark, selection glow or red annotation boxes. Natural LEAVES GREEN and small FLOWERS IVORY/PEACH, different hues. ONE edge treatment, never two rectangular frames or white inset borders. Create a matching special-mechanism SOIL / MOSS FOUNDATION for separately overlaid red mushroom, blue gate and gold chest. Top-down, same rounded-square footprint and thickness as reference1 ordinary tile. A warm carved ROOT / BARK single perimeter with a few small brass root joints, natural moss leaves at two lower corners; deep muted FOREST TEAL / SAGE earth center (#355D52 shadow, #6D8E6C soft central light), softly opaque and uncluttered. The single organic root perimeter has a little warm golden edging matching existing wood, no cream rectangular center, no heavy stone plinth, no vertical 3D platform. Reserved central80% COMPLETELY EMPTY for device artwork. Make it feel handcrafted for a woodland mechanism, distinct from ordinary cream/wood tiles and purple rescue trail tiles, while compatible with reference2 blue/gold gate and reference3 red/gold mushroom. No symbol or switch in the center, no petals crossing the central area. Outside transparent, inside filled. Keep sparse peripheral ornamentation so the actual device will remain the visual focus."
+    },
+    {
+      "key": "switch_tile",
+      "asset": "assets/bundles/theme-pet/ui/forest_switch_tile.webp",
+      "source": "art-handoff/forest-device-bases-2026-11-14/forest_switch_tile.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP with alpha",
+      "bytes": 72970,
+      "sha256": "b26d733897545c7be226079699a4eb0fad56587f097a0b9d7b7be1e629ee7378",
+      "uuid": "666bcf09-f08e-5e85-ac1a-777cf7902829",
+      "prompt": "Use case: stylized-concept. ONE production-ready 2D forest mobile puzzle tile BACKGROUND sprite, not a screenshot or an art sheet. Match the supplied warm hand-painted woodland game assets: soft carved wood, green plants, restrained golden metal, clean confident shapes readable at 50px. Square canvas, the complete single tile fills96%, genuine transparent alpha outside its gently rounded square silhouette. Center must stay quiet and clear to place a separate foreground object. NO text, letters, numbers, arrows, animals, mushroom, doors, treasure chest, watermark, selection glow or red annotation boxes. Natural LEAVES GREEN and small FLOWERS IVORY/PEACH, different hues. ONE edge treatment, never two rectangular frames or white inset borders. Create a distinctive FULL-TILE LEAF SWITCH BACKGROUND matching reference1's green twin-leaf lever and reference2's peacock-blue/gold botanical doors. The player will connect an animal OVERLAID separately in the central70%, so do NOT paint an animal and DO NOT fill that region with leaf emblems. One warm PEACOCK BLUE carved living-wood rounded-square perimeter with a slim gold bevel, empty quiet LIGHT BLUE / warm ivory-cyan inlaid center. At the BOTTOM EDGE ONLY integrate a very readable paired EMERALD GREEN leaf-shaped PUSH LEVER connected to a small BLUE/GOLD brass hinge, in the SAME twin-leaf silhouette as reference1 and the door relief. Leaf lever is a BROAD compact badge spanning about60% of tile width but only22% of height, tucked along bottom edge, its top stays BELOW the clear central face area. A small pale peach flower tucked at one lower corner, green foliage at upper corners; leaves green, flower peach, door-colored wood blue. Thick simple material shapes, premium handmade playful forest machinery, no neon. This is a clearly different blue-and-gold mechanism tile among ordinary wood tiles; the entire background identifies the action cell at actual phone scale. It REPLACES the normal tile, do not add another square tile behind it, no oversized outer decorative wreath or text. The animal face must later fit at the SAME full size as a normal piece, unobstructed in center70%. Genuine alpha outside, opaque quiet center."
+    }
+  ],
+  "changes": [
+    "蘑菇、宝箱、双门和未落下的滚木使用统一木根与苔绿底座；待救食人花和营地保留已有背景。",
+    "叶子开关改为蓝金整格底座，底边嵌入绿色双叶机关，和蓝门呼应；动物显示尺寸不变，格内不加文字。",
+    "头部进度与末行提示分别上移21和25设计单位；设置单行高度与行高，避免文字落在底部木边或互相重叠。",
+    "机关激活动画保留；滚木只移动木头，底座不跟着滚动。",
+    "生长桥继续沿用feat/new-game的样式和规则；本轮不改关卡、计能、机关状态或存档。"
+  ],
+  "water": {
+    "isPlayablePiece": false,
+    "randomRefill": false,
+    "appearance": "仅在配置了蘑菇跳跃断口或滚木搭桥断口的固定位置显示，不随补棋随机生成。",
+    "mushroom": "水格保持为不可走的断口；蘑菇每次相邻有效连线加一次蓄力，蓄满后将起跳格与落点相连，伙伴跨过断口。",
+    "log": "清掉三处实际支撑后圆木落下，将水格打开为桥面；后续仍需清通救援路线。",
+    "presentation": "保留水洼地形图，在头部和说明弹框明确其作用。点击水格不消耗步数、不改变棋盘。"
+  },
+  "sourceEvidence": [
+    "assets/scripts/ui/gameplay/BoardView.ts",
+    "assets/scripts/gameplay/mechanics/forest/ForestDevices.ts",
+    "assets/scripts/gameplay/levels/forest/ForestFeatureCampaign.ts"
+  ],
+  "validation": {
+    "typecheck": "passed",
+    "rules": {
+      "passed": 318,
+      "failed": 0
+    },
+    "webBuild": "passed",
+    "browser": {
+      "status": "passed",
+      "cases": 6,
+      "report": "temp/gameplay-checks/forest-device-bases/browser/browser-selected.json",
+      "headerViewports": [
+        [
+          390,
+          844
+        ],
+        [
+          360,
+          640
+        ],
+        [
+          720,
+          1600
+        ],
+        [
+          768,
+          1024
+        ]
+      ],
+      "checks": [
+        "机关专属底座与整格开关",
+        "头部文字边界、行高和行间无重叠",
+        "真实触屏操作、失败回退和刷新续玩",
+        "水洼无棋子且点击不改变存档或消耗步数",
+        "滚木动画只移动RoundLog，底座保留原地",
+        "生长桥保持feat/new-game的样式与规则"
+      ]
+    },
+    "output": "temp/gameplay-checks/forest-device-bases/browser/",
+    "assetHashes": "passed"
+  },
+  "screenshots": [
+    "temp/gameplay-checks/forest-device-bases/browser/pet-7-header-720.png",
+    "temp/gameplay-checks/forest-device-bases/browser/pet-6-header-720.png",
+    "temp/gameplay-checks/forest-device-bases/browser/pet-8-header-720.png"
+  ],
+  "switchExclusion": {
+    "rule": "叶子开关格不能同时配置藤蔓、冰层或贝壳等覆盖层；机关本体原有互斥校验继续保留。",
+    "backgroundDecoration": "底座上的绿叶与木根只是装饰，不需要消除，也不增加障碍层数。",
+    "audit": {
+      "gateConfigurationsChecked": 2079,
+      "coveredSwitchesFound": 0
+    },
+    "validation": "第4、5、6版机关配方均验证开关覆盖层被拒绝；类型检查、318项规则测试和网页构建通过。"
+  }
+}

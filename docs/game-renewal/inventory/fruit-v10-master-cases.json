@@ -1,0 +1,511 @@
+{
+  "complete": true,
+  "humanRates": false,
+  "identity": {
+    "recipeVersion": 10,
+    "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+    "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+    "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+  },
+  "seedCount": 256,
+  "offset": 4096,
+  "strategy": "planning",
+  "cases": [
+    {
+      "tier": "master",
+      "difficulty": "hard",
+      "family": "crate-bridge",
+      "strategy": "planning",
+      "runs": 256,
+      "wins": 104,
+      "winInterval95": [
+        0.34790367679855766,
+        0.4673682962812932
+      ],
+      "simulations": 383626,
+      "averageBudget": 12,
+      "averageSpare": 2.2403846153846154,
+      "failed": {
+        "collect": 135,
+        "crates": 45,
+        "ice": 0,
+        "plants": null,
+        "bridge": 0
+      },
+      "seedOffset": 8192,
+      "sourceIdentity": {
+        "recipeVersion": 10,
+        "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+        "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+        "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+      },
+      "verification": {
+        "kind": "fresh-simulation"
+      },
+      "baselines": [
+        {
+          "strategy": "goals",
+          "wins": 80,
+          "runs": 256,
+          "winInterval95": [
+            0.2588458887858718,
+            0.37169805737383
+          ],
+          "seedOffset": 8192
+        },
+        {
+          "strategy": "long",
+          "wins": 77,
+          "runs": 256,
+          "winInterval95": [
+            0.24788835618653265,
+            0.35956458660815055
+          ],
+          "seedOffset": 8192
+        }
+      ]
+    },
+    {
+      "tier": "master",
+      "difficulty": "trial",
+      "family": "crate-bridge",
+      "strategy": "planning",
+      "runs": 256,
+      "wins": 33,
+      "winInterval95": [
+        0.09328077992555084,
+        0.17550411351552564
+      ],
+      "simulations": 350678,
+      "averageBudget": 11,
+      "averageSpare": 1.2121212121212122,
+      "failed": {
+        "collect": 213,
+        "crates": 98,
+        "ice": 0,
+        "plants": null,
+        "bridge": 0
+      },
+      "seedOffset": 4096,
+      "sourceIdentity": {
+        "recipeVersion": 10,
+        "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+        "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+        "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+      },
+      "verification": {
+        "kind": "identical-inputs-engine-and-policy",
+        "definitionsSha256": "53329eb04de6b3d4998d57e8a5780ec35a7e0ef1d2aeac004a444233282dd23a",
+        "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+      },
+      "baselines": [
+        {
+          "strategy": "goals",
+          "wins": 28,
+          "runs": 256,
+          "winInterval95": [
+            0.07676405306596229,
+            0.15353583476674978
+          ],
+          "seedOffset": 4096
+        },
+        {
+          "strategy": "long",
+          "wins": 23,
+          "runs": 256,
+          "winInterval95": [
+            0.06061336726621258,
+            0.1312015149581351
+          ],
+          "seedOffset": 4096
+        }
+      ]
+    },
+    {
+      "tier": "master",
+      "difficulty": "trial",
+      "family": "bridge-plant",
+      "strategy": "planning",
+      "runs": 256,
+      "wins": 58,
+      "winInterval95": [
+        0.1795467073799799,
+        0.28166321410291856
+      ],
+      "simulations": 619499,
+      "averageBudget": 13,
+      "averageSpare": 1.5689655172413792,
+      "failed": {
+        "collect": 138,
+        "crates": 0,
+        "ice": 0,
+        "plants": 133,
+        "bridge": 0
+      },
+      "seedOffset": 4096,
+      "sourceIdentity": {
+        "recipeVersion": 10,
+        "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+        "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+        "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+      },
+      "verification": {
+        "kind": "identical-inputs-engine-and-policy",
+        "definitionsSha256": "b9914bc03ece01c31931d2331c13bc2658c0e88e303683e973829e18c3e17e9a",
+        "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+      },
+      "baselines": [
+        {
+          "strategy": "goals",
+          "wins": 36,
+          "runs": 256,
+          "winInterval95": [
+            0.10333688392273097,
+            0.18853901288336414
+          ],
+          "seedOffset": 4096
+        },
+        {
+          "strategy": "long",
+          "wins": 31,
+          "runs": 256,
+          "winInterval95": [
+            0.08663517067416432,
+            0.1667557205235664
+          ],
+          "seedOffset": 4096
+        }
+      ]
+    }
+  ],
+  "seconds": 579.472,
+  "sourceIdentity": {
+    "recipeVersion": 10,
+    "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+    "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+    "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+  },
+  "parameters": {
+    "normalMoves": {
+      "collect": [
+        14,
+        19,
+        20
+      ],
+      "crate": [
+        15,
+        18,
+        18
+      ],
+      "bridge": [
+        14,
+        19,
+        19
+      ],
+      "plant": [
+        25,
+        17,
+        17
+      ],
+      "ice": [
+        11,
+        16,
+        16
+      ],
+      "crate-bridge": [
+        8,
+        11,
+        11
+      ],
+      "crate-plant": [
+        24,
+        25,
+        20
+      ],
+      "ice-plant": [
+        26,
+        19,
+        21
+      ],
+      "ice-crate": [
+        17,
+        18,
+        19
+      ],
+      "bridge-plant": [
+        19,
+        17,
+        17
+      ],
+      "ice-bridge": [
+        12,
+        15,
+        13
+      ],
+      "crate-bridge-plant": [
+        16,
+        13,
+        13
+      ],
+      "ice-crate-bridge": [
+        11,
+        12,
+        12
+      ],
+      "ice-crate-plant": [
+        22,
+        20,
+        12
+      ],
+      "ice-bridge-plant": [
+        17,
+        12,
+        11
+      ]
+    },
+    "difficultyMoves": {
+      "rest": {
+        "collect": [
+          13,
+          12,
+          14
+        ],
+        "crate": [
+          18,
+          21,
+          15
+        ],
+        "bridge": [
+          14,
+          13,
+          14
+        ],
+        "plant": [
+          23,
+          21,
+          18
+        ],
+        "ice": [
+          13,
+          13,
+          13
+        ],
+        "crate-bridge": [
+          11,
+          9,
+          11
+        ],
+        "crate-plant": [
+          25,
+          19,
+          22
+        ],
+        "ice-plant": [
+          25,
+          21,
+          20
+        ],
+        "ice-crate": [
+          20,
+          22,
+          18
+        ],
+        "bridge-plant": [
+          24,
+          15,
+          20
+        ],
+        "ice-bridge": [
+          15,
+          14,
+          12
+        ]
+      },
+      "hard": {
+        "collect": [
+          17,
+          19,
+          20
+        ],
+        "crate": [
+          14,
+          13,
+          15
+        ],
+        "bridge": [
+          16,
+          16,
+          19
+        ],
+        "plant": [
+          17,
+          15,
+          15
+        ],
+        "ice": [
+          16,
+          20,
+          18
+        ],
+        "crate-bridge": [
+          9,
+          10,
+          12
+        ],
+        "crate-plant": [
+          25,
+          19,
+          19
+        ],
+        "ice-plant": [
+          20,
+          15,
+          17
+        ],
+        "ice-crate": [
+          21,
+          19,
+          20
+        ],
+        "bridge-plant": [
+          17,
+          14,
+          13
+        ],
+        "ice-bridge": [
+          15,
+          13,
+          15
+        ],
+        "crate-bridge-plant": [
+          15,
+          14,
+          13
+        ],
+        "ice-crate-bridge": [
+          17,
+          14,
+          14
+        ],
+        "ice-crate-plant": [
+          21,
+          16,
+          12
+        ],
+        "ice-bridge-plant": [
+          16,
+          15,
+          10
+        ]
+      },
+      "trial": {
+        "collect": [
+          19,
+          18,
+          19
+        ],
+        "crate": [
+          17,
+          17,
+          15
+        ],
+        "bridge": [
+          18,
+          17,
+          19
+        ],
+        "plant": [
+          18,
+          14,
+          16
+        ],
+        "ice": [
+          15,
+          16,
+          17
+        ],
+        "crate-bridge": [
+          11,
+          12,
+          11
+        ],
+        "crate-plant": [
+          21,
+          16,
+          18
+        ],
+        "ice-plant": [
+          19,
+          16,
+          15
+        ],
+        "ice-crate": [
+          20,
+          20,
+          20
+        ],
+        "bridge-plant": [
+          14,
+          14,
+          13
+        ],
+        "ice-bridge": [
+          14,
+          14,
+          17
+        ],
+        "crate-bridge-plant": [
+          12,
+          12,
+          11
+        ],
+        "ice-crate-bridge": [
+          15,
+          15,
+          14
+        ],
+        "ice-crate-plant": [
+          24,
+          17,
+          14
+        ],
+        "ice-bridge-plant": [
+          13,
+          14,
+          10
+        ]
+      }
+    },
+    "assist": {
+      "teaching": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "rest": [
+        0.12,
+        0.1,
+        0.08
+      ],
+      "normal": [
+        0.1,
+        0.08,
+        0.06
+      ],
+      "hard": [
+        0.08,
+        0.06,
+        0.04
+      ],
+      "trial": [
+        0.06,
+        0.04,
+        0.02
+      ]
+    }
+  },
+  "verification": {
+    "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857",
+    "meaning": "Unchanged cases retain measured outcomes after exact input/engine/policy equality; changed case rerun on seeds 8192–8447."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "__type__": "cc.Material",
+  "_name": "OceanDryCurve",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "ccf44f6b-2233-4060-98d7-cc811e1d99b4",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true,
+      "IS_GRAY": false,
+      "CC_USE_EMBEDDED_ALPHA": false
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "flowParams": {
+        "__type__": "cc.Vec4",
+        "x": 0,
+        "y": 0.12,
+        "z": 0,
+        "w": 0
+      },
+      "flowShape": {
+        "__type__": "cc.Vec4",
+        "x": 1,
+        "y": 1,
+        "z": 0,
+        "w": 0
+      }
+    }
+  ]
+}

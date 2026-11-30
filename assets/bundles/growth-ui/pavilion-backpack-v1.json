@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "reusedArtwork": true,
+  "addedBitmapBytes": 0,
+  "backpack": "BackpackPage",
+  "sharedWorldFrame": "world-map-ui/ui/nav_world_v2",
+  "worldCaptionAndActionsPreserved": true
+}

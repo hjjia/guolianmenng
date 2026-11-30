@@ -1,0 +1,66 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: road-vs:vert
+      frag: road-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        edgeParams: { value: [0.012, 0.988, 1, 0] }
+}%
+
+CCProgram road-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec4 color;
+  out vec2 uv0;
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      pos = cc_matWorld * pos;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return cc_matViewProj * pos;
+  }
+}%
+
+CCProgram road-fs %{
+  precision highp float;
+  #include <builtin/internal/embedded-alpha>
+  in vec4 color;
+  in vec2 uv0;
+  uniform RoadCurve { vec4 edgeParams; };
+  #if USE_TEXTURE
+    #pragma builtin(local)
+    layout(set = 2, binding = 12) uniform sampler2D cc_spriteTexture;
+  #endif
+  vec4 frag () {
+    vec4 result = color;
+    #if USE_TEXTURE
+      // A straight tile's cross-section bends around the same quarter circle at both seams.
+      vec2 delta = vec2(1.0 - uv0.x, uv0.y);
+      float radius = length(delta);
+      vec2 roadUV = vec2(clamp(radius, 0.0, 1.0), atan(delta.y, delta.x) / 1.5707963);
+      result *= CCSampleWithAlphaSeparated(cc_spriteTexture, roadUV);
+      result.a *= smoothstep(0.0, edgeParams.x, radius)
+        * (1.0 - smoothstep(edgeParams.y, edgeParams.z, radius));
+    #endif
+    return result;
+  }
+}%

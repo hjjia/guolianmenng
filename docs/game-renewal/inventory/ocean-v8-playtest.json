@@ -1,0 +1,5161 @@
+{
+  "note": "独立合法路径搜索，不读未来随机序列、不调用提示、不用道具；编排按累计首通推进，模拟完成率不代表真人通关率。开局复核种子与探查用的1至24不同。",
+  "games": 4608,
+  "opening": [
+    {
+      "n": 1,
+      "before": {
+        "games": 96,
+        "wins": 87,
+        "rate": 0.90625,
+        "meanTurns": 5.770833333333333,
+        "meanRemainingOnWin": 9.080459770114942
+      },
+      "after": {
+        "games": 96,
+        "wins": 81,
+        "rate": 0.84375,
+        "meanTurns": 5.270833333333333,
+        "meanRemainingOnWin": 5.604938271604938
+      }
+    },
+    {
+      "n": 2,
+      "before": {
+        "games": 96,
+        "wins": 92,
+        "rate": 0.9583333333333334,
+        "meanTurns": 5.677083333333333,
+        "meanRemainingOnWin": 8.684782608695652
+      },
+      "after": {
+        "games": 96,
+        "wins": 82,
+        "rate": 0.8541666666666666,
+        "meanTurns": 5.270833333333333,
+        "meanRemainingOnWin": 5.536585365853658
+      }
+    },
+    {
+      "n": 3,
+      "before": {
+        "games": 96,
+        "wins": 88,
+        "rate": 0.9166666666666666,
+        "meanTurns": 6.979166666666667,
+        "meanRemainingOnWin": 7.659090909090909
+      },
+      "after": {
+        "games": 96,
+        "wins": 77,
+        "rate": 0.8020833333333334,
+        "meanTurns": 6.385416666666667,
+        "meanRemainingOnWin": 4.5064935064935066
+      }
+    },
+    {
+      "n": 4,
+      "before": {
+        "games": 96,
+        "wins": 96,
+        "rate": 1,
+        "meanTurns": 5.75,
+        "meanRemainingOnWin": 20.25
+      },
+      "after": {
+        "games": 96,
+        "wins": 94,
+        "rate": 0.9791666666666666,
+        "meanTurns": 7.75,
+        "meanRemainingOnWin": 8.425531914893616
+      }
+    },
+    {
+      "n": 5,
+      "before": {
+        "games": 96,
+        "wins": 96,
+        "rate": 1,
+        "meanTurns": 8.739583333333334,
+        "meanRemainingOnWin": 21.260416666666668
+      },
+      "after": {
+        "games": 96,
+        "wins": 85,
+        "rate": 0.8854166666666666,
+        "meanTurns": 12.84375,
+        "meanRemainingOnWin": 8.08235294117647
+      }
+    },
+    {
+      "n": 6,
+      "before": {
+        "games": 96,
+        "wins": 95,
+        "rate": 0.9895833333333334,
+        "meanTurns": 9.010416666666666,
+        "meanRemainingOnWin": 17.16842105263158
+      },
+      "after": {
+        "games": 96,
+        "wins": 79,
+        "rate": 0.8229166666666666,
+        "meanTurns": 14.197916666666666,
+        "meanRemainingOnWin": 10.69620253164557
+      }
+    },
+    {
+      "n": 7,
+      "before": {
+        "games": 96,
+        "wins": 84,
+        "rate": 0.875,
+        "meanTurns": 6.645833333333333,
+        "meanRemainingOnWin": 8.404761904761905
+      },
+      "after": {
+        "games": 96,
+        "wins": 78,
+        "rate": 0.8125,
+        "meanTurns": 6.135416666666667,
+        "meanRemainingOnWin": 5.987179487179487
+      }
+    },
+    {
+      "n": 8,
+      "before": {
+        "games": 96,
+        "wins": 96,
+        "rate": 1,
+        "meanTurns": 8.760416666666666,
+        "meanRemainingOnWin": 17.239583333333332
+      },
+      "after": {
+        "games": 96,
+        "wins": 82,
+        "rate": 0.8541666666666666,
+        "meanTurns": 12.354166666666666,
+        "meanRemainingOnWin": 8.951219512195122
+      }
+    },
+    {
+      "n": 9,
+      "before": {
+        "games": 96,
+        "wins": 96,
+        "rate": 1,
+        "meanTurns": 8.59375,
+        "meanRemainingOnWin": 19.40625
+      },
+      "after": {
+        "games": 96,
+        "wins": 86,
+        "rate": 0.8958333333333334,
+        "meanTurns": 13.989583333333334,
+        "meanRemainingOnWin": 11.174418604651162
+      }
+    },
+    {
+      "n": 10,
+      "before": {
+        "games": 96,
+        "wins": 91,
+        "rate": 0.9479166666666666,
+        "meanTurns": 11.895833333333334,
+        "meanRemainingOnWin": 12.76923076923077
+      },
+      "after": {
+        "games": 96,
+        "wins": 91,
+        "rate": 0.9479166666666666,
+        "meanTurns": 11.895833333333334,
+        "meanRemainingOnWin": 12.76923076923077
+      }
+    },
+    {
+      "n": 11,
+      "before": {
+        "games": 96,
+        "wins": 93,
+        "rate": 0.96875,
+        "meanTurns": 11.020833333333334,
+        "meanRemainingOnWin": 19.591397849462364
+      },
+      "after": {
+        "games": 96,
+        "wins": 90,
+        "rate": 0.9375,
+        "meanTurns": 10.708333333333334,
+        "meanRemainingOnWin": 13.11111111111111
+      }
+    },
+    {
+      "n": 12,
+      "before": {
+        "games": 96,
+        "wins": 94,
+        "rate": 0.9791666666666666,
+        "meanTurns": 12.8125,
+        "meanRemainingOnWin": 13.46808510638298
+      },
+      "after": {
+        "games": 96,
+        "wins": 94,
+        "rate": 0.9791666666666666,
+        "meanTurns": 12.8125,
+        "meanRemainingOnWin": 13.46808510638298
+      }
+    }
+  ],
+  "later": [
+    {
+      "difficulty": "rest",
+      "games": 384,
+      "wins": 377,
+      "rate": 0.9817708333333334,
+      "meanTurns": 6.942708333333333,
+      "meanRemainingOnWin": 15.379310344827585
+    },
+    {
+      "difficulty": "normal",
+      "games": 1344,
+      "wins": 828,
+      "rate": 0.6160714285714286,
+      "meanTurns": 24.545386904761905,
+      "meanRemainingOnWin": 12.13888888888889
+    },
+    {
+      "difficulty": "hard",
+      "games": 432,
+      "wins": 173,
+      "rate": 0.40046296296296297,
+      "meanTurns": 30.497685185185187,
+      "meanRemainingOnWin": 10.31791907514451
+    },
+    {
+      "difficulty": "trial",
+      "games": 144,
+      "wins": 70,
+      "rate": 0.4861111111111111,
+      "meanTurns": 30.083333333333332,
+      "meanRemainingOnWin": 11.257142857142858
+    }
+  ],
+  "rows": [
+    {
+      "tier": "intro",
+      "n": 1,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 29,
+      "turns": 189,
+      "remainingOnWin": 259,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 10,
+      "games": 32,
+      "wins": 27,
+      "turns": 174,
+      "remainingOnWin": 146,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 2,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 32,
+      "turns": 182,
+      "remainingOnWin": 266,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 2,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 10,
+      "games": 32,
+      "wins": 29,
+      "turns": 176,
+      "remainingOnWin": 144,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 3,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 30,
+      "turns": 212,
+      "remainingOnWin": 236,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 3,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 10,
+      "games": 32,
+      "wins": 27,
+      "turns": 196,
+      "remainingOnWin": 124,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 4,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 194,
+      "remainingOnWin": 638,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 4,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 16,
+      "games": 32,
+      "wins": 31,
+      "turns": 250,
+      "remainingOnWin": 262,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 5,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 30,
+      "games": 32,
+      "wins": 32,
+      "turns": 272,
+      "remainingOnWin": 688,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 5,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 20,
+      "games": 32,
+      "wins": 29,
+      "turns": 399,
+      "remainingOnWin": 241,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 6,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 31,
+      "turns": 290,
+      "remainingOnWin": 542,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 6,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 23,
+      "games": 32,
+      "wins": 26,
+      "turns": 483,
+      "remainingOnWin": 253,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 7,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 26,
+      "turns": 228,
+      "remainingOnWin": 220,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 7,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 11,
+      "games": 32,
+      "wins": 24,
+      "turns": 206,
+      "remainingOnWin": 146,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 8,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 282,
+      "remainingOnWin": 550,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 8,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 20,
+      "games": 32,
+      "wins": 27,
+      "turns": 398,
+      "remainingOnWin": 242,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 9,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 28,
+      "games": 32,
+      "wins": 32,
+      "turns": 274,
+      "remainingOnWin": 622,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 9,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 24,
+      "games": 32,
+      "wins": 28,
+      "turns": 467,
+      "remainingOnWin": 301,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 10,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 24,
+      "games": 32,
+      "wins": 31,
+      "turns": 389,
+      "remainingOnWin": 379,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 10,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 24,
+      "games": 32,
+      "wins": 31,
+      "turns": 389,
+      "remainingOnWin": 379,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 11,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 30,
+      "games": 32,
+      "wins": 31,
+      "turns": 364,
+      "remainingOnWin": 596,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 11,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 23,
+      "games": 32,
+      "wins": 30,
+      "turns": 352,
+      "remainingOnWin": 384,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 12,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 30,
+      "turns": 430,
+      "remainingOnWin": 402,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 12,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 30,
+      "turns": 430,
+      "remainingOnWin": 402,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 21,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 31,
+      "games": 16,
+      "wins": 8,
+      "turns": 417,
+      "remainingOnWin": 79,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 22,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 33,
+      "games": 16,
+      "wins": 5,
+      "turns": 459,
+      "remainingOnWin": 69,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 23,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 2,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 24,
+      "games": 16,
+      "wins": 15,
+      "turns": 113,
+      "remainingOnWin": 271,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 24,
+      "version": 8,
+      "difficulty": "trial",
+      "plan": {
+        "difficulty": "trial",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "tide",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 10,
+      "turns": 354,
+      "remainingOnWin": 110,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 25,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 0,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 24,
+      "games": 16,
+      "wins": 16,
+      "turns": 89,
+      "remainingOnWin": 295,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 26,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 33,
+      "games": 16,
+      "wins": 8,
+      "turns": 401,
+      "remainingOnWin": 127,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 27,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 30,
+      "games": 16,
+      "wins": 15,
+      "turns": 253,
+      "remainingOnWin": 227,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 28,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 4,
+      "turns": 426,
+      "remainingOnWin": 54,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 29,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 35,
+      "games": 16,
+      "wins": 7,
+      "turns": 436,
+      "remainingOnWin": 124,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 30,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 2,
+        "mechanics": [
+          "tide",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 4,
+      "turns": 433,
+      "remainingOnWin": 31,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 31,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "shell"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 31,
+      "games": 16,
+      "wins": 14,
+      "turns": 308,
+      "remainingOnWin": 188,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 32,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "shell",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 34,
+      "games": 16,
+      "wins": 13,
+      "turns": 359,
+      "remainingOnWin": 185,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 40,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "tide"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 29,
+      "games": 16,
+      "wins": 13,
+      "turns": 295,
+      "remainingOnWin": 169,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 41,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 7,
+      "turns": 418,
+      "remainingOnWin": 62,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 42,
+      "version": 8,
+      "difficulty": "trial",
+      "plan": {
+        "difficulty": "trial",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "shell",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 39,
+      "games": 16,
+      "wins": 9,
+      "turns": 497,
+      "remainingOnWin": 127,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 43,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 3,
+        "mechanics": [
+          "tide"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 22,
+      "games": 16,
+      "wins": 16,
+      "turns": 123,
+      "remainingOnWin": 229,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 44,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "shell",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 31,
+      "games": 16,
+      "wins": 12,
+      "turns": 417,
+      "remainingOnWin": 79,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 45,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 36,
+      "games": 16,
+      "wins": 8,
+      "turns": 469,
+      "remainingOnWin": 107,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 46,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "shell",
+          "tide"
+        ],
+        "pressure": 2
+      },
+      "kinds": 7,
+      "steps": 36,
+      "games": 16,
+      "wins": 7,
+      "turns": 513,
+      "remainingOnWin": 63,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 47,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 2,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 23,
+      "games": 16,
+      "wins": 16,
+      "turns": 115,
+      "remainingOnWin": 253,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 48,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 2,
+        "mechanics": [
+          "tide",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 28,
+      "games": 16,
+      "wins": 9,
+      "turns": 383,
+      "remainingOnWin": 65,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 49,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 38,
+      "games": 16,
+      "wins": 9,
+      "turns": 469,
+      "remainingOnWin": 139,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 50,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 6,
+      "turns": 417,
+      "remainingOnWin": 63,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 51,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "shell"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 31,
+      "games": 16,
+      "wins": 12,
+      "turns": 324,
+      "remainingOnWin": 172,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 80,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 3
+      },
+      "kinds": 6,
+      "steps": 32,
+      "games": 16,
+      "wins": 8,
+      "turns": 413,
+      "remainingOnWin": 99,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 81,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "tide"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 28,
+      "games": 16,
+      "wins": 13,
+      "turns": 237,
+      "remainingOnWin": 211,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 82,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "shell"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 30,
+      "games": 16,
+      "wins": 14,
+      "turns": 284,
+      "remainingOnWin": 196,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 83,
+      "version": 8,
+      "difficulty": "trial",
+      "plan": {
+        "difficulty": "trial",
+        "route": "bend",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "shell",
+          "tide",
+          "coral"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 8,
+      "turns": 436,
+      "remainingOnWin": 44,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 84,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 3,
+        "mechanics": [
+          "tide"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 21,
+      "games": 16,
+      "wins": 16,
+      "turns": 129,
+      "remainingOnWin": 207,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 85,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "shell",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 34,
+      "games": 16,
+      "wins": 8,
+      "turns": 470,
+      "remainingOnWin": 74,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 86,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "coral"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 9,
+      "turns": 402,
+      "remainingOnWin": 62,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 87,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 35,
+      "games": 16,
+      "wins": 12,
+      "turns": 403,
+      "remainingOnWin": 157,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 88,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "shell",
+          "tide"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 31,
+      "games": 16,
+      "wins": 12,
+      "turns": 323,
+      "remainingOnWin": 173,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 89,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 1,
+        "mechanics": [
+          "reef"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 21,
+      "games": 16,
+      "wins": 16,
+      "turns": 107,
+      "remainingOnWin": 229,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 90,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "dual",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "tide",
+          "coral"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 39,
+      "games": 16,
+      "wins": 8,
+      "turns": 540,
+      "remainingOnWin": 84,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 91,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 4,
+      "turns": 559,
+      "remainingOnWin": 33,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1000,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 8,
+      "turns": 384,
+      "remainingOnWin": 80,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1001,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "shell"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 30,
+      "games": 16,
+      "wins": 15,
+      "turns": 259,
+      "remainingOnWin": 221,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1002,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 2,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 28,
+      "games": 16,
+      "wins": 14,
+      "turns": 305,
+      "remainingOnWin": 143,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1003,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 0,
+        "mechanics": [
+          "tide"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 21,
+      "games": 16,
+      "wins": 16,
+      "turns": 118,
+      "remainingOnWin": 218,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1004,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 7,
+      "turns": 498,
+      "remainingOnWin": 94,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1005,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 2,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 22,
+      "games": 16,
+      "wins": 16,
+      "turns": 93,
+      "remainingOnWin": 259,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1006,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 11,
+      "turns": 374,
+      "remainingOnWin": 90,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1007,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "shell",
+          "tide"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 31,
+      "games": 16,
+      "wins": 14,
+      "turns": 320,
+      "remainingOnWin": 176,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1008,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 32,
+      "games": 16,
+      "wins": 4,
+      "turns": 456,
+      "remainingOnWin": 56,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1009,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "shell",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 11,
+      "turns": 449,
+      "remainingOnWin": 143,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1010,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "tide",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 28,
+      "games": 16,
+      "wins": 7,
+      "turns": 409,
+      "remainingOnWin": 39,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "intro",
+      "n": 1011,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "tide",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 27,
+      "games": 16,
+      "wins": 5,
+      "turns": 423,
+      "remainingOnWin": 9,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 27,
+      "turns": 195,
+      "remainingOnWin": 253,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 10,
+      "games": 32,
+      "wins": 26,
+      "turns": 173,
+      "remainingOnWin": 147,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 2,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 28,
+      "turns": 199,
+      "remainingOnWin": 249,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 2,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 10,
+      "games": 32,
+      "wins": 24,
+      "turns": 173,
+      "remainingOnWin": 147,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 3,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 27,
+      "turns": 252,
+      "remainingOnWin": 196,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 3,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 10,
+      "games": 32,
+      "wins": 22,
+      "turns": 221,
+      "remainingOnWin": 99,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 4,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 183,
+      "remainingOnWin": 649,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 4,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 16,
+      "games": 32,
+      "wins": 32,
+      "turns": 252,
+      "remainingOnWin": 260,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 5,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 30,
+      "games": 32,
+      "wins": 32,
+      "turns": 296,
+      "remainingOnWin": 664,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 5,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 20,
+      "games": 32,
+      "wins": 27,
+      "turns": 441,
+      "remainingOnWin": 199,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 6,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 263,
+      "remainingOnWin": 569,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 6,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 23,
+      "games": 32,
+      "wins": 27,
+      "turns": 455,
+      "remainingOnWin": 281,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 7,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 29,
+      "turns": 195,
+      "remainingOnWin": 253,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 7,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 11,
+      "games": 32,
+      "wins": 27,
+      "turns": 183,
+      "remainingOnWin": 169,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 8,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 275,
+      "remainingOnWin": 557,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 8,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 20,
+      "games": 32,
+      "wins": 27,
+      "turns": 411,
+      "remainingOnWin": 229,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 9,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 28,
+      "games": 32,
+      "wins": 32,
+      "turns": 272,
+      "remainingOnWin": 624,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 9,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 24,
+      "games": 32,
+      "wins": 31,
+      "turns": 403,
+      "remainingOnWin": 365,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 10,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 24,
+      "games": 32,
+      "wins": 31,
+      "turns": 381,
+      "remainingOnWin": 387,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 10,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 24,
+      "games": 32,
+      "wins": 31,
+      "turns": 381,
+      "remainingOnWin": 387,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 11,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 30,
+      "games": 32,
+      "wins": 30,
+      "turns": 375,
+      "remainingOnWin": 585,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 11,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 23,
+      "games": 32,
+      "wins": 29,
+      "turns": 359,
+      "remainingOnWin": 377,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 12,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 389,
+      "remainingOnWin": 443,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 12,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 389,
+      "remainingOnWin": 443,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 21,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 34,
+      "games": 16,
+      "wins": 10,
+      "turns": 428,
+      "remainingOnWin": 116,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 22,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "shell",
+          "tide",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 6,
+      "turns": 436,
+      "remainingOnWin": 44,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 23,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 0,
+        "mechanics": [
+          "reef"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 23,
+      "games": 16,
+      "wins": 16,
+      "turns": 100,
+      "remainingOnWin": 268,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 24,
+      "version": 8,
+      "difficulty": "trial",
+      "plan": {
+        "difficulty": "trial",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "shell",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 34,
+      "games": 16,
+      "wins": 12,
+      "turns": 442,
+      "remainingOnWin": 102,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 25,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 2,
+        "mechanics": [
+          "reef"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 23,
+      "games": 16,
+      "wins": 16,
+      "turns": 80,
+      "remainingOnWin": 288,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 26,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 31,
+      "games": 16,
+      "wins": 5,
+      "turns": 435,
+      "remainingOnWin": 61,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 27,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 30,
+      "games": 16,
+      "wins": 13,
+      "turns": 285,
+      "remainingOnWin": 195,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 28,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 33,
+      "games": 16,
+      "wins": 4,
+      "turns": 465,
+      "remainingOnWin": 63,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 29,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 10,
+      "turns": 416,
+      "remainingOnWin": 64,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 30,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 35,
+      "games": 16,
+      "wins": 9,
+      "turns": 413,
+      "remainingOnWin": 147,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 31,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "tide",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 8,
+      "turns": 396,
+      "remainingOnWin": 68,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 32,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "shell",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 35,
+      "games": 16,
+      "wins": 9,
+      "turns": 446,
+      "remainingOnWin": 114,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 40,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "tide"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 32,
+      "games": 16,
+      "wins": 11,
+      "turns": 326,
+      "remainingOnWin": 186,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 41,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 36,
+      "games": 16,
+      "wins": 13,
+      "turns": 398,
+      "remainingOnWin": 178,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 42,
+      "version": 8,
+      "difficulty": "trial",
+      "plan": {
+        "difficulty": "trial",
+        "route": "dual",
+        "symmetry": 0,
+        "mechanics": [
+          "shell",
+          "tide",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 40,
+      "games": 16,
+      "wins": 8,
+      "turns": 561,
+      "remainingOnWin": 79,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 43,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 0,
+        "mechanics": [
+          "reef"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 22,
+      "games": 16,
+      "wins": 15,
+      "turns": 114,
+      "remainingOnWin": 238,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 44,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 5,
+      "turns": 540,
+      "remainingOnWin": 52,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 45,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 9,
+      "turns": 394,
+      "remainingOnWin": 86,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 46,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 4,
+      "turns": 547,
+      "remainingOnWin": 45,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 47,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 1,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 23,
+      "games": 16,
+      "wins": 16,
+      "turns": 91,
+      "remainingOnWin": 277,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 48,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 2,
+        "mechanics": [
+          "tide",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 28,
+      "games": 16,
+      "wins": 10,
+      "turns": 370,
+      "remainingOnWin": 78,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 49,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 38,
+      "games": 16,
+      "wins": 9,
+      "turns": 531,
+      "remainingOnWin": 77,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 50,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "shell",
+          "tide"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 32,
+      "games": 16,
+      "wins": 11,
+      "turns": 383,
+      "remainingOnWin": 129,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 51,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "shell",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 38,
+      "games": 16,
+      "wins": 10,
+      "turns": 488,
+      "remainingOnWin": 120,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 80,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 3
+      },
+      "kinds": 6,
+      "steps": 32,
+      "games": 16,
+      "wins": 8,
+      "turns": 427,
+      "remainingOnWin": 85,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 81,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "tide"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 28,
+      "games": 16,
+      "wins": 14,
+      "turns": 241,
+      "remainingOnWin": 207,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 82,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "shell",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 9,
+      "turns": 468,
+      "remainingOnWin": 124,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 83,
+      "version": 8,
+      "difficulty": "trial",
+      "plan": {
+        "difficulty": "trial",
+        "route": "dual",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "shell",
+          "tide",
+          "coral"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 43,
+      "games": 16,
+      "wins": 6,
+      "turns": 589,
+      "remainingOnWin": 99,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 84,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 2,
+        "mechanics": [
+          "reef"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 21,
+      "games": 16,
+      "wins": 15,
+      "turns": 126,
+      "remainingOnWin": 210,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 85,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "shell",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 34,
+      "games": 16,
+      "wins": 7,
+      "turns": 477,
+      "remainingOnWin": 67,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 86,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "shell",
+          "coral"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 11,
+      "turns": 363,
+      "remainingOnWin": 101,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 87,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 35,
+      "games": 16,
+      "wins": 14,
+      "turns": 392,
+      "remainingOnWin": 168,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 88,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "shell"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 33,
+      "games": 16,
+      "wins": 13,
+      "turns": 382,
+      "remainingOnWin": 146,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 89,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 2,
+        "mechanics": [
+          "tide"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 21,
+      "games": 16,
+      "wins": 15,
+      "turns": 151,
+      "remainingOnWin": 185,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 90,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "dual",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "shell",
+          "coral"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 43,
+      "games": 16,
+      "wins": 6,
+      "turns": 633,
+      "remainingOnWin": 55,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 91,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 9,
+      "turns": 524,
+      "remainingOnWin": 68,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1000,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "shell",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 11,
+      "turns": 424,
+      "remainingOnWin": 168,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1001,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 10,
+      "turns": 403,
+      "remainingOnWin": 61,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1002,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 28,
+      "games": 16,
+      "wins": 13,
+      "turns": 300,
+      "remainingOnWin": 148,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1003,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 2,
+        "mechanics": [
+          "tide"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 21,
+      "games": 16,
+      "wins": 16,
+      "turns": 101,
+      "remainingOnWin": 235,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1004,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 5,
+      "turns": 521,
+      "remainingOnWin": 71,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1005,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 1,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 22,
+      "games": 16,
+      "wins": 16,
+      "turns": 115,
+      "remainingOnWin": 237,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1006,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 2,
+        "mechanics": [
+          "shell",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 9,
+      "turns": 394,
+      "remainingOnWin": 70,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1007,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "tide"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 31,
+      "games": 16,
+      "wins": 11,
+      "turns": 393,
+      "remainingOnWin": 103,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1008,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "shell",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 34,
+      "games": 16,
+      "wins": 4,
+      "turns": 465,
+      "remainingOnWin": 79,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1009,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "shell",
+          "tide"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 28,
+      "games": 16,
+      "wins": 11,
+      "turns": 323,
+      "remainingOnWin": 125,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1010,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "dual",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "tide",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 39,
+      "games": 16,
+      "wins": 2,
+      "turns": 613,
+      "remainingOnWin": 11,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "advanced",
+      "n": 1011,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 35,
+      "games": 16,
+      "wins": 10,
+      "turns": 422,
+      "remainingOnWin": 138,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 31,
+      "turns": 170,
+      "remainingOnWin": 278,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 10,
+      "games": 32,
+      "wins": 28,
+      "turns": 159,
+      "remainingOnWin": 161,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 2,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 32,
+      "turns": 164,
+      "remainingOnWin": 284,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 2,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 10,
+      "games": 32,
+      "wins": 29,
+      "turns": 157,
+      "remainingOnWin": 163,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 3,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 31,
+      "turns": 206,
+      "remainingOnWin": 242,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 3,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 10,
+      "games": 32,
+      "wins": 28,
+      "turns": 196,
+      "remainingOnWin": 124,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 4,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 175,
+      "remainingOnWin": 657,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 4,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 16,
+      "games": 32,
+      "wins": 31,
+      "turns": 242,
+      "remainingOnWin": 270,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 5,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 30,
+      "games": 32,
+      "wins": 32,
+      "turns": 271,
+      "remainingOnWin": 689,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 5,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 20,
+      "games": 32,
+      "wins": 29,
+      "turns": 393,
+      "remainingOnWin": 247,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 6,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 312,
+      "remainingOnWin": 520,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 6,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 23,
+      "games": 32,
+      "wins": 26,
+      "turns": 425,
+      "remainingOnWin": 311,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 7,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 14,
+      "games": 32,
+      "wins": 29,
+      "turns": 215,
+      "remainingOnWin": 233,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 7,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 11,
+      "games": 32,
+      "wins": 27,
+      "turns": 200,
+      "remainingOnWin": 152,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 8,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 284,
+      "remainingOnWin": 548,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 8,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 20,
+      "games": 32,
+      "wins": 28,
+      "turns": 377,
+      "remainingOnWin": 263,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 9,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 28,
+      "games": 32,
+      "wins": 32,
+      "turns": 279,
+      "remainingOnWin": 617,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 9,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 24,
+      "games": 32,
+      "wins": 27,
+      "turns": 473,
+      "remainingOnWin": 295,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 10,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 24,
+      "games": 32,
+      "wins": 29,
+      "turns": 372,
+      "remainingOnWin": 396,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 10,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 24,
+      "games": 32,
+      "wins": 29,
+      "turns": 372,
+      "remainingOnWin": 396,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 11,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 30,
+      "games": 32,
+      "wins": 32,
+      "turns": 319,
+      "remainingOnWin": 641,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 11,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 5,
+      "steps": 23,
+      "games": 32,
+      "wins": 31,
+      "turns": 317,
+      "remainingOnWin": 419,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 12,
+      "version": 7,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 411,
+      "remainingOnWin": 421,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 12,
+      "version": 8,
+      "difficulty": "teaching",
+      "kinds": 4,
+      "steps": 26,
+      "games": 32,
+      "wins": 32,
+      "turns": 411,
+      "remainingOnWin": 421,
+      "seeds": [
+        101,
+        132
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 21,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 33,
+      "games": 16,
+      "wins": 7,
+      "turns": 434,
+      "remainingOnWin": 94,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 22,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "bend",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "shell",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 31,
+      "games": 16,
+      "wins": 6,
+      "turns": 458,
+      "remainingOnWin": 38,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 23,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 3,
+        "mechanics": [
+          "tide"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 23,
+      "games": 16,
+      "wins": 16,
+      "turns": 111,
+      "remainingOnWin": 257,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 24,
+      "version": 8,
+      "difficulty": "trial",
+      "plan": {
+        "difficulty": "trial",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "shell",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 35,
+      "games": 16,
+      "wins": 8,
+      "turns": 414,
+      "remainingOnWin": 146,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 25,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 1,
+        "mechanics": [
+          "tide"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 23,
+      "games": 16,
+      "wins": 16,
+      "turns": 148,
+      "remainingOnWin": 220,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 26,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 7,
+      "turns": 415,
+      "remainingOnWin": 65,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 27,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 30,
+      "games": 16,
+      "wins": 15,
+      "turns": 257,
+      "remainingOnWin": 223,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 28,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 34,
+      "games": 16,
+      "wins": 7,
+      "turns": 437,
+      "remainingOnWin": 107,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 29,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "tide",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 9,
+      "turns": 370,
+      "remainingOnWin": 94,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 30,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "shell"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 31,
+      "games": 16,
+      "wins": 14,
+      "turns": 238,
+      "remainingOnWin": 258,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 31,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "shell",
+          "bubble"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 35,
+      "games": 16,
+      "wins": 8,
+      "turns": 448,
+      "remainingOnWin": 112,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 32,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "dual",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "tide",
+          "coral"
+        ],
+        "pressure": 1
+      },
+      "kinds": 5,
+      "steps": 39,
+      "games": 16,
+      "wins": 6,
+      "turns": 592,
+      "remainingOnWin": 32,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 40,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "shell",
+          "tide"
+        ],
+        "pressure": 1
+      },
+      "kinds": 6,
+      "steps": 30,
+      "games": 16,
+      "wins": 13,
+      "turns": 301,
+      "remainingOnWin": 179,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 41,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 38,
+      "games": 16,
+      "wins": 12,
+      "turns": 464,
+      "remainingOnWin": 144,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 42,
+      "version": 8,
+      "difficulty": "trial",
+      "plan": {
+        "difficulty": "trial",
+        "route": "dual",
+        "symmetry": 2,
+        "mechanics": [
+          "shell",
+          "tide",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 40,
+      "games": 16,
+      "wins": 3,
+      "turns": 610,
+      "remainingOnWin": 30,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 43,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 2,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 23,
+      "games": 16,
+      "wins": 16,
+      "turns": 117,
+      "remainingOnWin": 251,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 44,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 8,
+      "turns": 509,
+      "remainingOnWin": 83,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 45,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "tide",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 28,
+      "games": 16,
+      "wins": 7,
+      "turns": 406,
+      "remainingOnWin": 42,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 46,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "shell",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 39,
+      "games": 16,
+      "wins": 5,
+      "turns": 560,
+      "remainingOnWin": 64,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 47,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 0,
+        "mechanics": [
+          "tide"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 22,
+      "games": 16,
+      "wins": 16,
+      "turns": 106,
+      "remainingOnWin": 246,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 48,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 9,
+      "turns": 438,
+      "remainingOnWin": 42,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 49,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "shell",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 38,
+      "games": 16,
+      "wins": 11,
+      "turns": 417,
+      "remainingOnWin": 191,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 50,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 2
+      },
+      "kinds": 6,
+      "steps": 36,
+      "games": 16,
+      "wins": 10,
+      "turns": 390,
+      "remainingOnWin": 186,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 51,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "shell",
+          "coral"
+        ],
+        "pressure": 2
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 10,
+      "turns": 395,
+      "remainingOnWin": 85,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 80,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "reef",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 3
+      },
+      "kinds": 6,
+      "steps": 32,
+      "games": 16,
+      "wins": 3,
+      "turns": 463,
+      "remainingOnWin": 49,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 81,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "shell",
+          "tide"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 31,
+      "games": 16,
+      "wins": 9,
+      "turns": 391,
+      "remainingOnWin": 105,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 82,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 8,
+      "turns": 503,
+      "remainingOnWin": 89,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 83,
+      "version": 8,
+      "difficulty": "trial",
+      "plan": {
+        "difficulty": "trial",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "shell",
+          "tide",
+          "coral"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 30,
+      "games": 16,
+      "wins": 6,
+      "turns": 429,
+      "remainingOnWin": 51,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 84,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 0,
+        "mechanics": [
+          "tide"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 21,
+      "games": 16,
+      "wins": 15,
+      "turns": 118,
+      "remainingOnWin": 218,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 85,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "shell",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 34,
+      "games": 16,
+      "wins": 2,
+      "turns": 517,
+      "remainingOnWin": 27,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 86,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "tide",
+          "coral"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 27,
+      "games": 16,
+      "wins": 7,
+      "turns": 356,
+      "remainingOnWin": 76,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 87,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "shell"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 30,
+      "games": 16,
+      "wins": 16,
+      "turns": 266,
+      "remainingOnWin": 214,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 88,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 35,
+      "games": 16,
+      "wins": 11,
+      "turns": 391,
+      "remainingOnWin": 169,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 89,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 0,
+        "mechanics": [
+          "reef"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 21,
+      "games": 16,
+      "wins": 16,
+      "turns": 72,
+      "remainingOnWin": 264,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 90,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "bend",
+        "symmetry": 2,
+        "mechanics": [
+          "shell",
+          "tide",
+          "coral"
+        ],
+        "pressure": 4
+      },
+      "kinds": 5,
+      "steps": 28,
+      "games": 16,
+      "wins": 6,
+      "turns": 389,
+      "remainingOnWin": 59,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 91,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "shell",
+          "bubble"
+        ],
+        "pressure": 4
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 9,
+      "turns": 453,
+      "remainingOnWin": 139,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1000,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 4,
+      "turns": 561,
+      "remainingOnWin": 31,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1001,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 3,
+        "mechanics": [
+          "tide",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 27,
+      "games": 16,
+      "wins": 10,
+      "turns": 382,
+      "remainingOnWin": 50,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1002,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "shell"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 28,
+      "games": 16,
+      "wins": 12,
+      "turns": 288,
+      "remainingOnWin": 160,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1003,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 2,
+        "mechanics": [
+          "reef"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 21,
+      "games": 16,
+      "wins": 15,
+      "turns": 95,
+      "remainingOnWin": 241,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1004,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "shell",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 37,
+      "games": 16,
+      "wins": 12,
+      "turns": 453,
+      "remainingOnWin": 139,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1005,
+      "version": 8,
+      "difficulty": "rest",
+      "plan": {
+        "difficulty": "rest",
+        "route": "short",
+        "symmetry": 1,
+        "mechanics": [
+          "tide"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 21,
+      "games": 16,
+      "wins": 15,
+      "turns": 134,
+      "remainingOnWin": 202,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1006,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 1,
+        "mechanics": [
+          "reef",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 10,
+      "turns": 374,
+      "remainingOnWin": 90,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1007,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 2,
+        "mechanics": [
+          "tide",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 35,
+      "games": 16,
+      "wins": 10,
+      "turns": 461,
+      "remainingOnWin": 99,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1008,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "dual",
+        "symmetry": 3,
+        "mechanics": [
+          "reef",
+          "shell",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 43,
+      "games": 16,
+      "wins": 7,
+      "turns": 628,
+      "remainingOnWin": 60,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1009,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "long",
+        "symmetry": 0,
+        "mechanics": [
+          "reef",
+          "tide"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 31,
+      "games": 16,
+      "wins": 8,
+      "turns": 380,
+      "remainingOnWin": 116,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1010,
+      "version": 8,
+      "difficulty": "hard",
+      "plan": {
+        "difficulty": "hard",
+        "route": "long",
+        "symmetry": 3,
+        "mechanics": [
+          "shell",
+          "tide",
+          "bubble"
+        ],
+        "pressure": 8
+      },
+      "kinds": 6,
+      "steps": 32,
+      "games": 16,
+      "wins": 7,
+      "turns": 439,
+      "remainingOnWin": 73,
+      "seeds": [
+        2049,
+        2064
+      ]
+    },
+    {
+      "tier": "master",
+      "n": 1011,
+      "version": 8,
+      "difficulty": "normal",
+      "plan": {
+        "difficulty": "normal",
+        "route": "bend",
+        "symmetry": 0,
+        "mechanics": [
+          "shell",
+          "coral"
+        ],
+        "pressure": 8
+      },
+      "kinds": 5,
+      "steps": 29,
+      "games": 16,
+      "wins": 8,
+      "turns": 373,
+      "remainingOnWin": 91,
+      "seeds": [
+        2049,
+        2064
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "assets/scripts/gameplay/levels/ocean/OceanCampaignV8.ts": "09660b039a8be135683723137fab94cdf109ec24df7181e7a01e96453995fe3c",
+    "assets/scripts/gameplay/levels/ocean/OceanCampaignV7.ts": "c228f2f437a7d8176677819860051fcd06e28eb02e4d26d9679dd9a5e1299649",
+    "assets/scripts/gameplay/levels/ocean/OceanStagePlanner.ts": "9b71c58920aaee06aeb7a6f3837515e52c049e40812fcdc1303380878555fbb5",
+    "assets/scripts/gameplay/levels/OtherGardenCampaign.ts": "56faa6406eac6b7daa5301b5b1c90411d141feb77aa1c9a3f4f10a9d4d2d5f20",
+    "assets/scripts/gameplay/levels/AppearanceVariety.ts": "a2001b8cfb8e9bd8a1dee8bb329cefe63ea707a58673f8ea9988e1a6456016ef",
+    "assets/scripts/themes/ThemeCatalog.ts": "020ffba744c40a7c709b114b8c54c2bc74be3b5311a0808038c23f25d9e6e6b4",
+    "tests/gameplay/helpers/garden-mechanics-autoplay.cjs": "1e639b6f391fdfe198fc814ba93ebc9cf2109b3c95bb04a3d6727e3ac0df908d",
+    "tools/check-ocean-v8.cjs": "3d5d19811d4f707e6933961bd258cfcf014a2b4826cf299de9e45f98bb209078"
+  }
+}

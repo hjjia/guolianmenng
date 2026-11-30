@@ -1,0 +1,382 @@
+{
+  "status": "passed",
+  "date": "2026-11-17T18:07:39.121299+08:00",
+  "architecture": {
+    "version": 1,
+    "scenes": [
+      "Shop",
+      "Backpack",
+      "Camp"
+    ],
+    "prefabs": 30,
+    "animations": 15,
+    "fixedHierarchy": "scene/prefab",
+    "variableRows": "prefab instances and native Layout",
+    "animationImplementation": "native AnimationClip assets",
+    "businessCodeOwnsGeometry": false,
+    "editorPositionFontAndTemplateEdits": "verified in real Cocos runtime",
+    "disabledWidgetEdits": "preserved after rerender",
+    "authorToolOverwriteGuard": "passed",
+    "legacyScope": "existing battle coin tween and resource-failure fallback unchanged"
+  },
+  "unitTests": {
+    "total": 437,
+    "passed": 437,
+    "failed": 0
+  },
+  "cocosTypecheck": "passed",
+  "webBuild": {
+    "status": "passed",
+    "path": "build/local-gameplay/web-mobile",
+    "protected": false
+  },
+  "browserFlows": {
+    "checks": [
+      "authored title position and font survive business rerenders",
+      "item prefab edits drive newly instantiated rows without code geometry",
+      "real target → craft material+coins → redeem → equip, no duplicate fee",
+      "coin collectibles purchase once and equip independently",
+      "save failure rolls back purchase; retry charges once",
+      "backpack → matching workshop → selected backpack → original shop → map, no return loop",
+      "camp sign-in stays on page and cannot double claim",
+      "native wheel clip ends at its authored winning pose and completes transaction feedback",
+      "flower wheel saves before animation and scene reload does not repay",
+      "commission claim credits exact regional material once",
+      "coin life requires confirmation, charges current price, preserves ads",
+      "map return restores prior viewport, equipped avatar frame visible",
+      "fresh map stamina entry initializes native dialog and confirms second price",
+      "equipped profile scenery uses purchased artwork",
+      "material source opens its exact garden without replacing active run",
+      "garden map native stamina uses third price, fills at cap and exhausts coin quota",
+      "short-screen dialogs fit; garden return preserves viewport and unfinished board"
+    ],
+    "errors": []
+  },
+  "staminaAndAdsRegression": {
+    "cases": [
+      "zero-life retry has a usable fallback and returns to the current garden without an origin marker",
+      "level-map start shows a notice, and dismissing it stays on the map",
+      "world-map start returns to the attempted garden after the notice",
+      "a stale start dialog cannot reopen an exhausted, settled run",
+      "abandoning with one life charges once, shows the notice and fits phone/tablet layouts",
+      "existing resumable boards and protected beginner runs remain playable with zero lives",
+      "battle refill grants once, blocks repeat actions and waits for Continue game before retrying the same level",
+      "a past level point keeps its exact target through ad refill and the success receipt",
+      "the level-map start button offers an ad and resumes its original level after acknowledgment",
+      "cancelled and unavailable ads remain explicit in the modal and grant no energy",
+      "a completed video with a failed save retries its reward without another video or duplicate credit"
+    ],
+    "errors": []
+  },
+  "actualWechatAdDisplay": "requires-device-verification; browser callback adapter used for regression",
+  "images": {
+    "total": 96,
+    "bytes": 2545678,
+    "bundles": {
+      "growth-ui": 1942914,
+      "growth-portraits": 602764
+    },
+    "dimensionsAndOutputHashes": "passed",
+    "sameSizeSourceAlphaChecked": 93,
+    "sameSizeSourceAlpha": "pixel-identical",
+    "authoredPostcards": 3,
+    "issues": []
+  },
+  "frozenRules": [
+    {
+      "file": "assets/scripts/gameplay/levels/LocalLevelCatalog.ts",
+      "before": "fc2f84ecf74ea8c7455b02d73427b7101b80624399a1cc18175db8dda27b9832",
+      "after": "fc2f84ecf74ea8c7455b02d73427b7101b80624399a1cc18175db8dda27b9832"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/GardenLevelRecipes.ts",
+      "before": "2d29b80cf6019e1d33d8358b4b61ff9f730f075a69dd62ebef377d4b2be40b8d",
+      "after": "2d29b80cf6019e1d33d8358b4b61ff9f730f075a69dd62ebef377d4b2be40b8d"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/PrototypeLevel.ts",
+      "before": "6ba44eff10543312fee4eac7af8f05b41486b287592a5f37a63b406af5b89364",
+      "after": "6ba44eff10543312fee4eac7af8f05b41486b287592a5f37a63b406af5b89364"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/InfiniteGardenLevels.ts",
+      "before": "56e8e844608d9c7e3548560fdad6c501ac646d3527b181b6b5c16da8bf6c5064",
+      "after": "56e8e844608d9c7e3548560fdad6c501ac646d3527b181b6b5c16da8bf6c5064"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/CampaignRhythm.ts",
+      "before": "1e39806c9329b4e8392035cb1f5c3e919feb248cd68dcbb4fe0bc7bd1ccd7b16",
+      "after": "1e39806c9329b4e8392035cb1f5c3e919feb248cd68dcbb4fe0bc7bd1ccd7b16"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/AppearanceVariety.ts",
+      "before": "a2001b8cfb8e9bd8a1dee8bb329cefe63ea707a58673f8ea9988e1a6456016ef",
+      "after": "a2001b8cfb8e9bd8a1dee8bb329cefe63ea707a58673f8ea9988e1a6456016ef"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/OtherGardenCampaign.ts",
+      "before": "56faa6406eac6b7daa5301b5b1c90411d141feb77aa1c9a3f4f10a9d4d2d5f20",
+      "after": "56faa6406eac6b7daa5301b5b1c90411d141feb77aa1c9a3f4f10a9d4d2d5f20"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/InfiniteCampaignProgression.ts",
+      "before": "6e771c1915c172c519f81fde2a76db3ca5aa5ec9bff8a0c7af6fa43173fb3eaf",
+      "after": "6e771c1915c172c519f81fde2a76db3ca5aa5ec9bff8a0c7af6fa43173fb3eaf"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/WorldCatalog.ts",
+      "before": "8c65fcc44aa2c4048bad12eaedf4da1c67382808b7520939d3c1d794a94f02ad",
+      "after": "8c65fcc44aa2c4048bad12eaedf4da1c67382808b7520939d3c1d794a94f02ad"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestCampaignV2.ts",
+      "before": "e029c5d9c124f461358fae6036eac7ff2f0316533c9beb1920b65c6aabca69cf",
+      "after": "e029c5d9c124f461358fae6036eac7ff2f0316533c9beb1920b65c6aabca69cf"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestStagePlanner.ts",
+      "before": "e4cf42cefa863a325c5c5f457f8f35ef014a1d993c2e1ecded2985e85ab2d90e",
+      "after": "e4cf42cefa863a325c5c5f457f8f35ef014a1d993c2e1ecded2985e85ab2d90e"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestCampaignV3.ts",
+      "before": "d5bf9a238d3622b1ec786fbeec7bb4e51abec16d0eb7ff91936795d8de2cd4fd",
+      "after": "d5bf9a238d3622b1ec786fbeec7bb4e51abec16d0eb7ff91936795d8de2cd4fd"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestCampaignV8.ts",
+      "before": "2fd1db3419ed206be57ff823fd6cb05e2f75f5cf90f4d7d72301fed1b324ea28",
+      "after": "2fd1db3419ed206be57ff823fd6cb05e2f75f5cf90f4d7d72301fed1b324ea28"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestCampaignV9.ts",
+      "before": "717508eec8654844c4287cd09d71ed8e0de8cb6049b1129232bb82c3a0cbc53c",
+      "after": "717508eec8654844c4287cd09d71ed8e0de8cb6049b1129232bb82c3a0cbc53c"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestFeatureCampaignV4.ts",
+      "before": "f82650a71edd21f9398d5b3f3f9a4999b1dbe74005988c611b3db09110adec4b",
+      "after": "f82650a71edd21f9398d5b3f3f9a4999b1dbe74005988c611b3db09110adec4b"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestCampaignV4.ts",
+      "before": "adb106441d8a142e1f0df019e3ba10408fe2c8b13fa392a1e6aaace5408386f6",
+      "after": "adb106441d8a142e1f0df019e3ba10408fe2c8b13fa392a1e6aaace5408386f6"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestFeatureCampaign.ts",
+      "before": "59b3e4e83739f49b449d05a479c19ae97f017c6004224bb0aefe71d52feaa88c",
+      "after": "59b3e4e83739f49b449d05a479c19ae97f017c6004224bb0aefe71d52feaa88c"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestCampaignV5.ts",
+      "before": "5b74eb251c4d40ea8ca958913c5a57951d8661b8737eefbbaff83a021d51415f",
+      "after": "5b74eb251c4d40ea8ca958913c5a57951d8661b8737eefbbaff83a021d51415f"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestCampaign.ts",
+      "before": "eb24155f1127053f575e768273d4014d18d36e7c407eef910c9049ce7132fb26",
+      "after": "eb24155f1127053f575e768273d4014d18d36e7c407eef910c9049ce7132fb26"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestVariety.ts",
+      "before": "46c0b863761e5e65e072a1aa0cb34ea5bf53e35202229f65c774929d5c75c36d",
+      "after": "46c0b863761e5e65e072a1aa0cb34ea5bf53e35202229f65c774929d5c75c36d"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/forest/ForestCampaignV1.ts",
+      "before": "2b1e7754d95ea14c9eaf93ff2dfb929df937c4837365d138ee582d9b1cf7420b",
+      "after": "2b1e7754d95ea14c9eaf93ff2dfb929df937c4837365d138ee582d9b1cf7420b"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanCampaignV1.ts",
+      "before": "ba285a6b6c78fffe96347bbd63fcbf0b17cb99b825af04656b6e3f5742b4b1d5",
+      "after": "ba285a6b6c78fffe96347bbd63fcbf0b17cb99b825af04656b6e3f5742b4b1d5"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanVariety.ts",
+      "before": "898c2da03ed51e9d4d2f864690cc5a5744d0664278eaf61acbf7034d855e00f6",
+      "after": "898c2da03ed51e9d4d2f864690cc5a5744d0664278eaf61acbf7034d855e00f6"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanCampaignV5.ts",
+      "before": "732124a10e72f32cf078b14bda80fef92307b8d05fae68df3173375fbca88293",
+      "after": "732124a10e72f32cf078b14bda80fef92307b8d05fae68df3173375fbca88293"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanCampaignV4.ts",
+      "before": "0af5aec5e9e85254f73a0b4f1f16c790297eca5bdcfbf057a67b6005a2ac9f79",
+      "after": "0af5aec5e9e85254f73a0b4f1f16c790297eca5bdcfbf057a67b6005a2ac9f79"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanStagePlanner.ts",
+      "before": "9b71c58920aaee06aeb7a6f3837515e52c049e40812fcdc1303380878555fbb5",
+      "after": "9b71c58920aaee06aeb7a6f3837515e52c049e40812fcdc1303380878555fbb5"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanCampaignV8.ts",
+      "before": "09660b039a8be135683723137fab94cdf109ec24df7181e7a01e96453995fe3c",
+      "after": "09660b039a8be135683723137fab94cdf109ec24df7181e7a01e96453995fe3c"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanCampaignV7.ts",
+      "before": "c228f2f437a7d8176677819860051fcd06e28eb02e4d26d9679dd9a5e1299649",
+      "after": "c228f2f437a7d8176677819860051fcd06e28eb02e4d26d9679dd9a5e1299649"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanCampaign.ts",
+      "before": "e72f6b99720ba5e2726ba0d01423ac771718821d261fb58711d4c8386fceeccb",
+      "after": "e72f6b99720ba5e2726ba0d01423ac771718821d261fb58711d4c8386fceeccb"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanCampaignV3.ts",
+      "before": "20097911b84e3261fccc5c7e4eea7749d5b94b96c029e310e2538a6901055178",
+      "after": "20097911b84e3261fccc5c7e4eea7749d5b94b96c029e310e2538a6901055178"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanCampaignV2.ts",
+      "before": "f7a9ed716fe859dfde02b91f4e0f15324fb8e64b13c1310cb5d6fa139bce99d0",
+      "after": "f7a9ed716fe859dfde02b91f4e0f15324fb8e64b13c1310cb5d6fa139bce99d0"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/ocean/OceanCampaignV6.ts",
+      "before": "9059ea521999e546bdcd4421d86e2dd2b420991d02000bceb9c315f089a05c0a",
+      "after": "9059ea521999e546bdcd4421d86e2dd2b420991d02000bceb9c315f089a05c0a"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/fruit/FruitVariety.ts",
+      "before": "422bc36bb9f9165a34a5913eaac4c34aced9048f7c005fee5e5bfcf018e9e9cf",
+      "after": "422bc36bb9f9165a34a5913eaac4c34aced9048f7c005fee5e5bfcf018e9e9cf"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/fruit/FruitStagePlannerV9.ts",
+      "before": "18b328e65cda09ec55595d16cdd32f6f2ce7fcaa99742f1e208b0677baad9b21",
+      "after": "18b328e65cda09ec55595d16cdd32f6f2ce7fcaa99742f1e208b0677baad9b21"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/fruit/FruitCampaign.ts",
+      "before": "8c53de8a1d694313aba7096d600b8ea5ca692f89d1c973fcb874c9ee1e021109",
+      "after": "8c53de8a1d694313aba7096d600b8ea5ca692f89d1c973fcb874c9ee1e021109"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/fruit/FruitLevelRecipes.ts",
+      "before": "012a7181c307c46b43e3e9d1203d125fc0dbeedc0318ab22af09bd8ef23f5329",
+      "after": "012a7181c307c46b43e3e9d1203d125fc0dbeedc0318ab22af09bd8ef23f5329"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/fruit/FruitCampaignV10.ts",
+      "before": "546e65b60df5d43c9b7b247e43530f12f23165bd22e80039b2807953e84f22c9",
+      "after": "546e65b60df5d43c9b7b247e43530f12f23165bd22e80039b2807953e84f22c9"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/fruit/FruitStagePlanner.ts",
+      "before": "852935b9558f088f26f02f122cb7ef068e35f9cbbe9f95649b18fc9b96be752c",
+      "after": "852935b9558f088f26f02f122cb7ef068e35f9cbbe9f95649b18fc9b96be752c"
+    },
+    {
+      "file": "assets/scripts/gameplay/levels/fruit/FruitStagePlannerV10.ts",
+      "before": "d07a7588afc155f0be837048c1b40abaefa1e9b3abba21276316be5fa39b6eb0",
+      "after": "d07a7588afc155f0be837048c1b40abaefa1e9b3abba21276316be5fa39b6eb0"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/MechanicTypes.ts",
+      "before": "c16a92abbdbc61bccb4783764801794dd3dc3b48d75c4551379c730f0fb6d9ba",
+      "after": "c16a92abbdbc61bccb4783764801794dd3dc3b48d75c4551379c730f0fb6d9ba"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/GardenMechanics.ts",
+      "before": "1c7b8b9608f56fdab5e7ef274ba82039ce0b1be046daadff92f162f9ee33bccc",
+      "after": "1c7b8b9608f56fdab5e7ef274ba82039ce0b1be046daadff92f162f9ee33bccc"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/forest/ForestDevices.ts",
+      "before": "756708a9f4121eaf8eb79ab40c9e0fc7d9df546b4d604953af44965b47ca8068",
+      "after": "756708a9f4121eaf8eb79ab40c9e0fc7d9df546b4d604953af44965b47ca8068"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/forest/ForestRescueRules.ts",
+      "before": "7ab24f658d8611f8a0cf8a373d0239cbbe26141044b0446ab1852b77cccdbc8a",
+      "after": "7ab24f658d8611f8a0cf8a373d0239cbbe26141044b0446ab1852b77cccdbc8a"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/forest/ForestRescueTypes.ts",
+      "before": "c5a811fd526433fc2cbf7acf43fe2eacbb81d0632e6a7d65945fc22b4939fbe5",
+      "after": "c5a811fd526433fc2cbf7acf43fe2eacbb81d0632e6a7d65945fc22b4939fbe5"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/forest/ForestRescueHints.ts",
+      "before": "a556c1654c2dc8833701530be4cf98e3467f94ff5f781a6c983273a513cea7c4",
+      "after": "a556c1654c2dc8833701530be4cf98e3467f94ff5f781a6c983273a513cea7c4"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/forest/ForestTrailGraph.ts",
+      "before": "d154c0dbadec38c748b289c21a47079855a5f3434e7e27b85fc48c89cf9a2915",
+      "after": "d154c0dbadec38c748b289c21a47079855a5f3434e7e27b85fc48c89cf9a2915"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/ocean/OceanDeliveryHints.ts",
+      "before": "b2b128dfc7aefd5694f162752a8f8a3646c0f24b15e58047f39df9726baa21fe",
+      "after": "b2b128dfc7aefd5694f162752a8f8a3646c0f24b15e58047f39df9726baa21fe"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/ocean/OceanBubbleGuide.ts",
+      "before": "5fe5d97c394804d8fdb7be62c358c2db19c2301e5ee48a375be99a5b474ba088",
+      "after": "5fe5d97c394804d8fdb7be62c358c2db19c2301e5ee48a375be99a5b474ba088"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/ocean/OceanRoutes.ts",
+      "before": "565bdf0f44697f97e21b220b662f984c2012229ff37c7d33ac691eb0efe0b22f",
+      "after": "565bdf0f44697f97e21b220b662f984c2012229ff37c7d33ac691eb0efe0b22f"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/ocean/OceanDeliveryTypes.ts",
+      "before": "8955163e8d7a5c5774759b9f3f307123e33073946cbe0820919df2f01133576f",
+      "after": "8955163e8d7a5c5774759b9f3f307123e33073946cbe0820919df2f01133576f"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/ocean/OceanDeliveryRules.ts",
+      "before": "67da5554f51b5ce90e22095eb70b82750d6a66f90fb434954c9a6c82b128d0c9",
+      "after": "67da5554f51b5ce90e22095eb70b82750d6a66f90fb434954c9a6c82b128d0c9"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/ocean/OceanCoralRules.ts",
+      "before": "9ac7e80ff0a30385f4fe9226bf86f95b71cc61a300c270aec63e32daba5620bc",
+      "after": "9ac7e80ff0a30385f4fe9226bf86f95b71cc61a300c270aec63e32daba5620bc"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/ocean/OceanDeliveryGuide.ts",
+      "before": "2f53842f1f5e29a9ff38690bcf4c85e1eda9d1701071047d720af972e76089c5",
+      "after": "2f53842f1f5e29a9ff38690bcf4c85e1eda9d1701071047d720af972e76089c5"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/fruit/FruitGrowthTypes.ts",
+      "before": "f4dfa12a8e752c9e947f19fe29d3eb8254253b10c3a2478c2cfaa5d5b566e7b1",
+      "after": "f4dfa12a8e752c9e947f19fe29d3eb8254253b10c3a2478c2cfaa5d5b566e7b1"
+    },
+    {
+      "file": "assets/scripts/gameplay/mechanics/fruit/FruitGrowthRules.ts",
+      "before": "7d5767c64aa8a88aef3564cd182024702a91584d8c3eeb91aaaf60d3c38dad6d",
+      "after": "7d5767c64aa8a88aef3564cd182024702a91584d8c3eeb91aaaf60d3c38dad6d"
+    },
+    {
+      "file": "assets/scripts/gameplay/model/BoardState.ts",
+      "before": "a0787a70e4dbc78fbc51d02bf6fabedbffd2d26fdf1a020672b4f68e0b818a89",
+      "after": "a0787a70e4dbc78fbc51d02bf6fabedbffd2d26fdf1a020672b4f68e0b818a89"
+    }
+  ],
+  "mapScenes": [
+    {
+      "file": "assets/scenes/AtlasMap.scene",
+      "unchanged": true
+    },
+    {
+      "file": "assets/scenes/GardenMap.scene",
+      "unchanged": true
+    }
+  ],
+  "nativeScreenshots": 15,
+  "buildAssetConsistency": {
+    "compared": 182,
+    "differences": []
+  }
+}

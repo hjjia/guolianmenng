@@ -1,0 +1,54 @@
+{
+  "__type__": "cc.Material",
+  "_name": "AtlasIconRim",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "7418fb4e-58e4-42cc-8485-b769b02c5157",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true,
+      "IS_GRAY": false,
+      "CC_USE_EMBEDDED_ALPHA": false
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "iconParams": {
+        "__type__": "cc.Vec4",
+        "x": 1.25,
+        "y": 0.008,
+        "z": 0,
+        "w": 0
+      },
+      "outlineColor": {
+        "__type__": "cc.Vec4",
+        "x": 1,
+        "y": 0.965,
+        "z": 0.82,
+        "w": 1
+      },
+      "shadowColor": {
+        "__type__": "cc.Vec4",
+        "x": 0.02,
+        "y": 0.06,
+        "z": 0.05,
+        "w": 1
+      }
+    }
+  ]
+}

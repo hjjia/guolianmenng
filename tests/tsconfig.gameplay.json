@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2019",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "strict": true,
+    "types": [],
+    "skipLibCheck": true,
+    "rootDir": "../assets/scripts",
+    "outDir": "../temp/gameplay-tests",
+    "noEmitOnError": true
+  },
+  "include": [
+    "../assets/scripts/gameplay/**/*.ts",
+    "../assets/scripts/shared/random/**/*.ts",
+    "../assets/scripts/themes/ThemeCatalog.ts",
+    "../assets/scripts/themes/PresentationCatalog.ts",
+    "../assets/scripts/themes/ForestRescueAppearances.ts",
+    "../assets/scripts/ui/gameplay/controllers/AdventurePreferences.ts",
+    "../assets/scripts/ui/gameplay/ParkMapThemes.ts",
+    "../assets/scripts/ui/gameplay/MapPageModel.ts",
+    "../assets/scripts/ui/gameplay/GardenMapModel.ts",
+    "../assets/scripts/ui/gameplay/BoardLayout.ts",
+    "../assets/scripts/ui/gameplay/RouteFlowGeometry.ts",
+    "../assets/scripts/ui/gameplay/AtlasMapModel.ts",
+    "../assets/scripts/ui/gameplay/LaunchLayout.ts",
+    "../assets/scripts/ui/gameplay/SafeAreaGeometry.ts",
+    "../assets/scripts/ui/gameplay/GrowthInventoryData.ts",
+    "../assets/scripts/ui/gameplay/GrowthResourcePlan.ts"
+  ]
+}

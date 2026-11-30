@@ -1,0 +1,27 @@
+{
+  "result": "passed",
+  "ruleAndAssetTests": 439,
+  "nativeBrowserChecks": 37,
+  "browserErrors": [],
+  "fontLabelsChecked": 669,
+  "fontGlyphAudit": "passed, authored labels and shop catalog have glyph coverage",
+  "typecheck": "passed",
+  "webBuild": "build/local-gameplay/web-mobile",
+  "wechatBuild": "build/local-wechatgame-unprotected-release/wechatgame",
+  "wechatPackageMiB": 29.79,
+  "fixedWorldFilters": true,
+  "duplicateCategoryHeading": false,
+  "productIconRelativeScale": 0.75,
+  "nameFontSizeAt390Design": 14.5,
+  "nameFontSizeAt720Design": 26.76923076923077,
+  "layoutMaintainedInCocos": true,
+  "uploaded": false,
+  "assetSha256": {
+    "assets/bundles/growth-ui/prefabs/ShopCatalog.prefab": "bb4807354a769ff61fe28fbfbdbb9c9300fad20b54df291dfbf0a24dceb0afe6",
+    "assets/bundles/growth-ui/prefabs/ShopProductItem.prefab": "4dfa71802dd97eca7a98f4741008c16e42ddab6138a99b37eceb3c2285019ab0",
+    "assets/bundles/growth-ui/prefabs/ShopCategoryTab.prefab": "b244d5cc10423a03efcf8a9a5d9e5a5b6bc29d4f6b4e9f7aabc53cae26eb40c6",
+    "assets/bundles/gameplay-ui/fonts/title.ttf": "f09f3d44c7a18bf1acddfaa6919f4ff07ee0d536cf43bcf60fff4d481739579f",
+    "assets/bundles/growth-ui/art/SHOP-TAB.webp": "458384bc500cc95b14e4d56e5c1b5cdba3e9734ec9bbc0900a70a1a1a6f8b88e",
+    "assets/bundles/growth-ui/art/SHOP-TAB-ACTIVE.webp": "9c797d65d40b9a8c31f5bfbfe2fbbe517678cd7a800db3e007db3121d6b6e47d"
+  }
+}

@@ -1,0 +1,72 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: ice-surface-vs:vert
+      frag: ice-surface-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        surfaceParams: { value: [0.24, 0.92, 0.99, 0.035], editor: { tooltip: '冰面透明度上限、高光起止亮度、透明边缘裁剪阈值。' } }
+        faceBox: { value: [0.491, 0.509, 0.401, 0.393], editor: { tooltip: '贴图中正面冰层的UV中心和半宽高。' } }
+        rimParams: { value: [0.72, 0.97, 1.0, 0.0], editor: { tooltip: '边缘增厚区的起点、终点和不透明度。' } }
+}%
+
+CCProgram ice-surface-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 uv0;
+  out vec4 color;
+  vec4 vert () {
+    vec4 position = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      position = cc_matWorld * position;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return cc_matViewProj * position;
+  }
+}%
+
+CCProgram ice-surface-fs %{
+  precision highp float;
+  #include <builtin/internal/embedded-alpha>
+  in vec2 uv0;
+  in vec4 color;
+  uniform IceSurface {
+    vec4 surfaceParams;
+    vec4 faceBox;
+    vec4 rimParams;
+  };
+  #if USE_TEXTURE
+    #pragma builtin(local)
+    layout(set = 2, binding = 12) uniform sampler2D cc_spriteTexture;
+  #endif
+  vec4 frag () {
+    vec4 texel = vec4(1.0);
+    #if USE_TEXTURE
+      texel = CCSampleWithAlphaSeparated(cc_spriteTexture, uv0);
+    #endif
+    if (texel.a < surfaceParams.w) discard;
+    vec2 distanceToCenter = abs((uv0 - faceBox.xy) / max(faceBox.zw, vec2(0.0001)));
+    float rim = smoothstep(rimParams.x, rimParams.y, max(distanceToCenter.x, distanceToCenter.y));
+    float white = min(texel.r, min(texel.g, texel.b));
+    float highlight = smoothstep(surfaceParams.y, surfaceParams.z, white);
+    float alphaLimit = max(surfaceParams.x, max(rim * rimParams.z, highlight));
+    return vec4(texel.rgb * color.rgb, min(texel.a, alphaLimit) * color.a);
+  }
+}%

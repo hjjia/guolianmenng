@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-18",
+  "design": "docs/game-renewal/designs/camp-atelier-v5",
+  "scope": "Production Cocos scenes, nested page and item prefabs, existing real transactions",
+  "unitTests": {
+    "passed": 447,
+    "failed": 0
+  },
+  "nativeBrowserChecks": {
+    "passed": 41,
+    "errors": [],
+    "reports": [
+      "output/camp-atelier-v5/report.json",
+      "output/camp-atelier-v5/regression/report.json",
+      "output/camp-atelier-v5/shop-regression/report.json"
+    ],
+    "viewports": [
+      "360x640",
+      "390x667",
+      "390x844",
+      "430x932"
+    ]
+  },
+  "fontAudit": {
+    "status": "passed",
+    "labels": 774,
+    "report": "docs/game-renewal/inventory/camp-font-coverage-v5.json"
+  },
+  "builds": {
+    "web": "build/local-gameplay/web-mobile",
+    "wechat": "build/local-wechatgame-unprotected-release/wechatgame",
+    "wechatPackageMainMiB": 3.16,
+    "wechatPackageTotalMiB": 29.43,
+    "wechatSubpackages": 19,
+    "published": false
+  },
+  "screenshots": "output/camp-atelier-v5/overview.png",
+  "editorOwnership": "Geometry, typography, images, Layout, Widget, fixed controls and item templates remain serialized in Cocos assets; runtime controllers bind state and actions only",
+  "sourcePrefabHashes": {
+    "assets/bundles/growth-ui/prefabs/AtelierIngredientItem.prefab": "04da8a0daa5a9a5438ae44cc5bd181bdcf163012c6c1e34b132248c77f3bb88b",
+    "assets/bundles/growth-ui/prefabs/BackpackPage.prefab": "824d2149fd9984e1ab0a6d9e61b61528f7caf472bee4922a2eec903aa31cbc92",
+    "assets/bundles/growth-ui/prefabs/BackpackUI.prefab": "746a8a7037af07105ba4471110c1a536cd5b031eca70fc696f381f8c5aea86a6",
+    "assets/bundles/growth-ui/prefabs/BagAvatarItem.prefab": "6581f21dfa86701a071baa964d04df2cd4d1be4d3ec80325f1785e161791f606",
+    "assets/bundles/growth-ui/prefabs/BagGridItem.prefab": "23435541f868c8ea8e655db40990c360878333d98f64ffa87a20fd7a31333eaa",
+    "assets/bundles/growth-ui/prefabs/BagItemDialog.prefab": "6b6f8d52d6fdcd39080a1ec1d29ea28606e3146047f5fb7bd3702a1fb167075e",
+    "assets/bundles/growth-ui/prefabs/CampHomePage.prefab": "047dafb223700e3c1a285aaaf48575fe094c00cfacb8346642094c5aa14d3bf6",
+    "assets/bundles/growth-ui/prefabs/CampUI.prefab": "70ba4e82905f1e72d08dd4564dd24983953eb97f7f94185886dc45e61b561fb5",
+    "assets/bundles/growth-ui/prefabs/CollectionPage.prefab": "8bdff170618b4a58d9bfe67e21d222cb8277cabae0dd4f806eda2b18f0892009",
+    "assets/bundles/growth-ui/prefabs/CollectionPortraitItem.prefab": "cdc0959683168531398ce2c491c5ad739ea34d217cb5d0532f11efe9b8ef68b0",
+    "assets/bundles/growth-ui/prefabs/WorkshopPage.prefab": "f302b66fc2759b87eaeb4cec11eb0143287246e8a6a06f65b54248dccf15cdd7"
+  }
+}

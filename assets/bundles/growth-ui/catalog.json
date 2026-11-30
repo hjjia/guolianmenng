@@ -1,0 +1,964 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "AV-01",
+      "bundle": "growth-portraits",
+      "path": "art/AV-01",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-02",
+      "bundle": "growth-portraits",
+      "path": "art/AV-02",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-03",
+      "bundle": "growth-portraits",
+      "path": "art/AV-03",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-04",
+      "bundle": "growth-portraits",
+      "path": "art/AV-04",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-05",
+      "bundle": "growth-portraits",
+      "path": "art/AV-05",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-06",
+      "bundle": "growth-portraits",
+      "path": "art/AV-06",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-07",
+      "bundle": "growth-portraits",
+      "path": "art/AV-07",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-08",
+      "bundle": "growth-portraits",
+      "path": "art/AV-08",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-09",
+      "bundle": "growth-portraits",
+      "path": "art/AV-09",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-10",
+      "bundle": "growth-portraits",
+      "path": "art/AV-10",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-11",
+      "bundle": "growth-portraits",
+      "path": "art/AV-11",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AV-12",
+      "bundle": "growth-portraits",
+      "path": "art/AV-12",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "XF-01",
+      "bundle": "growth-portraits",
+      "path": "art/XF-01",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "XF-02",
+      "bundle": "growth-portraits",
+      "path": "art/XF-02",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "XF-03",
+      "bundle": "growth-portraits",
+      "path": "art/XF-03",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "XF-04",
+      "bundle": "growth-portraits",
+      "path": "art/XF-04",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "XF-05",
+      "bundle": "growth-portraits",
+      "path": "art/XF-05",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "XF-06",
+      "bundle": "growth-portraits",
+      "path": "art/XF-06",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "XF-07",
+      "bundle": "growth-portraits",
+      "path": "art/XF-07",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "XF-08",
+      "bundle": "growth-portraits",
+      "path": "art/XF-08",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "MT-02",
+      "bundle": "growth-ui",
+      "path": "art/MT-02",
+      "width": 256,
+      "height": 337
+    },
+    {
+      "id": "MT-03",
+      "bundle": "growth-ui",
+      "path": "art/MT-03",
+      "width": 256,
+      "height": 266
+    },
+    {
+      "id": "MT-04",
+      "bundle": "growth-ui",
+      "path": "art/MT-04",
+      "width": 256,
+      "height": 264
+    },
+    {
+      "id": "MT-05",
+      "bundle": "growth-ui",
+      "path": "art/MT-05",
+      "width": 256,
+      "height": 315
+    },
+    {
+      "id": "MT-06",
+      "bundle": "growth-ui",
+      "path": "art/MT-06",
+      "width": 256,
+      "height": 260
+    },
+    {
+      "id": "MT-07",
+      "bundle": "growth-ui",
+      "path": "art/MT-07",
+      "width": 256,
+      "height": 248
+    },
+    {
+      "id": "MT-08",
+      "bundle": "growth-ui",
+      "path": "art/MT-08",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "MT-09",
+      "bundle": "growth-ui",
+      "path": "art/MT-09",
+      "width": 256,
+      "height": 257
+    },
+    {
+      "id": "MT-01",
+      "bundle": "growth-ui",
+      "path": "art/MT-01",
+      "width": 175,
+      "height": 225
+    },
+    {
+      "id": "BD-01",
+      "bundle": "growth-ui",
+      "path": "art/BD-01",
+      "width": 251,
+      "height": 235
+    },
+    {
+      "id": "BD-02",
+      "bundle": "growth-ui",
+      "path": "art/BD-02",
+      "width": 234,
+      "height": 252
+    },
+    {
+      "id": "BD-03",
+      "bundle": "growth-ui",
+      "path": "art/BD-03",
+      "width": 225,
+      "height": 238
+    },
+    {
+      "id": "CU-01",
+      "bundle": "map-hud-ui",
+      "path": "art/coin",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "CU-02",
+      "bundle": "map-hud-ui",
+      "path": "art/stamina",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "CU-04",
+      "bundle": "growth-ui",
+      "path": "art/CU-04",
+      "width": 76,
+      "height": 63
+    },
+    {
+      "id": "BT-01",
+      "bundle": "growth-ui",
+      "path": "art/BT-01",
+      "width": 240,
+      "height": 213
+    },
+    {
+      "id": "BT-02",
+      "bundle": "growth-ui",
+      "path": "art/BT-02",
+      "width": 227,
+      "height": 240
+    },
+    {
+      "id": "BT-03",
+      "bundle": "growth-ui",
+      "path": "art/BT-03",
+      "width": 240,
+      "height": 219
+    },
+    {
+      "id": "NV-02",
+      "bundle": "map-hud-ui",
+      "path": "art/camp",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "NV-03",
+      "bundle": "map-features",
+      "path": "icons/backpack",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "UI-R01",
+      "bundle": "growth-ui",
+      "path": "art/UI-R01",
+      "width": 289,
+      "height": 108
+    },
+    {
+      "id": "UI-R02",
+      "bundle": "growth-ui",
+      "path": "art/UI-R02",
+      "width": 289,
+      "height": 102
+    },
+    {
+      "id": "UI-04",
+      "bundle": "growth-ui",
+      "path": "art/UI-04",
+      "width": 256,
+      "height": 251
+    },
+    {
+      "id": "UI-05",
+      "bundle": "growth-ui",
+      "path": "art/UI-05",
+      "width": 291,
+      "height": 284
+    },
+    {
+      "id": "UI-08",
+      "bundle": "growth-ui",
+      "path": "art/UI-08",
+      "width": 328,
+      "height": 320
+    },
+    {
+      "id": "UI-09",
+      "bundle": "growth-ui",
+      "path": "art/UI-09",
+      "width": 345,
+      "height": 128
+    },
+    {
+      "id": "UI-11",
+      "bundle": "growth-ui",
+      "path": "art/UI-11",
+      "width": 96,
+      "height": 116
+    },
+    {
+      "id": "UI-12",
+      "bundle": "growth-ui",
+      "path": "art/UI-12",
+      "width": 339,
+      "height": 265
+    },
+    {
+      "id": "CP-02",
+      "bundle": "growth-ui",
+      "path": "art/CP-02",
+      "width": 473,
+      "height": 437
+    },
+    {
+      "id": "CP-03",
+      "bundle": "growth-ui",
+      "path": "art/CP-03",
+      "width": 302,
+      "height": 231
+    },
+    {
+      "id": "CP-06",
+      "bundle": "growth-ui",
+      "path": "art/CP-06",
+      "width": 477,
+      "height": 305
+    },
+    {
+      "id": "IC-01",
+      "bundle": "world-map-ui",
+      "path": "ui/nav_world_v2",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "IC-03",
+      "bundle": "growth-ui",
+      "path": "art/IC-03",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "IC-04",
+      "bundle": "growth-ui",
+      "path": "art/IC-04",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "IC-05",
+      "bundle": "growth-ui",
+      "path": "art/IC-05",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "IC-06",
+      "bundle": "growth-ui",
+      "path": "art/IC-06",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "IC-07",
+      "bundle": "map-features",
+      "path": "icons/gifts",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "IC-08",
+      "bundle": "growth-ui",
+      "path": "art/IC-08",
+      "width": 389,
+      "height": 312
+    },
+    {
+      "id": "MD-02",
+      "bundle": "growth-ui",
+      "path": "art/MD-02",
+      "width": 256,
+      "height": 145
+    },
+    {
+      "id": "MD-04",
+      "bundle": "growth-ui",
+      "path": "art/MD-04",
+      "width": 600,
+      "height": 414
+    },
+    {
+      "id": "MD-05",
+      "bundle": "growth-ui",
+      "path": "art/MD-05",
+      "width": 600,
+      "height": 110
+    },
+    {
+      "id": "MD-06",
+      "bundle": "growth-ui",
+      "path": "art/MD-06",
+      "width": 600,
+      "height": 193
+    },
+    {
+      "id": "MD-07",
+      "bundle": "growth-ui",
+      "path": "art/MD-07",
+      "width": 600,
+      "height": 80
+    },
+    {
+      "id": "MD-08",
+      "bundle": "growth-ui",
+      "path": "art/MD-08",
+      "width": 600,
+      "height": 284
+    },
+    {
+      "id": "MD-09",
+      "bundle": "growth-ui",
+      "path": "art/MD-09",
+      "width": 600,
+      "height": 80
+    },
+    {
+      "id": "LG-01",
+      "bundle": "growth-ui",
+      "path": "art/LG-01",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "LG-02",
+      "bundle": "growth-ui",
+      "path": "art/LG-02",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "TX-03",
+      "bundle": "growth-ui",
+      "path": "art/TX-03",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "POST-fruit",
+      "bundle": "growth-ui",
+      "path": "art/POST-fruit",
+      "width": 384,
+      "height": 256
+    },
+    {
+      "id": "POST-pet",
+      "bundle": "growth-ui",
+      "path": "art/POST-pet",
+      "width": 384,
+      "height": 256
+    },
+    {
+      "id": "POST-ocean",
+      "bundle": "growth-ui",
+      "path": "art/POST-ocean",
+      "width": 384,
+      "height": 256
+    },
+    {
+      "id": "BG-01",
+      "bundle": "growth-ui",
+      "path": "art/BG-01",
+      "width": 800,
+      "height": 1251
+    },
+    {
+      "id": "UI-07",
+      "bundle": "growth-ui",
+      "path": "art/UI-07",
+      "width": 351,
+      "height": 247
+    },
+    {
+      "id": "FU-02",
+      "bundle": "growth-ui",
+      "path": "art/FU-02",
+      "width": 450,
+      "height": 435
+    },
+    {
+      "id": "CP-01",
+      "bundle": "growth-ui",
+      "path": "art/CP-01",
+      "width": 526,
+      "height": 265
+    },
+    {
+      "id": "CP-05",
+      "bundle": "growth-ui",
+      "path": "art/CP-05",
+      "width": 317,
+      "height": 422
+    },
+    {
+      "id": "MD-03-rail",
+      "bundle": "growth-ui",
+      "path": "art/MD-03-rail",
+      "width": 600,
+      "height": 68
+    },
+    {
+      "id": "UI-07-portrait",
+      "bundle": "growth-ui",
+      "path": "art/UI-07-portrait",
+      "width": 720,
+      "height": 1108
+    },
+    {
+      "id": "IC-07-green",
+      "bundle": "map-features",
+      "path": "icons/gifts",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "NAV-supply",
+      "bundle": "map-hud-ui",
+      "path": "art/shop",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "NAV-workshop",
+      "bundle": "growth-ui",
+      "path": "art/NAV-workshop",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "SHOP-ITEM",
+      "bundle": "growth-ui",
+      "path": "art/SHOP-ITEM",
+      "width": 384,
+      "height": 543
+    },
+    {
+      "id": "AT-GIFT-CLOSED",
+      "bundle": "growth-ui",
+      "path": "art/AT-GIFT-CLOSED",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "AT-CARD-V6",
+      "bundle": "growth-ui",
+      "path": "art/AT-CARD-V6",
+      "width": 720,
+      "height": 360
+    },
+    {
+      "id": "STAMP-01",
+      "bundle": "growth-ui",
+      "path": "art/STAMP-01",
+      "width": 177,
+      "height": 208
+    },
+    {
+      "id": "STAMP-02",
+      "bundle": "growth-ui",
+      "path": "art/STAMP-02",
+      "width": 208,
+      "height": 208
+    },
+    {
+      "id": "STAMP-03",
+      "bundle": "growth-ui",
+      "path": "art/STAMP-03",
+      "width": 206,
+      "height": 208
+    },
+    {
+      "id": "STAMP-04",
+      "bundle": "growth-ui",
+      "path": "art/STAMP-04",
+      "width": 169,
+      "height": 208
+    },
+    {
+      "id": "STAMP-05",
+      "bundle": "growth-ui",
+      "path": "art/STAMP-05",
+      "width": 205,
+      "height": 208
+    },
+    {
+      "id": "STAMP-06",
+      "bundle": "growth-ui",
+      "path": "art/STAMP-06",
+      "width": 208,
+      "height": 205
+    },
+    {
+      "id": "STAMP-07",
+      "bundle": "growth-ui",
+      "path": "art/STAMP-07",
+      "width": 208,
+      "height": 207
+    },
+    {
+      "id": "STAMP-08",
+      "bundle": "growth-ui",
+      "path": "art/STAMP-08",
+      "width": 208,
+      "height": 200
+    },
+    {
+      "id": "STAMP-09",
+      "bundle": "growth-ui",
+      "path": "art/STAMP-09",
+      "width": 208,
+      "height": 201
+    },
+    {
+      "id": "PAV-title",
+      "bundle": "dialog-ui",
+      "path": "pavilion/title",
+      "width": 560,
+      "height": 228
+    },
+    {
+      "id": "PAV-primary",
+      "bundle": "dialog-ui",
+      "path": "pavilion/primary",
+      "width": 400,
+      "height": 87
+    },
+    {
+      "id": "PAV-secondary",
+      "bundle": "dialog-ui",
+      "path": "pavilion/secondary",
+      "width": 400,
+      "height": 78
+    },
+    {
+      "id": "PAV-tab",
+      "bundle": "dialog-ui",
+      "path": "pavilion/tab",
+      "width": 280,
+      "height": 81
+    },
+    {
+      "id": "PAV-tab-selected",
+      "bundle": "dialog-ui",
+      "path": "pavilion/tab-selected",
+      "width": 280,
+      "height": 84
+    },
+    {
+      "id": "PAV-card",
+      "bundle": "dialog-ui",
+      "path": "pavilion/card",
+      "width": 480,
+      "height": 238
+    },
+    {
+      "id": "PAV-quantity",
+      "bundle": "dialog-ui",
+      "path": "pavilion/quantity",
+      "width": 160,
+      "height": 60
+    },
+    {
+      "id": "PAV-dish",
+      "bundle": "dialog-ui",
+      "path": "pavilion/dish",
+      "width": 240,
+      "height": 58
+    },
+    {
+      "id": "PAV-navigation",
+      "bundle": "dialog-ui",
+      "path": "pavilion/navigation",
+      "width": 720,
+      "height": 90
+    },
+    {
+      "id": "PAV-nav-selected",
+      "bundle": "dialog-ui",
+      "path": "pavilion/nav-selected",
+      "width": 240,
+      "height": 104
+    },
+    {
+      "id": "PAV-dialog",
+      "bundle": "dialog-ui",
+      "path": "pavilion/dialog",
+      "width": 381,
+      "height": 419
+    },
+    {
+      "id": "PAV-close",
+      "bundle": "dialog-ui",
+      "path": "pavilion/close",
+      "width": 100,
+      "height": 100
+    },
+    {
+      "id": "PAV-track",
+      "bundle": "dialog-ui",
+      "path": "pavilion/track",
+      "width": 400,
+      "height": 33
+    },
+    {
+      "id": "PAV-fill",
+      "bundle": "dialog-ui",
+      "path": "pavilion/fill",
+      "width": 400,
+      "height": 36
+    },
+    {
+      "id": "PAV-portrait-rim",
+      "bundle": "dialog-ui",
+      "path": "pavilion/portrait-rim",
+      "width": 236,
+      "height": 240
+    },
+    {
+      "id": "PAV-status",
+      "bundle": "dialog-ui",
+      "path": "pavilion/status",
+      "width": 480,
+      "height": 88
+    },
+    {
+      "id": "PAV-craft-tray",
+      "bundle": "dialog-ui",
+      "path": "pavilion/craft-tray",
+      "width": 560,
+      "height": 222
+    },
+    {
+      "id": "PAV-shop",
+      "bundle": "map-hud-ui",
+      "path": "art/shop",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "PAV-camp",
+      "bundle": "map-hud-ui",
+      "path": "art/camp",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "PAV-backpack",
+      "bundle": "map-features",
+      "path": "icons/backpack",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "PAV-world",
+      "bundle": "world-map-ui",
+      "path": "ui/nav_world_v2",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "PAV-daily",
+      "bundle": "map-features",
+      "path": "icons/signin",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "PAV-wheel",
+      "bundle": "map-features",
+      "path": "icons/spin",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "PAV-gifts",
+      "bundle": "map-features",
+      "path": "icons/gifts",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "PAV-orchard",
+      "bundle": "map-features",
+      "path": "icons/orchard",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "PAV-levelmap",
+      "bundle": "world-map-ui",
+      "path": "ui/nav_gardens_v2",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "PAV-coin",
+      "bundle": "map-hud-ui",
+      "path": "art/coin",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "id": "VS-life-coins",
+      "bundle": "dialog-ui",
+      "path": "pavilion-corrections/life-coins",
+      "width": 212,
+      "height": 240
+    },
+    {
+      "id": "VS-life-video",
+      "bundle": "dialog-ui",
+      "path": "pavilion-corrections/life-video",
+      "width": 215,
+      "height": 240
+    },
+    {
+      "id": "VS-ribbon",
+      "bundle": "dialog-ui",
+      "path": "pavilion-corrections/ribbon",
+      "width": 480,
+      "height": 51
+    },
+    {
+      "id": "VS-journey",
+      "bundle": "dialog-ui",
+      "path": "pavilion-corrections/journey",
+      "width": 144,
+      "height": 115
+    },
+    {
+      "id": "VS-avatar",
+      "bundle": "dialog-ui",
+      "path": "pavilion-corrections/avatar",
+      "width": 94,
+      "height": 96
+    },
+    {
+      "id": "VS-frame",
+      "bundle": "dialog-ui",
+      "path": "pavilion-corrections/frame",
+      "width": 96,
+      "height": 82
+    },
+    {
+      "id": "VS-background",
+      "bundle": "dialog-ui",
+      "path": "pavilion-corrections/background",
+      "width": 94,
+      "height": 96
+    },
+    {
+      "id": "VS-fruit",
+      "bundle": "dialog-ui",
+      "path": "pavilion-corrections/fruit",
+      "width": 87,
+      "height": 96
+    },
+    {
+      "id": "VS-forest",
+      "bundle": "dialog-ui",
+      "path": "pavilion-corrections/forest",
+      "width": 96,
+      "height": 83
+    },
+    {
+      "id": "VS-ocean",
+      "bundle": "dialog-ui",
+      "path": "pavilion-corrections/ocean",
+      "width": 96,
+      "height": 66
+    },
+    {
+      "id": "GF-soil",
+      "bundle": "growth-ui",
+      "path": "camp-garden/soil",
+      "width": 384,
+      "height": 196
+    },
+    {
+      "id": "GF-sprout",
+      "bundle": "growth-ui",
+      "path": "camp-garden/sprout",
+      "width": 160,
+      "height": 96
+    },
+    {
+      "id": "GF-bud",
+      "bundle": "growth-ui",
+      "path": "camp-garden/bud",
+      "width": 256,
+      "height": 259
+    },
+    {
+      "id": "GF-bloom",
+      "bundle": "growth-ui",
+      "path": "camp-garden/bloom",
+      "width": 256,
+      "height": 272
+    },
+    {
+      "id": "GF-seeds",
+      "bundle": "growth-ui",
+      "path": "camp-garden/seeds",
+      "width": 192,
+      "height": 199
+    },
+    {
+      "id": "GF-field",
+      "bundle": "growth-ui",
+      "path": "camp-garden/field",
+      "width": 640,
+      "height": 960
+    },
+    {
+      "id": "GF-fallow",
+      "bundle": "growth-ui",
+      "path": "camp-garden/fallow",
+      "width": 256,
+      "height": 214
+    }
+  ]
+}

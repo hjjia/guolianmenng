@@ -1,0 +1,47 @@
+{
+  "date": "2026-11-14",
+  "tool": "imagegen",
+  "encoding": "WebP lossless, 256 × 256, alpha preserved",
+  "assets": [
+    {
+      "key": "grass1",
+      "file": "exec-ae9808a8-5ee4-429f-946d-5cb40013e8ec.png",
+      "name": "forest_grass_one",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-ae9808a8-5ee4-429f-946d-5cb40013e8ec.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production-ready square ground-tile sprite for the existing Cocos forest animal puzzle game. Reference 1 is the approved DESIGN SHEET; match ONLY its A left-column one-layer broad-leaf grass tile. Reference 2 is the actual ordinary tile and fixes the outer rounded-square footprint, carved warm wooden rim, lighting and four-corner design. Produce only an EMPTY ONE-LAYER GRASS TILE, no animal or character.\nCanvas square, orthographic front-facing game UI sprite, object fills 96% of canvas, straight aligned square with rounded corners. Genuine transparent pixels ONLY outside the tile; the inner ground is OPAQUE deep moss/teal green, not transparent. Rich rounded bright green broad leaves around the bottom and side edges, shallow mossy leaf bed in the middle, polished warm soft 2.5D casual-game rendering. Central 65% is relatively quiet dark-green ground where a separate animal sprite will be overlaid by the game. No tall plants covering that central animal face area. Match the rim to the actual source tile. One soft thin flexible green vine near the lower edge, no thick brown roots, no two-layer reinforcement. Crisp contours at small phone-game scale, upper-left highlights, gentle grounded shading.\nNO text, numbers, Chinese 草 badge, animal, eyes, face, kitten, paw medallion, star, label, scene, paper, border outside the tile, or checkerboard. This is one asset, not a presentation sheet. True transparent outer background.",
+      "output": "assets/bundles/theme-pet/ui/forest_grass_one.webp",
+      "sha256": "7b48b3b0d17e46279c3ce776c85b44b48c1cb2de66fc6458315252aa8d15bdd4",
+      "bytes": 78664
+    },
+    {
+      "key": "grass2",
+      "file": "exec-c85736cf-46d4-40df-9b1a-aece2522a9d1.png",
+      "name": "forest_grass_two",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-c85736cf-46d4-40df-9b1a-aece2522a9d1.png",
+      "prompt": "Use case: precise-object-edit. Produce ONE reinforced TWO-LAYER grass tile sprite from this exact one-layer grass tile. Preserve its square canvas, alignment, rounded outer wooden frame, green leaf ground and transparent outside. ADD an unmistakable extra WOODY ROOT RESTRAINT layer: thick chunky brown tree roots with lighter worn edges, large rope-like knots at the corners, and two heavy roots hugging/crossing the LOWER third and side edges. The reinforced tile must be immediately BROWN-AND-GREEN at 50px game size, clearly different in SHAPE and MATERIAL from the plain green one-layer tile. This is more than extra leaves or a darker tint. Keep the central 60% visually quiet and green because the game overlays an animal face there. Roots are ground-cover reinforcement, not a tall fence or cage. No animal, no eyes, no star, no text, no numbers, no Chinese 草 label. Exactly one square sprite, not a sheet. Keep genuine alpha transparency outside the tile and an opaque green interior. Match the polished warm 2.5D forest game reference.",
+      "output": "assets/bundles/theme-pet/ui/forest_grass_two.webp",
+      "sha256": "525e022f863fa236b13684ba62b15a2839ecaad5cc5f687d1e418292463d7769",
+      "bytes": 87874
+    },
+    {
+      "key": "path",
+      "file": "exec-5f208f23-8135-43b4-b07b-6797772320eb.png",
+      "name": "forest_path",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-5f208f23-8135-43b4-b07b-6797772320eb.png",
+      "prompt": "Use case: precise-object-edit. Convert this exact grass tile into the matching CLEARED FOREST PATH square sprite. Preserve the exact outer wood frame, canvas, footprint, orientation, lighting, the decorative four rim-corner leaves and genuine transparent outer background. Remove all grass, moss and vines from INSIDE the frame. Replace interior ground with warm light sandy earth, soft tan dirt texture, a couple of small smooth pebbles near bottom corners, and one subtle small brown animal-paw impression near the LOWER RIGHT corner. Leave the middle clear for a separate game animal overlay. The interior is opaque warm tan and visibly different from the green grass tile. No animal, no character, no star, no text, no badges, no numbers, no scene or paper. Single ready-to-import square game sprite, crisp casual-game 2.5D rendering.",
+      "output": "assets/bundles/theme-pet/ui/forest_path.webp",
+      "sha256": "e7990c02bf583b8d1f8b0c52d1da67b16335d75fe9ab69125c2e2f2de919d97f",
+      "bytes": 66502
+    },
+    {
+      "key": "frame",
+      "file": "exec-6466997c-a595-47d4-ab1f-6d5a391d0986.png",
+      "name": "forest_rescue_frame",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-6466997c-a595-47d4-ab1f-6d5a391d0986.png",
+      "prompt": "Use case: stylized-concept. Asset type: ONE production-ready empty RESCUE FRAME sprite for the existing cute forest puzzle game. Reference image 1 supplies option A's warm arched twig-and-rope rescue frame style; reference image 2 supplies rim colors and render polish. Generate ONLY the FRAME, with NO KITTEN, NO ANIMAL, NO STAR and NO GROUND SCENE. It is a compact rounded ARCH made of warm stout intertwined wooden vines and a few broad leaves, two short sturdy side posts, a low small wicker rail BELOW the central face opening, rope lashings, and a small amber PAW medallion at the arch top. Keep its entire silhouette inside ONE square canvas with 3% outer padding: do not make a tall roof that overlaps neighboring game cells. The central opening MUST BE ACTUAL TRANSPARENT ALPHA, open all the way through, so the game can separately insert either an animal or a golden star. Transparent outside as well, no opaque rectangle or colored backing. Match cozy polished 2.5D casual-game sprites, upper-left soft highlights, crisp readable contours. The frame must be easily distinguishable from ordinary rounded-square tile rims. No text, labels, SOS, HOME, badges with words, numbers, metal bars, paper, mockup sheet, shadows outside the asset, or any animal face hidden in foliage.",
+      "output": "assets/bundles/theme-pet/ui/forest_rescue_frame.webp",
+      "sha256": "5a964f45a63b3db087b5c3247c7cd6b2f4902bd7d64b9e2782bebe5361627225",
+      "bytes": 63272
+    }
+  ]
+}

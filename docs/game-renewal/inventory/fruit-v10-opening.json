@@ -1,0 +1,4188 @@
+{
+  "humanRates": false,
+  "identity": {
+    "recipeVersion": 10,
+    "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+    "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+    "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+  },
+  "complete": true,
+  "cases": [
+    {
+      "stage": 1,
+      "strategy": "goals",
+      "kinds": 4,
+      "steps": 8,
+      "runs": 32,
+      "wins": 31,
+      "winInterval95": [
+        0.8425573617998744,
+        0.9944621398359969
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 2027684996,
+          "won": false,
+          "moves": 8
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 3
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "strategy": "long",
+      "kinds": 4,
+      "steps": 8,
+      "runs": 32,
+      "wins": 32,
+      "winInterval95": [
+        0.8928208017449293,
+        1
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 3
+        }
+      ]
+    },
+    {
+      "stage": 1,
+      "strategy": "planning",
+      "kinds": 4,
+      "steps": 8,
+      "runs": 32,
+      "wins": 32,
+      "winInterval95": [
+        0.8928208017449293,
+        1
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 2
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "strategy": "goals",
+      "kinds": 5,
+      "steps": 10,
+      "runs": 32,
+      "wins": 27,
+      "winInterval95": [
+        0.682458504024696,
+        0.9313557971749429
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2027684996,
+          "won": false,
+          "moves": 10
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3041736806,
+          "won": false,
+          "moves": 10
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 774578858,
+          "won": false,
+          "moves": 10
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 1
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1309715740,
+          "won": false,
+          "moves": 10
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 3337540704,
+          "won": false,
+          "moves": 10
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "strategy": "long",
+      "kinds": 5,
+      "steps": 10,
+      "runs": 32,
+      "wins": 26,
+      "winInterval95": [
+        0.6469084479862404,
+        0.9111045531043405
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 2027684996,
+          "won": false,
+          "moves": 10
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3041736806,
+          "won": false,
+          "moves": 10
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3816192336,
+          "won": false,
+          "moves": 10
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 1
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 4203551173,
+          "won": false,
+          "moves": 10
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1309715740,
+          "won": false,
+          "moves": 10
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 3337540704,
+          "won": false,
+          "moves": 10
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "strategy": "planning",
+      "kinds": 5,
+      "steps": 10,
+      "runs": 32,
+      "wins": 31,
+      "winInterval95": [
+        0.8425573617998744,
+        0.9944621398359969
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2027684996,
+          "won": false,
+          "moves": 10
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 1
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 5
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "strategy": "goals",
+      "kinds": 5,
+      "steps": 9,
+      "runs": 32,
+      "wins": 32,
+      "winInterval95": [
+        0.8928208017449293,
+        1
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 1
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 5
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "strategy": "long",
+      "kinds": 5,
+      "steps": 9,
+      "runs": 32,
+      "wins": 32,
+      "winInterval95": [
+        0.8928208017449293,
+        1
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 1
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 5
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "strategy": "planning",
+      "kinds": 5,
+      "steps": 9,
+      "runs": 32,
+      "wins": 32,
+      "winInterval95": [
+        0.8928208017449293,
+        1
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 1
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 2
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 4
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "strategy": "goals",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 27,
+      "winInterval95": [
+        0.682458504024696,
+        0.9313557971749429
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 774578858,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3429095643,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 922356903,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 295942586,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 1309715740,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 9
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "strategy": "long",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 26,
+      "winInterval95": [
+        0.6469084479862404,
+        0.9111045531043405
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 3041736806,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 922356903,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1936392201,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 295942586,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1309715740,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 683040303,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 9
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "strategy": "planning",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 29,
+      "winInterval95": [
+        0.7578184527161212,
+        0.9675984487016337
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3189762659,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 922356903,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1309715740,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 9
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "strategy": "goals",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 29,
+      "winInterval95": [
+        0.7578184527161212,
+        0.9675984487016337
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2027684996,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3429095643,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3964218189,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 8
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "strategy": "long",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 26,
+      "winInterval95": [
+        0.6469084479862404,
+        0.9111045531043405
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2027684996,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3041736806,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3429095643,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2175727233,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1549034388,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3964218189,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 9
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "strategy": "planning",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 29,
+      "winInterval95": [
+        0.7578184527161212,
+        0.9675984487016337
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2027684996,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3429095643,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2175727233,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 9
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "strategy": "goals",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 31,
+      "winInterval95": [
+        0.8425573617998744,
+        0.9944621398359969
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2802402798,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 9
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "strategy": "long",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 32,
+      "winInterval95": [
+        0.8928208017449293,
+        1
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 10
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "strategy": "planning",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 32,
+      "winInterval95": [
+        0.8928208017449293,
+        1
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 6
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "strategy": "goals",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 29,
+      "winInterval95": [
+        0.7578184527161212,
+        0.9675984487016337
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 3816192336,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 535260210,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3576859352,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 4
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 6
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "strategy": "long",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 30,
+      "winInterval95": [
+        0.7985287685584542,
+        0.982689432968359
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3816192336,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3576859352,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 3
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 8
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "strategy": "planning",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 32,
+      "winInterval95": [
+        0.8928208017449293,
+        1
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 5
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 9
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "strategy": "goals",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 28,
+      "winInterval95": [
+        0.7193169451834978,
+        0.9502986561251991
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2027684996,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1161937695,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 922356903,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1309715740,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 9
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "strategy": "long",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 31,
+      "winInterval95": [
+        0.8425573617998744,
+        0.9944621398359969
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2027684996,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 147902397,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 535260210,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 11
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "strategy": "planning",
+      "kinds": 5,
+      "steps": 12,
+      "runs": 32,
+      "wins": 30,
+      "winInterval95": [
+        0.7985287685584542,
+        0.982689432968359
+      ],
+      "attempts": [
+        {
+          "seed": 2654378993,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 1013911842,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3668414291,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 2027684996,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 387220021,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 3041736806,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1401270679,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 4055510984,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2415043961,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 774578858,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 3429095643,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1788368396,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 147902397,
+          "won": false,
+          "moves": 12
+        },
+        {
+          "seed": 2802402798,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 1161937695,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3816192336,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2175727233,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 535260210,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 3189762659,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1549034388,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 4203551173,
+          "won": true,
+          "moves": 10
+        },
+        {
+          "seed": 2563086198,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 922356903,
+          "won": true,
+          "moves": 11
+        },
+        {
+          "seed": 3576859352,
+          "won": true,
+          "moves": 9
+        },
+        {
+          "seed": 1936392201,
+          "won": true,
+          "moves": 6
+        },
+        {
+          "seed": 295942586,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 2950182891,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 1309715740,
+          "won": true,
+          "moves": 12
+        },
+        {
+          "seed": 3964218189,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 2323751166,
+          "won": true,
+          "moves": 8
+        },
+        {
+          "seed": 683040303,
+          "won": true,
+          "moves": 7
+        },
+        {
+          "seed": 3337540704,
+          "won": true,
+          "moves": 10
+        }
+      ]
+    }
+  ]
+}

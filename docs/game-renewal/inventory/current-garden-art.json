@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "source": "docs/game-renewal/designs/garden-shared-route-v1/loops/forest_moon.png",
+      "target": "assets/bundles/garden-map-art/backgrounds-v3/forest_moon/a-loop.webp",
+      "width": 720,
+      "height": 2120,
+      "lossless": false,
+      "quality": 85,
+      "bytes": 456378,
+      "sha256": "cc131f62ef5f14be6858cc62427f078a958f93aa820f6024df81c78bb9ec1203",
+      "sourceSha256": "950d3a6cf03fe79fdac10a37cdf07d3eda48c88b15272188b2ea0c2635e24b87"
+    },
+    {
+      "source": "docs/game-renewal/designs/garden-shared-route-v1/loops/forest_pine.png",
+      "target": "assets/bundles/garden-map-art/backgrounds-v3/forest_pine/a-loop.webp",
+      "width": 720,
+      "height": 2120,
+      "lossless": false,
+      "quality": 85,
+      "bytes": 508866,
+      "sha256": "10547f6003f7f904b0b385b347cadc1c113439ae8a8730983e4b1624922e43f8",
+      "sourceSha256": "2f649f724ef0c3a87d02ffc09151612b8fae783a89be022043a19aa1e5379ab9"
+    },
+    {
+      "source": "docs/game-renewal/designs/garden-shared-route-v1/loops/forest_treehouse.png",
+      "target": "assets/bundles/garden-map-art/backgrounds-v3/forest_treehouse/a-loop.webp",
+      "width": 720,
+      "height": 2120,
+      "lossless": false,
+      "quality": 85,
+      "bytes": 537628,
+      "sha256": "db58723a90685a0dd69921e3229ecd81eefcd1412540454f7718a10999720b76",
+      "sourceSha256": "751f238f551f5361428a0a627140e09498482799634192485a370addce92f261"
+    },
+    {
+      "source": "docs/game-renewal/designs/garden-shared-route-v1/loops/fruit_brook.png",
+      "target": "assets/bundles/garden-map-art/backgrounds-v3/fruit_brook/a-loop.webp",
+      "width": 720,
+      "height": 2120,
+      "lossless": false,
+      "quality": 85,
+      "bytes": 525834,
+      "sha256": "6b76bd3c58a25d994e3ea446304b4ce5becc3721f865b9f62386cddfe239d73f",
+      "sourceSha256": "717498f795db438494c52b3f7f662326b427fea1056879bb23a95c9eeda0b86f"
+    },
+    {
+      "source": "docs/game-renewal/designs/garden-shared-route-v1/loops/fruit_dew.png",
+      "target": "assets/bundles/garden-map-art/backgrounds-v3/fruit_dew/a-loop.webp",
+      "width": 720,
+      "height": 2120,
+      "lossless": false,
+      "quality": 85,
+      "bytes": 493254,
+      "sha256": "890cad8cefaae61b3f84cb3879677b6fc5bc7e9cbf7891f765380ae06308f10b",
+      "sourceSha256": "cd6e14fe42cd2e458d17557eb72ffd15117a2eb18a2fc39efa2a240d40736bb4"
+    },
+    {
+      "source": "docs/game-renewal/designs/garden-shared-route-v1/loops/fruit_golden.png",
+      "target": "assets/bundles/garden-map-art/backgrounds-v3/fruit_golden/a-loop.webp",
+      "width": 720,
+      "height": 2120,
+      "lossless": false,
+      "quality": 85,
+      "bytes": 458392,
+      "sha256": "36bf23dc3936990f1d31f925ba0d37c0196f3b97b4f9ed59364611c726ae44a8",
+      "sourceSha256": "235e0622e32d897bc01addd78a9fca073ebcfb863c96badb414e0e54edcc7e44"
+    },
+    {
+      "source": "docs/game-renewal/designs/garden-shared-route-v1/loops/ocean_abyss.png",
+      "target": "assets/bundles/garden-map-art/backgrounds-v3/ocean_abyss/a-loop.webp",
+      "width": 720,
+      "height": 2120,
+      "lossless": false,
+      "quality": 85,
+      "bytes": 426458,
+      "sha256": "60801e7a7fe3f4db058638617ada3d884a547b481f7ae90073bcf8b30491a07e",
+      "sourceSha256": "0d8605537d62dffbff6c7a3d339b35c22d0ad5acf331f293646b420fa444fdd3"
+    },
+    {
+      "source": "docs/game-renewal/designs/garden-shared-route-v1/loops/ocean_coral.png",
+      "target": "assets/bundles/garden-map-art/backgrounds-v3/ocean_coral/a-loop.webp",
+      "width": 720,
+      "height": 2120,
+      "lossless": false,
+      "quality": 85,
+      "bytes": 496656,
+      "sha256": "7ffa130f61e00ec14ca26c32b6e170b5cfb42d5d61167e268b03ad9a86acb464",
+      "sourceSha256": "c79ed358124417851b2c09e34577a48dab9f4fa4920823a8426a69c1adf70dd0"
+    },
+    {
+      "source": "docs/game-renewal/designs/ocean-reference-route-v1/ocean-reference-loop.png",
+      "target": "assets/bundles/garden-map-art/backgrounds-v3/ocean_pearl/a-loop.webp",
+      "width": 720,
+      "height": 2120,
+      "lossless": false,
+      "quality": 85,
+      "bytes": 338294,
+      "sha256": "be652e97b7915f993cd4680eb7931f4785c36e077d1d64725c1827d568984822",
+      "sourceSha256": "dcfa6c3259c153dc27036e0432eb221bf75f30c30daea60444981c2786167fbe"
+    },
+    {
+      "source": "docs/game-renewal/designs/garden-journeys-v3/originals/ocean-passed.png",
+      "target": "assets/bundles/garden-map-ui/nodes-v3/ocean-passed.webp",
+      "width": 418,
+      "height": 418,
+      "lossless": false,
+      "bytes": 56336,
+      "sha256": "61f6c5fa5438f4382c2eb1f7e900ee54726ff821f63d01ce42ae65f281308388",
+      "sourceSha256": "9d03e70927023bb209f99ae66529bbc0c2831f1553e45940bf146faffb5de079"
+    }
+  ]
+}

@@ -1,0 +1,705 @@
+{
+  "version": 1,
+  "date": "2026-11-21",
+  "baseline": "43fe590adfb6862c68281a6e3f05f6cb08cd7ef9",
+  "backupRoot": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-21/unused-resources",
+  "method": "Reviewed Cocos UUID and script closure plus explicit runtime dynamic roots. Retain irrigation, three-world route art, native editor assets and authoring migration guards. Copy and verify the full set before removing originals.",
+  "assets": [
+    {
+      "path": "assets/bundles/dialog-ui/profile/numerals.ttf",
+      "reason": "unused numeral font; production labels bind other fonts",
+      "uuid": "a3b4e4c2-f9b5-5b53-a272-37a01e0fb999",
+      "bytes": 6156,
+      "sha256": "64ddd22e1a6dba3baa5150229a6611fbb99e2e9fd71fed699ae1349d9270ba56",
+      "meta": {
+        "path": "assets/bundles/dialog-ui/profile/numerals.ttf.meta",
+        "bytes": 203,
+        "sha256": "cfe91b632cfaec357306d6fb94e00158f07b5c4a826a1046d7fa44737e58dedf"
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/win/numerals_bold.ttf",
+      "reason": "unused numeral font; production labels bind other fonts",
+      "uuid": "a858b437-921f-5d0e-8ec0-88a2c873e515",
+      "bytes": 7028,
+      "sha256": "17dae82f586c9277c36d025908e9b5af6b7eb76870ac3657b1aef6bd8ea618ee",
+      "meta": {
+        "path": "assets/bundles/dialog-ui/win/numerals_bold.ttf.meta",
+        "bytes": 208,
+        "sha256": "0b68de993c7978317bbbbc4dfab2d64d0276bd4e913248937f441e2b0a916102"
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/global/frost.webp",
+      "reason": "supersededBattleAndDialogArt",
+      "uuid": "2d4c002b-878a-5289-93d1-2c3e0079800d",
+      "bytes": 30392,
+      "sha256": "5517a833c5a933cb932778f904086a727a8ba08fafc8a86306d793c371788664",
+      "meta": {
+        "path": "assets/bundles/gameplay-ui/global/frost.webp.meta",
+        "bytes": 2964,
+        "sha256": "dc1dfc73aec54399f28f768e57ed8b09ee725e7ddd411daf7fbba0635d38ad42"
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/layouts/DialogFrameFruit.prefab",
+      "reason": "supersededBattleAndDialogArt",
+      "uuid": "3ae6ad08-97d3-4bae-ad47-69c5deede9ba",
+      "bytes": 13236,
+      "sha256": "7cecdc176c3addfb1d0fe399a51d76bf62e0d1c5ab480a17a905e121649da126",
+      "meta": {
+        "path": "assets/bundles/gameplay-ui/layouts/DialogFrameFruit.prefab.meta",
+        "bytes": 224,
+        "sha256": "3b269e5fb6c3dff18db2edbd467781fd763ac69f7133fd89e8c66e12c2f1d8d1"
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/layouts/DialogFrameOcean.prefab",
+      "reason": "supersededBattleAndDialogArt",
+      "uuid": "c19c3d91-f6c9-432f-a73c-008dbaf6d321",
+      "bytes": 13233,
+      "sha256": "5c60f29b1ed1fd28c73fa9187963e0ffc1510e69758cef9cb248ce6ae6d22b34",
+      "meta": {
+        "path": "assets/bundles/gameplay-ui/layouts/DialogFrameOcean.prefab.meta",
+        "bytes": 224,
+        "sha256": "c64eafe9db0a4fb692c883cb82b4a91d3a317bb5591bbe1ea562608b7c914a5d"
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/layouts/DialogFramePet.prefab",
+      "reason": "supersededBattleAndDialogArt",
+      "uuid": "7cdc795a-29f4-42fa-adff-337b63c394a4",
+      "bytes": 13233,
+      "sha256": "f4b95dcc1c66dc3f2530f934b1ddd25a392a6575e1c17928ef2c03d53a657763",
+      "meta": {
+        "path": "assets/bundles/gameplay-ui/layouts/DialogFramePet.prefab.meta",
+        "bytes": 222,
+        "sha256": "68db51e09938013417ee36e86d8f523b1a5c3a6ae5ce7deb23b70c50b181712e"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/BG-01.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "52aceae3-d55f-5d5d-a051-f1233cc67f20",
+      "bytes": 167236,
+      "sha256": "e23af15f096445a65da1893eaf57a7789a8dd4b2c08538617986fd554545e912",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/BG-01.webp.meta",
+        "bytes": 2843,
+        "sha256": "ee0c0024b10e8b1219068dd4757c2a6d3b3ee9b6eb52da931cb44857b9f76e74"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/CP-01.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "d069935a-ca4a-5a47-a573-13aaa25af743",
+      "bytes": 48960,
+      "sha256": "63a7f0a64080293665a287596dae430cf2a62df769dd3e596a302a2a9dbdad40",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/CP-01.webp.meta",
+        "bytes": 2834,
+        "sha256": "cfe723894f8373906f0bdbab3ef352c77f6c92bf3da854662505d477a6147439"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/CP-05.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "80bac1d2-26a5-57c0-a23b-72b0e5263955",
+      "bytes": 36878,
+      "sha256": "280e22484f27ea50a685dbe99d7724a524c01189abd5462536a84ca63fe74142",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/CP-05.webp.meta",
+        "bytes": 2834,
+        "sha256": "6c9d457a777d0f31a4cf9d7b00608760218986239660213151c5906e430d74ea"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/FU-02.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "c5233014-e69b-5e62-ac85-c5859a1caa96",
+      "bytes": 70454,
+      "sha256": "4d36bcc74729aa830272cc2e69adf89a0eda8e12f8dd7d1e413304c45c0b65d3",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/FU-02.webp.meta",
+        "bytes": 2834,
+        "sha256": "9bde957a722b38716c13b01bcd281ad63b844fe56116b048d1c067f7a03efa4f"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/MD-03-rail.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "6926ec0d-515a-54f8-a61d-4735e9b044a2",
+      "bytes": 13374,
+      "sha256": "75f792784259f8642393ba85a5dce52b20962857f82ca2d3f25493bb4ae02b02",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/MD-03-rail.webp.meta",
+        "bytes": 2822,
+        "sha256": "c62e6ab844620bf7bd314e1f3270f1ccd725bedc8f4effb56b3c24958c1a53d3"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/MD-04.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "39fd553f-c19a-5643-a2ce-80c7e68ce4aa",
+      "bytes": 52792,
+      "sha256": "4271764cece02a9ef05dd95fad8bff58af60b42db17b616068be1bf185dcf29c",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/MD-04.webp.meta",
+        "bytes": 2822,
+        "sha256": "9b62b905f4a887d17a30d5c192faeb13b89d89894eef4b4a8e746ab5b085a0b3"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/MD-05.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "5da848e5-3ca4-599c-a3ad-9537101be38d",
+      "bytes": 23418,
+      "sha256": "3b2590082bd95f973bd26ac329754adbf54d9f4e3791ede1aa47b91dd9a0ff74",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/MD-05.webp.meta",
+        "bytes": 2816,
+        "sha256": "ad7008ca4539d46a5cf4c1839a42a973448ae9d1f887adecb9533043026f6b26"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/MD-06.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "c382c859-8ff7-55ca-af0a-d8173f5af746",
+      "bytes": 33502,
+      "sha256": "c291b7e84fbca80730b6c697878ecf641cdc42972ec90e9886e6effce49ff562",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/MD-06.webp.meta",
+        "bytes": 2828,
+        "sha256": "d3b5d00cd44b9fdfdd1c33db79a7cff01fcea902d8c9f568247b3e14a35869a9"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/MD-07.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "70c76df9-8fec-595f-a332-e0eda27cd4f4",
+      "bytes": 11990,
+      "sha256": "2199689b91d763f058ac41540d4d7e7944bb8c8bddf49c49a70ce94d2d50f096",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/MD-07.webp.meta",
+        "bytes": 2812,
+        "sha256": "785f0beec66a88a3cfd25e39015ad36aaeca4e55b4684b89399dac7f1ab147f1"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/MD-08.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "d63e56ed-934d-52eb-a02e-9d0eca5b7812",
+      "bytes": 16806,
+      "sha256": "48d0bab8eaf82242e8721777ccfc5b40ea586acb632ab7ff32463a7c4495df23",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/MD-08.webp.meta",
+        "bytes": 2822,
+        "sha256": "ded4a90d62cef2e962a0cb247512d52cdc6366a66de43df338731ba3d2c4f760"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/MD-09.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "9b7f32c1-bc5a-5d88-a9db-32b8d87117f0",
+      "bytes": 10986,
+      "sha256": "de84fdf05afc713828eecdb0fc40d1555fc627cfb2853fa4d6cdb384d28640ec",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/MD-09.webp.meta",
+        "bytes": 2812,
+        "sha256": "7aaa52b3d2be4f4e778a52fa9ae0f420f40e4096290067c57c1553ba51b113fd"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/SHOP-ITEM.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "2a5e2204-bc8d-5897-aae1-721d5b6db7ad",
+      "bytes": 48562,
+      "sha256": "eb8c082e644e4bf8cbd957b414a943b224a8d299a08902626c5f94d794ee54d5",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/SHOP-ITEM.webp.meta",
+        "bytes": 2771,
+        "sha256": "f1a6e0810bb5d080731157ba5b0247bb8533d46bdb71117ab2910077017d30e9"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/UI-04.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "8ad92f63-f694-5892-a69a-4ae9b3a42d64",
+      "bytes": 17716,
+      "sha256": "bb519c5e5a8d011d005969dd4a224054d6dc166d8c5c9732d5c17ea97ac432fb",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/UI-04.webp.meta",
+        "bytes": 2834,
+        "sha256": "55c610f98dc15d09c10fbc5ec9e1e4af83717f8fcfd8c5ef6904e13f21680c1a"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/UI-07-portrait.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "b1eedb32-f45e-5e82-aac8-70ab760464a3",
+      "bytes": 167334,
+      "sha256": "2ff85b06eb80fddd985166f3192079381984688498943d21ab5334a2fbda491f",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/UI-07-portrait.webp.meta",
+        "bytes": 2844,
+        "sha256": "3787fe93ff7d121ae08a9127f033cb1dee7c19b2bf8aee2082cc41bb07666643"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/UI-12.webp",
+      "reason": "replacedGrowthAssets",
+      "uuid": "18f912c4-01a6-53d4-a19e-f2d526e198cd",
+      "bytes": 33516,
+      "sha256": "310f81b96f5ebf6db779ab749cff41a3554f6b7a8dc6805d8a5842fbaed1e0f5",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/UI-12.webp.meta",
+        "bytes": 2846,
+        "sha256": "ade41e1c7981f14fea970d9d4bf57d5d24779d79a77d43c6631b6aa49e08b205"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/BackpackDestinations.prefab",
+      "reason": "replacedGrowthAssets",
+      "uuid": "cd821e93-6b46-5581-aaeb-f6e4e03e13db",
+      "bytes": 27653,
+      "sha256": "2196285b59ad228bbea4decd242ea2ddaf7c72e33c2dcb0248c28cfd9f01246f",
+      "meta": {
+        "path": "assets/bundles/growth-ui/prefabs/BackpackDestinations.prefab.meta",
+        "bytes": 168,
+        "sha256": "947bd57ff6129aecfcb6c612f931e5e18dadadbb8f4ab872c3e1ab0d616ef72c"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/BagItem.prefab",
+      "reason": "replacedGrowthAssets",
+      "uuid": "dcf53f33-4048-54dc-a30d-c7f641e6f566",
+      "bytes": 15648,
+      "sha256": "1416c9c63407cfa32ad0b912358b7a4d68789702a714a0c4ce18642c72303dca",
+      "meta": {
+        "path": "assets/bundles/growth-ui/prefabs/BagItem.prefab.meta",
+        "bytes": 215,
+        "sha256": "29400f94e395a077733f382340038b14871d1c070eb8461a14543294f0f16f2d"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/CampEntryItem.prefab",
+      "reason": "replacedGrowthAssets",
+      "uuid": "ba4b353f-a570-570e-a697-682633d74d86",
+      "bytes": 20834,
+      "sha256": "69a6fd0c0dc9882ad05254a9298e9bcd6be39db210a8e90b31f4327489287754",
+      "meta": {
+        "path": "assets/bundles/growth-ui/prefabs/CampEntryItem.prefab.meta",
+        "bytes": 221,
+        "sha256": "47f8698316e5ea0b734651540007ee89244b506cb1c5b49acfdd8d6f249137d2"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/PackItem.prefab",
+      "reason": "replacedGrowthAssets",
+      "uuid": "e2b9f225-bfdd-5cdb-aaa5-8d4a411b7634",
+      "bytes": 37766,
+      "sha256": "43d9a62b55fa5232dd74e5b072e163e32da21a32d7f86dc119a707cead83e3d4",
+      "meta": {
+        "path": "assets/bundles/growth-ui/prefabs/PackItem.prefab.meta",
+        "bytes": 216,
+        "sha256": "c46dbbdca92c9f65c919c57617f53a1d727ddce5673468752e104be1690effb9"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/PackShelfItem.prefab",
+      "reason": "replacedGrowthAssets",
+      "uuid": "732c65a7-bf7f-52d0-a499-a3b274dfe297",
+      "bytes": 13991,
+      "sha256": "5d7410d80a0f1b9253085f51fa774905ced64ce0883171271c35cf7a0c847b4a",
+      "meta": {
+        "path": "assets/bundles/growth-ui/prefabs/PackShelfItem.prefab.meta",
+        "bytes": 221,
+        "sha256": "a08aea70db9f3b51f6b1e880664e5eae2d20e664eaee36e18e642bd9533e35e5"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/RewardBloom.prefab",
+      "reason": "replacedGrowthAssets",
+      "uuid": "c5590e9c-8378-55b5-a12e-4cf96974ec26",
+      "bytes": 7954,
+      "sha256": "819c0b8296017ad92986832617b117bbea4e5f0eb7ce6f4f72a80e05b79cbb0a",
+      "meta": {
+        "path": "assets/bundles/growth-ui/prefabs/RewardBloom.prefab.meta",
+        "bytes": 219,
+        "sha256": "cd8e3881a7d97548c1d8dba687b4c69fea7166346dafaf6afb85dd34536665a5"
+      }
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/ToolItem.prefab",
+      "reason": "replacedGrowthAssets",
+      "uuid": "78269703-509a-5d9c-a332-b1bb33586aaf",
+      "bytes": 29993,
+      "sha256": "96e2bd3b9854fb294d0672bd7b03d90939685e72e7d65499a7b3922ec51d11ad",
+      "meta": {
+        "path": "assets/bundles/growth-ui/prefabs/ToolItem.prefab.meta",
+        "bytes": 216,
+        "sha256": "dcfb4e395c6b3ba06da006b66af0c02c6a3bffa342097738c3a7a4bf99b0fae9"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/chest.webp",
+      "reason": "retiredMapPanels",
+      "uuid": "ae663718-c549-5ab5-aa42-c4aaf385a0a4",
+      "bytes": 18858,
+      "sha256": "25e092bf39feee2da9b8a746e44dbcee1e53ce516e2ffb05fd2c424f81b986ff",
+      "meta": {
+        "path": "assets/bundles/map-features/art/chest.webp.meta",
+        "bytes": 2822,
+        "sha256": "dcc6a1114b875c1fe89568ca99240895369a43c6b668f13410ad431063f3485d"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/milestone.webp",
+      "reason": "retiredMapPanels",
+      "uuid": "0ff97f60-e142-54d1-a9e8-d675db190293",
+      "bytes": 2012,
+      "sha256": "f20be7086e6adea8d22f1abf517c255cbd7fdc3cf75f9c5996031dc09b3dce35",
+      "meta": {
+        "path": "assets/bundles/map-features/art/milestone.webp.meta",
+        "bytes": 2834,
+        "sha256": "8d4a3fff4ad1b3e2682d4a27b75bc8a3f8765a6d8e5be7569606017fc581cc7b"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/quest.webp",
+      "reason": "retiredMapPanels",
+      "uuid": "f27478f3-27d6-502d-a2e6-86c0b46ad99c",
+      "bytes": 19032,
+      "sha256": "133f189e6b3b8ffb5ccbee8dc65808ce4c251d44f6a682836cc3d046808aaaeb",
+      "meta": {
+        "path": "assets/bundles/map-features/art/quest.webp.meta",
+        "bytes": 2838,
+        "sha256": "2dc5f94bb5a49d2dcaccd57e4329a861aebe1f3a32f3352871666a8195d8364f"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/shop.jpg",
+      "reason": "retiredMapPanels",
+      "uuid": "329e016a-b708-5072-a420-10db03c1bc0c",
+      "bytes": 180513,
+      "sha256": "afa50df97acc1ca25a99608b8883146f04f108ea7a4bc1ea2a48f9c283c25519",
+      "meta": {
+        "path": "assets/bundles/map-features/art/shop.jpg.meta",
+        "bytes": 2830,
+        "sha256": "8a643f80d4a23a5f45e5120d96cee929e61ad37798642219888737bb695d23b9"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/wheel.webp",
+      "reason": "retiredMapPanels",
+      "uuid": "9038cca4-e0cf-52ad-a567-26ae4b5dca4f",
+      "bytes": 13792,
+      "sha256": "fc0d5289965bbddadbcbb1989b6bd59a90148eb4002795703d0153dcd3ec7fbf",
+      "meta": {
+        "path": "assets/bundles/map-features/art/wheel.webp.meta",
+        "bytes": 2822,
+        "sha256": "e113bde92497e739e3f464aeab35554e9581a14befba301e80f54b74cb468b8d"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/icons/ticket.png",
+      "reason": "retiredMapPanels",
+      "uuid": "a8cfdd76-b07e-5ba6-a218-933e9a890580",
+      "bytes": 1206,
+      "sha256": "8c1f9472101103b8b6ef6670239e4176bcfc6d0e0666dabeb8eff5cd249fa024",
+      "meta": {
+        "path": "assets/bundles/map-features/icons/ticket.png.meta",
+        "bytes": 2803,
+        "sha256": "2975454045a3c01599a205e5f56eef912fdb2137c3cff027d4c1af8bdec2a324"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/BackpackContent.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "e0fde5c7-562a-50ea-a934-4183d04f8336",
+      "bytes": 112190,
+      "sha256": "847ac22ec8eada5ea7acf58578d167dc657775a40104bec93de26ce3aa68d0fb",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/BackpackContent.prefab.meta",
+        "bytes": 223,
+        "sha256": "11415402c7dd9474b4b42cfb3717542f2e42c7abdaf16bd556cb8c5559933c49"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/BackpackItemCard.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "170ce09c-84bb-5880-a497-64c73afc6a20",
+      "bytes": 13390,
+      "sha256": "a360196c0bad5cdd4f5fe1c85594511a40eef877c87ebe4dd6cf2455976c5da6",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/BackpackItemCard.prefab.meta",
+        "bytes": 224,
+        "sha256": "a3d723b74e821301e98ee3de13003995705f02726568ae42f6a7556ec11701a9"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/GiftsPanel.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "6ed4aa0a-acef-574b-a5a0-2a09a80f0e01",
+      "bytes": 143367,
+      "sha256": "cfbc3ed8ee4ab1989b07e56e1d266300daa13578a6590ed15ac3144b783db1e1",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/GiftsPanel.prefab.meta",
+        "bytes": 218,
+        "sha256": "45bf3c0d07b5a510f20974d30cb3d358ecac3f442908a58d1c7bd5a778eb8be3"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/PurchasePopup.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "476db36f-b05c-571f-aaec-f3a13eef07a3",
+      "bytes": 57070,
+      "sha256": "1200c22a1a2c3947f928cd9b76a7a5847591cf24a024c1e8bdc1027872f4431b",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/PurchasePopup.prefab.meta",
+        "bytes": 221,
+        "sha256": "ddec0a721224d5510f3f048684ed46d72dc62159b935fa97f00f0cf0c73ff8d6"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/QuestsPanel.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "c0ddd9df-3681-50ce-a704-e590744b19ff",
+      "bytes": 75969,
+      "sha256": "ca3697939491270fa82cae1d962b01485ece18ab8890ab1487654e90a6be055b",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/QuestsPanel.prefab.meta",
+        "bytes": 219,
+        "sha256": "efc40b50ae29926919514a5024e881fc817ccfd295d9593d5749f021b56cbb64"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/RewardPopup.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "d38bfcc4-726a-57f8-a5d4-90b0745aa10a",
+      "bytes": 44033,
+      "sha256": "7bb90ff885b890f31ceb87472b9ca9e927da96d3a3c4b76e58f8a1ecb90dd181",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/RewardPopup.prefab.meta",
+        "bytes": 219,
+        "sha256": "0de3f366f25ebcfd3a301b077913cb0bffcf7e92abf7aed6f05a7a266e1441b9"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/ShopContent.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "5a9ede03-0296-538d-ab3b-1c051173fad2",
+      "bytes": 156442,
+      "sha256": "b9b7e7452b413e2b1ecb6ecd373d47d7b9089866f1484f8c78ae2b980cb275bf",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/ShopContent.prefab.meta",
+        "bytes": 219,
+        "sha256": "c9206acf235d9fe7dbab177537985ee5193d3fb5392b89dddfba4c3b47f1222e"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/ShopProductCard.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "9c4ca644-9bc3-5e39-a310-1551d3a0400e",
+      "bytes": 54921,
+      "sha256": "aa69cbb35b6a178dc79723da8870e09c52e62d8345fa830761614cd2e4709add",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/ShopProductCard.prefab.meta",
+        "bytes": 223,
+        "sha256": "9b40fc9235b2693234ce0765be3e6791fce946f4d22e3f1357e611857897e224"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/SignInPanel.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "7c5aed37-0db6-57b6-a4aa-fcffd3c914d1",
+      "bytes": 169669,
+      "sha256": "958d8cbc6240bcc8003ffe27e9532150d11f349e2dd5438e7e29aad688d1c4bf",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/SignInPanel.prefab.meta",
+        "bytes": 219,
+        "sha256": "356aa55dbdbe33cbd60415ac6162f0f354409a95f0a0eeb803aec2cbeef0d5c4"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/SpinPanel.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "4b29c25b-6ab1-5e70-a60c-4a0e69bafc4c",
+      "bytes": 111329,
+      "sha256": "e381ac5e6ae1399e697495bfe965d0ed97c4235ef0960c2ba75860ab36b8880d",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/SpinPanel.prefab.meta",
+        "bytes": 217,
+        "sha256": "6d5233085d3b92f1083cd1bfb4a07f37a692676c50631976a85481d348d193e0"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/StaminaPanel.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "b234dd44-1935-56a4-a745-b16b0ecf4796",
+      "bytes": 57798,
+      "sha256": "d2a36cf0c86933e615be8438964bbc74028cb7d7093c70ff3a5a9a144fc20f2e",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/StaminaPanel.prefab.meta",
+        "bytes": 220,
+        "sha256": "08a7beff11d84bc135b1f47b0a65578bae169f685948c6e6a7ce1d3dcc34d81c"
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/prefabs/WorkshopRecipeCard.prefab",
+      "reason": "retiredMapPanels",
+      "uuid": "0ab9706e-bbde-5068-aaaa-abd8cb5481a7",
+      "bytes": 33575,
+      "sha256": "3a1c24d0aeeb7a5728aa343a6c5add379d81b90f61875f8623699f3b56ec3e02",
+      "meta": {
+        "path": "assets/bundles/map-features/prefabs/WorkshopRecipeCard.prefab.meta",
+        "bytes": 226,
+        "sha256": "093e6f0642f1291619ef436cc10dc9e1f6cd93e2134279617373b5ed92348961"
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/dialog_title.webp",
+      "reason": "old dialog title used only by the retired DialogFrame prefabs",
+      "uuid": "7d021786-b7a8-534b-bd91-7247b89870c3",
+      "bytes": 48588,
+      "sha256": "fdb802fe693bf7a426c11d37440c8fd7e1f5da97d3a419de08c4a48d8379010c",
+      "meta": {
+        "path": "assets/bundles/theme-fruit/ui/dialog_title.webp.meta",
+        "bytes": 2994,
+        "sha256": "959deb9144253feeee91a465685319fedb499116b4ca23b1422be43cc249d6f3"
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/dialog_title.webp",
+      "reason": "old dialog title used only by the retired DialogFrame prefabs",
+      "uuid": "6f732c03-85da-5aec-9647-08f172e45526",
+      "bytes": 59650,
+      "sha256": "916ed7e51ea3f0bf0cd1e264404e10637239d31fdccc20e3478a3fea5cc69d9c",
+      "meta": {
+        "path": "assets/bundles/theme-ocean/ui/dialog_title.webp.meta",
+        "bytes": 2982,
+        "sha256": "3e660334c20ed47b3bbf0f64e4c30af14ffa02dc64ca633573cdab5a9450b91e"
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/dialog_title.webp",
+      "reason": "old dialog title used only by the retired DialogFrame prefabs",
+      "uuid": "3db9f416-6af8-5d63-975c-03fa24c02ef9",
+      "bytes": 55594,
+      "sha256": "f3b0e5c865b0c4ec4bf9555deb98b006d724dadea6f1523e281611e99ca91260",
+      "meta": {
+        "path": "assets/bundles/theme-pet/ui/dialog_title.webp.meta",
+        "bytes": 2992,
+        "sha256": "99531a14d48c46b047be16021614212d914bb83f8d7bfc00c5e62c3a627a6e63"
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/forest_grass_one.webp",
+      "reason": "supersededBattleAndDialogArt",
+      "uuid": "fcb7f9bc-6dd9-46aa-93d7-d4e9377d573e",
+      "bytes": 78664,
+      "sha256": "7b48b3b0d17e46279c3ce776c85b44b48c1cb2de66fc6458315252aa8d15bdd4",
+      "meta": {
+        "path": "assets/bundles/theme-pet/ui/forest_grass_one.webp.meta",
+        "bytes": 2842,
+        "sha256": "62d4e2d28984219040a510eefdd2f7f31e5929a2f62f6e320df4cd884f86d7ad"
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/forest_grass_two.webp",
+      "reason": "supersededBattleAndDialogArt",
+      "uuid": "0c1c7b93-5bed-4d63-ba95-2bbd23aa2306",
+      "bytes": 87874,
+      "sha256": "525e022f863fa236b13684ba62b15a2839ecaad5cc5f687d1e418292463d7769",
+      "meta": {
+        "path": "assets/bundles/theme-pet/ui/forest_grass_two.webp.meta",
+        "bytes": 2842,
+        "sha256": "acaa5445eb61554baef8c50ade8bba11bf99e3e0b1fade47f1b3456c8121e27f"
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/forest_log.webp",
+      "reason": "supersededBattleAndDialogArt",
+      "uuid": "56249fd9-24c3-439b-8ab1-e76fb3208ab2",
+      "bytes": 62292,
+      "sha256": "7ed615e86fc1f9aee0ff20a7abf66905931142027043db0116b6dbd7be52668d",
+      "meta": {
+        "path": "assets/bundles/theme-pet/ui/forest_log.webp.meta",
+        "bytes": 2830,
+        "sha256": "74e2a582099c303931bc9666d896423c9d4b7679f4154599e4b1ca0279f7c484"
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/forest_path.webp",
+      "reason": "supersededBattleAndDialogArt",
+      "uuid": "e49e8bd4-6c9f-4d02-b303-ee51fc30aa4c",
+      "bytes": 66502,
+      "sha256": "e7990c02bf583b8d1f8b0c52d1da67b16335d75fe9ab69125c2e2f2de919d97f",
+      "meta": {
+        "path": "assets/bundles/theme-pet/ui/forest_path.webp.meta",
+        "bytes": 2832,
+        "sha256": "b9d59ca4086d21ce572b8a3568ff17d043e17594807464b66162ee7c6d7f190c"
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/forest_rescue_frame.webp",
+      "reason": "supersededBattleAndDialogArt",
+      "uuid": "aa19e86d-c273-479b-8e92-002590b0b061",
+      "bytes": 63272,
+      "sha256": "5a964f45a63b3db087b5c3247c7cd6b2f4902bd7d64b9e2782bebe5361627225",
+      "meta": {
+        "path": "assets/bundles/theme-pet/ui/forest_rescue_frame.webp.meta",
+        "bytes": 2848,
+        "sha256": "7ea4266e01cfd5a21c42859eda8a18b1567900c0989599b12074e4f4aa8db14c"
+      }
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/BackpackItemView.ts",
+      "reason": "retired UI module with no retained consumers",
+      "uuid": "2bba154c-a40b-47c0-9d37-3e327281b49d",
+      "bytes": 1829,
+      "sha256": "7849a7c371c422815903df558a07f6e5999553d7698f5913e107dea17549a914",
+      "meta": {
+        "path": "assets/scripts/ui/gameplay/BackpackItemView.ts.meta",
+        "bytes": 171,
+        "sha256": "dd8636ab3d07ede793e117cad34b3c9c52663c551e2a6b9fea9d0c531e55d60a"
+      }
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/ShopAssets.ts",
+      "reason": "retired UI module with no retained consumers",
+      "uuid": "91e3d6fa-67d0-45de-a6b9-2406e6227569",
+      "bytes": 1714,
+      "sha256": "646231acd8800c85ea9a7b429b13328a087cbd24d7913fc4d1c715a33416708f",
+      "meta": {
+        "path": "assets/scripts/ui/gameplay/ShopAssets.ts.meta",
+        "bytes": 171,
+        "sha256": "bc17766d737c9925be115d87f527093bc6adc6a049e7a8c39d83905c4fdc7cb4"
+      }
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/ShopProductView.ts",
+      "reason": "retired UI module with no retained consumers",
+      "uuid": "a3f5eb90-e410-5084-a6ed-bb5e87f91c72",
+      "bytes": 2185,
+      "sha256": "9fb7fa2de587034ee026fc85c22dd0a99d23249813c03592f6e00fb88be04bd5",
+      "meta": {
+        "path": "assets/scripts/ui/gameplay/ShopProductView.ts.meta",
+        "bytes": 171,
+        "sha256": "9da86ff99392612d714aab152e072b0e780f65c39f595e5e1e0504e152b5fbe3"
+      }
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/SpriteFit.ts",
+      "reason": "retired UI module with no retained consumers",
+      "uuid": "11b56954-32cd-459a-881c-2ef59775728e",
+      "bytes": 583,
+      "sha256": "5b9b50039f9fc626314691b84e4c77ee3affa6c48d32731e7518c346e8c2711e",
+      "meta": {
+        "path": "assets/scripts/ui/gameplay/SpriteFit.ts.meta",
+        "bytes": 171,
+        "sha256": "d515f989e2e3ef0a1e8dd6e1926ead681856fa9b8af450f90dc2c51af0ac1077"
+      }
+    }
+  ]
+}

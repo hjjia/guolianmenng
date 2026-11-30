@@ -1,0 +1,35 @@
+{
+  "result": "passed",
+  "rulesAndAssetsTests": 438,
+  "editorResourceTests": 7,
+  "nativeBrowserChecks": 36,
+  "browserErrors": [],
+  "typecheck": "passed",
+  "webBuild": "build/local-gameplay/web-mobile",
+  "wechatBuild": "build/local-wechatgame-unprotected-release/wechatgame",
+  "wechatPackage": {
+    "mainBytes": 3317729,
+    "totalBytes": 31438596,
+    "limitBytes": 31457280
+  },
+  "originalHeaderAndOtherShopPageGeometry": "preserved; compared against migration snapshot",
+  "adVerification": "real reward service with completed/cancelled provider callbacks; device SDK display not exercised",
+  "layout": "Cocos scenes, nested prefabs, Layout, Widget and serialized component references",
+  "sharedProductViewport": true,
+  "productionScenesPreserved": [
+    "Shop",
+    "Backpack",
+    "Camp"
+  ],
+  "uploaded": false,
+  "assetSha256": {
+    "assets/bundles/growth-ui/prefabs/ShopUI.prefab": "a8ad973a1fac00c33262e18c9fd4fa7e4fae8c15d459477d8ec663a0eb6d1048",
+    "assets/bundles/growth-ui/prefabs/ShopCatalog.prefab": "8f3ec34cf9608e4fd8b4dfc7a3d742b0947613251da4d62e2984a7eee8e8bb08",
+    "assets/bundles/growth-ui/prefabs/ShopProductItem.prefab": "c6c23d1689add9a4435592982c55da24b4e18abb61dbb32acb281d969fecbef3",
+    "assets/bundles/growth-ui/prefabs/ShopCategoryTab.prefab": "9fac6e4633d0019454f58a0534148c16197d10cabda8c6134f4c6275132b14db",
+    "assets/bundles/growth-ui/prefabs/BackpackDestinations.prefab": "224be425960226f1dfefe4c1499879c09095b45c1ba73a20bd08fc4b32c0c437",
+    "assets/bundles/growth-ui/prefabs/BackpackUI.prefab": "22c9492d7bf64f4f520f82a24d8444f8a50548d531bec6a97b1250c4725cce86",
+    "assets/bundles/growth-ui/art/SHOP-BG.webp": "1a2686b86e896b7bb7f207c366cd2a5008a1d1473e8c4464d391516c19bec376",
+    "assets/bundles/growth-ui/art/SHOP-ITEM.webp": "eb8c082e644e4bf8cbd957b414a943b224a8d299a08902626c5f94d794ee54d5"
+  }
+}

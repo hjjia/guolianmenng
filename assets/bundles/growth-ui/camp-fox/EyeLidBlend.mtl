@@ -1,0 +1,40 @@
+{
+  "__type__": "cc.Material",
+  "_name": "EyeLidBlend",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "b4857eea-bae7-523c-a66a-f24499bb3b04",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true,
+      "IS_GRAY": false,
+      "CC_USE_EMBEDDED_ALPHA": false
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "lidEdge": {
+        "__type__": "cc.Vec4",
+        "x": 0.82,
+        "y": 1,
+        "z": 0,
+        "w": 0
+      }
+    }
+  ]
+}

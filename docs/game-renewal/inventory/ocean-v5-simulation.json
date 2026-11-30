@@ -1,0 +1,85 @@
+{
+  "note": "独立有界路径搜索，无道具。模拟用于筛查，不代表真人通关率；每个关卡使用不同的确定性种子。",
+  "games": 1200,
+  "sourceSha256": {
+    "tools/check-ocean-currents.cjs": "9c3fca5b9a502990f77c50978940896b5f96d3381414d6f6fe94f9e9a825419b",
+    "tests/gameplay/helpers/garden-mechanics-autoplay.cjs": "479d0b373403735ff6ab14104c43ce1ef549dd2394d9d216a489e9f50eb081b3",
+    "assets/scripts/gameplay/levels/ocean/OceanCampaignV5.ts": "732124a10e72f32cf078b14bda80fef92307b8d05fae68df3173375fbca88293",
+    "assets/scripts/gameplay/mechanics/ocean/OceanDeliveryRules.ts": "4f30b890782b8114345481877ef3cc96ebd868a5bf923be432a510a9f2f618fa",
+    "assets/scripts/gameplay/mechanics/ocean/OceanRoutes.ts": "1793d9f94d81648df2f3a11c1cc2b1c0ad1bd918a3cc1c4c98307f15e5098b68",
+    "assets/scripts/gameplay/LevelSession.ts": "6d074f698ad13b22356842f147f3e59e6bef93d569719eaf9eee429cebb70aba",
+    "assets/scripts/gameplay/systems/BoardTopology.ts": "5fee236408049c81970bd096e553c415fa37120b20c62c063734d51318af2f91"
+  },
+  "results": [
+    {
+      "ordinal": 4,
+      "games": 120,
+      "wins": 120,
+      "winRate": 1,
+      "meanTurns": 5.841666666666667
+    },
+    {
+      "ordinal": 5,
+      "games": 120,
+      "wins": 120,
+      "winRate": 1,
+      "meanTurns": 8.641666666666667
+    },
+    {
+      "ordinal": 6,
+      "games": 120,
+      "wins": 120,
+      "winRate": 1,
+      "meanTurns": 8.416666666666666
+    },
+    {
+      "ordinal": 8,
+      "games": 120,
+      "wins": 120,
+      "winRate": 1,
+      "meanTurns": 8.375
+    },
+    {
+      "ordinal": 9,
+      "games": 120,
+      "wins": 120,
+      "winRate": 1,
+      "meanTurns": 8.283333333333333
+    },
+    {
+      "ordinal": 10,
+      "games": 120,
+      "wins": 118,
+      "winRate": 0.9833333333333333,
+      "meanTurns": 14.258333333333333
+    },
+    {
+      "ordinal": 20,
+      "games": 120,
+      "wins": 110,
+      "winRate": 0.9166666666666666,
+      "meanTurns": 14.95
+    },
+    {
+      "ordinal": 40,
+      "games": 120,
+      "wins": 114,
+      "winRate": 0.95,
+      "meanTurns": 15.058333333333334
+    },
+    {
+      "ordinal": 100,
+      "games": 120,
+      "wins": 93,
+      "winRate": 0.775,
+      "meanTurns": 18.183333333333334
+    },
+    {
+      "ordinal": 1000,
+      "games": 120,
+      "wins": 81,
+      "winRate": 0.675,
+      "meanTurns": 18.6
+    }
+  ]
+}

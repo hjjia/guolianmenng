@@ -1,0 +1,13 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "968e92ad-b790-5c04-a00d-d5a8c0dd74c7",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "launch-ui",
+    "priority": 1
+  }
+}

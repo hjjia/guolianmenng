@@ -1,0 +1,53 @@
+{
+  "date": "2026-11-12",
+  "font": {
+    "asset": "assets/bundles/gameplay-ui/fonts/title.ttf",
+    "family": "Ma Shan Zheng",
+    "nativeLabelsChecked": 327,
+    "offenders": [],
+    "runtimeLabelsChecked": 50,
+    "nextButtonSize": {
+      "before": 68,
+      "after": 42
+    },
+    "scope": [
+      "Launch",
+      "AtlasMap",
+      "GardenMap",
+      "Battle",
+      "Shop",
+      "all business dialogs",
+      "map feature panels"
+    ],
+    "particleScoreDigits": "Original authored bitmap VFX font retained"
+  },
+  "harvest": {
+    "measurement": "Local built Cocos browser preview; actual controller commands, no boosters; one deterministic run before and after.",
+    "level": "fruit.intro.015",
+    "conversions": 18,
+    "recordedWaves": 22,
+    "actualWaves": 3,
+    "skippedEmptyWaves": 19,
+    "beforeEmptyBoardSeconds": 2.917099999904611,
+    "afterEmptyBoardSeconds": 0.16769999992846962,
+    "savedBoardScoreInventoryRewardsIdentical": true,
+    "refilledPieces": 34,
+    "afterEmptyBoardSamplesSeconds": [
+      0.18260000002383592,
+      0.16769999992846962
+    ],
+    "visiblePieces": 34,
+    "positionsCorrect": true
+  },
+  "atlasTitleBackdrop": {
+    "enabled": true,
+    "opacity": 52,
+    "maximumOpacity": 255,
+    "size": [
+      280,
+      74
+    ],
+    "tint": "#FFF6DE"
+  },
+  "runtimeReview": "temp/typography-review/report.json"
+}

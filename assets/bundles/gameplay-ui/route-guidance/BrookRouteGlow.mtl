@@ -1,0 +1,56 @@
+{
+  "__type__": "cc.Material",
+  "_name": "BrookRouteGlow",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "8cf890ea-79be-4740-8404-d30eef4e3ac8",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {}
+  ],
+  "_states": [
+    {}
+  ],
+  "_props": [
+    {
+      "flowColor": {
+        "__type__": "cc.Vec4",
+        "x": 1,
+        "y": 0.9764705882352941,
+        "z": 0.9019607843137255,
+        "w": 0.8
+      },
+      "flowParams": {
+        "__type__": "cc.Vec4",
+        "x": 0.50484,
+        "y": 4.54362,
+        "z": 1,
+        "w": 0
+      },
+      "strandParams": {
+        "__type__": "cc.Vec4",
+        "x": 0.32815,
+        "y": 0.000708,
+        "z": 0.001991,
+        "w": 0.009466
+      },
+      "lightParams": {
+        "__type__": "cc.Vec4",
+        "x": 0.6,
+        "y": 0.025,
+        "z": 0.18,
+        "w": 3
+      },
+      "waveParams": {
+        "__type__": "cc.Vec4",
+        "x": 1.14096,
+        "y": 0.6,
+        "z": 0.21035,
+        "w": 0.66
+      }
+    }
+  ]
+}

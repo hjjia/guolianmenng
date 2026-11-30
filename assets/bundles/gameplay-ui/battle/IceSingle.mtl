@@ -1,0 +1,54 @@
+{
+  "__type__": "cc.Material",
+  "_name": "IceSingle",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "84befdbd-3866-4bea-ab4d-40e8f9367a80",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true,
+      "IS_GRAY": false,
+      "CC_USE_EMBEDDED_ALPHA": false
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "surfaceParams": {
+        "__type__": "cc.Vec4",
+        "x": 0.24,
+        "y": 0.92,
+        "z": 0.99,
+        "w": 0.035
+      },
+      "faceBox": {
+        "__type__": "cc.Vec4",
+        "x": 0.491,
+        "y": 0.509,
+        "z": 0.401,
+        "w": 0.393
+      },
+      "rimParams": {
+        "__type__": "cc.Vec4",
+        "x": 0.72,
+        "y": 0.97,
+        "z": 1,
+        "w": 0
+      }
+    }
+  ]
+}

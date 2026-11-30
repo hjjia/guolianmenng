@@ -1,0 +1,163 @@
+{
+  "date": "2026-11-13",
+  "originalFeatureCommit": "508c769",
+  "sizeUnit": "bytes; display sizes use MiB",
+  "imagesBeforeCleanup": {
+    "count": 404,
+    "bytes": 23196316
+  },
+  "imagesAfter": {
+    "images": 394,
+    "bytes": 14613193
+  },
+  "unusedImages": 10,
+  "optimizedImages": 98,
+  "backupRoot": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13",
+  "exportBefore": {
+    "mode": "debug, before cleanup/compression/package configuration",
+    "totalBytes": 42608118,
+    "mainBytes": 42366103
+  },
+  "exportAfter": {
+    "mode": "release, compressed pictures, project engine settings, native subpackages and current Chinese boot logo",
+    "totalBytes": 23712853,
+    "mainBytes": 2844166,
+    "subpackageCount": 17,
+    "subpackages": [
+      {
+        "name": "internal",
+        "root": "subpackages/internal/",
+        "bytes": 500978
+      },
+      {
+        "name": "resources",
+        "root": "subpackages/resources/",
+        "bytes": 241786
+      },
+      {
+        "name": "main",
+        "root": "subpackages/main/",
+        "bytes": 6805774
+      },
+      {
+        "name": "atlas-map-ui",
+        "root": "subpackages/atlas-map-ui/",
+        "bytes": 5315
+      },
+      {
+        "name": "dialog-ui",
+        "root": "subpackages/dialog-ui/",
+        "bytes": 2702093
+      },
+      {
+        "name": "gameplay-effects",
+        "root": "subpackages/gameplay-effects/",
+        "bytes": 830778
+      },
+      {
+        "name": "gameplay-ui",
+        "root": "subpackages/gameplay-ui/",
+        "bytes": 650333
+      },
+      {
+        "name": "garden-map-art",
+        "root": "subpackages/garden-map-art/",
+        "bytes": 5151384
+      },
+      {
+        "name": "garden-map-ui",
+        "root": "subpackages/garden-map-ui/",
+        "bytes": 817720
+      },
+      {
+        "name": "map-features",
+        "root": "subpackages/map-features/",
+        "bytes": 865291
+      },
+      {
+        "name": "map-hud-ui",
+        "root": "subpackages/map-hud-ui/",
+        "bytes": 3743
+      },
+      {
+        "name": "map-marker-fx",
+        "root": "subpackages/map-marker-fx/",
+        "bytes": 76847
+      },
+      {
+        "name": "park-map-ui",
+        "root": "subpackages/park-map-ui/",
+        "bytes": 2000
+      },
+      {
+        "name": "theme-fruit",
+        "root": "subpackages/theme-fruit/",
+        "bytes": 648257
+      },
+      {
+        "name": "theme-ocean",
+        "root": "subpackages/theme-ocean/",
+        "bytes": 745405
+      },
+      {
+        "name": "theme-pet",
+        "root": "subpackages/theme-pet/",
+        "bytes": 775149
+      },
+      {
+        "name": "world-map-ui",
+        "root": "subpackages/world-map-ui/",
+        "bytes": 45834
+      }
+    ]
+  },
+  "withinRawSizeLimits": true,
+  "source": "https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/subpackage.html",
+  "verification": {
+    "ruleTests": 239,
+    "featureDialogSkinSizeCombinations": 72,
+    "orchardBrowser": "passed",
+    "webBuild": "passed",
+    "wechatReleaseBuild": "passed",
+    "missingUuidReferences": 0,
+    "metadataPreserved": true,
+    "alphaChannelsUnchanged": true,
+    "resizedImages": 0,
+    "bootBranding": {
+      "webExport": "source PNG hash matched",
+      "wechatExport": "source PNG hash matched",
+      "wechatBootBrowserCases": 9
+    },
+    "wechatProjectConfig": {
+      "libVersion": "widelyUsed",
+      "compileType": "game",
+      "appIdPreserved": true
+    },
+    "wechatImageCompatibility": {
+      "adaptedImages": 383,
+      "imageBytesUnchanged": true,
+      "nativeImageReferencesChecked": true
+    },
+    "wechatSimulator": {
+      "devtools": "2.02.2609240",
+      "baseLibrary": "3.18.0",
+      "subpackagesLoaded": 17,
+      "imagesAccessible": 383,
+      "reportedImagesDecoded": 5,
+      "views": [
+        "Launch",
+        "AtlasMap",
+        "GardenMap",
+        "Shop",
+        "Backpack",
+        "Battle"
+      ],
+      "firstConnection": {
+        "score": 150,
+        "steps": 7,
+        "saved": true
+      }
+    }
+  },
+  "remainingValidation": "WeChat DevTools upload analysis, cold start/subpackage loading and real-device advertising"
+}

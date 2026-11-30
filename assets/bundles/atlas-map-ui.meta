@@ -1,0 +1,13 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "6dca9845-a708-5e34-adb8-b6a92fd1242b",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "atlas-map-ui",
+    "priority": 1
+  }
+}

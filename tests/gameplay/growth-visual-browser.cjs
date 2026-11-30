@@ -1,0 +1,37 @@
+/** Visual regression checks use a fresh browser archive and the real Cocos renderer. */
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const out=path.resolve('output/growth-visual-repair-v1');
+(async()=>{
+ fs.mkdirSync(out,{recursive:true});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--use-angle=swiftshader','--enable-webgl']});
+ const page=await browser.newPage({viewport:{width:390,height:700},hasTouch:true}),errors=[],checks=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ try{
+  await page.goto(process.env.GAMEPLAY_PREVIEW_URL||'http://127.0.0.1:8767/',{waitUntil:'networkidle'});
+  await page.waitForFunction(()=>typeof System!=='undefined');
+  await page.evaluate(async()=>{const cc=await System.import('cc');window.f={cc,nav:System.get('chunks:///_virtual/SceneNavigation.ts'),h:()=>cc.director.getScene()?.getComponentInChildren('ShopController')||cc.director.getScene()?.getComponentInChildren('CampController')||cc.director.getScene()?.getComponentInChildren('BackpackController')};f.nodes=n=>[n,...n.children.flatMap(f.nodes)];f.find=name=>f.nodes(f.h().root).find(n=>n.name===name&&n.activeInHierarchy);f.rect=n=>{const t=n.getComponent(cc.UITransform),a=t.convertToWorldSpaceAR(new cc.Vec3(-t.anchorX*t.width,-t.anchorY*t.height)),b=t.convertToWorldSpaceAR(new cc.Vec3((1-t.anchorX)*t.width,(1-t.anchorY)*t.height)),r=document.querySelector('canvas').getBoundingClientRect(),v=cc.view.getVisibleSize();return{x:r.left+a.x/v.width*r.width,y:r.top+(1-b.y/v.height)*r.height,width:(b.x-a.x)/v.width*r.width,height:(b.y-a.y)/v.height*r.height};};});
+  await page.waitForFunction(()=>f.cc.director.getScene()?.getComponentInChildren('LaunchScreen')?.ready);
+  const scene=async name=>{await page.evaluate(name=>f.nav.loadAdventureScene(name),name);await page.waitForFunction(name=>f.cc.director.getScene()?.name===name&&f.h()?.ready&&f.h()?.root,name);await page.waitForTimeout(250);};
+  const act=async(action,arg)=>{await page.evaluate(({action,arg})=>f.h().act(action,arg),{action,arg});await page.waitForTimeout(220);};
+  const shot=async name=>{await page.waitForTimeout(100);await page.screenshot({path:path.join(out,name+'.png')});};
+  const resetScroll=async()=>{await page.evaluate(()=>{f.h().scroll.stopAutoScroll();f.h().scroll.scrollToTop(0);});await page.waitForTimeout(100);};
+  const visible=async name=>{const rect=await page.evaluate(name=>f.rect(f.find(name)),name),v=page.viewportSize();assert.ok(rect.x>=-1&&rect.y>=-1&&rect.x+rect.width<=v.width+1&&rect.y+rect.height<=v.height+1,name+' outside '+JSON.stringify(v)+': '+JSON.stringify(rect));if(['RecipeBook','Spin','WheelPointer'].includes(name)){const clip=await page.evaluate(()=>f.rect(f.h().scroll.node));assert.ok(rect.y>=clip.y-1&&rect.y+rect.height<=clip.y+clip.height+1,name+' clipped by scroll viewport: '+JSON.stringify({rect,clip}));}return rect;};
+  await scene('Shop');
+  await page.evaluate(()=>{const c=f.h(),p=c.app.snapshot();p.wallet.coins=7600;p.character.experience=200000;p.activeRun=null;p.features.tickets=2;for(const theme of ['fruit','pet','ocean'])for(let n=1;n<=30;n++)p.levels[`${theme}.intro.${String(n).padStart(3,'0')}`]={clears:1,bestScore:1000,bestStars:1};p.materials||={};for(const id of ['gardenFruitDew','flowerHoney','goldenLeaf','pinecone','treeResin','moonEssence','pearlSand','coralEssence','starTideCrystal'])p.materials[id]=100;Object.assign(p.materials,{fruitDew:90,forestEmblem:80,tidalCrystal:80,harvestBadge:0,forestSeal:0,tideBadge:0});f.cc.sys.localStorage.setItem('guolianmeng.local.play.v1',JSON.stringify(p));c.app=new(System.get('chunks:///_virtual/LocalPlaySession.ts').LocalPlaySession)(f.cc.sys.localStorage,System.get('chunks:///_virtual/LocalLevelCatalog.ts').activeCampaign());c.render();});
+  const nativeFont=await page.evaluate(()=>{const h=f.h(),l=f.find('PageTitle').getComponent(f.cc.Label);return{designWidth:h.editorView.designWidth,scale:l.node.worldScale.x,font:l.font?.uuid,system:l.useSystemFont};});assert.equal(nativeFont.designWidth,720);assert.ok(Math.abs(nativeFont.scale-1)<.001);assert.equal(nativeFont.font,JSON.parse(fs.readFileSync('assets/bundles/gameplay-ui/fonts/title.ttf.meta')).uuid);assert.equal(nativeFont.system,false);checks.push('native game font renders at 720px with no enlarged 390px label textures');
+  const backdrop=await page.evaluate(()=>f.rect(f.find('GardenBackdrop')));await page.evaluate(()=>f.h().scroll.scrollToBottom(0));await page.waitForTimeout(120);assert.deepEqual(await page.evaluate(()=>f.rect(f.find('GardenBackdrop'))),backdrop);checks.push('one complete garden background stays fixed while content scrolls');
+  const rows=await page.evaluate(()=>f.find('Products').children.map(n=>f.rect(n)));assert.equal(rows.length,7);assert.ok(Math.abs(rows[0].y-rows[1].y)<1);assert.ok(rows[0].x+rows[0].width<=rows[1].x+1);assert.equal(rows[6].x,rows[0].x);checks.push('seven independent complete product items wrap in two columns with an odd final item');
+  await resetScroll();await shot('shop-390x700');
+  for(const size of [{width:360,height:640},{width:390,height:667},{width:390,height:700},{width:390,height:844},{width:430,height:932}]){
+   await page.setViewportSize(size);await page.waitForTimeout(200);await act('nav','workshop');await resetScroll();await visible('Craft');await visible('CraftMinus');await visible('CraftPlus');await visible('RecipeBook');await shot('workshop-'+size.width+'x'+size.height);
+   await scene('Camp');await resetScroll();await shot('camp-'+size.width+'x'+size.height);await act('page','wheel');await resetScroll();await visible('Spin');await visible('WheelPointer');await shot('wheel-'+size.width+'x'+size.height);await act('back');
+   checks.push('workshop recipes, craft controls and wheel action visible at '+size.width+'x'+size.height);
+  }
+  await page.setViewportSize({width:390,height:700});await page.waitForTimeout(200);await resetScroll();await shot('camp-390x700');
+  await act('page','commissions');await resetScroll();await shot('commissions-390x700');await act('back');await act('page','milestones');await resetScroll();await shot('milestones-390x700');await act('back');
+  await act('stamina');await page.waitForTimeout(350);await visible('ModalPanel');await shot('stamina-390x700');await page.evaluate(()=>f.h().closeModal());
+  await scene('Shop');await act('nav','collection');await resetScroll();await shot('collection-390x700');await act('collection-tab','backgrounds');await resetScroll();await shot('background-390x700');const tabs=await page.evaluate(()=>f.rect(f.find('CollectionTabs')));await page.evaluate(()=>f.h().scroll.scrollToBottom(0));await page.waitForTimeout(120);assert.deepEqual(await page.evaluate(()=>f.rect(f.find('CollectionTabs'))),tabs);checks.push('collection categories stay available while browsing the complete framed cards');
+  assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({checks,errors,nativeFont},null,2));console.log(JSON.stringify({passed:checks.length,checks,errors},null,2));
+ }catch(e){await page.screenshot({path:path.join(out,'failure.png')}).catch(()=>{});throw e;}finally{await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});

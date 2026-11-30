@@ -1,0 +1,163 @@
+{
+  "date": "2026-11-14",
+  "tool": "built-in imagegen",
+  "encoding": "256x256 WebP lossless, alpha preserved",
+  "assets": [
+    {
+      "key": "forest_fence_one",
+      "path": "assets/bundles/theme-pet/ui/forest_fence_one.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. A single-layer woodland fence blocking a trail: 3 stout honey wooden posts, one broad wooden cross rail, leafy corners, simple unreinforced wooden slats. Clear readable silhouette, no metal.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-d099904d-8e1a-4aac-ac61-fdae0fedf4f9.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 43378,
+      "sha256": "db6fb5ae5bc0e1bdc650634da4c96b9116fb3b2f2ff3acf5aa1464382d05b815"
+    },
+    {
+      "key": "forest_fence_two",
+      "path": "assets/bundles/theme-pet/ui/forest_fence_two.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. A DOUBLE reinforced woodland fence blocking a trail: stout honey wood posts with TWO very wide dark teal forged-metal braces, large bright golden rivets and crossed hefty timber supports. Much darker and heavier than ordinary wood, unmistakable at 80px. Leafy corners.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-73c7834a-2bf6-48ad-8279-b6cfa11d9d62.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 91254,
+      "sha256": "34cfd23db8a35650d9a7f74c065149135b6581b0c422f562fad413e94ebb7587"
+    },
+    {
+      "key": "frost_one",
+      "path": "assets/bundles/gameplay-ui/global/frost_one.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. A SINGLE thin ice layer tile OVERLAY: square with rounded corners, an elegant thin icy cyan glass rim, a few small crystals at corners, delicate frost glints. The entire large center (75% of width and height) is genuinely transparent alpha, no opaque fill, so a fruit face underneath stays unobstructed. Alpha transparent outside too. Cool cyan, few white glints, no blue solid square.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-14a540c0-1804-4425-853a-03dbc0a03b12.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 37844,
+      "sha256": "090f1432d5720915296d69c678f040a6e51a858aad4ceb248f3aeed48dca9530"
+    },
+    {
+      "key": "frost_two",
+      "path": "assets/bundles/gameplay-ui/global/frost_two.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. A DOUBLE thick ice layer tile OVERLAY: square with rounded corners, massive dark azure faceted crystal frame with large chunky corner crystals, bright white frozen ridges, much heavier blue silhouette than thin ice. Center is genuinely transparent alpha (at least60% width/height) to leave a fruit face visible. Alpha transparent outside too. No opaque center, no fruit. Dark blue structural thickness contrasted with white bevels.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-8d1ebe45-c24a-4e14-aeca-912fc469b6ab.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 77288,
+      "sha256": "588ee80415f762a24512229d3421d4138df84689f43bd37bef219662eef98224"
+    },
+    {
+      "key": "forest_mushroom",
+      "path": "assets/bundles/theme-pet/ui/forest_mushroom.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. A magical bouncing mushroom trampoline, big glossy orange-red mushroom cap with cream round spots, thick golden spring-coil stem, two little green leaves at foot, gold sparkles. Friendly bright, same mushroom as upper left reference panel but no animal. Single mushroom device.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-848a812e-cc8f-4e37-a777-1a117d9a4c36.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 62752,
+      "sha256": "fca1ce1f04221a735b0011afa7af8f6c0abbe6dbb58bfb8bc0e1728ee6b3529d"
+    },
+    {
+      "key": "forest_gate_closed",
+      "path": "assets/bundles/theme-pet/ui/forest_gate_closed.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. A closed wooden gate arch from upper right reference panel: stout arched honey wooden door frame, leafy roof, warm brown solid planked CLOSED door with diagonal brace and gold latch. Gate closed, entire object in square silhouette. Genuinely transparent outside.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-485047cf-535d-4d3a-94e9-7fa55603388f.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 80748,
+      "sha256": "c044be4048e6a43ebc77b2309c62a1a55e99f1d2c3b65a3d03fb9aca137f9085"
+    },
+    {
+      "key": "forest_gate_open",
+      "path": "assets/bundles/theme-pet/ui/forest_gate_open.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. An OPEN wooden gate arch from upper right reference panel: stout arched honey wood door frame with leafy roof and tiny gold sun at crest, NO door leaf blocking opening. Large central hole genuinely transparent alpha. Same dimensions and silhouette as a closed one-cell gate. Bright golden highlights on sideposts.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-d2877181-0186-4ace-82e5-1fa8492a9a92.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 49328,
+      "sha256": "8f5c981dc0132703c5ce0afa9cdbedaabc12d69ba1af84d7529aa7cab11a5e73"
+    },
+    {
+      "key": "forest_switch",
+      "path": "assets/bundles/theme-pet/ui/forest_switch.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. A leaf switch button from upper right reference: one square softly rounded raised warm wooden press plate edged in polished gold, cream inset, embossed large emerald green leaf symbol. Chunky recognisable tactile button with moss at base, no letters or numbers. It is a small badge over a game tile.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-4405d3c5-6d4e-44cd-b411-58490eeb774e.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 68150,
+      "sha256": "eca519819e96e6a603e9aee18dc9df1c4a26203fa4ae63d310b92d8934520160"
+    },
+    {
+      "key": "forest_log",
+      "path": "assets/bundles/theme-pet/ui/forest_log.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. A single short thick round timber log, honey-brown bark cylinder seen slightly from above and side, fresh circular golden cut end with concentric rings on left, moss and 2 leaves at far ends. Squat rounded log filling square, length to thickness ratio about1.8. Represents a log about to roll into a stream, no water, no landscape.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-03e4df80-a86f-4836-a607-40264a6e8dd9.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 62292,
+      "sha256": "7ed615e86fc1f9aee0ff20a7abf66905931142027043db0116b6dbd7be52668d"
+    },
+    {
+      "key": "forest_treasure",
+      "path": "assets/bundles/theme-pet/ui/forest_treasure.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. One closed forest treasure chest from lower right reference: domed honey wooden lid, broad polished gold metal bands, large golden keyhole clasp, tiny emerald leaf emblem, 3 small magical golden sparkles around it. Friendly rounded highly polished game collectible chest. No coins outside.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-f0e2afb0-4255-4e53-8348-7c0d2b99df94.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 64228,
+      "sha256": "9a7d9b3d3a1dc5d6fbdacb4a1a81cfa8845c73dfe41e602fab9b7e01bcde4b84"
+    },
+    {
+      "key": "forest_emblem",
+      "path": "assets/bundles/gameplay-ui/global/forest_emblem.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. One forest rescue reward token: emerald green leaf-shaped medallion outlined with bright honey-gold, raised warm gold paw print in center, small green twig ribbon and amber dew drop at bottom. Clear appealing collectible emblem, no text. Has tangible shiny enamel and carved wood materials, not a currency coin.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-1f1332b8-5028-40ad-acc0-1eef359ee474.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 59132,
+      "sha256": "bf4dc6173d684bc7026a2ba4a59af1ebfcceeb90426e71d329ad3360c7e1644e"
+    },
+    {
+      "key": "forest_seal",
+      "path": "assets/bundles/gameplay-ui/global/forest_seal.webp",
+      "prompt": "Use case: stylized-concept. Production mobile game single isolated sprite for 果连萌. Match the reference's polished warm hand-painted forest fantasy UI, honey wood, emerald leaves, golden highlights, cute rounded shapes. ONE object only, front view, centered filling 90% square, genuinely transparent alpha outside, no background scene, no text, letters, numbers, labels, UI panels or watermark. Crisp at 80px. One premium crafted forest pact seal: large faceted emerald gem in circular gold woodland brooch, 3 oak leaves and tiny acorn, raised golden paw print on gem, warm gold ribbon below, luxurious forest collectible insignia. Distinct richer more ornate than a simple leaf emblem, readable silhouette, no text.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-711312ae-1143-49be-a383-bc65f8b01e9e.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/art-handoff/design-review-2026-11-14/02-新增玩法讨论稿.png"
+      ],
+      "bytes": 86584,
+      "sha256": "d84bcc753dddd4d78f3916cd3796c11efa88f2f5ff746067cdcb31a36c506f57"
+    },
+    {
+      "key": "forest-ranger-boy",
+      "path": "assets/bundles/map-marker-fx/avatars/forest-ranger-boy.webp",
+      "gender": "young adult man",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied circular portrait. Produce ONE premium forest ranger avatar for 果连萌, young adult man. Preserve the character identity, facial proportions, warm friendly expression, painterly polished cartoon rendering, head-and-shoulders round medallion composition and thin gold circular border. Change the orchard's red cloak and fruit-flower crown into a deep emerald green woodland ranger cloak, gold leaf trim, acorn and oak-leaf circlet, small golden paw brooch. Warm woodland ivory background INSIDE the circle only; genuinely transparent alpha OUTSIDE the circle. No fruit, no red cape, no text, labels, numbers or watermark. Face large and clearly readable at64px. Match established avatar visual quality exactly.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-cf0c8dbf-17b5-4e8d-97f5-1b03e5101fb4.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/assets/bundles/map-marker-fx/avatars/orchard-guardian-boy.webp"
+      ],
+      "bytes": 86086,
+      "sha256": "8226c11041825edc227a9fe8dd1b770eebbefc6f58b1b5ed51305b87c83375c9"
+    },
+    {
+      "key": "forest-ranger-girl",
+      "path": "assets/bundles/map-marker-fx/avatars/forest-ranger-girl.webp",
+      "gender": "young adult woman",
+      "prompt": "Use case: precise-object-edit. Edit target: the supplied circular portrait. Produce ONE premium forest ranger avatar for 果连萌, young adult woman. Preserve the character identity, facial proportions, warm friendly expression, painterly polished cartoon rendering, head-and-shoulders round medallion composition and thin gold circular border. Change the orchard's red cloak and fruit-flower crown into a deep emerald green woodland ranger cloak, gold leaf trim, acorn and oak-leaf circlet, small golden paw brooch. Warm woodland ivory background INSIDE the circle only; genuinely transparent alpha OUTSIDE the circle. No fruit, no red cape, no text, labels, numbers or watermark. Face large and clearly readable at64px. Match established avatar visual quality exactly.",
+      "source": "/Users/jia/.codex/generated_images/01a1d5a8-c49b-7de3-9a3d-2149c9399708/exec-00b3aa95-0567-4f29-895e-6bf01747e0bd.png",
+      "references": [
+        "/Users/jia/Documents/workplaces/co/guolianmeng/assets/bundles/map-marker-fx/avatars/orchard-guardian-girl.webp"
+      ],
+      "bytes": 84258,
+      "sha256": "c756fd7b9a37427544d68073a0d6c5cf3800a40a27fdcd21340c9f615987c982"
+    }
+  ]
+}

@@ -1,0 +1,1917 @@
+{
+  "date": "2026-11-19",
+  "timezone": "Asia/Shanghai",
+  "scope": "当前源码地图盘点和纯采收地形采样，不是新版实现或真人难度评估",
+  "currentFruitRecipeVersion": 10,
+  "worlds": [
+    {
+      "id": "world.fruit",
+      "name": "晴风果乡",
+      "districts": [
+        {
+          "id": "chapter.fruit.intro",
+          "name": "晨露果园",
+          "unlockLevel": 1,
+          "key": "fruit_dew",
+          "background": "assets/bundles/garden-map-art/backgrounds-v3/fruit_dew/a-loop.webp",
+          "prefab": "assets/bundles/garden-map-art/layouts/fruit_dew/LoopA.prefab",
+          "assetsExist": true,
+          "levelAnchorCount": 8
+        },
+        {
+          "id": "chapter.fruit.advanced",
+          "name": "花溪庄园",
+          "unlockLevel": 6,
+          "key": "fruit_brook",
+          "background": "assets/bundles/garden-map-art/backgrounds-v3/fruit_brook/a-loop.webp",
+          "prefab": "assets/bundles/garden-map-art/layouts/fruit_brook/LoopA.prefab",
+          "assetsExist": true,
+          "levelAnchorCount": 8
+        },
+        {
+          "id": "chapter.fruit.master",
+          "name": "金叶秘园",
+          "unlockLevel": 16,
+          "key": "fruit_golden",
+          "background": "assets/bundles/garden-map-art/backgrounds-v3/fruit_golden/a-loop.webp",
+          "prefab": "assets/bundles/garden-map-art/layouts/fruit_golden/LoopA.prefab",
+          "assetsExist": true,
+          "levelAnchorCount": 8
+        }
+      ]
+    },
+    {
+      "id": "world.pet",
+      "name": "绒绒森境",
+      "districts": [
+        {
+          "id": "chapter.pet.intro",
+          "name": "松果营地",
+          "unlockLevel": 26,
+          "key": "forest_pine",
+          "background": "assets/bundles/garden-map-art/backgrounds-v3/forest_pine/a-loop.webp",
+          "prefab": "assets/bundles/garden-map-art/layouts/forest_pine/LoopA.prefab",
+          "assetsExist": true,
+          "levelAnchorCount": 8
+        },
+        {
+          "id": "chapter.pet.advanced",
+          "name": "树屋聚落",
+          "unlockLevel": 36,
+          "key": "forest_treehouse",
+          "background": "assets/bundles/garden-map-art/backgrounds-v3/forest_treehouse/a-loop.webp",
+          "prefab": "assets/bundles/garden-map-art/layouts/forest_treehouse/LoopA.prefab",
+          "assetsExist": true,
+          "levelAnchorCount": 8
+        },
+        {
+          "id": "chapter.pet.master",
+          "name": "月光秘林",
+          "unlockLevel": 46,
+          "key": "forest_moon",
+          "background": "assets/bundles/garden-map-art/backgrounds-v3/forest_moon/a-loop.webp",
+          "prefab": "assets/bundles/garden-map-art/layouts/forest_moon/LoopA.prefab",
+          "assetsExist": true,
+          "levelAnchorCount": 8
+        }
+      ]
+    },
+    {
+      "id": "world.ocean",
+      "name": "珊瑚幻海",
+      "districts": [
+        {
+          "id": "chapter.ocean.intro",
+          "name": "珍珠花园",
+          "unlockLevel": 56,
+          "key": "ocean_pearl",
+          "background": "assets/bundles/garden-map-art/backgrounds-v3/ocean_pearl/a-loop.webp",
+          "prefab": "assets/bundles/garden-map-art/layouts/ocean_pearl/LoopA.prefab",
+          "assetsExist": true,
+          "levelAnchorCount": 8
+        },
+        {
+          "id": "chapter.ocean.advanced",
+          "name": "珊瑚回廊",
+          "unlockLevel": 66,
+          "key": "ocean_coral",
+          "background": "assets/bundles/garden-map-art/backgrounds-v3/ocean_coral/a-loop.webp",
+          "prefab": "assets/bundles/garden-map-art/layouts/ocean_coral/LoopA.prefab",
+          "assetsExist": true,
+          "levelAnchorCount": 8
+        },
+        {
+          "id": "chapter.ocean.master",
+          "name": "星潮海渊",
+          "unlockLevel": 76,
+          "key": "ocean_abyss",
+          "background": "assets/bundles/garden-map-art/backgrounds-v3/ocean_abyss/a-loop.webp",
+          "prefab": "assets/bundles/garden-map-art/layouts/ocean_abyss/LoopA.prefab",
+          "assetsExist": true,
+          "levelAnchorCount": 8
+        }
+      ]
+    }
+  ],
+  "fruit": {
+    "rows": 7,
+    "cols": 7,
+    "appearanceCount": 32,
+    "families": [
+      "collect",
+      "crate",
+      "bridge",
+      "plant",
+      "ice",
+      "crate-bridge",
+      "crate-plant",
+      "ice-plant",
+      "ice-crate",
+      "bridge-plant",
+      "ice-bridge",
+      "crate-bridge-plant",
+      "ice-crate-bridge",
+      "ice-crate-plant",
+      "ice-bridge-plant"
+    ],
+    "lessons": [
+      {
+        "id": "crate",
+        "minimum": 8,
+        "earliestNewStageOrdinal": 9
+      },
+      {
+        "id": "bridge",
+        "minimum": 20,
+        "earliestNewStageOrdinal": 21
+      },
+      {
+        "id": "plant",
+        "minimum": 40,
+        "earliestNewStageOrdinal": 41
+      },
+      {
+        "id": "dual",
+        "minimum": 70,
+        "earliestNewStageOrdinal": 71
+      },
+      {
+        "id": "reinforced",
+        "minimum": 80,
+        "earliestNewStageOrdinal": 81
+      },
+      {
+        "id": "ice",
+        "minimum": 110,
+        "earliestNewStageOrdinal": 111
+      },
+      {
+        "id": "double-ice",
+        "minimum": 160,
+        "earliestNewStageOrdinal": 161
+      }
+    ],
+    "sampleContext": {
+      "levelId": "fruit.intro.200",
+      "recipeVersion": 10,
+      "ordinal": 200,
+      "learnedMask": 127,
+      "family": "collect",
+      "difficulty": "normal",
+      "pressure": 1.13,
+      "containsObstacles": false,
+      "containsMechanics": false
+    },
+    "templates": [
+      {
+        "id": "F01",
+        "shapeIndex": 0,
+        "description": "四角缺格",
+        "rawHoleCells": [
+          "r0c0",
+          "r0c6",
+          "r6c0",
+          "r6c6"
+        ],
+        "sample": {
+          "holeCells": [
+            "r0c6",
+            "r6c6",
+            "r0c0",
+            "r6c0"
+          ],
+          "usable": 45,
+          "eightWayComponents": [
+            45
+          ],
+          "gravitySegments": [
+            [
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2",
+              "r2c2",
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3",
+              "r3c3",
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4",
+              "r4c4",
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F02",
+        "shapeIndex": 1,
+        "description": "中央2×2空区",
+        "rawHoleCells": [
+          "r2c2",
+          "r2c3",
+          "r3c2",
+          "r3c3"
+        ],
+        "sample": {
+          "holeCells": [
+            "r4c4",
+            "r4c3",
+            "r3c4",
+            "r3c3"
+          ],
+          "usable": 45,
+          "eightWayComponents": [
+            45
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2",
+              "r2c2",
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3"
+            ],
+            [
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4"
+            ],
+            [
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F03",
+        "shapeIndex": 2,
+        "description": "中央竖向短缺口",
+        "rawHoleCells": [
+          "r2c3",
+          "r3c3",
+          "r4c3"
+        ],
+        "sample": {
+          "holeCells": [
+            "r3c2",
+            "r3c3",
+            "r3c4"
+          ],
+          "usable": 46,
+          "eightWayComponents": [
+            46
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2",
+              "r2c2"
+            ],
+            [
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3"
+            ],
+            [
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4"
+            ],
+            [
+              "r4c4",
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F04",
+        "shapeIndex": 3,
+        "description": "中部横缺口加侧缺口",
+        "rawHoleCells": [
+          "r3c2",
+          "r3c3",
+          "r3c4",
+          "r5c1"
+        ],
+        "sample": {
+          "holeCells": [
+            "r3c4",
+            "r3c3",
+            "r3c2",
+            "r5c5"
+          ],
+          "usable": 45,
+          "eightWayComponents": [
+            45
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2",
+              "r2c2"
+            ],
+            [
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3"
+            ],
+            [
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4"
+            ],
+            [
+              "r4c4",
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5"
+            ],
+            [
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F05",
+        "shapeIndex": 4,
+        "description": "主对角缺格",
+        "rawHoleCells": [
+          "r1c1",
+          "r2c2",
+          "r3c3",
+          "r4c4",
+          "r5c5"
+        ],
+        "sample": {
+          "holeCells": [
+            "r4c4",
+            "r3c3",
+            "r2c2",
+            "r1c1"
+          ],
+          "usable": 45,
+          "eightWayComponents": [
+            45
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1"
+            ],
+            [
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2"
+            ],
+            [
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3"
+            ],
+            [
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4"
+            ],
+            [
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F06",
+        "shapeIndex": 5,
+        "description": "副对角缺格加侧缺口",
+        "rawHoleCells": [
+          "r1c5",
+          "r2c1",
+          "r2c4",
+          "r3c3",
+          "r4c2",
+          "r5c1"
+        ],
+        "sample": {
+          "holeCells": [
+            "r5c5",
+            "r4c1",
+            "r3c3",
+            "r2c2",
+            "r1c1"
+          ],
+          "usable": 44,
+          "eightWayComponents": [
+            44
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1"
+            ],
+            [
+              "r2c1",
+              "r3c1"
+            ],
+            [
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2"
+            ],
+            [
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3"
+            ],
+            [
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4",
+              "r4c4",
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5"
+            ],
+            [
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F07",
+        "shapeIndex": 6,
+        "description": "左右边缘交错缺格",
+        "rawHoleCells": [
+          "r0c0",
+          "r1c6",
+          "r2c0",
+          "r3c6",
+          "r4c0",
+          "r5c6",
+          "r6c0"
+        ],
+        "sample": {
+          "holeCells": [
+            "r0c0",
+            "r6c1",
+            "r0c2",
+            "r6c3",
+            "r0c4",
+            "r6c5",
+            "r0c6"
+          ],
+          "usable": 42,
+          "eightWayComponents": [
+            42
+          ],
+          "gravitySegments": [
+            [
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1"
+            ],
+            [
+              "r1c2",
+              "r2c2",
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3",
+              "r3c3",
+              "r4c3",
+              "r5c3"
+            ],
+            [
+              "r1c4",
+              "r2c4",
+              "r3c4",
+              "r4c4",
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5"
+            ],
+            [
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F08",
+        "shapeIndex": 7,
+        "description": "内圈四点缺格",
+        "rawHoleCells": [
+          "r2c2",
+          "r2c4",
+          "r4c2",
+          "r4c4"
+        ],
+        "sample": {
+          "holeCells": [
+            "r2c2",
+            "r4c2",
+            "r4c4"
+          ],
+          "usable": 46,
+          "eightWayComponents": [
+            46
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2"
+            ],
+            [
+              "r3c2"
+            ],
+            [
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3",
+              "r3c3",
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4"
+            ],
+            [
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F09",
+        "shapeIndex": 8,
+        "description": "上下边缘中段内凹",
+        "rawHoleCells": [
+          "r0c2",
+          "r0c3",
+          "r0c4",
+          "r6c2",
+          "r6c3",
+          "r6c4"
+        ],
+        "sample": {
+          "holeCells": [
+            "r2c6",
+            "r3c6",
+            "r4c6",
+            "r2c0",
+            "r3c0",
+            "r4c0"
+          ],
+          "usable": 43,
+          "eightWayComponents": [
+            43
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0"
+            ],
+            [
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2",
+              "r2c2",
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3",
+              "r3c3",
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4",
+              "r4c4",
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6"
+            ],
+            [
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F10",
+        "shapeIndex": 9,
+        "description": "左右边缘内凹加内侧缺口",
+        "rawHoleCells": [
+          "r2c0",
+          "r2c2",
+          "r2c6",
+          "r3c0",
+          "r3c6",
+          "r4c0",
+          "r4c6"
+        ],
+        "sample": {
+          "holeCells": [
+            "r4c6",
+            "r4c4",
+            "r4c0",
+            "r3c6",
+            "r3c0",
+            "r2c6",
+            "r2c0"
+          ],
+          "usable": 42,
+          "eightWayComponents": [
+            42
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0"
+            ],
+            [
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2",
+              "r2c2",
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3",
+              "r3c3",
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4"
+            ],
+            [
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6"
+            ],
+            [
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F11",
+        "shapeIndex": 10,
+        "description": "横向分隔带保留两个窗口",
+        "rawHoleCells": [
+          "r3c0",
+          "r3c2",
+          "r3c3",
+          "r3c4",
+          "r3c6"
+        ],
+        "sample": {
+          "holeCells": [
+            "r6c3",
+            "r4c3",
+            "r3c3",
+            "r2c3",
+            "r0c3"
+          ],
+          "usable": 44,
+          "eightWayComponents": [
+            44
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2",
+              "r2c2",
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r1c3"
+            ],
+            [
+              "r5c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4",
+              "r4c4",
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F12",
+        "shapeIndex": 11,
+        "description": "纵向分隔带保留两个窗口并加侧缺口",
+        "rawHoleCells": [
+          "r0c3",
+          "r2c3",
+          "r3c3",
+          "r4c3",
+          "r6c1",
+          "r6c3"
+        ],
+        "sample": {
+          "holeCells": [
+            "r0c3",
+            "r2c3",
+            "r3c3",
+            "r4c3",
+            "r6c5",
+            "r6c3"
+          ],
+          "usable": 43,
+          "eightWayComponents": [
+            43
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2",
+              "r2c2",
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r1c3"
+            ],
+            [
+              "r5c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4",
+              "r4c4",
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F13",
+        "shapeIndex": 12,
+        "description": "内圈对称四缺格",
+        "rawHoleCells": [
+          "r1c1",
+          "r1c5",
+          "r5c1",
+          "r5c5"
+        ],
+        "sample": {
+          "holeCells": [
+            "r1c5",
+            "r5c1",
+            "r1c1"
+          ],
+          "usable": 46,
+          "eightWayComponents": [
+            46
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1"
+            ],
+            [
+              "r2c1",
+              "r3c1",
+              "r4c1"
+            ],
+            [
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2",
+              "r2c2",
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3",
+              "r3c3",
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4",
+              "r4c4",
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5"
+            ],
+            [
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F14",
+        "shapeIndex": 13,
+        "description": "上下错位横向切口",
+        "rawHoleCells": [
+          "r2c0",
+          "r2c1",
+          "r2c2",
+          "r4c4",
+          "r4c5",
+          "r4c6"
+        ],
+        "sample": {
+          "holeCells": [
+            "r4c0",
+            "r4c1",
+            "r4c2",
+            "r2c4",
+            "r2c5",
+            "r2c6"
+          ],
+          "usable": 43,
+          "eightWayComponents": [
+            43
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0"
+            ],
+            [
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1"
+            ],
+            [
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2",
+              "r2c2",
+              "r3c2"
+            ],
+            [
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3",
+              "r3c3",
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4"
+            ],
+            [
+              "r3c4",
+              "r4c4",
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5"
+            ],
+            [
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6"
+            ],
+            [
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F15",
+        "shapeIndex": 14,
+        "description": "左右错位纵向切口加中心缺格",
+        "rawHoleCells": [
+          "r0c2",
+          "r1c2",
+          "r2c2",
+          "r3c3",
+          "r4c4",
+          "r5c4",
+          "r6c4"
+        ],
+        "sample": {
+          "holeCells": [
+            "r2c0",
+            "r2c2",
+            "r3c3",
+            "r4c4",
+            "r4c5",
+            "r4c6"
+          ],
+          "usable": 43,
+          "eightWayComponents": [
+            43
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0"
+            ],
+            [
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2"
+            ],
+            [
+              "r3c2",
+              "r4c2",
+              "r5c2",
+              "r6c2"
+            ],
+            [
+              "r0c3",
+              "r1c3",
+              "r2c3"
+            ],
+            [
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4"
+            ],
+            [
+              "r5c4",
+              "r6c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5"
+            ],
+            [
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6"
+            ],
+            [
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F16",
+        "shapeIndex": 15,
+        "description": "上下交错边缘加内部双缺格",
+        "rawHoleCells": [
+          "r0c1",
+          "r0c3",
+          "r0c5",
+          "r2c2",
+          "r4c4",
+          "r6c0",
+          "r6c2",
+          "r6c4",
+          "r6c6"
+        ],
+        "sample": {
+          "holeCells": [
+            "r0c1",
+            "r0c3",
+            "r0c5",
+            "r2c2",
+            "r4c4",
+            "r6c0",
+            "r6c2",
+            "r6c4",
+            "r6c6"
+          ],
+          "usable": 40,
+          "eightWayComponents": [
+            40
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0"
+            ],
+            [
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r0c2",
+              "r1c2"
+            ],
+            [
+              "r3c2",
+              "r4c2",
+              "r5c2"
+            ],
+            [
+              "r1c3",
+              "r2c3",
+              "r3c3",
+              "r4c3",
+              "r5c3",
+              "r6c3"
+            ],
+            [
+              "r0c4",
+              "r1c4",
+              "r2c4",
+              "r3c4"
+            ],
+            [
+              "r5c4"
+            ],
+            [
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F17",
+        "shapeIndex": 16,
+        "description": "左右边缘大内凹",
+        "rawHoleCells": [
+          "r2c0",
+          "r2c6",
+          "r3c0",
+          "r3c6",
+          "r4c0",
+          "r4c6"
+        ],
+        "sample": {
+          "holeCells": [
+            "r0c4",
+            "r6c4",
+            "r0c3",
+            "r6c3",
+            "r0c2",
+            "r6c2"
+          ],
+          "usable": 43,
+          "eightWayComponents": [
+            43
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r1c2",
+              "r2c2",
+              "r3c2",
+              "r4c2",
+              "r5c2"
+            ],
+            [
+              "r1c3",
+              "r2c3",
+              "r3c3",
+              "r4c3",
+              "r5c3"
+            ],
+            [
+              "r1c4",
+              "r2c4",
+              "r3c4",
+              "r4c4",
+              "r5c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "F18",
+        "shapeIndex": 17,
+        "description": "上下边缘大内凹加中心缺格",
+        "rawHoleCells": [
+          "r0c2",
+          "r0c3",
+          "r0c4",
+          "r3c3",
+          "r6c2",
+          "r6c3",
+          "r6c4"
+        ],
+        "sample": {
+          "holeCells": [
+            "r6c4",
+            "r6c3",
+            "r6c2",
+            "r3c3",
+            "r0c4",
+            "r0c3",
+            "r0c2"
+          ],
+          "usable": 42,
+          "eightWayComponents": [
+            42
+          ],
+          "gravitySegments": [
+            [
+              "r0c0",
+              "r1c0",
+              "r2c0",
+              "r3c0",
+              "r4c0",
+              "r5c0",
+              "r6c0"
+            ],
+            [
+              "r0c1",
+              "r1c1",
+              "r2c1",
+              "r3c1",
+              "r4c1",
+              "r5c1",
+              "r6c1"
+            ],
+            [
+              "r1c2",
+              "r2c2",
+              "r3c2",
+              "r4c2",
+              "r5c2"
+            ],
+            [
+              "r1c3",
+              "r2c3"
+            ],
+            [
+              "r4c3",
+              "r5c3"
+            ],
+            [
+              "r1c4",
+              "r2c4",
+              "r3c4",
+              "r4c4",
+              "r5c4"
+            ],
+            [
+              "r0c5",
+              "r1c5",
+              "r2c5",
+              "r3c5",
+              "r4c5",
+              "r5c5",
+              "r6c5"
+            ],
+            [
+              "r0c6",
+              "r1c6",
+              "r2c6",
+              "r3c6",
+              "r4c6",
+              "r5c6",
+              "r6c6"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "sourceFingerprints": {
+    "assets/scripts/gameplay/levels/WorldCatalog.ts": "8c65fcc44aa2c4048bad12eaedf4da1c67382808b7520939d3c1d794a94f02ad",
+    "assets/scripts/ui/gameplay/GardenMapModel.ts": "927b5df846877efe11ac8ae81265fdb97bfca946177934a420d773a5c787d44f",
+    "assets/scripts/ui/gameplay/GardenMapThemeView.ts": "a0696168a0f02939adc77995cba16dde9884446de90c4f062141ab0e2d3348fe",
+    "assets/scripts/gameplay/levels/fruit/FruitCampaign.ts": "8c53de8a1d694313aba7096d600b8ea5ca692f89d1c973fcb874c9ee1e021109",
+    "assets/scripts/gameplay/levels/fruit/FruitCampaignV10.ts": "546e65b60df5d43c9b7b247e43530f12f23165bd22e80039b2807953e84f22c9",
+    "assets/scripts/gameplay/levels/fruit/FruitStagePlanner.ts": "852935b9558f088f26f02f122cb7ef068e35f9cbbe9f95649b18fc9b96be752c",
+    "assets/scripts/gameplay/levels/fruit/FruitStagePlannerV10.ts": "d07a7588afc155f0be837048c1b40abaefa1e9b3abba21276316be5fa39b6eb0",
+    "assets/scripts/gameplay/levels/AppearanceVariety.ts": "a2001b8cfb8e9bd8a1dee8bb329cefe63ea707a58673f8ea9988e1a6456016ef",
+    "assets/scripts/gameplay/application/LocalPlaySession.ts": "e94bdc99d08db77fc466d6a3ccfe9d53cd10342370b719ffdf96ade1d92b1193",
+    "assets/scripts/gameplay/LevelSession.ts": "6d074f698ad13b22356842f147f3e59e6bef93d569719eaf9eee429cebb70aba",
+    "assets/scripts/gameplay/systems/BoardTopology.ts": "5fee236408049c81970bd096e553c415fa37120b20c62c063734d51318af2f91",
+    "assets/scripts/gameplay/application/ProfileRepository.ts": "b9c517acba4198ac837cf85f28929a9ce588e58687890d4c43c86f0438abb090"
+  },
+  "storageSizing": {
+    "date": "2026-11-19",
+    "unit": "UTF-8 bytes of JSON.stringify output",
+    "scope": "当前V10对象和模拟首通记录的大小估算，不是微信实际占用，不是新版容量实测",
+    "sampleContext": {
+      "levelId": "fruit.intro.200",
+      "recipeVersion": 10,
+      "ordinal": 200,
+      "learnedMask": 127,
+      "difficulty": "trial",
+      "shape": 4,
+      "seed": 123456
+    },
+    "samples": [
+      {
+        "family": "collect",
+        "boardBytes": 4205,
+        "fullInitialRecordBytes": 4838
+      },
+      {
+        "family": "crate",
+        "boardBytes": 4279,
+        "fullInitialRecordBytes": 5030
+      },
+      {
+        "family": "ice",
+        "boardBytes": 4382,
+        "fullInitialRecordBytes": 5151
+      },
+      {
+        "family": "plant",
+        "boardBytes": 4258,
+        "fullInitialRecordBytes": 5161
+      },
+      {
+        "family": "ice-crate-plant",
+        "boardBytes": 4534,
+        "fullInitialRecordBytes": 5699
+      }
+    ],
+    "syntheticCurrentGrowth": [
+      {
+        "levels": 100,
+        "recipeBytes": 36669,
+        "scoreAndCoinReceiptBytes": 14699
+      },
+      {
+        "levels": 1000,
+        "recipeBytes": 372681,
+        "scoreAndCoinReceiptBytes": 147000
+      }
+    ],
+    "descriptorExample": {
+      "v": 11,
+      "r": 1,
+      "c": 1234,
+      "s": 1893423456,
+      "p": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "descriptorObjectBytes": 56,
+    "descriptorTupleBytes": 36,
+    "excluded": [
+      "关卡索引",
+      "除金币外的奖励收据",
+      "其他系统状态",
+      "平台编码与存储开销"
+    ],
+    "projection10000": {
+      "fullInitialRecordBytes": [
+        48380000,
+        56990000
+      ],
+      "descriptorObjectBytes": 560000,
+      "descriptorTupleBytes": 360000
+    }
+  }
+}

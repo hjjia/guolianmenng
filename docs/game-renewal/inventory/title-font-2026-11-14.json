@@ -1,0 +1,94 @@
+{
+  "date": "2026-11-14",
+  "title": {
+    "cause": "Content and sliced backdrop used separate geometry after safe-area fitting",
+    "fix": "Anchor text to the preserved top slice of the wooden sign",
+    "scenes": [
+      "Shop",
+      "Backpack"
+    ],
+    "browserCases": 8
+  },
+  "font": {
+    "cause": "Font family, full and PostScript names contained spaces or differed; Cocos uses an unquoted native Canvas font description",
+    "sourceIssue": "https://github.com/cocos/cocos-engine/issues/16799",
+    "originalFamily": "Ma Shan Zheng",
+    "exportedFonts": [
+      {
+        "file": "subpackages/dialog-ui/native/a3/a3b4e4c2-f9b5-5b53-a272-37a01e0fb999/numerals.ttf",
+        "family": "GLMc37b58b40d6e"
+      },
+      {
+        "file": "subpackages/dialog-ui/native/a8/a858b437-921f-5d0e-8ec0-88a2c873e515/numerals_bold.ttf",
+        "family": "GLM264a84f0af78"
+      },
+      {
+        "file": "subpackages/main/native/89/89b43a83-21cb-58bb-a4a5-cd0c787edf3a/title.ttf",
+        "family": "GLM72518c3a7967"
+      }
+    ],
+    "sourceUnchanged": true,
+    "independentParser": {
+      "parser": "fontTools",
+      "status": "passed",
+      "glyphs": 1389,
+      "codepoints": 1387,
+      "names": {
+        "1": "GLM72518c3a7967",
+        "2": "Regular",
+        "4": "GLM72518c3a7967",
+        "6": "GLM72518c3a7967"
+      },
+      "glyphOrderAndMetricsUnchanged": true
+    },
+    "pixels": {
+      "status": "passed",
+      "cases": [
+        {
+          "size": 24,
+          "equal": true
+        },
+        {
+          "size": 40,
+          "equal": true
+        },
+        {
+          "size": 60,
+          "equal": true
+        }
+      ]
+    },
+    "native": {
+      "family": "GLM72518c3a7967",
+      "customWidth": 293.03997802734375,
+      "systemWidth": 344.58984375
+    },
+    "licenses": [
+      "OFL-MaShanZheng.txt",
+      "OFL-numerals-profile.txt",
+      "OFL-numerals-win.txt"
+    ]
+  },
+  "verification": {
+    "tests": 243,
+    "fontAuditLabels": 408,
+    "typecheck": "passed",
+    "safeAreaCases": 24,
+    "webBuild": "passed",
+    "wechatBuild": "passed",
+    "wechatSimulator": [
+      "Launch",
+      "AtlasMap",
+      "Shop",
+      "Backpack"
+    ],
+    "runtimeErrors": [],
+    "experienceDevice": "Requires re-upload of this export and confirmation on the physical device",
+    "uploaded": false
+  },
+  "package": {
+    "mainBytes": 2857458,
+    "totalBytes": 23731072,
+    "subpackages": 17
+  }
+}

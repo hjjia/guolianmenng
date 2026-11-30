@@ -1,0 +1,47 @@
+{
+  "__type__": "cc.Material",
+  "_name": "BrookWaterCurve",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "33528b92-12a9-496d-8644-c35d2675c763",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true,
+      "IS_GRAY": false,
+      "CC_USE_EMBEDDED_ALPHA": false
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "flowParams": {
+        "__type__": "cc.Vec4",
+        "x": 0.19,
+        "y": 0.8,
+        "z": 0.11,
+        "w": 0
+      },
+      "flowShape": {
+        "__type__": "cc.Vec4",
+        "x": 1,
+        "y": 0,
+        "z": 0,
+        "w": 0
+      }
+    }
+  ]
+}

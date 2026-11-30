@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "design": "docs/game-renewal/designs/camp-growth-v3",
+  "pages": [
+    "CampHomePage",
+    "CampServicesPage"
+  ],
+  "ownership": "Native Cocos prefab states, widgets, images and animation clips; runtime binds status only."
+}

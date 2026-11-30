@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "scenes": [
+    "Shop",
+    "Backpack",
+    "Camp"
+  ],
+  "prefabs": 31,
+  "animations": 15
+}

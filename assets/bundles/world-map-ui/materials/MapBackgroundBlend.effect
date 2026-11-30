@@ -1,0 +1,87 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: map-vs:vert
+      frag: map-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        blendParams: { value: [0, 0.2962963, 0.12, 0] }
+}%
+
+CCProgram map-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec4 color;
+  out vec2 uv0;
+
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      pos = cc_matWorld * pos;
+    #endif
+    #if USE_PIXEL_ALIGNMENT
+      pos = cc_matView * pos;
+      pos.xyz = floor(pos.xyz);
+      pos = cc_matProj * pos;
+    #else
+      pos = cc_matViewProj * pos;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return pos;
+  }
+}%
+
+CCProgram map-fs %{
+  precision highp float;
+  #include <builtin/internal/embedded-alpha>
+  in vec4 color;
+  in vec2 uv0;
+  uniform MapBlend {
+    // top fraction, bottom fraction, horizontal variation, deterministic phase
+    vec4 blendParams;
+  };
+  #if USE_TEXTURE
+    #pragma builtin(local)
+    layout(set = 2, binding = 12) uniform sampler2D cc_spriteTexture;
+  #endif
+
+  float edgeOpacity (float distanceFromEdge, float fraction, float horizontal) {
+    if (fraction <= 0.00001) return 1.0;
+    float t = clamp(distanceFromEdge / fraction, 0.0, 1.0);
+    float phase = blendParams.w;
+    float wave = (sin(horizontal * 6.2831853 * 2.1 + phase)
+      + 0.55 * sin(horizontal * 6.2831853 * 5.3 + 1.7 + phase)
+      + 0.25 * sin(horizontal * 6.2831853 * 10.7 + 0.4 + phase)) / 1.8;
+    // The wobble vanishes at both ends: the upper edge is fully opaque and
+    // the lower edge fully transparent, including at the screen sides.
+    t = clamp(t + blendParams.z * wave * 4.0 * t * (1.0 - t), 0.0, 1.0);
+    return smoothstep(0.0, 1.0, t);
+  }
+
+  vec4 frag () {
+    vec4 result = color;
+    #if USE_TEXTURE
+      result *= CCSampleWithAlphaSeparated(cc_spriteTexture, uv0);
+    #endif
+    result.a *= edgeOpacity(uv0.y, blendParams.x, uv0.x)
+      * edgeOpacity(1.0 - uv0.y, blendParams.y, uv0.x);
+    return result;
+  }
+}%

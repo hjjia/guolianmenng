@@ -1,0 +1,103 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: route-flow-vs:vert
+      frag: route-flow-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: one
+          blendDst: one_minus_src_color
+          blendSrcAlpha: one
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        flowColor: { value: [1, 0.97647, 0.90196, 0.8], editor: { type: color, tooltip: '流光颜色和整体强度。' } }
+        flowParams: { value: [0.50484, 4.54362, 1, 0], editor: { tooltip: '移动速度、亮段间距、未通路亮度、起始相位。单位为直路模板宽度。' } }
+        strandParams: { value: [0.32815, 0.000708, 0.001991, 0.009466], editor: { tooltip: '两条光纹距道路中心的距离、亮芯宽度平方、柔光宽度平方、摆动幅度。' } }
+        lightParams: { value: [0.6, 0.025, 0.18, 3], editor: { tooltip: '亮芯强度、柔光强度、最低亮度、亮段收窄指数。' } }
+        waveParams: { value: [1.14096, 0.6, 0.21035, 0.66], editor: { tooltip: '细纹摆动频率、双侧相位差、整条路线两端渐隐长度、最高透明度。' } }
+        routeData: { value: [0, 1, 1, 0], editor: { visible: false } }
+        geometryData: { value: [1, 1, 0, 1], editor: { visible: false } }
+        pathData: { value: [0, 1, 0, 0], editor: { visible: false } }
+        uvRect: { value: [0, 0, 1, 1], editor: { visible: false } }
+}%
+
+CCProgram route-flow-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 uv0;
+  out vec4 color;
+  vec4 vert () {
+    vec4 position = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      position = cc_matWorld * position;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return cc_matViewProj * position;
+  }
+}%
+
+CCProgram route-flow-fs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  in vec2 uv0;
+  in vec4 color;
+  uniform RouteFlow {
+    vec4 flowColor;
+    vec4 flowParams;
+    vec4 strandParams;
+    vec4 lightParams;
+    vec4 waveParams;
+    // Route distance at this primitive, primitive length, passability, straight/corner.
+    vec4 routeData;
+    // Authored quad size, bend radius, turn sign.
+    vec4 geometryData;
+    // Local distance at this primitive, full route length, shared-path phase adjustment.
+    vec4 pathData;
+    vec4 uvRect;
+  };
+  vec4 frag () {
+    vec2 uv = (uv0 - uvRect.xy) * uvRect.zw;
+    float localDistance;
+    float across;
+    float coverage = 1.0;
+    if (routeData.w > 0.5) {
+      vec2 p = vec2((uv.x - 0.5) * geometryData.x, (0.5 - uv.y) * geometryData.y);
+      float turn = geometryData.w;
+      coverage = step(0.0, p.x) * step(0.0, -p.y * turn);
+      float angle = atan(max(0.0, p.x), max(0.000001, -p.y * turn));
+      localDistance = angle * geometryData.z;
+      across = (geometryData.z - length(p)) * turn;
+    } else {
+      localDistance = uv.x * routeData.y;
+      across = (0.5 - uv.y) * geometryData.y;
+    }
+    float travelled = routeData.x + localDistance + flowParams.w - cc_time.x * flowParams.x;
+    float warp = sin(travelled * waveParams.x) * strandParams.w;
+    float side = across < 0.0 ? -1.0 : 1.0;
+    float lateral = across + warp - side * strandParams.x;
+    float core = exp(-lateral * lateral / max(strandParams.y, 0.000001));
+    float halo = exp(-lateral * lateral / max(strandParams.z, 0.000001));
+    float crest = 0.5 + 0.5 * sin(travelled * 6.2831853 / max(flowParams.y, 0.0001) + side * waveParams.y);
+    float current = lightParams.z + (1.0 - lightParams.z) * pow(crest, lightParams.w);
+    float localPathDistance = pathData.x + localDistance;
+    float ends = smoothstep(0.0, waveParams.z, localPathDistance)
+      * smoothstep(0.0, waveParams.z, pathData.y - localPathDistance);
+    float alpha = min(waveParams.w, (core * lightParams.x + halo * lightParams.y) * current * flowColor.a);
+    alpha *= coverage * ends * mix(flowParams.z, 1.0, routeData.z) * color.a;
+    // Premultiplied screen blending matches the approved light-over-terrain preview.
+    return vec4(flowColor.rgb * color.rgb * alpha, alpha);
+  }
+}%

@@ -1,0 +1,113 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: icon-vs:vert
+      frag: icon-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        iconParams: { value: [1.25, 0.026041667, 0.052083333, 0.86] }
+        outlineColor: { value: [1.0, 0.95, 0.78, 0.98], editor: { type: color } }
+        shadowColor: { value: [0.025, 0.075, 0.085, 1.0], editor: { type: color } }
+}%
+
+CCProgram icon-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec4 color;
+  out vec2 uv0;
+
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      pos = cc_matWorld * pos;
+    #endif
+    #if USE_PIXEL_ALIGNMENT
+      pos = cc_matView * pos;
+      pos.xyz = floor(pos.xyz);
+      pos = cc_matProj * pos;
+    #else
+      pos = cc_matViewProj * pos;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return pos;
+  }
+}%
+
+CCProgram icon-fs %{
+  precision highp float;
+  #include <builtin/internal/embedded-alpha>
+  in vec4 color;
+  in vec2 uv0;
+  uniform IconContrast {
+    // Padded quad / original image, outline radius, shadow blur, shadow opacity.
+    vec4 iconParams;
+    vec4 outlineColor;
+    vec4 shadowColor;
+  };
+  #if USE_TEXTURE
+    #pragma builtin(local)
+    layout(set = 2, binding = 12) uniform sampler2D cc_spriteTexture;
+  #endif
+
+  float alphaAt (vec2 uv) {
+    if (uv.x < 0.0 || uv.y < 0.0 || uv.x > 1.0 || uv.y > 1.0) return 0.0;
+    #if USE_TEXTURE
+      return CCSampleWithAlphaSeparated(cc_spriteTexture, uv).a;
+    #else
+      return 0.0;
+    #endif
+  }
+
+  float outlineAt (vec2 uv, float r) {
+    float d = r * 0.70710678;
+    float a = alphaAt(uv);
+    a = max(a, alphaAt(uv + vec2(r, 0.0)));
+    a = max(a, alphaAt(uv + vec2(-r, 0.0)));
+    a = max(a, alphaAt(uv + vec2(0.0, r)));
+    a = max(a, alphaAt(uv + vec2(0.0, -r)));
+    a = max(a, alphaAt(uv + vec2(d, d)));
+    a = max(a, alphaAt(uv + vec2(-d, d)));
+    a = max(a, alphaAt(uv + vec2(d, -d)));
+    return max(a, alphaAt(uv + vec2(-d, -d)));
+  }
+
+  float shadowAt (vec2 uv, float r) {
+    float d = r * 0.70710678;
+    float a = alphaAt(uv) * 0.24;
+    a += alphaAt(uv + vec2(r, 0.0)) * 0.095;
+    a += alphaAt(uv + vec2(-r, 0.0)) * 0.095;
+    a += alphaAt(uv + vec2(0.0, r)) * 0.095;
+    a += alphaAt(uv + vec2(0.0, -r)) * 0.095;
+    a += alphaAt(uv + vec2(d, d)) * 0.095;
+    a += alphaAt(uv + vec2(-d, d)) * 0.095;
+    a += alphaAt(uv + vec2(d, -d)) * 0.095;
+    return a + alphaAt(uv + vec2(-d, -d)) * 0.095;
+  }
+
+  vec4 frag () {
+    // A 120-unit effect quad surrounds the unchanged 96-unit icon.
+    vec2 uv = (uv0 - 0.5) * iconParams.x + 0.5;
+    float edge = outlineAt(uv, iconParams.y) * outlineColor.a;
+    float shade = shadowAt(uv - vec2(0.0, 4.0 / 96.0), iconParams.z) * iconParams.w;
+    float a = edge + shade * (1.0 - edge);
+    vec3 rgb = outlineColor.rgb * edge + shadowColor.rgb * shade * (1.0 - edge);
+    return vec4(rgb / max(a, 0.0001), a * color.a);
+  }
+}%

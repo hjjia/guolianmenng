@@ -1,0 +1,21 @@
+{
+  "note": "Synthetic 1000 new clears per world; real recipe and appearance progression; basic scores included, reward receipt histories and active boards excluded.",
+  "rows": [
+    {
+      "world": "fruit",
+      "levels": 1000,
+      "additionalBytes": 505771
+    },
+    {
+      "world": "pet",
+      "levels": 1000,
+      "additionalBytes": 555602
+    },
+    {
+      "world": "ocean",
+      "levels": 1000,
+      "additionalBytes": 517173
+    }
+  ],
+  "totalBytes": 1579101
+}

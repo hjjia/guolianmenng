@@ -1,0 +1,149 @@
+{
+  "date": "2026-11-13",
+  "baseline": "508c76998213e03fd0a06b56f03d2190cf96a0e1",
+  "backupRoot": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13",
+  "images": 10,
+  "imageBytes": 1090029,
+  "files": [
+    {
+      "source": "assets/bundles/map-features/art/book.webp",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/map-features/art/book.webp",
+      "bytes": 5086,
+      "sha256": "117f6e72708428f192d4ac82fb74c7d532ef4559b72f2f21ad217bbe82a43b52",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/map-features/art/book.webp.meta",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/map-features/art/book.webp.meta",
+      "bytes": 2820,
+      "sha256": "1bfbd9fc0e59724cd095a75a06318d7693deabb78cc2e145a7e6dc24007827f8",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-fruit/maps/district_0.jpg",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-fruit/maps/district_0.jpg",
+      "bytes": 128015,
+      "sha256": "a578088af14c570c9dab91a225491a67c3883647cde6fd868b8da9abae5e2419",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-fruit/maps/district_0.jpg.meta",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-fruit/maps/district_0.jpg.meta",
+      "bytes": 2829,
+      "sha256": "29ca4db5c0491438f2985c7ed248b249781e20c5eb479e583aead2dae955a78d",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-fruit/maps/district_1.jpg",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-fruit/maps/district_1.jpg",
+      "bytes": 123479,
+      "sha256": "8350a0f1b48d29752208e86637e879fef1199475fad6fd67d6a5cf7dcc8c64ee",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-fruit/maps/district_1.jpg.meta",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-fruit/maps/district_1.jpg.meta",
+      "bytes": 2829,
+      "sha256": "3973e4942740665ee0c2d0d9679276854a90209f125ea0eaf89e0d02f2fe39b3",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-fruit/maps/district_2.jpg",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-fruit/maps/district_2.jpg",
+      "bytes": 120829,
+      "sha256": "a4d2e3017501d4d2a1834e2bbe305b37f7ff76a7771db3130b024257f799535d",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-fruit/maps/district_2.jpg.meta",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-fruit/maps/district_2.jpg.meta",
+      "bytes": 2829,
+      "sha256": "cbfae479a9d4aa357bd769abbd9c8ed7f671c3e041870dbce42527b9956be4d2",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-ocean/maps/district_0.jpg",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-ocean/maps/district_0.jpg",
+      "bytes": 112603,
+      "sha256": "f038778745cc31399c68242af9052805b291e74c028d16b199f9d85286509f00",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-ocean/maps/district_0.jpg.meta",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-ocean/maps/district_0.jpg.meta",
+      "bytes": 2829,
+      "sha256": "ead4e2fbc9df5b34e9559fd8fc1c53ad44401bbe6088c12b9e5662510375fafc",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-ocean/maps/district_1.jpg",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-ocean/maps/district_1.jpg",
+      "bytes": 112586,
+      "sha256": "40c487ba4e328990e8e4e838317f4aeae402f7c1826950021e5ea001e3b2731e",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-ocean/maps/district_1.jpg.meta",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-ocean/maps/district_1.jpg.meta",
+      "bytes": 2829,
+      "sha256": "04227dce5179a7aa929109b77e9473e42d7b2bd970f7ef1122db9719c0631d2f",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-ocean/maps/district_2.jpg",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-ocean/maps/district_2.jpg",
+      "bytes": 94645,
+      "sha256": "cc8c2fbffe88e5576cc91102f29ac1d4b5fe4868c4afcfa5f8e9b6ec7daa0ee2",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-ocean/maps/district_2.jpg.meta",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-ocean/maps/district_2.jpg.meta",
+      "bytes": 2829,
+      "sha256": "e96035049c1b44dbfb71f5cf76b93497e6c4fc55df5c01b59e322a9eb09a8cea",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-pet/maps/district_0.jpg",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-pet/maps/district_0.jpg",
+      "bytes": 130427,
+      "sha256": "64f43186279e051c9159ab983f1ecbcfb023a253a3a62e157ec9bc4bdc2428c3",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-pet/maps/district_0.jpg.meta",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-pet/maps/district_0.jpg.meta",
+      "bytes": 2829,
+      "sha256": "e9e11bdcfd528019e4be1a47202c2d97125ae6c7a3b9189ea63e1c3f9810ce23",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-pet/maps/district_1.jpg",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-pet/maps/district_1.jpg",
+      "bytes": 133239,
+      "sha256": "19c798190df1ad91cffdb2659b6eb6e3b8151f7652ef7e6799167157df26591b",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-pet/maps/district_1.jpg.meta",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-pet/maps/district_1.jpg.meta",
+      "bytes": 2829,
+      "sha256": "eb9d48963579d614bb7487456a3bbba327b97af29919a5d33d0973716e6191a4",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-pet/maps/district_2.jpg",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-pet/maps/district_2.jpg",
+      "bytes": 129120,
+      "sha256": "9b23a1707ff15b684641e2e99fac6bd60af337c40579848ff89970cd6822b939",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    },
+    {
+      "source": "assets/bundles/theme-pet/maps/district_2.jpg.meta",
+      "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/unused/assets/bundles/theme-pet/maps/district_2.jpg.meta",
+      "bytes": 2829,
+      "sha256": "0a38c0891f3408af1a36c64c256de376d72712dcd3278bfcdb9a837e8ec8ad29",
+      "reason": "No serialized references or active dynamic load; legacy district maps / retired activity illustration"
+    }
+  ]
+}

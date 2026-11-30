@@ -1,0 +1,27 @@
+{
+  "startScene": "Launch",
+  "scenes": [
+    "Launch",
+    "Battle",
+    "Shop",
+    "Backpack",
+    "Camp",
+    "AtlasMapV4",
+    "GardenMapOrchard",
+    "GardenMapForest",
+    "GardenMapOcean",
+    "CampWorkshop",
+    "CampCollection",
+    "CampGifts",
+    "CampMilestones",
+    "CampServices"
+  ],
+  "previewScenes": [],
+  "sceneSources": {
+    "CampWorkshop": "assets/bundles/camp-scenes/CampWorkshop.scene",
+    "CampCollection": "assets/bundles/camp-scenes/CampCollection.scene",
+    "CampGifts": "assets/bundles/camp-scenes/CampGifts.scene",
+    "CampMilestones": "assets/bundles/camp-scenes/CampMilestones.scene",
+    "CampServices": "assets/bundles/camp-scenes/CampServices.scene"
+  }
+}

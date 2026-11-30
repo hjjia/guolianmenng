@@ -1,0 +1,55 @@
+{
+  "version": 5,
+  "nativeWidth": 720,
+  "designReference": "docs/game-renewal/designs/camp-atelier-v5",
+  "pages": [
+    "CampHomePage",
+    "WorkshopPage",
+    "CollectionPage",
+    "BackpackPage"
+  ],
+  "avatarTemplate": "BagAvatarItem",
+  "images": [
+    {
+      "id": "AT-GIFT-HERO",
+      "source": "docs/game-renewal/designs/camp-atelier-v5/assets/daily-gift.webp",
+      "target": "assets/bundles/growth-ui/art/AT-GIFT-HERO.webp",
+      "width": 600,
+      "height": 400,
+      "sha256": "4741cbfb148b339ec4d431adf56b4be5bc1ba3dd9ef8c23fac3dcc1a00071ed0"
+    },
+    {
+      "id": "AT-CRAFT-ALTAR",
+      "source": "docs/game-renewal/designs/camp-atelier-v5/assets/craft-altar.webp",
+      "target": "assets/bundles/growth-ui/art/AT-CRAFT-ALTAR.webp",
+      "width": 600,
+      "height": 400,
+      "sha256": "d32f4015febfdc49798a6d151cbc377a71031e5e296929d5fe7b2d61a6707b7a"
+    },
+    {
+      "id": "AT-COLLECTION-DESK",
+      "source": "docs/game-renewal/designs/camp-garden-v3/assets/collection-facility.webp",
+      "target": "assets/bundles/growth-ui/art/AT-COLLECTION-DESK.webp",
+      "width": 280,
+      "height": 350,
+      "sha256": "462be6214a4f2a458622549b3bb7dc71bcee8b8e565d392305846586125d199a"
+    },
+    {
+      "id": "AT-INVENTORY-SLOT",
+      "source": "docs/game-renewal/designs/camp-gift-v4/assets/inventory-slot.webp",
+      "target": "assets/bundles/growth-ui/art/AT-INVENTORY-SLOT.webp",
+      "width": 256,
+      "height": 251,
+      "sha256": "2656f975ce750431c1cf8bfcf251c782804dfb378b7e369f98dc5d0e2033c4d9"
+    },
+    {
+      "id": "AT-GIFT-CLOSED",
+      "source": "docs/game-renewal/designs/camp-gift-v4/assets/gift-closed.webp",
+      "target": "assets/bundles/growth-ui/art/AT-GIFT-CLOSED.webp",
+      "width": 256,
+      "height": 256,
+      "sha256": "172ca4ca5f52a59996b356afc16d4569269164fbc9cb75a9a7509aba45da2002"
+    }
+  ],
+  "ownership": "Cocos Prefab / Layout / Widget / image fitting; scripts bind data and actions only"
+}

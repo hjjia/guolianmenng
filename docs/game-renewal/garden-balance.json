@@ -1,0 +1,329 @@
+{
+  "method": "12 deterministic seeds per stage; target-priority connections up to eight; no consumables; not a human difficulty assessment",
+  "stages": [
+    {
+      "levelId": "fruit.intro.001",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 2.1666666666666665
+    },
+    {
+      "levelId": "fruit.intro.002",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 5
+    },
+    {
+      "levelId": "fruit.intro.003",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 5.166666666666667
+    },
+    {
+      "levelId": "fruit.intro.004",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 5.75
+    },
+    {
+      "levelId": "fruit.intro.005",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 7.416666666666667
+    },
+    {
+      "levelId": "fruit.intro.006",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 7.416666666666667
+    },
+    {
+      "levelId": "fruit.advanced.001",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 8.75
+    },
+    {
+      "levelId": "fruit.advanced.002",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 8.416666666666666
+    },
+    {
+      "levelId": "fruit.advanced.003",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 8.333333333333334
+    },
+    {
+      "levelId": "fruit.advanced.004",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 10.666666666666666
+    },
+    {
+      "levelId": "fruit.advanced.005",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 9.5
+    },
+    {
+      "levelId": "fruit.advanced.006",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 12.416666666666666
+    },
+    {
+      "levelId": "fruit.master.001",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 13.916666666666666
+    },
+    {
+      "levelId": "fruit.master.002",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 11.916666666666666
+    },
+    {
+      "levelId": "fruit.master.003",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 14.25
+    },
+    {
+      "levelId": "fruit.master.004",
+      "wins": 11,
+      "attempts": 12,
+      "meanTurns": 15.666666666666666
+    },
+    {
+      "levelId": "fruit.master.005",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 16.916666666666668
+    },
+    {
+      "levelId": "fruit.master.006",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 17.666666666666668
+    },
+    {
+      "levelId": "pet.intro.001",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 4.333333333333333
+    },
+    {
+      "levelId": "pet.intro.002",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 4.833333333333333
+    },
+    {
+      "levelId": "pet.intro.003",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 4.666666666666667
+    },
+    {
+      "levelId": "pet.intro.004",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 6
+    },
+    {
+      "levelId": "pet.intro.005",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 6.166666666666667
+    },
+    {
+      "levelId": "pet.intro.006",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 7.583333333333333
+    },
+    {
+      "levelId": "pet.advanced.001",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 9.166666666666666
+    },
+    {
+      "levelId": "pet.advanced.002",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 8.166666666666666
+    },
+    {
+      "levelId": "pet.advanced.003",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 10.666666666666666
+    },
+    {
+      "levelId": "pet.advanced.004",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 11.166666666666666
+    },
+    {
+      "levelId": "pet.advanced.005",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 12
+    },
+    {
+      "levelId": "pet.advanced.006",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 10.083333333333334
+    },
+    {
+      "levelId": "pet.master.001",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 12.583333333333334
+    },
+    {
+      "levelId": "pet.master.002",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 11.583333333333334
+    },
+    {
+      "levelId": "pet.master.003",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 15.333333333333334
+    },
+    {
+      "levelId": "pet.master.004",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 16
+    },
+    {
+      "levelId": "pet.master.005",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 16.583333333333332
+    },
+    {
+      "levelId": "pet.master.006",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 17.833333333333332
+    },
+    {
+      "levelId": "ocean.intro.001",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 4.5
+    },
+    {
+      "levelId": "ocean.intro.002",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 5
+    },
+    {
+      "levelId": "ocean.intro.003",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 5.833333333333333
+    },
+    {
+      "levelId": "ocean.intro.004",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 5.666666666666667
+    },
+    {
+      "levelId": "ocean.intro.005",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 7
+    },
+    {
+      "levelId": "ocean.intro.006",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 7.416666666666667
+    },
+    {
+      "levelId": "ocean.advanced.001",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 7.5
+    },
+    {
+      "levelId": "ocean.advanced.002",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 8.916666666666666
+    },
+    {
+      "levelId": "ocean.advanced.003",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 8.5
+    },
+    {
+      "levelId": "ocean.advanced.004",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 11.25
+    },
+    {
+      "levelId": "ocean.advanced.005",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 12.083333333333334
+    },
+    {
+      "levelId": "ocean.advanced.006",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 11.5
+    },
+    {
+      "levelId": "ocean.master.001",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 13.75
+    },
+    {
+      "levelId": "ocean.master.002",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 14.416666666666666
+    },
+    {
+      "levelId": "ocean.master.003",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 15.666666666666666
+    },
+    {
+      "levelId": "ocean.master.004",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 15.666666666666666
+    },
+    {
+      "levelId": "ocean.master.005",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 16.416666666666668
+    },
+    {
+      "levelId": "ocean.master.006",
+      "wins": 12,
+      "attempts": 12,
+      "meanTurns": 17.75
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "sharedProductViewport": true,
+  "designWidth": 720,
+  "itemPrefab": "ShopProductItem",
+  "categories": 5
+}

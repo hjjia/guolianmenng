@@ -1,0 +1,517 @@
+{
+  "note": "独立有界路径搜索、无道具。结果用于检查明显死局，不代表真人通关率。",
+  "games": 576,
+  "rows": [
+    {
+      "ordinal": 21,
+      "tier": "intro",
+      "results": [
+        {
+          "difficulty": "normal",
+          "games": 24,
+          "wins": 22,
+          "turns": 405,
+          "steps": 712,
+          "meanTurns": 16.875,
+          "meanSteps": 29.666666666666668
+        },
+        {
+          "difficulty": "hard",
+          "games": 12,
+          "wins": 7,
+          "turns": 309,
+          "steps": 392,
+          "meanTurns": 25.75,
+          "meanSteps": 32.666666666666664
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 36,
+          "steps": 188,
+          "meanTurns": 4.5,
+          "meanSteps": 23.5
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 4,
+          "turns": 80,
+          "steps": 120,
+          "meanTurns": 20,
+          "meanSteps": 30
+        }
+      ]
+    },
+    {
+      "ordinal": 21,
+      "tier": "advanced",
+      "results": [
+        {
+          "difficulty": "normal",
+          "games": 24,
+          "wins": 20,
+          "turns": 400,
+          "steps": 684,
+          "meanTurns": 16.666666666666668,
+          "meanSteps": 28.5
+        },
+        {
+          "difficulty": "hard",
+          "games": 12,
+          "wins": 9,
+          "turns": 238,
+          "steps": 364,
+          "meanTurns": 19.833333333333332,
+          "meanSteps": 30.333333333333332
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 37,
+          "steps": 192,
+          "meanTurns": 4.625,
+          "meanSteps": 24
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 1,
+          "turns": 103,
+          "steps": 116,
+          "meanTurns": 25.75,
+          "meanSteps": 29
+        }
+      ]
+    },
+    {
+      "ordinal": 21,
+      "tier": "master",
+      "results": [
+        {
+          "difficulty": "normal",
+          "games": 24,
+          "wins": 20,
+          "turns": 462,
+          "steps": 716,
+          "meanTurns": 19.25,
+          "meanSteps": 29.833333333333332
+        },
+        {
+          "difficulty": "hard",
+          "games": 12,
+          "wins": 9,
+          "turns": 295,
+          "steps": 416,
+          "meanTurns": 24.583333333333332,
+          "meanSteps": 34.666666666666664
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 24,
+          "steps": 184,
+          "meanTurns": 3,
+          "meanSteps": 23
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 2,
+          "turns": 103,
+          "steps": 120,
+          "meanTurns": 25.75,
+          "meanSteps": 30
+        }
+      ]
+    },
+    {
+      "ordinal": 40,
+      "tier": "intro",
+      "results": [
+        {
+          "difficulty": "normal",
+          "games": 28,
+          "wins": 24,
+          "turns": 484,
+          "steps": 808,
+          "meanTurns": 17.285714285714285,
+          "meanSteps": 28.857142857142858
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 2,
+          "turns": 160,
+          "steps": 176,
+          "meanTurns": 40,
+          "meanSteps": 44
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 28,
+          "steps": 180,
+          "meanTurns": 3.5,
+          "meanSteps": 22.5
+        },
+        {
+          "difficulty": "hard",
+          "games": 8,
+          "wins": 6,
+          "turns": 180,
+          "steps": 240,
+          "meanTurns": 22.5,
+          "meanSteps": 30
+        }
+      ]
+    },
+    {
+      "ordinal": 40,
+      "tier": "advanced",
+      "results": [
+        {
+          "difficulty": "normal",
+          "games": 28,
+          "wins": 23,
+          "turns": 460,
+          "steps": 828,
+          "meanTurns": 16.428571428571427,
+          "meanSteps": 29.571428571428573
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 2,
+          "turns": 141,
+          "steps": 160,
+          "meanTurns": 35.25,
+          "meanSteps": 40
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 39,
+          "steps": 184,
+          "meanTurns": 4.875,
+          "meanSteps": 23
+        },
+        {
+          "difficulty": "hard",
+          "games": 8,
+          "wins": 6,
+          "turns": 179,
+          "steps": 240,
+          "meanTurns": 22.375,
+          "meanSteps": 30
+        }
+      ]
+    },
+    {
+      "ordinal": 40,
+      "tier": "master",
+      "results": [
+        {
+          "difficulty": "normal",
+          "games": 28,
+          "wins": 20,
+          "turns": 502,
+          "steps": 812,
+          "meanTurns": 17.928571428571427,
+          "meanSteps": 29
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 3,
+          "turns": 78,
+          "steps": 116,
+          "meanTurns": 19.5,
+          "meanSteps": 29
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 39,
+          "steps": 184,
+          "meanTurns": 4.875,
+          "meanSteps": 23
+        },
+        {
+          "difficulty": "hard",
+          "games": 8,
+          "wins": 5,
+          "turns": 179,
+          "steps": 240,
+          "meanTurns": 22.375,
+          "meanSteps": 30
+        }
+      ]
+    },
+    {
+      "ordinal": 80,
+      "tier": "intro",
+      "results": [
+        {
+          "difficulty": "hard",
+          "games": 12,
+          "wins": 3,
+          "turns": 299,
+          "steps": 336,
+          "meanTurns": 24.916666666666668,
+          "meanSteps": 28
+        },
+        {
+          "difficulty": "normal",
+          "games": 24,
+          "wins": 22,
+          "turns": 387,
+          "steps": 656,
+          "meanTurns": 16.125,
+          "meanSteps": 27.333333333333332
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 1,
+          "turns": 119,
+          "steps": 120,
+          "meanTurns": 29.75,
+          "meanSteps": 30
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 36,
+          "steps": 168,
+          "meanTurns": 4.5,
+          "meanSteps": 21
+        }
+      ]
+    },
+    {
+      "ordinal": 80,
+      "tier": "advanced",
+      "results": [
+        {
+          "difficulty": "hard",
+          "games": 12,
+          "wins": 2,
+          "turns": 349,
+          "steps": 380,
+          "meanTurns": 29.083333333333332,
+          "meanSteps": 31.666666666666668
+        },
+        {
+          "difficulty": "normal",
+          "games": 24,
+          "wins": 20,
+          "turns": 432,
+          "steps": 692,
+          "meanTurns": 18,
+          "meanSteps": 28.833333333333332
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 0,
+          "turns": 120,
+          "steps": 120,
+          "meanTurns": 30,
+          "meanSteps": 30
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 29,
+          "steps": 176,
+          "meanTurns": 3.625,
+          "meanSteps": 22
+        }
+      ]
+    },
+    {
+      "ordinal": 80,
+      "tier": "master",
+      "results": [
+        {
+          "difficulty": "hard",
+          "games": 12,
+          "wins": 7,
+          "turns": 297,
+          "steps": 348,
+          "meanTurns": 24.75,
+          "meanSteps": 29
+        },
+        {
+          "difficulty": "normal",
+          "games": 24,
+          "wins": 20,
+          "turns": 420,
+          "steps": 656,
+          "meanTurns": 17.5,
+          "meanSteps": 27.333333333333332
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 2,
+          "turns": 102,
+          "steps": 120,
+          "meanTurns": 25.5,
+          "meanSteps": 30
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 47,
+          "steps": 168,
+          "meanTurns": 5.875,
+          "meanSteps": 21
+        }
+      ]
+    },
+    {
+      "ordinal": 1000,
+      "tier": "intro",
+      "results": [
+        {
+          "difficulty": "normal",
+          "games": 28,
+          "wins": 22,
+          "turns": 512,
+          "steps": 776,
+          "meanTurns": 18.285714285714285,
+          "meanSteps": 27.714285714285715
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 0,
+          "turns": 120,
+          "steps": 120,
+          "meanTurns": 30,
+          "meanSteps": 30
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 45,
+          "steps": 172,
+          "meanTurns": 5.625,
+          "meanSteps": 21.5
+        },
+        {
+          "difficulty": "hard",
+          "games": 8,
+          "wins": 4,
+          "turns": 213,
+          "steps": 232,
+          "meanTurns": 26.625,
+          "meanSteps": 29
+        }
+      ]
+    },
+    {
+      "ordinal": 1000,
+      "tier": "advanced",
+      "results": [
+        {
+          "difficulty": "normal",
+          "games": 28,
+          "wins": 21,
+          "turns": 569,
+          "steps": 816,
+          "meanTurns": 20.321428571428573,
+          "meanSteps": 29.142857142857142
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 1,
+          "turns": 110,
+          "steps": 120,
+          "meanTurns": 27.5,
+          "meanSteps": 30
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 36,
+          "steps": 168,
+          "meanTurns": 4.5,
+          "meanSteps": 21
+        },
+        {
+          "difficulty": "hard",
+          "games": 8,
+          "wins": 1,
+          "turns": 218,
+          "steps": 224,
+          "meanTurns": 27.25,
+          "meanSteps": 28
+        }
+      ]
+    },
+    {
+      "ordinal": 1000,
+      "tier": "master",
+      "results": [
+        {
+          "difficulty": "normal",
+          "games": 28,
+          "wins": 24,
+          "turns": 488,
+          "steps": 772,
+          "meanTurns": 17.428571428571427,
+          "meanSteps": 27.571428571428573
+        },
+        {
+          "difficulty": "trial",
+          "games": 4,
+          "wins": 2,
+          "turns": 98,
+          "steps": 120,
+          "meanTurns": 24.5,
+          "meanSteps": 30
+        },
+        {
+          "difficulty": "rest",
+          "games": 8,
+          "wins": 8,
+          "turns": 40,
+          "steps": 172,
+          "meanTurns": 5,
+          "meanSteps": 21.5
+        },
+        {
+          "difficulty": "hard",
+          "games": 8,
+          "wins": 4,
+          "turns": 161,
+          "steps": 216,
+          "meanTurns": 20.125,
+          "meanSteps": 27
+        }
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "assets/scripts/gameplay/levels/ocean/OceanCampaignV7.ts": "c228f2f437a7d8176677819860051fcd06e28eb02e4d26d9679dd9a5e1299649",
+    "assets/scripts/gameplay/levels/ocean/OceanStagePlanner.ts": "9b71c58920aaee06aeb7a6f3837515e52c049e40812fcdc1303380878555fbb5",
+    "assets/scripts/gameplay/levels/CampaignRhythm.ts": "1e39806c9329b4e8392035cb1f5c3e919feb248cd68dcbb4fe0bc7bd1ccd7b16",
+    "tests/gameplay/helpers/garden-mechanics-autoplay.cjs": "1e639b6f391fdfe198fc814ba93ebc9cf2109b3c95bb04a3d6727e3ac0df908d",
+    "tools/check-ocean-v7.cjs": "ac3a6ef5fbb7cb8666704a2deaa0bb32ae806da5c73e810cb5fe773a8cc9c58e"
+  }
+}

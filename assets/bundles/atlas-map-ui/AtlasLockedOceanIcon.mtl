@@ -1,0 +1,40 @@
+{
+  "__type__": "cc.Material",
+  "_name": "AtlasLockedOceanIcon",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "a3869791-2b73-5ed4-95df-9f8040f76b4d",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true,
+      "IS_GRAY": false,
+      "CC_USE_EMBEDDED_ALPHA": false
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "sourceLightness": {
+        "__type__": "cc.Vec4",
+        "x": 0.6254092,
+        "y": 0.2226351,
+        "z": 0,
+        "w": 0
+      }
+    }
+  ]
+}

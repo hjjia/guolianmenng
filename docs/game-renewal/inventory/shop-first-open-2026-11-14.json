@@ -1,0 +1,51 @@
+{
+  "date": "2026-11-14",
+  "baseline": {
+    "commit": "b60bf08",
+    "scene": "Shop",
+    "contentVisibleWhileLoading": false,
+    "explicitAssetRequests": 9,
+    "serialGroups": [
+      "six tools/material images",
+      "WorkshopRecipeCard",
+      "two exclusive portraits"
+    ],
+    "reproducedBy": "Holding the exclusive-portrait callbacks",
+    "screenshot": "temp/gameplay-checks/shop-loading/before-black.png"
+  },
+  "fix": {
+    "keepOriginVisibleUntilPrepared": true,
+    "sceneAndAssetsPreparedInParallel": true,
+    "defaultAssetRequests": 4,
+    "workshopLoadedOnDemand": true,
+    "loadingShellAndBackAvailable": true,
+    "cancelStaleNavigation": true
+  },
+  "verification": {
+    "ruleTests": 243,
+    "typecheck": "passed",
+    "delayedLoading": {
+      "status": "passed",
+      "heldLoadingMilliseconds": 1800,
+      "checks": [
+        "Cold entry keeps the map visible and excludes workshop assets",
+        "Workshop assets load on demand in parallel while supplies remain visible",
+        "Direct loading shows the shop shell, supports Back, and ignores late completion",
+        "Failed preparation stays on the map and the next attempt succeeds",
+        "Leaving the map cancels a pending shop transition"
+      ],
+      "errors": []
+    },
+    "threeThemeNavigation": "passed",
+    "sharedFeatureDialogs": "passed",
+    "completeOrchardFlow": "passed",
+    "webBuild": "passed",
+    "wechatBuild": "passed",
+    "physicalDeviceTiming": "Not measured; cold download time still depends on device and network"
+  },
+  "package": {
+    "mainBytes": 2857458,
+    "totalBytes": 23734089,
+    "subpackages": 17
+  }
+}

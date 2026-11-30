@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-14",
+  "cause": "Fixed UI controls used full-screen edges without notch, WeChat menu capsule or home-indicator clearance",
+  "scenes": [
+    "Launch",
+    "AtlasMap",
+    "GardenMap",
+    "Shop",
+    "Backpack",
+    "Battle"
+  ],
+  "layout": {
+    "cocosSafeAreaUnits": "design resolution",
+    "wechatCapsuleUnits": "window pixels",
+    "capsuleGapPixels": 2,
+    "background": "full-screen",
+    "resizeOffsets": "idempotent",
+    "foregroundRefresh": true,
+    "archiveUnchanged": true,
+    "spacingAdjustment": {
+      "battleTopDesignUnits": 12,
+      "battleBottomDesignUnits": 28,
+      "mapBottomDesignUnits": 12,
+      "iphoneComparison": [
+        {
+          "scene": "AtlasMap",
+          "headerUpPixels": 6,
+          "footerDownPixels": 6.5
+        },
+        {
+          "scene": "GardenMap",
+          "headerUpPixels": 6,
+          "footerDownPixels": 6.5
+        },
+        {
+          "scene": "Battle",
+          "headerUpPixels": 12.5,
+          "footerDownPixels": 15.17
+        }
+      ],
+      "simulatorChecked": [
+        "Launch",
+        "AtlasMap",
+        "GardenMap"
+      ]
+    },
+    "fixedHud": {
+      "topReclaimedDesignUnits": 16,
+      "bottomReclaimedDesignUnits": 32,
+      "minimumBottomInsetRatio": 0.5,
+      "staminaExtraUpDesignUnits": 16,
+      "fullSafeAreaForDialogs": true,
+      "iphoneAdditionalMovementPixels": {
+        "headerUp": 8.67,
+        "staminaUp": 17.33,
+        "footerDown": 17
+      },
+      "simulatorChecked": [
+        "AtlasMap",
+        "GardenMap",
+        "stamina dialog touch"
+      ]
+    }
+  },
+  "verification": {
+    "ruleTests": 241,
+    "typecheck": "passed",
+    "safeAreaBrowserCases": 24,
+    "launchBrowser": "passed",
+    "sharedFeatureDialogs": "eight dialogs across three skins and three viewports passed",
+    "threeThemeGameplay": "level 50, connection, shop return, exact resume and legacy return migration passed",
+    "webBuild": "passed",
+    "wechatReleaseBuild": "passed",
+    "wechatSimulator": {
+      "version": "2.02.2609240",
+      "baseLibrary": "3.18.0",
+      "device": "iPhone 12/13 (Pro)",
+      "windowWidth": 390,
+      "windowHeight": 844,
+      "notchTop": 47,
+      "homeIndicatorBottom": 34,
+      "capsuleBottom": 76,
+      "checked": [
+        "Launch",
+        "AtlasMap",
+        "GardenMap",
+        "Battle intro",
+        "Battle board and tool tray"
+      ],
+      "runtimeErrors": []
+    },
+    "staminaButtonTouch": "passed on both map scenes",
+    "capsuleArtworkIntersection": "passed",
+    "footerCaptions": "passed"
+  },
+  "package": {
+    "mainBytes": 2844166,
+    "totalBytes": 23717517,
+    "subpackages": 17
+  },
+  "browserEvidence": "temp/gameplay-checks/safe-area/report.json"
+}

@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-18",
+  "baseline": "b952b92",
+  "result": "passed",
+  "change": "Retire historical raw-material recipes and exchanges; preserve previously owned avatars and archived balances.",
+  "historicalPortraitIdsRetained": [
+    "orchard-guardian-boy",
+    "orchard-guardian-girl",
+    "forest-ranger-boy",
+    "forest-ranger-girl",
+    "ocean-warden-boy",
+    "ocean-warden-girl"
+  ],
+  "archive": "Existing workshop ownership, sequence, historical material balances, wallet and level records remain readable. No ownership is granted by the retirement.",
+  "uiMigration": "Drop obsolete legacy flag and ignore shopLegacy return parameter; open the current editable workshop prefab.",
+  "removed": [
+    "legacy workshop page and editor preview",
+    "workshop and backpack legacy entry buttons",
+    "LegacyDialog and LegacyOfferItem prefabs",
+    "old raw-material recipe catalog and exchange API"
+  ],
+  "unit": {
+    "passed": 452,
+    "failed": 0
+  },
+  "typecheck": "passed",
+  "browserChecks": [
+    {
+      "report": "output/legacy-workshop-retirement/report.json",
+      "passed": 5,
+      "errors": []
+    },
+    {
+      "report": "output/legacy-workshop-retirement/regression/report.json",
+      "passed": 17,
+      "errors": []
+    },
+    {
+      "report": "output/legacy-workshop-retirement/camp-regression/report.json",
+      "passed": 16,
+      "errors": []
+    },
+    {
+      "report": "output/legacy-workshop-retirement/shop-regression/report.json",
+      "passed": 12,
+      "errors": []
+    }
+  ],
+  "browserTotal": 50,
+  "webBuild": "passed",
+  "wechatTestBuild": {
+    "result": "passed",
+    "mainMiB": 3.16,
+    "totalMiB": 29.52,
+    "subpackages": 19,
+    "images": 487,
+    "fonts": 3,
+    "distribution": "local unprotected test package"
+  },
+  "screenshots": [
+    "output/legacy-workshop-retirement/workshop.png",
+    "output/legacy-workshop-retirement/owned-avatars.png",
+    "output/legacy-workshop-retirement/historical-avatar-detail.png"
+  ]
+}

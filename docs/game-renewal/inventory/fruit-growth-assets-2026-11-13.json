@@ -1,0 +1,33 @@
+{
+  "feature": "F03 fruit growth",
+  "date": "2026-11-13",
+  "mode": "built-in imagegen",
+  "assets": [
+    {
+      "file": "assets/bundles/gameplay-ui/global/plant_seedling.webp",
+      "source": "art-handoff/fruit-growth/plant-seedling-source.png",
+      "prompt": "Use case: stylized-concept. Asset type: single small mobile puzzle game board sprite. A tiny young fruit tree seedling with two thick emerald green leaves and a short sturdy stem, rooted in a low round warm terracotta planter with a dark soil top. Whimsical polished hand-painted fantasy garden game art, golden highlights, bold clean silhouette readable at 70 pixels. Almost front-facing with very little visible top, compact square composition, entire plant and planter visible, centered filling 88% of square canvas. True transparent background. No scenery, no floor, no outside shadow, no text, no letters, no fruits yet, no extra items."
+    },
+    {
+      "file": "assets/bundles/gameplay-ui/global/plant_growing.webp",
+      "source": "art-handoff/fruit-growth/plant-growing-source.png",
+      "reference": "plant-seedling-source.png",
+      "prompt": "Use case: precise-object-edit. Edit this mobile garden puzzle sprite into its intermediate growing stage. Keep exactly the same low terracotta planter, embossed leaf ornament, warm polished hand-painted style, lighting and almost front-facing view. Replace the two-leaf seedling with a compact young fruit tree with four to six bold emerald leaves and two closed golden flower buds, a slightly thicker short stem. Entire plant fills 88% of square composition, centered and fully visible. True transparent background. Bold shapes readable at 70 pixels. No ripe fruit, text, numbers, floor, scenery or extra items."
+    },
+    {
+      "file": "assets/bundles/gameplay-ui/global/plant_mature.webp",
+      "source": "art-handoff/fruit-growth/plant-mature-source.png",
+      "reference": "plant-seedling-source.png",
+      "prompt": "Use case: precise-object-edit. Edit this mobile garden puzzle sprite into its mature stage. Keep exactly the same low terracotta planter, embossed leaf ornament, warm polished hand-painted style, lighting and almost front-facing view. Replace the two-leaf seedling with a compact lush rounded dwarf fruit tree canopy bearing three large red-gold ripe apples, short sturdy trunk visible above the soil. Bold readable emerald leaves and shiny apples, not many tiny details. Entire plant fills 88% of square composition, centered fully visible. True transparent background. No text, numbers, floor, scenery or extra items."
+    }
+  ],
+  "export": {
+    "dimensions": [
+      256,
+      256
+    ],
+    "format": "WebP",
+    "command": "cwebp -q 90 -alpha_q 100 -resize 256 256",
+    "transparent": true
+  }
+}

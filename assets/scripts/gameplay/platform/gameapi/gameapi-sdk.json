@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "files": {
+    "activity.ts": "db67c83752c6496e3a57149fbbc64fd643fd67715e3168e7ad298143a5f4cfcd",
+    "ads.ts": "e17c211e596466741ad3b0054e097d0951599e6e0668f23368fd2a34abd4d94d",
+    "browser-preview.ts": "b62b7285e3f03faf71360d7dc1e6bfcdeb9d440e745969f146563f4bb2793eab",
+    "client.ts": "79140b05c7573ba4f98b18f097472efee805bcf4897c5b37978c68b94199513e",
+    "endpoints.ts": "e7b396123d3d407becd5db8dd10c2e3e4b32cbeaec406747dd78bb22f30ccbdf",
+    "state.ts": "a8f02ff1ec49c5c959a4317cc02de3e99c5486062c4f99c67190993c61c3c7da",
+    "types.ts": "7f53999d815c3e15ead8d7721fd380e7e315209e38c999411728c5e1e6a36397",
+    "wechat.ts": "b8508a4310f34846f52767f0bb8f59a4956e3e63d296f6a25239359bf2564a16"
+  }
+}

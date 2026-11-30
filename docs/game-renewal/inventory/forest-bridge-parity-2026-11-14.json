@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-14",
+  "task": "生长桥样式与逻辑对齐 feat/new-game",
+  "baseline": {
+    "ref": "feat/new-game",
+    "commit": "326a15a98b58943570ed06976dbbbbdac372541c"
+  },
+  "status": "implemented_and_validated",
+  "recipeVersion": 6,
+  "rules": {
+    "energyMode": "connection-bands",
+    "colors": "任意颜色的合法同类连线均可积能，不再限定某一种动物。",
+    "bands": [
+      {
+        "min": 3,
+        "max": 5,
+        "energy": 1
+      },
+      {
+        "min": 6,
+        "max": 9,
+        "energy": 2
+      },
+      {
+        "min": 10,
+        "max": null,
+        "energy": 3
+      }
+    ],
+    "hammerEnergy": 0,
+    "extraEffectCharge": "特效额外清除数量不额外计能，仍按本次手势连线长度所在档位计算。",
+    "threshold": "直接使用该关卡原始 generateGardenLevel 配置的 bridgeChargeThreshold，与基准分支的生成器一致。",
+    "progressiveOpening": "floor(energy * bridge.cells.length / threshold)，达到阈值时完全接通。",
+    "objectives": "桥教学以开桥为目标；桥后救援仍须接回伙伴。去掉V5为目标计能额外加入的固定12只红色动物目标。"
+  },
+  "style": {
+    "exactBaselineFiles": [
+      "assets/scripts/ui/gameplay/BattleBridgeView.ts",
+      "assets/scripts/gameplay/levels/InfiniteGardenLevels.ts",
+      "assets/bundles/theme-pet/ui/device.webp",
+      "assets/bundles/theme-pet/ui/energy.webp",
+      "assets/bundles/theme-pet/ui/cell.webp"
+    ],
+    "verification": "git diff --exit-code feat/new-game -- <上述文件> 通过，文件内容一致。",
+    "bridgeArtwork": {
+      "maximumHeight": 88,
+      "positionY": 28
+    },
+    "meterY": -27,
+    "energyText": {
+      "y": -49,
+      "fontSize": 18
+    },
+    "captionVisible": false,
+    "board": "未生长格沿用该分支的主题预览图标；生长后使用原普通格素材，保留原分段开格和补棋。",
+    "help": "新规则使用原帮助弹框说明与排版；旧目标计能对局仍显示对应旧规则说明。",
+    "otherForestArt": "花叶分色、食人花救援框、蓝金机关、无格内文字和三列结算继续保留。"
+  },
+  "compatibility": {
+    "preservedRecipeVersions": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "frozenV5Factory": "assets/scripts/gameplay/levels/forest/ForestCampaignV5.ts",
+    "activeAttempts": "进行中的V5对局按旧规则原样恢复，保留棋盘、奖励和进度；重开或新关使用V6。",
+    "developerSamples": "没有配方引用的旧V5试玩也可先恢复，再切换到新的试玩规则。",
+    "failedSave": "重开保存失败时，配方升级和棋盘一起回退。"
+  },
+  "validation": {
+    "typecheck": {
+      "status": "passed",
+      "command": "npm run gameplay:typecheck"
+    },
+    "unitTests": {
+      "status": "passed",
+      "passed": 317,
+      "failed": 0,
+      "log": "temp/bridge-parity-tests.log"
+    },
+    "webBuild": {
+      "status": "passed",
+      "log": "temp/bridge-parity-build.log"
+    },
+    "browser": {
+      "status": "passed",
+      "cases": 4,
+      "isolatedEntries": 8,
+      "report": "temp/gameplay-checks/bridge-parity/browser/browser-selected.json"
+    },
+    "input": {
+      "status": "passed",
+      "report": "temp/gameplay-checks/board-release/report.json"
+    },
+    "testMaintenance": "输入测试的棋盘外坐标由旧6×6常量改为实时棋盘尺寸，确保7×7棋盘上的拖出和取消确实发生在棋盘外；产品输入逻辑未改。"
+  },
+  "screenshots": [
+    "temp/gameplay-checks/bridge-parity/browser/pet-4-opening.png",
+    "temp/gameplay-checks/bridge-parity/browser/pet-4-after-first.png",
+    "temp/gameplay-checks/bridge-parity/browser/pet-5-opening.png"
+  ]
+}

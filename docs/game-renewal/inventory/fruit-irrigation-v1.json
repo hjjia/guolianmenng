@@ -1,0 +1,8370 @@
+{
+  "version": 1,
+  "policies": "visible board only; no future RNG, no boosters",
+  "candidates": [
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation.0",
+        "family": "irrigation",
+        "difficulty": "normal",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 16,
+        "seed": 3855209863,
+        "steps": 27
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r0c6",
+            "r1c6",
+            "r1c5",
+            "r2c4"
+          ],
+          [
+            "r2c0",
+            "r2c1",
+            "r2c2"
+          ],
+          [
+            "r5c1",
+            "r6c2",
+            "r6c3"
+          ],
+          [
+            "r5c0",
+            "r6c1",
+            "r5c2"
+          ],
+          [
+            "r5c3",
+            "r6c2",
+            "r6c3"
+          ],
+          [
+            "r0c5",
+            "r1c6",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r1c1",
+            "r1c2",
+            "r1c3",
+            "r1c4",
+            "r1c5",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r2c3",
+            "r3c4"
+          ],
+          [
+            "r5c3",
+            "r5c4",
+            "r6c4"
+          ],
+          [
+            "r3c4",
+            "r4c4",
+            "r5c4"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r5c2",
+            "r6c1",
+            "r6c2",
+            "r5c3",
+            "r5c4",
+            "r5c5",
+            "r6c4",
+            "r6c5"
+          ],
+          [
+            "r5c3",
+            "r6c4",
+            "r6c5",
+            "r5c6"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r0c6"
+          ],
+          [
+            "r5c4",
+            "r5c5",
+            "r5c6",
+            "r6c6"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r5c6",
+            "r6c5",
+            "r6c4"
+          ],
+          [
+            "r5c0",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r2c0",
+            "r2c1",
+            "r3c1"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r5c1",
+            "r5c2"
+          ],
+          [
+            "r1c0",
+            "r2c0",
+            "r3c0"
+          ],
+          [
+            "r0c1",
+            "r1c0",
+            "r1c1",
+            "r2c0",
+            "r2c1"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c3"
+          ],
+          [
+            "r1c6",
+            "r2c5",
+            "r3c5"
+          ]
+        ],
+        "score": 7850
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 24
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation.1",
+        "family": "irrigation",
+        "difficulty": "normal",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 16,
+        "seed": 1822004156,
+        "steps": 28
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r4c1",
+            "r5c1",
+            "r4c2",
+            "r5c3",
+            "r4c4",
+            "r5c5",
+            "r6c6"
+          ],
+          [
+            "r4c5",
+            "r5c4",
+            "r6c5",
+            "r6c6"
+          ],
+          [
+            "r1c3",
+            "r2c4",
+            "r2c5"
+          ],
+          [
+            "r5c3",
+            "r5c4",
+            "r4c5",
+            "r5c6"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r4c3"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r4c2",
+            "r4c3",
+            "r4c4",
+            "r5c4"
+          ],
+          [
+            "r3c1",
+            "r4c0",
+            "r5c0"
+          ],
+          [
+            "r2c1",
+            "r2c2",
+            "r3c1"
+          ],
+          [
+            "r2c1",
+            "r2c2",
+            "r1c3",
+            "r2c4"
+          ],
+          [
+            "r1c5",
+            "r2c5",
+            "r2c4",
+            "r2c3"
+          ],
+          [
+            "r2c4",
+            "r3c5",
+            "r4c5"
+          ],
+          [
+            "r4c0",
+            "r5c0",
+            "r6c1",
+            "r5c2",
+            "r4c3",
+            "r4c4",
+            "r5c5",
+            "r4c6",
+            "r5c6"
+          ],
+          [
+            "r3c1",
+            "r4c2",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r3c1",
+            "r4c0",
+            "r5c0",
+            "r4c1",
+            "r4c2",
+            "r4c3",
+            "r5c3"
+          ],
+          [
+            "r4c4",
+            "r4c5",
+            "r5c5"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r5c4"
+          ],
+          [
+            "r4c4",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r3c5",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r4c1",
+            "r5c2",
+            "r5c3"
+          ],
+          [
+            "r4c2",
+            "r4c3",
+            "r5c3",
+            "r6c2",
+            "r6c3"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r4c2",
+            "r5c2"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r4c1",
+            "r5c1",
+            "r6c0"
+          ],
+          [
+            "r4c3",
+            "r5c3",
+            "r4c4",
+            "r4c5"
+          ],
+          [
+            "r2c5",
+            "r3c5",
+            "r4c4",
+            "r5c4",
+            "r6c3",
+            "r5c3",
+            "r4c2"
+          ],
+          [
+            "r4c5",
+            "r5c5",
+            "r6c6"
+          ]
+        ],
+        "score": 12650
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 25
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation.2",
+        "family": "irrigation",
+        "difficulty": "normal",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 16,
+        "seed": 302456989,
+        "steps": 21
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r1c3",
+            "r1c4",
+            "r2c5",
+            "r3c6",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r4c0",
+            "r4c1",
+            "r5c1"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r5c1",
+            "r5c2",
+            "r5c3",
+            "r4c4",
+            "r3c4"
+          ],
+          [
+            "r3c1",
+            "r4c0",
+            "r5c1",
+            "r4c2",
+            "r3c3"
+          ],
+          [
+            "r1c2",
+            "r2c3",
+            "r3c2",
+            "r3c1",
+            "r4c2",
+            "r3c3"
+          ],
+          [
+            "r1c4",
+            "r2c4",
+            "r3c3",
+            "r2c2",
+            "r3c1",
+            "r4c0"
+          ],
+          [
+            "r1c5",
+            "r0c4",
+            "r1c3",
+            "r2c2",
+            "r3c1",
+            "r4c1",
+            "r4c2",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c2",
+            "r2c3",
+            "r3c2"
+          ],
+          [
+            "r2c1",
+            "r2c2",
+            "r3c1"
+          ],
+          [
+            "r3c2",
+            "r4c1",
+            "r4c0"
+          ],
+          [
+            "r0c4",
+            "r1c5",
+            "r2c5",
+            "r1c4",
+            "r2c3",
+            "r3c3"
+          ],
+          [
+            "r0c4",
+            "r0c3",
+            "r1c2",
+            "r2c2",
+            "r3c1",
+            "r2c0"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r0c4",
+            "r0c3",
+            "r1c2"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c1",
+            "r1c2"
+          ],
+          [
+            "r4c2",
+            "r5c2",
+            "r6c3"
+          ],
+          [
+            "r2c1",
+            "r3c0",
+            "r3c1",
+            "r3c2"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r2c2",
+            "r2c1",
+            "r1c0"
+          ],
+          [
+            "r1c1",
+            "r2c2",
+            "r1c3"
+          ]
+        ],
+        "score": 14250
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 18
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 18
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation.3",
+        "family": "irrigation",
+        "difficulty": "normal",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 16,
+        "seed": 1403466997,
+        "steps": 18
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r3c5",
+            "r3c6",
+            "r4c6",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r2c0",
+            "r1c1",
+            "r0c1",
+            "r0c2",
+            "r0c3",
+            "r1c4",
+            "r2c3",
+            "r3c4",
+            "r3c5",
+            "r3c6",
+            "r4c6"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r4c0",
+            "r4c1",
+            "r5c1",
+            "r6c2",
+            "r5c3"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c1"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c1",
+            "r1c2"
+          ],
+          [
+            "r4c1",
+            "r5c1",
+            "r5c2",
+            "r6c3"
+          ],
+          [
+            "r2c1",
+            "r3c2",
+            "r2c3",
+            "r3c3"
+          ],
+          [
+            "r3c6",
+            "r4c6",
+            "r5c6"
+          ],
+          [
+            "r4c4",
+            "r4c5",
+            "r5c6",
+            "r5c5",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r3c0",
+            "r4c0",
+            "r4c1",
+            "r5c2",
+            "r5c3",
+            "r5c4"
+          ],
+          [
+            "r2c6",
+            "r3c6",
+            "r4c6",
+            "r4c5",
+            "r5c4",
+            "r6c4"
+          ],
+          [
+            "r1c4",
+            "r1c5",
+            "r2c6",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r1c4",
+            "r2c3",
+            "r3c3",
+            "r3c4",
+            "r4c5"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r2c3",
+            "r3c4"
+          ],
+          [
+            "r2c1",
+            "r3c0",
+            "r4c0"
+          ]
+        ],
+        "score": 14300
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 15
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 27
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-crate.0",
+        "family": "irrigation-crate",
+        "difficulty": "normal",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 16,
+        "seed": 640749533,
+        "steps": 18
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r4c1",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r5c2",
+            "r6c3",
+            "r5c4"
+          ],
+          [
+            "r5c0",
+            "r6c1",
+            "r5c2",
+            "r5c3",
+            "r5c4",
+            "r5c5"
+          ],
+          [
+            "r4c1",
+            "r5c0",
+            "r5c1",
+            "r6c0",
+            "r6c1"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r1c1",
+            "r1c2",
+            "r2c1"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c3"
+          ],
+          [
+            "r3c1",
+            "r2c2",
+            "r2c3",
+            "r3c4",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r1c3",
+            "r2c4",
+            "r3c4",
+            "r4c4",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r6c3",
+            "r5c4",
+            "r6c5",
+            "r6c6"
+          ],
+          [
+            "r2c4",
+            "r1c5",
+            "r2c6",
+            "r3c6"
+          ],
+          [
+            "r2c3",
+            "r3c4",
+            "r3c5"
+          ],
+          [
+            "r1c5",
+            "r1c6",
+            "r2c6",
+            "r3c6",
+            "r3c5",
+            "r3c4",
+            "r2c3"
+          ],
+          [
+            "r1c4",
+            "r2c3",
+            "r3c4"
+          ]
+        ],
+        "score": 8250
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 15
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 20
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-crate.1",
+        "family": "irrigation-crate",
+        "difficulty": "normal",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 16,
+        "seed": 1464120318,
+        "steps": 25
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r5c5",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r1c2",
+            "r2c2",
+            "r2c1",
+            "r2c0"
+          ],
+          [
+            "r3c5",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c5",
+            "r5c5",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r5c3",
+            "r6c2",
+            "r6c1"
+          ],
+          [
+            "r4c3",
+            "r4c4",
+            "r5c3",
+            "r6c3",
+            "r5c2",
+            "r6c1",
+            "r6c0"
+          ],
+          [
+            "r4c5",
+            "r5c5",
+            "r6c5"
+          ],
+          [
+            "r4c3",
+            "r5c3",
+            "r5c2",
+            "r5c1"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r5c3",
+            "r5c2",
+            "r6c2",
+            "r6c3",
+            "r5c4",
+            "r5c5"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c5",
+            "r2c6",
+            "r3c5",
+            "r4c5",
+            "r4c6"
+          ],
+          [
+            "r1c5",
+            "r2c6",
+            "r3c5"
+          ],
+          [
+            "r3c5",
+            "r4c5",
+            "r5c5"
+          ],
+          [
+            "r4c0",
+            "r5c1",
+            "r6c0"
+          ],
+          [
+            "r6c1",
+            "r6c2",
+            "r6c3"
+          ],
+          [
+            "r0c4",
+            "r1c3",
+            "r1c2"
+          ],
+          [
+            "r0c4",
+            "r0c3",
+            "r1c2"
+          ],
+          [
+            "r0c3",
+            "r0c4",
+            "r0c5"
+          ],
+          [
+            "r1c3",
+            "r2c2",
+            "r2c1"
+          ],
+          [
+            "r4c1",
+            "r5c1",
+            "r5c2",
+            "r6c1"
+          ],
+          [
+            "r4c3",
+            "r5c3",
+            "r6c3",
+            "r6c2",
+            "r6c1"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r2c2"
+          ],
+          [
+            "r2c1",
+            "r2c2",
+            "r3c1"
+          ]
+        ],
+        "score": 10650
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 22
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 24
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-crate.2",
+        "family": "irrigation-crate",
+        "difficulty": "normal",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 16,
+        "seed": 1419882038,
+        "steps": 21
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r2c6",
+            "r1c5",
+            "r1c4",
+            "r2c3",
+            "r3c4",
+            "r3c3",
+            "r2c2",
+            "r3c1",
+            "r4c0",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r4c5",
+            "r5c4",
+            "r6c5"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r2c1",
+            "r3c2",
+            "r4c2",
+            "r5c3",
+            "r6c4",
+            "r6c5"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r4c1",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r4c2",
+            "r5c3",
+            "r6c2",
+            "r6c3"
+          ],
+          [
+            "r1c3",
+            "r1c4",
+            "r2c3",
+            "r3c3"
+          ],
+          [
+            "r1c2",
+            "r2c2",
+            "r3c1",
+            "r3c0",
+            "r4c1"
+          ],
+          [
+            "r1c1",
+            "r2c0",
+            "r3c1",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r5c1",
+            "r6c1",
+            "r6c2",
+            "r5c3"
+          ],
+          [
+            "r3c3",
+            "r2c2",
+            "r3c1",
+            "r4c1"
+          ],
+          [
+            "r1c1",
+            "r1c2",
+            "r2c2",
+            "r3c2",
+            "r3c3",
+            "r3c4",
+            "r3c5",
+            "r4c5",
+            "r5c4"
+          ],
+          [
+            "r1c2",
+            "r1c1",
+            "r2c0"
+          ],
+          [
+            "r4c6",
+            "r3c5",
+            "r4c4",
+            "r3c3",
+            "r4c2",
+            "r4c1",
+            "r5c2",
+            "r6c1"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c0",
+            "r2c1",
+            "r2c2",
+            "r2c3",
+            "r3c2"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r1c2",
+            "r1c1",
+            "r1c0",
+            "r2c1"
+          ],
+          [
+            "r4c1",
+            "r5c2",
+            "r6c3"
+          ]
+        ],
+        "score": 16500
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 18
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 23
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-crate.3",
+        "family": "irrigation-crate",
+        "difficulty": "normal",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 16,
+        "seed": 4158129070,
+        "steps": 16
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r3c1",
+            "r3c2",
+            "r2c3",
+            "r3c3",
+            "r4c4"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c1",
+            "r2c0",
+            "r3c0",
+            "r4c0",
+            "r5c1"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c5",
+            "r3c5",
+            "r4c5"
+          ],
+          [
+            "r3c3",
+            "r3c4",
+            "r4c4",
+            "r5c4",
+            "r5c5",
+            "r4c6",
+            "r5c6"
+          ],
+          [
+            "r3c2",
+            "r4c2",
+            "r4c1",
+            "r5c0"
+          ],
+          [
+            "r0c5",
+            "r1c6",
+            "r2c6",
+            "r2c5",
+            "r3c4",
+            "r2c3",
+            "r3c3",
+            "r4c4",
+            "r5c3"
+          ],
+          [
+            "r2c3",
+            "r3c3",
+            "r4c2"
+          ],
+          [
+            "r0c5",
+            "r1c6",
+            "r2c5",
+            "r3c4",
+            "r2c3",
+            "r3c2",
+            "r4c1",
+            "r4c2",
+            "r5c2"
+          ],
+          [
+            "r3c1",
+            "r4c1",
+            "r4c2",
+            "r5c3",
+            "r6c4"
+          ],
+          [
+            "r5c5",
+            "r5c4",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r1c1",
+            "r2c0",
+            "r2c1"
+          ],
+          [
+            "r3c1",
+            "r3c2",
+            "r4c2",
+            "r5c1"
+          ],
+          [
+            "r2c3",
+            "r3c3",
+            "r4c2"
+          ]
+        ],
+        "score": 9600
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 13
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 18
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-ice.0",
+        "family": "irrigation-ice",
+        "difficulty": "normal",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 16,
+        "seed": 2947635026,
+        "steps": 18
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r0c5",
+            "r1c4",
+            "r2c5",
+            "r1c6"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r5c2",
+            "r5c1",
+            "r6c0"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r1c3"
+          ],
+          [
+            "r0c3",
+            "r0c4",
+            "r1c5",
+            "r1c6"
+          ],
+          [
+            "r0c6",
+            "r1c6",
+            "r0c5",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r1c3",
+            "r2c4"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r1c4"
+          ],
+          [
+            "r1c0",
+            "r2c0",
+            "r1c1",
+            "r0c2",
+            "r1c2",
+            "r0c3",
+            "r1c4",
+            "r1c5",
+            "r2c5"
+          ],
+          [
+            "r2c0",
+            "r1c0",
+            "r0c1",
+            "r1c2",
+            "r2c3"
+          ],
+          [
+            "r0c4",
+            "r1c5",
+            "r2c5",
+            "r3c6",
+            "r4c6"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r5c3",
+            "r6c4"
+          ],
+          [
+            "r1c6",
+            "r2c5",
+            "r3c5",
+            "r4c6",
+            "r5c6",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r1c2",
+            "r2c2",
+            "r3c1"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r6c2",
+            "r5c3",
+            "r5c4",
+            "r6c4"
+          ]
+        ],
+        "score": 7550
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 15
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-ice.1",
+        "family": "irrigation-ice",
+        "difficulty": "normal",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 16,
+        "seed": 3509232152,
+        "steps": 19
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r4c5",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r1c2",
+            "r2c1",
+            "r2c2"
+          ],
+          [
+            "r1c0",
+            "r0c1",
+            "r1c2",
+            "r2c2",
+            "r2c3",
+            "r1c4",
+            "r2c5"
+          ],
+          [
+            "r4c3",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r4c5",
+            "r4c4",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r3c1",
+            "r4c1",
+            "r5c1"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c4"
+          ],
+          [
+            "r6c3",
+            "r5c4",
+            "r6c5",
+            "r6c6"
+          ],
+          [
+            "r2c5",
+            "r3c5",
+            "r4c5",
+            "r4c6"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r5c3"
+          ],
+          [
+            "r6c1",
+            "r6c2",
+            "r6c3"
+          ],
+          [
+            "r5c2",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r2c4"
+          ],
+          [
+            "r1c4",
+            "r1c5",
+            "r2c6"
+          ],
+          [
+            "r5c1",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r5c1",
+            "r4c2",
+            "r5c3"
+          ]
+        ],
+        "score": 4400
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 16
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-ice.2",
+        "family": "irrigation-ice",
+        "difficulty": "normal",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 16,
+        "seed": 4116664368,
+        "steps": 20
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r0c4",
+            "r1c5",
+            "r2c4"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r1c3",
+            "r1c4"
+          ],
+          [
+            "r5c3",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c3",
+            "r2c4",
+            "r1c5",
+            "r2c5",
+            "r3c6"
+          ],
+          [
+            "r1c4",
+            "r2c4",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r2c4",
+            "r3c3",
+            "r4c4"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c5",
+            "r2c6"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c3",
+            "r3c4"
+          ],
+          [
+            "r3c4",
+            "r4c4",
+            "r3c3",
+            "r4c2"
+          ],
+          [
+            "r1c2",
+            "r2c1",
+            "r3c2",
+            "r4c2",
+            "r5c2"
+          ],
+          [
+            "r4c0",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r1c4",
+            "r2c4",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r1c4",
+            "r2c5"
+          ],
+          [
+            "r1c1",
+            "r0c2",
+            "r1c3",
+            "r0c4",
+            "r0c5",
+            "r1c4",
+            "r2c4",
+            "r1c5",
+            "r2c6"
+          ],
+          [
+            "r5c1",
+            "r6c1",
+            "r6c2",
+            "r5c3"
+          ],
+          [
+            "r2c4",
+            "r3c3",
+            "r3c2",
+            "r3c1"
+          ],
+          [
+            "r2c3",
+            "r3c3",
+            "r4c4"
+          ]
+        ],
+        "score": 6250
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 17
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 21
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-ice.3",
+        "family": "irrigation-ice",
+        "difficulty": "normal",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 16,
+        "seed": 739247726,
+        "steps": 20
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r3c3",
+            "r3c4",
+            "r4c5",
+            "r3c6"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r4c6",
+            "r5c6"
+          ],
+          [
+            "r2c6",
+            "r3c6",
+            "r4c5",
+            "r4c6"
+          ],
+          [
+            "r4c6",
+            "r5c5",
+            "r4c4",
+            "r5c4",
+            "r5c3",
+            "r5c2"
+          ],
+          [
+            "r3c4",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r2c5",
+            "r2c6",
+            "r3c5",
+            "r4c4",
+            "r5c4",
+            "r5c5",
+            "r6c4",
+            "r6c3"
+          ],
+          [
+            "r2c3",
+            "r3c4",
+            "r4c5"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r2c3",
+            "r3c3",
+            "r4c4",
+            "r5c4",
+            "r5c5",
+            "r4c5",
+            "r3c6",
+            "r2c5"
+          ],
+          [
+            "r3c2",
+            "r3c3",
+            "r4c2"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r4c1",
+            "r4c2",
+            "r5c3",
+            "r5c4"
+          ],
+          [
+            "r2c5",
+            "r2c6",
+            "r3c6"
+          ],
+          [
+            "r4c2",
+            "r3c3",
+            "r3c4",
+            "r4c5",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r1c5",
+            "r2c5",
+            "r2c6",
+            "r3c5",
+            "r4c5",
+            "r3c4",
+            "r2c3"
+          ],
+          [
+            "r1c5",
+            "r1c6",
+            "r2c6",
+            "r3c6",
+            "r4c5",
+            "r4c4",
+            "r5c5",
+            "r4c6"
+          ],
+          [
+            "r4c0",
+            "r5c0",
+            "r5c1"
+          ],
+          [
+            "r1c4",
+            "r1c5",
+            "r1c6",
+            "r2c6"
+          ]
+        ],
+        "score": 13950
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 17
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-crate-ice.0",
+        "family": "irrigation-crate-ice",
+        "difficulty": "normal",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 16,
+        "seed": 3891147925,
+        "steps": 25
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r6c0",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r3c6",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r2c5",
+            "r2c6",
+            "r3c6"
+          ],
+          [
+            "r5c4",
+            "r5c5",
+            "r6c6"
+          ],
+          [
+            "r1c1",
+            "r2c2",
+            "r2c3"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r2c1"
+          ],
+          [
+            "r2c2",
+            "r2c1",
+            "r3c0"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c3",
+            "r2c2",
+            "r3c1",
+            "r2c1",
+            "r1c0"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r1c6",
+            "r2c5",
+            "r2c6",
+            "r3c5",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r0c4",
+            "r1c5",
+            "r2c4",
+            "r3c4",
+            "r4c4"
+          ],
+          [
+            "r0c0",
+            "r0c1",
+            "r0c2",
+            "r1c1",
+            "r1c0"
+          ],
+          [
+            "r4c1",
+            "r5c0",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r2c2",
+            "r2c3"
+          ],
+          [
+            "r1c5",
+            "r2c6",
+            "r3c5",
+            "r4c4",
+            "r5c4"
+          ],
+          [
+            "r1c5",
+            "r2c5",
+            "r3c6"
+          ],
+          [
+            "r5c6",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r0c6",
+            "r1c5",
+            "r2c6",
+            "r3c6",
+            "r3c5",
+            "r3c4"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r1c2",
+            "r1c1"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c3",
+            "r3c4"
+          ],
+          [
+            "r0c5",
+            "r0c4",
+            "r1c3",
+            "r2c4",
+            "r3c5",
+            "r2c6"
+          ],
+          [
+            "r5c3",
+            "r6c2",
+            "r6c1"
+          ],
+          [
+            "r6c1",
+            "r6c2",
+            "r6c3"
+          ]
+        ],
+        "score": 11100
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 22
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-crate-ice.1",
+        "family": "irrigation-crate-ice",
+        "difficulty": "normal",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 16,
+        "seed": 1807505671,
+        "steps": 21
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r0c5",
+            "r0c4",
+            "r1c3",
+            "r2c4"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r2c2",
+            "r2c3"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r0c4",
+            "r1c5"
+          ],
+          [
+            "r1c0",
+            "r2c1",
+            "r1c2"
+          ],
+          [
+            "r0c1",
+            "r1c0",
+            "r2c1"
+          ],
+          [
+            "r4c1",
+            "r5c2",
+            "r6c1"
+          ],
+          [
+            "r4c0",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r5c2",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r4c2",
+            "r5c3"
+          ],
+          [
+            "r5c1",
+            "r5c2",
+            "r6c2",
+            "r6c1",
+            "r6c0"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r2c2",
+            "r3c1",
+            "r2c0"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c2",
+            "r2c2"
+          ],
+          [
+            "r1c2",
+            "r0c3",
+            "r1c4"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c4",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r6c0",
+            "r5c1",
+            "r4c2",
+            "r4c3",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r3c1",
+            "r4c2",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r2c4",
+            "r3c5",
+            "r4c6",
+            "r5c6",
+            "r6c6"
+          ],
+          [
+            "r4c2",
+            "r5c3",
+            "r4c4",
+            "r5c4",
+            "r4c5",
+            "r5c6"
+          ]
+        ],
+        "score": 6350
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 18
+        },
+        {
+          "policy": "irrigation-first",
+          "moves": 19
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-crate-ice.2",
+        "family": "irrigation-crate-ice",
+        "difficulty": "normal",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 16,
+        "seed": 3676041244,
+        "steps": 20
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r3c3",
+            "r4c2",
+            "r5c3"
+          ],
+          [
+            "r4c0",
+            "r5c1",
+            "r5c2"
+          ],
+          [
+            "r0c1",
+            "r1c1",
+            "r1c2",
+            "r1c3",
+            "r1c4",
+            "r2c3",
+            "r3c4",
+            "r4c5"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r2c4"
+          ],
+          [
+            "r1c5",
+            "r2c4",
+            "r2c3",
+            "r3c3",
+            "r3c4"
+          ],
+          [
+            "r1c5",
+            "r0c4",
+            "r1c3",
+            "r2c2",
+            "r2c3"
+          ],
+          [
+            "r3c5",
+            "r4c5",
+            "r4c6",
+            "r5c6",
+            "r6c5"
+          ],
+          [
+            "r1c3",
+            "r1c4",
+            "r2c5",
+            "r3c6",
+            "r4c5"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r2c3"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r0c3",
+            "r1c4",
+            "r1c5"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c5",
+            "r2c6",
+            "r2c5",
+            "r3c4"
+          ],
+          [
+            "r5c4",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r0c4",
+            "r1c3",
+            "r1c4",
+            "r2c4",
+            "r3c5",
+            "r2c6",
+            "r3c6"
+          ],
+          [
+            "r3c2",
+            "r3c3",
+            "r3c4"
+          ],
+          [
+            "r2c2",
+            "r2c3",
+            "r3c2",
+            "r3c3"
+          ],
+          [
+            "r3c2",
+            "r4c1",
+            "r5c2",
+            "r5c3",
+            "r4c4"
+          ],
+          [
+            "r4c0",
+            "r5c1",
+            "r6c1",
+            "r6c2",
+            "r5c3",
+            "r6c3"
+          ]
+        ],
+        "score": 9150
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 17
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 20
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.normal.irrigation-crate-ice.3",
+        "family": "irrigation-crate-ice",
+        "difficulty": "normal",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 16,
+        "seed": 4219012269,
+        "steps": 25
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r4c2",
+            "r5c2",
+            "r6c3"
+          ],
+          [
+            "r3c0",
+            "r3c1",
+            "r4c2"
+          ],
+          [
+            "r4c4",
+            "r5c4",
+            "r6c3",
+            "r5c2"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r0c3"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r0c5"
+          ],
+          [
+            "r4c0",
+            "r4c1",
+            "r5c1"
+          ],
+          [
+            "r3c1",
+            "r4c2",
+            "r5c3",
+            "r4c4",
+            "r3c5"
+          ],
+          [
+            "r3c3",
+            "r4c4",
+            "r4c5"
+          ],
+          [
+            "r2c3",
+            "r3c4",
+            "r4c5"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r1c0",
+            "r2c1",
+            "r3c1",
+            "r4c1",
+            "r5c1",
+            "r5c2"
+          ],
+          [
+            "r5c2",
+            "r6c2",
+            "r6c3"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r1c2"
+          ],
+          [
+            "r1c1",
+            "r2c1",
+            "r3c1"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c0"
+          ],
+          [
+            "r1c2",
+            "r0c1",
+            "r1c0",
+            "r2c0"
+          ],
+          [
+            "r4c0",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c1"
+          ],
+          [
+            "r3c0",
+            "r3c1",
+            "r3c2"
+          ],
+          [
+            "r3c3",
+            "r4c2",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r4c1",
+            "r4c2",
+            "r5c1",
+            "r6c2",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r3c1",
+            "r4c1",
+            "r5c1"
+          ],
+          [
+            "r4c1",
+            "r5c2",
+            "r6c3"
+          ]
+        ],
+        "score": 6600
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 22
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation.0",
+        "family": "irrigation",
+        "difficulty": "hard",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 18,
+        "seed": 2336256509,
+        "steps": 22
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r0c5",
+            "r0c6",
+            "r1c6",
+            "r2c6",
+            "r3c5",
+            "r3c4"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r0c1",
+            "r1c0",
+            "r2c0"
+          ],
+          [
+            "r1c2",
+            "r2c1",
+            "r2c2",
+            "r1c3",
+            "r2c3",
+            "r2c4",
+            "r2c5"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r5c2"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r2c4"
+          ],
+          [
+            "r0c4",
+            "r1c5",
+            "r0c6",
+            "r1c6"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r2c5"
+          ],
+          [
+            "r0c6",
+            "r1c5",
+            "r2c4"
+          ],
+          [
+            "r6c2",
+            "r5c3",
+            "r6c4",
+            "r6c5"
+          ],
+          [
+            "r3c4",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r6c0",
+            "r6c1",
+            "r5c2",
+            "r6c2",
+            "r6c3",
+            "r6c4"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r1c4",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r1c5",
+            "r1c6"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r0c6"
+          ],
+          [
+            "r3c5",
+            "r3c6",
+            "r4c6"
+          ],
+          [
+            "r1c4",
+            "r1c5",
+            "r1c6"
+          ],
+          [
+            "r1c6",
+            "r0c5",
+            "r1c4",
+            "r2c3",
+            "r3c4",
+            "r4c4"
+          ],
+          [
+            "r2c4",
+            "r3c4",
+            "r3c5",
+            "r4c4",
+            "r5c4",
+            "r6c4"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r2c4"
+          ]
+        ],
+        "score": 11550
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 20
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation.1",
+        "family": "irrigation",
+        "difficulty": "hard",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 18,
+        "seed": 387907558,
+        "steps": 22
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r2c0",
+            "r3c1",
+            "r4c2",
+            "r4c3",
+            "r5c4",
+            "r4c5",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r4c0",
+            "r4c1",
+            "r4c2",
+            "r4c3"
+          ],
+          [
+            "r4c2",
+            "r5c1",
+            "r5c2"
+          ],
+          [
+            "r1c0",
+            "r0c1",
+            "r0c2",
+            "r1c2",
+            "r2c3"
+          ],
+          [
+            "r1c5",
+            "r2c4",
+            "r2c3"
+          ],
+          [
+            "r4c3",
+            "r5c4",
+            "r6c5",
+            "r5c6"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r0c4",
+            "r1c5",
+            "r2c4"
+          ],
+          [
+            "r2c4",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r5c3",
+            "r5c2"
+          ],
+          [
+            "r4c2",
+            "r5c3",
+            "r4c4",
+            "r5c4"
+          ],
+          [
+            "r4c0",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r4c2",
+            "r4c3",
+            "r5c3"
+          ],
+          [
+            "r5c3",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r1c2",
+            "r2c2",
+            "r1c3",
+            "r0c4",
+            "r1c4",
+            "r2c5",
+            "r2c6",
+            "r3c5",
+            "r4c4",
+            "r4c5",
+            "r5c5",
+            "r6c6"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c2"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r1c3",
+            "r2c2"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r1c5",
+            "r2c4"
+          ],
+          [
+            "r2c1",
+            "r2c2",
+            "r3c1",
+            "r4c1"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r0c4",
+            "r1c4",
+            "r1c5"
+          ],
+          [
+            "r2c4",
+            "r1c5",
+            "r2c6"
+          ]
+        ],
+        "score": 11950
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 20
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 28
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation.2",
+        "family": "irrigation",
+        "difficulty": "hard",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 18,
+        "seed": 8264142,
+        "steps": 26
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r0c2",
+            "r0c3",
+            "r1c4",
+            "r2c4"
+          ],
+          [
+            "r2c3",
+            "r2c2",
+            "r1c1",
+            "r2c1",
+            "r3c0"
+          ],
+          [
+            "r2c0",
+            "r1c1",
+            "r2c2",
+            "r3c2"
+          ],
+          [
+            "r3c2",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r1c4"
+          ],
+          [
+            "r3c1",
+            "r2c2",
+            "r3c3",
+            "r3c4"
+          ],
+          [
+            "r3c1",
+            "r4c2",
+            "r5c3",
+            "r6c4"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r4c0",
+            "r5c1"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r2c2",
+            "r3c2"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r5c2",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r2c0",
+            "r1c1",
+            "r2c2",
+            "r1c3",
+            "r2c3",
+            "r3c3",
+            "r4c2"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r2c3",
+            "r3c4",
+            "r3c3",
+            "r3c2",
+            "r4c1"
+          ],
+          [
+            "r4c6",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r3c4",
+            "r4c4",
+            "r3c5",
+            "r3c6",
+            "r4c6"
+          ],
+          [
+            "r3c6",
+            "r4c5",
+            "r4c6",
+            "r5c6",
+            "r6c5",
+            "r6c4"
+          ],
+          [
+            "r2c2",
+            "r3c3",
+            "r3c4"
+          ],
+          [
+            "r2c6",
+            "r2c5",
+            "r3c4",
+            "r3c3",
+            "r3c2",
+            "r4c1"
+          ],
+          [
+            "r1c3",
+            "r2c3",
+            "r2c2",
+            "r3c1",
+            "r4c0"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r1c1",
+            "r1c0"
+          ],
+          [
+            "r2c4",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r3c3",
+            "r4c2",
+            "r5c1"
+          ],
+          [
+            "r3c0",
+            "r4c0",
+            "r5c1"
+          ],
+          [
+            "r1c0",
+            "r2c0",
+            "r3c0",
+            "r4c0"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r2c0"
+          ]
+        ],
+        "score": 11600
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 24
+        },
+        {
+          "policy": "irrigation-first",
+          "moves": 26
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation.3",
+        "family": "irrigation",
+        "difficulty": "hard",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 18,
+        "seed": 825655792,
+        "steps": 28
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r1c1",
+            "r1c2",
+            "r0c3",
+            "r1c4"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r0c4",
+            "r0c5"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r1c0",
+            "r2c0"
+          ],
+          [
+            "r1c2",
+            "r1c1",
+            "r2c0",
+            "r3c1"
+          ],
+          [
+            "r3c1",
+            "r4c1",
+            "r5c2"
+          ],
+          [
+            "r1c6",
+            "r2c6",
+            "r3c5",
+            "r4c5"
+          ],
+          [
+            "r3c3",
+            "r4c4",
+            "r4c5",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r1c6",
+            "r2c5",
+            "r3c5",
+            "r4c6",
+            "r5c6"
+          ],
+          [
+            "r1c4",
+            "r2c5",
+            "r3c4",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r3c5",
+            "r3c6",
+            "r4c5"
+          ],
+          [
+            "r3c3",
+            "r3c2",
+            "r3c1",
+            "r4c0",
+            "r5c0"
+          ],
+          [
+            "r2c1",
+            "r3c2",
+            "r2c3",
+            "r3c4",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r2c5",
+            "r2c6",
+            "r3c6",
+            "r3c5",
+            "r3c4"
+          ],
+          [
+            "r2c0",
+            "r2c1",
+            "r3c0",
+            "r4c1"
+          ],
+          [
+            "r0c1",
+            "r1c1",
+            "r2c0",
+            "r2c1"
+          ],
+          [
+            "r3c1",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r2c3",
+            "r3c3",
+            "r4c2"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r2c3"
+          ],
+          [
+            "r0c1",
+            "r1c0",
+            "r2c0",
+            "r3c0",
+            "r3c1",
+            "r4c1",
+            "r3c2",
+            "r2c3",
+            "r1c4",
+            "r0c4"
+          ],
+          [
+            "r3c2",
+            "r4c1",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r3c0",
+            "r4c0",
+            "r4c1"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r3c1",
+            "r4c0"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r3c2"
+          ],
+          [
+            "r1c2",
+            "r2c1",
+            "r3c2"
+          ],
+          [
+            "r0c1",
+            "r1c0",
+            "r2c1",
+            "r3c1"
+          ],
+          [
+            "r1c0",
+            "r2c0",
+            "r3c1",
+            "r4c0"
+          ]
+        ],
+        "score": 9900
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 26
+        },
+        {
+          "policy": "irrigation-first",
+          "moves": 27
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-crate.0",
+        "family": "irrigation-crate",
+        "difficulty": "hard",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 18,
+        "seed": 3609013638,
+        "steps": 27
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r0c6",
+            "r1c5",
+            "r2c6",
+            "r3c6",
+            "r4c6",
+            "r3c5",
+            "r3c4"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r5c2"
+          ],
+          [
+            "r1c3",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r2c1",
+            "r1c2",
+            "r2c3",
+            "r3c4"
+          ],
+          [
+            "r2c2",
+            "r3c1",
+            "r4c1"
+          ],
+          [
+            "r5c4",
+            "r6c5",
+            "r6c6"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r1c3",
+            "r2c3"
+          ],
+          [
+            "r1c3",
+            "r2c3",
+            "r2c4"
+          ],
+          [
+            "r1c1",
+            "r1c2",
+            "r1c3",
+            "r2c2"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r6c4",
+            "r6c3",
+            "r6c2"
+          ],
+          [
+            "r1c2",
+            "r2c2",
+            "r2c3"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c4",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r1c3",
+            "r2c3",
+            "r2c4"
+          ],
+          [
+            "r1c3",
+            "r2c4",
+            "r1c5",
+            "r2c5"
+          ],
+          [
+            "r4c6",
+            "r5c5",
+            "r6c5",
+            "r6c4",
+            "r5c3",
+            "r6c2",
+            "r6c1"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c3",
+            "r1c4",
+            "r0c4",
+            "r0c5"
+          ],
+          [
+            "r0c0",
+            "r0c1",
+            "r0c2",
+            "r1c3",
+            "r0c4"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c3",
+            "r2c4"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c3",
+            "r2c4",
+            "r1c5",
+            "r2c6"
+          ],
+          [
+            "r0c6",
+            "r1c6",
+            "r2c6",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r5c0",
+            "r6c0",
+            "r6c1",
+            "r5c2"
+          ],
+          [
+            "r0c0",
+            "r1c0",
+            "r2c1",
+            "r3c1",
+            "r2c2",
+            "r1c2",
+            "r2c3",
+            "r1c4",
+            "r0c5"
+          ],
+          [
+            "r6c2",
+            "r6c3",
+            "r6c4"
+          ]
+        ],
+        "score": 13000
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 25
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-crate.1",
+        "family": "irrigation-crate",
+        "difficulty": "hard",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 18,
+        "seed": 2737174132,
+        "steps": 28
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r1c0",
+            "r2c1",
+            "r3c1",
+            "r4c0"
+          ],
+          [
+            "r4c0",
+            "r5c1",
+            "r6c0"
+          ],
+          [
+            "r4c6",
+            "r5c6",
+            "r6c5"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r2c2",
+            "r1c2",
+            "r0c3",
+            "r1c4",
+            "r2c4",
+            "r3c5",
+            "r2c6"
+          ],
+          [
+            "r1c2",
+            "r1c3",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r1c2",
+            "r0c3",
+            "r0c4",
+            "r1c4",
+            "r2c4"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r2c5"
+          ],
+          [
+            "r2c4",
+            "r1c3",
+            "r0c3",
+            "r1c2",
+            "r0c1",
+            "r1c0",
+            "r2c1",
+            "r2c2",
+            "r3c1",
+            "r4c2"
+          ],
+          [
+            "r4c0",
+            "r5c0",
+            "r4c1",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r2c5"
+          ],
+          [
+            "r0c4",
+            "r1c5",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r1c4",
+            "r2c5"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r5c4",
+            "r6c5",
+            "r5c6",
+            "r6c6"
+          ],
+          [
+            "r4c0",
+            "r5c0",
+            "r5c1",
+            "r4c2",
+            "r5c3",
+            "r4c4",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r4c2",
+            "r4c3"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r1c4",
+            "r1c5"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c4"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c6",
+            "r5c6"
+          ],
+          [
+            "r2c4",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r2c3",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r0c4",
+            "r1c3",
+            "r2c4",
+            "r2c5"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r1c5",
+            "r2c5"
+          ],
+          [
+            "r0c5",
+            "r0c4",
+            "r1c3"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r1c2",
+            "r1c3",
+            "r2c3"
+          ]
+        ],
+        "score": 13550
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 26
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-crate.2",
+        "family": "irrigation-crate",
+        "difficulty": "hard",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 18,
+        "seed": 2440187270,
+        "steps": 23
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r3c3",
+            "r3c4",
+            "r4c4",
+            "r5c4"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r1c3",
+            "r0c4"
+          ],
+          [
+            "r2c4",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r2c4",
+            "r2c5",
+            "r3c4",
+            "r3c3"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c4",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r2c2",
+            "r2c3",
+            "r3c2"
+          ],
+          [
+            "r2c6",
+            "r3c6",
+            "r4c5",
+            "r3c4",
+            "r3c3",
+            "r3c2",
+            "r4c2",
+            "r5c2"
+          ],
+          [
+            "r3c3",
+            "r4c2",
+            "r5c1",
+            "r4c0"
+          ],
+          [
+            "r1c4",
+            "r1c5",
+            "r2c5",
+            "r3c6",
+            "r4c5",
+            "r4c4"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r3c2",
+            "r3c3",
+            "r3c4",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r1c1",
+            "r2c1",
+            "r2c2",
+            "r3c2"
+          ],
+          [
+            "r2c0",
+            "r2c1",
+            "r2c2",
+            "r3c2"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r2c1"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r2c5",
+            "r3c6",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r0c2",
+            "r0c1",
+            "r1c0",
+            "r2c0",
+            "r3c0",
+            "r3c1",
+            "r4c0"
+          ],
+          [
+            "r1c1",
+            "r2c0",
+            "r3c1"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c1",
+            "r1c0"
+          ],
+          [
+            "r0c4",
+            "r0c3",
+            "r1c2"
+          ],
+          [
+            "r2c3",
+            "r3c3",
+            "r4c2"
+          ]
+        ],
+        "score": 9650
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 21
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 24
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-crate.3",
+        "family": "irrigation-crate",
+        "difficulty": "hard",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 18,
+        "seed": 3861528261,
+        "steps": 21
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r0c3",
+            "r1c4",
+            "r1c5",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r2c6",
+            "r2c5",
+            "r3c4",
+            "r4c5",
+            "r5c4",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r3c1",
+            "r4c2",
+            "r5c1"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r4c0"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r4c2",
+            "r3c3",
+            "r3c4"
+          ],
+          [
+            "r4c5",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r3c5",
+            "r3c6",
+            "r4c5",
+            "r5c4"
+          ],
+          [
+            "r3c2",
+            "r4c1",
+            "r5c0"
+          ],
+          [
+            "r1c0",
+            "r2c0",
+            "r2c1",
+            "r3c2",
+            "r2c3"
+          ],
+          [
+            "r3c1",
+            "r4c2",
+            "r3c3",
+            "r4c4",
+            "r5c4"
+          ],
+          [
+            "r4c5",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r3c0",
+            "r3c1",
+            "r4c0",
+            "r5c0"
+          ],
+          [
+            "r2c3",
+            "r3c2",
+            "r4c1",
+            "r5c0",
+            "r5c1",
+            "r5c2"
+          ],
+          [
+            "r4c1",
+            "r4c2",
+            "r5c1",
+            "r6c2",
+            "r6c3"
+          ],
+          [
+            "r2c3",
+            "r3c2",
+            "r4c1",
+            "r4c2",
+            "r5c1",
+            "r5c0"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r0c3"
+          ],
+          [
+            "r4c0",
+            "r3c1",
+            "r4c2",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r3c3",
+            "r4c2",
+            "r4c1",
+            "r4c0"
+          ],
+          [
+            "r3c3",
+            "r4c2",
+            "r3c1",
+            "r4c0"
+          ]
+        ],
+        "score": 7700
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 19
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-ice.0",
+        "family": "irrigation-ice",
+        "difficulty": "hard",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 18,
+        "seed": 3074950471,
+        "steps": 28
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r0c3",
+            "r1c4",
+            "r2c4",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r0c5"
+          ],
+          [
+            "r3c4",
+            "r4c4",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r1c3",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r0c3",
+            "r0c4",
+            "r1c3",
+            "r1c4",
+            "r1c5",
+            "r2c4"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c6"
+          ],
+          [
+            "r1c5",
+            "r1c6",
+            "r2c5"
+          ],
+          [
+            "r0c0",
+            "r1c1",
+            "r0c2",
+            "r1c2",
+            "r1c3",
+            "r2c4",
+            "r2c5",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r3c4",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r0c3",
+            "r1c2"
+          ],
+          [
+            "r0c0",
+            "r1c1",
+            "r2c2"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c0"
+          ],
+          [
+            "r2c2",
+            "r2c1",
+            "r3c0"
+          ],
+          [
+            "r2c3",
+            "r2c4",
+            "r2c5"
+          ],
+          [
+            "r1c2",
+            "r1c3",
+            "r2c2"
+          ],
+          [
+            "r2c2",
+            "r1c3",
+            "r2c4",
+            "r3c4"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r2c4",
+            "r1c3"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r1c3",
+            "r0c4",
+            "r1c4"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r1c3"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c3",
+            "r1c4",
+            "r0c5",
+            "r1c6"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r2c4"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c6",
+            "r1c5",
+            "r1c4",
+            "r2c4",
+            "r2c3",
+            "r2c2",
+            "r1c1",
+            "r1c0"
+          ],
+          [
+            "r4c6",
+            "r5c5",
+            "r4c4",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r3c4",
+            "r4c4",
+            "r5c5",
+            "r6c6"
+          ],
+          [
+            "r1c1",
+            "r2c1",
+            "r1c2",
+            "r1c3"
+          ],
+          [
+            "r2c6",
+            "r2c5",
+            "r3c4",
+            "r3c5",
+            "r4c6"
+          ]
+        ],
+        "score": 15350
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 26
+        },
+        {
+          "policy": "irrigation-first",
+          "moves": 27
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-ice.1",
+        "family": "irrigation-ice",
+        "difficulty": "hard",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 18,
+        "seed": 3466751327,
+        "steps": 27
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r3c5",
+            "r4c5",
+            "r5c5"
+          ],
+          [
+            "r4c2",
+            "r4c3",
+            "r5c4"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r4c2"
+          ],
+          [
+            "r3c1",
+            "r4c2",
+            "r5c3"
+          ],
+          [
+            "r4c1",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r4c0",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r1c2",
+            "r2c2",
+            "r1c3",
+            "r2c4"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c3",
+            "r2c2"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c5"
+          ],
+          [
+            "r2c1",
+            "r2c2",
+            "r2c3"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r5c5",
+            "r4c4",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r4c1",
+            "r5c2",
+            "r6c3"
+          ],
+          [
+            "r2c1",
+            "r1c2",
+            "r0c3",
+            "r0c4",
+            "r1c5",
+            "r2c5",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r0c4"
+          ],
+          [
+            "r5c4",
+            "r5c5",
+            "r6c5"
+          ],
+          [
+            "r4c6",
+            "r4c5",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r2c2",
+            "r2c1",
+            "r2c0"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r0c3",
+            "r1c3",
+            "r2c3",
+            "r1c4",
+            "r1c5"
+          ],
+          [
+            "r3c5",
+            "r4c5",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r1c4",
+            "r1c5",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r1c3",
+            "r2c3"
+          ],
+          [
+            "r0c5",
+            "r0c4",
+            "r1c3",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r1c4",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r4c4",
+            "r5c4",
+            "r6c5"
+          ]
+        ],
+        "score": 7400
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 25
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-ice.2",
+        "family": "irrigation-ice",
+        "difficulty": "hard",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 18,
+        "seed": 373208161,
+        "steps": 19
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r0c5",
+            "r1c4",
+            "r1c5",
+            "r2c6",
+            "r3c6",
+            "r3c5",
+            "r3c4",
+            "r4c4"
+          ],
+          [
+            "r3c5",
+            "r4c5",
+            "r5c4",
+            "r5c3"
+          ],
+          [
+            "r3c0",
+            "r4c0",
+            "r5c1"
+          ],
+          [
+            "r1c2",
+            "r2c3",
+            "r2c4",
+            "r2c5"
+          ],
+          [
+            "r0c3",
+            "r0c2",
+            "r1c1",
+            "r2c1",
+            "r2c2"
+          ],
+          [
+            "r5c2",
+            "r5c3",
+            "r5c4"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r3c6",
+            "r4c6",
+            "r5c6"
+          ],
+          [
+            "r3c2",
+            "r4c2",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r4c1",
+            "r4c2",
+            "r5c1",
+            "r5c2",
+            "r5c3",
+            "r5c4",
+            "r6c5",
+            "r5c6"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r3c0",
+            "r4c0",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r4c4",
+            "r4c5",
+            "r4c6"
+          ],
+          [
+            "r2c0",
+            "r2c1",
+            "r3c0",
+            "r3c1",
+            "r4c2",
+            "r3c3",
+            "r4c4",
+            "r4c5"
+          ],
+          [
+            "r2c1",
+            "r3c2",
+            "r3c1",
+            "r4c0",
+            "r5c1"
+          ],
+          [
+            "r4c2",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r0c4",
+            "r1c5",
+            "r1c4",
+            "r0c3",
+            "r0c2",
+            "r1c1",
+            "r2c1",
+            "r3c1",
+            "r4c1"
+          ],
+          [
+            "r2c4",
+            "r1c3",
+            "r1c2",
+            "r2c1",
+            "r3c0",
+            "r4c0"
+          ]
+        ],
+        "score": 11150
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 17
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 24
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-ice.3",
+        "family": "irrigation-ice",
+        "difficulty": "hard",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 18,
+        "seed": 3444637502,
+        "steps": 26
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r2c1",
+            "r3c0",
+            "r4c0"
+          ],
+          [
+            "r3c4",
+            "r4c4",
+            "r4c5"
+          ],
+          [
+            "r2c5",
+            "r2c6",
+            "r3c5",
+            "r3c4",
+            "r4c4",
+            "r4c5"
+          ],
+          [
+            "r4c2",
+            "r3c3",
+            "r3c4",
+            "r4c4",
+            "r4c5",
+            "r4c6"
+          ],
+          [
+            "r0c4",
+            "r1c5",
+            "r2c5",
+            "r3c6"
+          ],
+          [
+            "r5c3",
+            "r4c4",
+            "r5c5"
+          ],
+          [
+            "r5c3",
+            "r6c4",
+            "r5c5"
+          ],
+          [
+            "r2c5",
+            "r3c6",
+            "r4c6",
+            "r4c5",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r1c4",
+            "r2c5",
+            "r3c6",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r1c4",
+            "r2c5",
+            "r2c6",
+            "r3c5"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r2c6"
+          ],
+          [
+            "r0c3",
+            "r0c4",
+            "r1c5",
+            "r1c6"
+          ],
+          [
+            "r3c3",
+            "r3c4",
+            "r4c5"
+          ],
+          [
+            "r5c3",
+            "r6c4",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r5c4",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r1c5",
+            "r2c5",
+            "r3c6",
+            "r4c6"
+          ],
+          [
+            "r3c2",
+            "r2c3",
+            "r3c4"
+          ],
+          [
+            "r3c2",
+            "r4c2",
+            "r4c1",
+            "r4c0"
+          ],
+          [
+            "r3c2",
+            "r3c3",
+            "r4c2",
+            "r5c2"
+          ],
+          [
+            "r2c1",
+            "r1c2",
+            "r2c3",
+            "r3c2",
+            "r4c2"
+          ],
+          [
+            "r3c1",
+            "r4c1",
+            "r5c2"
+          ],
+          [
+            "r4c2",
+            "r5c3",
+            "r4c4",
+            "r5c4",
+            "r6c4"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r1c2",
+            "r2c1"
+          ],
+          [
+            "r3c1",
+            "r4c1",
+            "r5c1",
+            "r6c2"
+          ]
+        ],
+        "score": 10700
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 24
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 25
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-crate-ice.0",
+        "family": "irrigation-crate-ice",
+        "difficulty": "hard",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 18,
+        "seed": 3714916371,
+        "steps": 25
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r2c1",
+            "r1c2",
+            "r2c3",
+            "r3c4"
+          ],
+          [
+            "r0c4",
+            "r0c3",
+            "r1c2",
+            "r2c2",
+            "r3c1"
+          ],
+          [
+            "r5c1",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r2c3",
+            "r1c2"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r2c3"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r1c5",
+            "r2c4",
+            "r2c3",
+            "r2c2",
+            "r1c1"
+          ],
+          [
+            "r2c2",
+            "r2c3",
+            "r2c4",
+            "r3c4",
+            "r3c5"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r5c1",
+            "r5c2",
+            "r6c3"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r1c1",
+            "r1c0"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c2",
+            "r3c1",
+            "r3c0"
+          ],
+          [
+            "r5c1",
+            "r5c2",
+            "r5c3"
+          ],
+          [
+            "r4c1",
+            "r5c1",
+            "r6c0"
+          ],
+          [
+            "r0c0",
+            "r1c1",
+            "r2c0"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r6c0"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c2",
+            "r1c3"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r5c4",
+            "r6c3",
+            "r6c2",
+            "r6c1"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r2c5"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r0c0",
+            "r1c0",
+            "r1c1",
+            "r1c2",
+            "r1c3",
+            "r2c2"
+          ],
+          [
+            "r0c0",
+            "r0c1",
+            "r1c0",
+            "r2c0",
+            "r3c0"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r0c1",
+            "r1c0"
+          ]
+        ],
+        "score": 7050
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 23
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-crate-ice.1",
+        "family": "irrigation-crate-ice",
+        "difficulty": "hard",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 18,
+        "seed": 1357321851,
+        "steps": 28
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r0c1",
+            "r1c2",
+            "r0c3",
+            "r0c4"
+          ],
+          [
+            "r2c4",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r1c5",
+            "r2c5",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r2c3"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r6c6"
+          ],
+          [
+            "r4c6",
+            "r5c5",
+            "r5c6",
+            "r6c6"
+          ],
+          [
+            "r6c3",
+            "r5c4",
+            "r6c5",
+            "r6c6"
+          ],
+          [
+            "r5c3",
+            "r6c2",
+            "r6c1"
+          ],
+          [
+            "r4c3",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r4c5",
+            "r4c6",
+            "r5c5",
+            "r4c4",
+            "r5c3"
+          ],
+          [
+            "r2c5",
+            "r3c5",
+            "r4c4",
+            "r5c3",
+            "r4c2"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r2c2",
+            "r3c1",
+            "r4c2",
+            "r5c2",
+            "r4c3",
+            "r4c4",
+            "r5c5",
+            "r4c6"
+          ],
+          [
+            "r4c2",
+            "r5c2",
+            "r6c3"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r4c2",
+            "r5c2",
+            "r4c3",
+            "r4c4"
+          ],
+          [
+            "r4c0",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r4c3",
+            "r4c4",
+            "r5c4"
+          ],
+          [
+            "r4c5",
+            "r5c4",
+            "r5c5"
+          ],
+          [
+            "r3c5",
+            "r4c6",
+            "r4c5",
+            "r4c4",
+            "r4c3",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r4c3",
+            "r5c2",
+            "r6c2",
+            "r6c3"
+          ],
+          [
+            "r1c2",
+            "r2c3",
+            "r2c4"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r1c3",
+            "r2c2",
+            "r3c1",
+            "r4c1",
+            "r5c1"
+          ],
+          [
+            "r4c4",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r1c5",
+            "r2c5",
+            "r2c4",
+            "r2c3"
+          ],
+          [
+            "r0c3",
+            "r0c4",
+            "r1c5"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r2c6",
+            "r3c5",
+            "r4c6",
+            "r5c5"
+          ]
+        ],
+        "score": 12200
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 26
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-crate-ice.2",
+        "family": "irrigation-crate-ice",
+        "difficulty": "hard",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 18,
+        "seed": 811157693,
+        "steps": 21
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r4c0",
+            "r5c1",
+            "r4c2",
+            "r5c3"
+          ],
+          [
+            "r1c4",
+            "r2c3",
+            "r3c4"
+          ],
+          [
+            "r2c2",
+            "r3c3",
+            "r3c4",
+            "r2c5",
+            "r3c6"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r1c3"
+          ],
+          [
+            "r5c3",
+            "r6c3",
+            "r6c2",
+            "r6c1"
+          ],
+          [
+            "r4c2",
+            "r5c1",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r4c1",
+            "r5c1",
+            "r5c2",
+            "r5c3"
+          ],
+          [
+            "r1c3",
+            "r2c3",
+            "r3c2"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r0c3",
+            "r0c4",
+            "r1c4",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r2c2",
+            "r1c3"
+          ],
+          [
+            "r0c3",
+            "r0c2",
+            "r1c1",
+            "r2c0"
+          ],
+          [
+            "r4c0",
+            "r5c1",
+            "r4c2",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r2c2",
+            "r3c3",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r0c1",
+            "r1c0",
+            "r1c1",
+            "r2c1",
+            "r2c2",
+            "r2c3",
+            "r3c4",
+            "r2c4",
+            "r1c5",
+            "r0c5",
+            "r0c4",
+            "r0c3"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r1c3",
+            "r0c4",
+            "r0c5",
+            "r1c4",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r0c1",
+            "r1c1",
+            "r2c0"
+          ],
+          [
+            "r1c0",
+            "r0c1",
+            "r1c2",
+            "r1c3",
+            "r1c4",
+            "r1c5"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r0c4"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c4"
+          ]
+        ],
+        "score": 12050
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 19
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.hard.irrigation-crate-ice.3",
+        "family": "irrigation-crate-ice",
+        "difficulty": "hard",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 18,
+        "seed": 2347402928,
+        "steps": 23
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r3c1",
+            "r4c2",
+            "r3c3"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r4c1"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r5c5"
+          ],
+          [
+            "r2c6",
+            "r2c5",
+            "r3c4"
+          ],
+          [
+            "r4c5",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c5"
+          ],
+          [
+            "r2c3",
+            "r3c4",
+            "r4c5"
+          ],
+          [
+            "r1c0",
+            "r0c1",
+            "r1c2",
+            "r2c3"
+          ],
+          [
+            "r3c4",
+            "r4c5",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r1c2",
+            "r2c3",
+            "r3c2",
+            "r3c3",
+            "r3c4",
+            "r4c4",
+            "r5c3",
+            "r5c2"
+          ],
+          [
+            "r2c5",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r4c4",
+            "r4c5",
+            "r5c4"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r2c5",
+            "r3c6",
+            "r4c5",
+            "r3c4",
+            "r4c4",
+            "r5c3",
+            "r4c2",
+            "r3c2",
+            "r3c1",
+            "r3c0"
+          ],
+          [
+            "r4c0",
+            "r5c0",
+            "r5c1"
+          ],
+          [
+            "r0c5",
+            "r1c6",
+            "r2c6",
+            "r2c5",
+            "r3c4"
+          ],
+          [
+            "r3c3",
+            "r4c2",
+            "r4c1",
+            "r4c0",
+            "r5c1",
+            "r5c2"
+          ],
+          [
+            "r5c1",
+            "r5c2",
+            "r5c3",
+            "r5c4"
+          ],
+          [
+            "r0c1",
+            "r1c1",
+            "r2c1",
+            "r1c2",
+            "r0c3"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c1",
+            "r3c0",
+            "r3c1"
+          ],
+          [
+            "r0c1",
+            "r1c1",
+            "r1c2"
+          ]
+        ],
+        "score": 12450
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 21
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation.0",
+        "family": "irrigation",
+        "difficulty": "trial",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 20,
+        "seed": 3051904353,
+        "steps": 24
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r0c3",
+            "r0c2",
+            "r1c1",
+            "r2c1"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r1c5",
+            "r1c6",
+            "r2c6"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c6"
+          ],
+          [
+            "r0c4",
+            "r1c3",
+            "r2c4",
+            "r3c4"
+          ],
+          [
+            "r5c4",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c4",
+            "r2c4"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c4",
+            "r3c5",
+            "r4c6",
+            "r5c6"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r1c3"
+          ],
+          [
+            "r1c4",
+            "r2c3",
+            "r2c4",
+            "r3c5",
+            "r2c6"
+          ],
+          [
+            "r0c5",
+            "r0c6",
+            "r1c6",
+            "r1c5",
+            "r1c4",
+            "r1c3",
+            "r2c3",
+            "r1c2",
+            "r1c1"
+          ],
+          [
+            "r2c5",
+            "r2c6",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c5"
+          ],
+          [
+            "r1c3",
+            "r1c4",
+            "r2c5"
+          ],
+          [
+            "r5c5",
+            "r5c6",
+            "r6c5"
+          ],
+          [
+            "r0c5",
+            "r0c6",
+            "r1c5"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r5c4"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r6c6",
+            "r6c5",
+            "r6c4",
+            "r6c3",
+            "r5c2",
+            "r6c1"
+          ],
+          [
+            "r5c1",
+            "r6c0",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r5c2",
+            "r5c1",
+            "r6c0"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r5c2",
+            "r4c1",
+            "r5c0",
+            "r6c0"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r4c1"
+          ],
+          [
+            "r0c2",
+            "r0c1",
+            "r1c0"
+          ]
+        ],
+        "score": 11050
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 23
+        },
+        {
+          "policy": "irrigation-first",
+          "moves": 28
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation.1",
+        "family": "irrigation",
+        "difficulty": "trial",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 20,
+        "seed": 1567816086,
+        "steps": 25
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r4c2",
+            "r5c2",
+            "r4c3",
+            "r4c4",
+            "r4c5",
+            "r5c6"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r1c5"
+          ],
+          [
+            "r2c2",
+            "r3c1",
+            "r4c0"
+          ],
+          [
+            "r4c4",
+            "r5c4",
+            "r5c5"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r4c5"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r2c2",
+            "r2c1",
+            "r1c0"
+          ],
+          [
+            "r1c2",
+            "r1c3",
+            "r2c2",
+            "r3c1",
+            "r4c2"
+          ],
+          [
+            "r5c0",
+            "r6c0",
+            "r6c1"
+          ],
+          [
+            "r4c2",
+            "r5c2",
+            "r4c3",
+            "r5c4",
+            "r6c5"
+          ],
+          [
+            "r4c4",
+            "r5c4",
+            "r5c5"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r4c6",
+            "r5c6",
+            "r6c6"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r6c6",
+            "r6c5",
+            "r5c4",
+            "r6c3",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r5c1",
+            "r6c1",
+            "r5c2",
+            "r6c3"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r4c3",
+            "r5c3"
+          ],
+          [
+            "r4c4",
+            "r4c5",
+            "r5c6",
+            "r6c5"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c5",
+            "r5c5",
+            "r5c4",
+            "r4c3",
+            "r5c3"
+          ],
+          [
+            "r2c4",
+            "r3c5",
+            "r4c5",
+            "r5c6"
+          ],
+          [
+            "r4c0",
+            "r5c0",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r2c1",
+            "r3c1",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r1c4",
+            "r1c3",
+            "r2c2",
+            "r3c1"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r5c3",
+            "r5c2",
+            "r6c3",
+            "r5c4"
+          ],
+          [
+            "r1c3",
+            "r2c4",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c2",
+            "r3c1",
+            "r2c0"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r2c3",
+            "r2c4"
+          ]
+        ],
+        "score": 12950
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 24
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation.2",
+        "family": "irrigation",
+        "difficulty": "trial",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 20,
+        "seed": 2372388340,
+        "steps": 26
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r0c1",
+            "r1c1",
+            "r1c2",
+            "r2c1",
+            "r2c2"
+          ],
+          [
+            "r0c4",
+            "r1c3",
+            "r1c2",
+            "r2c1"
+          ],
+          [
+            "r5c4",
+            "r6c4",
+            "r6c3",
+            "r6c2"
+          ],
+          [
+            "r3c2",
+            "r3c1",
+            "r4c0"
+          ],
+          [
+            "r1c4",
+            "r2c3",
+            "r2c2",
+            "r2c1",
+            "r3c0"
+          ],
+          [
+            "r0c4",
+            "r1c3",
+            "r2c3",
+            "r3c3",
+            "r3c2",
+            "r3c1",
+            "r3c0"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r4c0",
+            "r3c1",
+            "r2c1",
+            "r1c2",
+            "r1c3",
+            "r2c4",
+            "r2c5"
+          ],
+          [
+            "r0c4",
+            "r1c3",
+            "r1c2",
+            "r2c2",
+            "r3c3",
+            "r4c2",
+            "r4c1",
+            "r5c2",
+            "r6c1"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r5c2",
+            "r6c3",
+            "r6c4",
+            "r5c5"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r5c4"
+          ],
+          [
+            "r3c5",
+            "r3c6",
+            "r4c5"
+          ],
+          [
+            "r4c0",
+            "r3c1",
+            "r4c2"
+          ],
+          [
+            "r1c5",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r2c5",
+            "r3c4"
+          ],
+          [
+            "r1c2",
+            "r0c3",
+            "r1c4"
+          ],
+          [
+            "r1c3",
+            "r2c4",
+            "r3c3",
+            "r3c2"
+          ],
+          [
+            "r5c4",
+            "r6c4",
+            "r6c5"
+          ],
+          [
+            "r2c0",
+            "r2c1",
+            "r3c2",
+            "r4c1"
+          ],
+          [
+            "r4c1",
+            "r5c2",
+            "r6c1"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r4c1",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r2c2",
+            "r3c2",
+            "r2c3",
+            "r3c4",
+            "r3c5",
+            "r2c6",
+            "r3c6"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r2c2",
+            "r2c3",
+            "r3c4",
+            "r4c4",
+            "r5c3"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r2c3",
+            "r2c2"
+          ],
+          [
+            "r1c3",
+            "r2c3",
+            "r1c4",
+            "r1c5"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r1c4",
+            "r2c3",
+            "r1c2"
+          ]
+        ],
+        "score": 15300
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 25
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation.3",
+        "family": "irrigation",
+        "difficulty": "trial",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 20,
+        "seed": 926780766,
+        "steps": 28
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r3c5",
+            "r4c4",
+            "r4c5"
+          ],
+          [
+            "r1c5",
+            "r1c6",
+            "r2c6",
+            "r3c6"
+          ],
+          [
+            "r1c0",
+            "r0c1",
+            "r1c2"
+          ],
+          [
+            "r2c5",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r4c2",
+            "r3c3",
+            "r4c4",
+            "r5c5"
+          ],
+          [
+            "r3c2",
+            "r3c3",
+            "r4c2"
+          ],
+          [
+            "r5c6",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r1c5",
+            "r2c5",
+            "r3c5",
+            "r4c5"
+          ],
+          [
+            "r1c6",
+            "r2c6",
+            "r2c5",
+            "r3c4"
+          ],
+          [
+            "r6c2",
+            "r6c3",
+            "r6c4"
+          ],
+          [
+            "r1c5",
+            "r1c4",
+            "r2c3",
+            "r3c4",
+            "r4c5",
+            "r4c4",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r3c1",
+            "r3c2",
+            "r4c1"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r5c2"
+          ],
+          [
+            "r4c4",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r5c2",
+            "r6c3",
+            "r5c4",
+            "r6c4"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r3c1",
+            "r4c0",
+            "r4c1",
+            "r5c1",
+            "r5c2",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r3c2",
+            "r2c3",
+            "r3c4",
+            "r4c5",
+            "r5c4"
+          ],
+          [
+            "r2c1",
+            "r3c0",
+            "r3c1",
+            "r4c0",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r3c2",
+            "r4c1",
+            "r5c0",
+            "r5c1"
+          ],
+          [
+            "r1c6",
+            "r2c6",
+            "r3c5",
+            "r3c6",
+            "r4c6"
+          ],
+          [
+            "r5c3",
+            "r5c4",
+            "r6c4"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r2c1",
+            "r2c0"
+          ],
+          [
+            "r3c6",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r2c5",
+            "r3c6"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r1c4"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r1c5"
+          ]
+        ],
+        "score": 11950
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 27
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-crate.0",
+        "family": "irrigation-crate",
+        "difficulty": "trial",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 20,
+        "seed": 2700094707,
+        "steps": 26
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r0c4",
+            "r0c5",
+            "r0c6"
+          ],
+          [
+            "r2c4",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r1c0",
+            "r2c0",
+            "r2c1"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r5c0"
+          ],
+          [
+            "r0c0",
+            "r0c1",
+            "r1c1",
+            "r1c2",
+            "r2c3"
+          ],
+          [
+            "r1c0",
+            "r2c0",
+            "r3c1",
+            "r4c1",
+            "r5c1"
+          ],
+          [
+            "r0c0",
+            "r0c1",
+            "r1c0"
+          ],
+          [
+            "r4c1",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r5c1",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c4",
+            "r1c3",
+            "r1c2",
+            "r1c1"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r5c1",
+            "r6c1",
+            "r5c2",
+            "r6c3",
+            "r5c4",
+            "r5c5"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r1c0"
+          ],
+          [
+            "r6c0",
+            "r6c1",
+            "r5c2",
+            "r6c3"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r0c0",
+            "r0c1",
+            "r0c2",
+            "r0c3",
+            "r1c3",
+            "r1c4",
+            "r2c3",
+            "r2c2",
+            "r2c1",
+            "r1c0"
+          ],
+          [
+            "r4c1",
+            "r5c0",
+            "r6c0",
+            "r6c1"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r2c2"
+          ],
+          [
+            "r1c6",
+            "r1c5",
+            "r1c4",
+            "r0c3",
+            "r1c3",
+            "r2c2",
+            "r1c1",
+            "r1c0",
+            "r2c0",
+            "r3c0"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r1c3",
+            "r2c4"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r0c3"
+          ],
+          [
+            "r0c3",
+            "r0c4",
+            "r0c5",
+            "r0c6",
+            "r1c6"
+          ],
+          [
+            "r5c4",
+            "r5c5",
+            "r6c6"
+          ],
+          [
+            "r0c4",
+            "r1c3",
+            "r2c4"
+          ],
+          [
+            "r4c4",
+            "r5c4",
+            "r6c4"
+          ]
+        ],
+        "score": 16950
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 25
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-crate.1",
+        "family": "irrigation-crate",
+        "difficulty": "trial",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 20,
+        "seed": 3226724389,
+        "steps": 28
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r2c3",
+            "r2c4",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r5c4",
+            "r6c3",
+            "r6c2"
+          ],
+          [
+            "r5c2",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r2c3"
+          ],
+          [
+            "r1c4",
+            "r2c4",
+            "r2c5"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r2c4",
+            "r3c5",
+            "r2c6"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r2c2"
+          ],
+          [
+            "r4c1",
+            "r4c2",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r4c0",
+            "r5c1",
+            "r6c2",
+            "r5c2",
+            "r4c3",
+            "r5c4"
+          ],
+          [
+            "r4c0",
+            "r5c1",
+            "r5c2",
+            "r6c2",
+            "r6c3",
+            "r5c4"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r4c2",
+            "r4c1",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r2c2",
+            "r3c1",
+            "r4c1",
+            "r5c0",
+            "r6c0"
+          ],
+          [
+            "r5c1",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r4c1",
+            "r4c2",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r4c0",
+            "r4c1",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r4c0",
+            "r5c0",
+            "r6c1"
+          ],
+          [
+            "r6c0",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r4c2",
+            "r5c2",
+            "r6c2",
+            "r6c1",
+            "r6c0"
+          ],
+          [
+            "r4c6",
+            "r5c6",
+            "r6c6"
+          ],
+          [
+            "r5c1",
+            "r5c2",
+            "r5c3",
+            "r6c2",
+            "r6c3"
+          ],
+          [
+            "r4c6",
+            "r5c6",
+            "r6c6"
+          ],
+          [
+            "r4c3",
+            "r5c2",
+            "r5c3"
+          ],
+          [
+            "r1c4",
+            "r1c5",
+            "r2c5",
+            "r2c4",
+            "r2c3"
+          ],
+          [
+            "r2c3",
+            "r2c4",
+            "r3c5",
+            "r2c6"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r2c3",
+            "r1c4",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r2c1"
+          ],
+          [
+            "r5c2",
+            "r6c2",
+            "r6c1",
+            "r6c0"
+          ]
+        ],
+        "score": 11100
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 27
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-crate.2",
+        "family": "irrigation-crate",
+        "difficulty": "trial",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 20,
+        "seed": 1688370711,
+        "steps": 25
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r0c4",
+            "r1c3",
+            "r0c2",
+            "r1c2",
+            "r2c1",
+            "r2c2",
+            "r2c3",
+            "r3c2",
+            "r4c2",
+            "r5c2"
+          ],
+          [
+            "r3c6",
+            "r4c5",
+            "r5c4",
+            "r6c3",
+            "r6c2"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r1c2",
+            "r2c2",
+            "r3c2",
+            "r2c1",
+            "r3c0",
+            "r4c0"
+          ],
+          [
+            "r1c3",
+            "r2c2",
+            "r2c3",
+            "r3c4",
+            "r2c5",
+            "r3c6"
+          ],
+          [
+            "r2c5",
+            "r3c5",
+            "r4c4",
+            "r5c3",
+            "r6c3",
+            "r6c4",
+            "r6c5"
+          ],
+          [
+            "r1c4",
+            "r2c3",
+            "r2c4"
+          ],
+          [
+            "r1c2",
+            "r2c3",
+            "r1c4",
+            "r1c5"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r2c1",
+            "r3c2",
+            "r4c2",
+            "r5c1",
+            "r4c0"
+          ],
+          [
+            "r1c1",
+            "r2c2",
+            "r3c2",
+            "r3c3",
+            "r2c4"
+          ],
+          [
+            "r2c2",
+            "r3c1",
+            "r4c2",
+            "r3c3",
+            "r4c4"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c3",
+            "r1c3",
+            "r0c4",
+            "r0c5"
+          ],
+          [
+            "r2c0",
+            "r1c1",
+            "r0c2",
+            "r1c2",
+            "r2c3",
+            "r2c4",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r3c6",
+            "r4c6",
+            "r5c5",
+            "r4c4"
+          ],
+          [
+            "r1c1",
+            "r1c2",
+            "r2c3"
+          ],
+          [
+            "r3c1",
+            "r4c2",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r5c2",
+            "r6c1"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r3c2"
+          ],
+          [
+            "r4c6",
+            "r5c5",
+            "r5c4"
+          ],
+          [
+            "r3c5",
+            "r4c5",
+            "r5c6"
+          ],
+          [
+            "r2c6",
+            "r3c6",
+            "r4c5",
+            "r3c4",
+            "r4c4"
+          ],
+          [
+            "r5c4",
+            "r6c4",
+            "r6c3",
+            "r6c2"
+          ],
+          [
+            "r4c5",
+            "r5c4",
+            "r6c3",
+            "r6c2",
+            "r6c1"
+          ],
+          [
+            "r3c6",
+            "r4c5",
+            "r4c4",
+            "r5c3",
+            "r6c2",
+            "r6c1"
+          ],
+          [
+            "r3c4",
+            "r4c4",
+            "r5c4"
+          ]
+        ],
+        "score": 20600
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 24
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 25
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-crate.3",
+        "family": "irrigation-crate",
+        "difficulty": "trial",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 20,
+        "seed": 2135092206,
+        "steps": 28
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r4c0",
+            "r5c0",
+            "r5c1",
+            "r6c2",
+            "r5c3",
+            "r5c4"
+          ],
+          [
+            "r2c1",
+            "r3c2",
+            "r4c1",
+            "r5c0"
+          ],
+          [
+            "r3c0",
+            "r3c1",
+            "r4c2",
+            "r3c3"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r4c2",
+            "r3c3",
+            "r2c3"
+          ],
+          [
+            "r1c0",
+            "r2c1",
+            "r3c2",
+            "r3c3",
+            "r3c4"
+          ],
+          [
+            "r0c1",
+            "r1c0",
+            "r2c1"
+          ],
+          [
+            "r4c2",
+            "r5c3",
+            "r5c2",
+            "r4c1",
+            "r5c0"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r1c1",
+            "r2c0"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r1c0",
+            "r2c0"
+          ],
+          [
+            "r3c1",
+            "r4c2",
+            "r5c2"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c1",
+            "r1c2"
+          ],
+          [
+            "r2c5",
+            "r3c5",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r1c4",
+            "r0c5",
+            "r1c6"
+          ],
+          [
+            "r4c1",
+            "r5c2",
+            "r6c3",
+            "r6c4"
+          ],
+          [
+            "r5c6",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r3c5",
+            "r4c6",
+            "r5c6"
+          ],
+          [
+            "r5c6",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r3c3",
+            "r4c4",
+            "r5c3",
+            "r6c4"
+          ],
+          [
+            "r3c3",
+            "r3c4",
+            "r3c5",
+            "r4c5",
+            "r5c4",
+            "r6c3",
+            "r6c4"
+          ],
+          [
+            "r2c5",
+            "r2c6",
+            "r3c5"
+          ],
+          [
+            "r4c2",
+            "r5c2",
+            "r5c3",
+            "r5c4",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c1",
+            "r2c0",
+            "r3c0",
+            "r3c1",
+            "r4c1",
+            "r4c2",
+            "r3c2",
+            "r2c3"
+          ],
+          [
+            "r1c0",
+            "r2c0",
+            "r2c1",
+            "r1c2"
+          ],
+          [
+            "r3c1",
+            "r4c0",
+            "r5c1"
+          ],
+          [
+            "r1c5",
+            "r2c6",
+            "r2c5",
+            "r3c4",
+            "r4c4",
+            "r4c5",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r2c1"
+          ],
+          [
+            "r3c1",
+            "r4c1",
+            "r5c0"
+          ]
+        ],
+        "score": 17150
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 27
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-ice.0",
+        "family": "irrigation-ice",
+        "difficulty": "trial",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 20,
+        "seed": 3580613329,
+        "steps": 22
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r1c3",
+            "r0c4",
+            "r1c5"
+          ],
+          [
+            "r5c6",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r1c4",
+            "r1c5",
+            "r2c6",
+            "r2c5",
+            "r3c4"
+          ],
+          [
+            "r3c6",
+            "r3c5",
+            "r3c4",
+            "r4c4",
+            "r5c3"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c4"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c2",
+            "r2c2"
+          ],
+          [
+            "r1c2",
+            "r2c3",
+            "r3c4"
+          ],
+          [
+            "r0c2",
+            "r0c1",
+            "r1c0"
+          ],
+          [
+            "r4c1",
+            "r5c0",
+            "r6c1"
+          ],
+          [
+            "r0c0",
+            "r0c1",
+            "r1c0",
+            "r1c1",
+            "r1c2",
+            "r1c3",
+            "r2c4",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r2c5",
+            "r1c6",
+            "r0c6"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r1c2"
+          ],
+          [
+            "r2c5",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c3",
+            "r1c4",
+            "r2c5",
+            "r3c6"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r0c3",
+            "r1c3",
+            "r2c4"
+          ],
+          [
+            "r3c5",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r2c3",
+            "r3c4",
+            "r4c4",
+            "r5c4",
+            "r6c4",
+            "r6c5",
+            "r6c6"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r2c4",
+            "r2c5",
+            "r3c4",
+            "r2c3",
+            "r2c2"
+          ],
+          [
+            "r0c1",
+            "r1c1",
+            "r2c1",
+            "r3c1",
+            "r4c1",
+            "r5c0"
+          ],
+          [
+            "r3c4",
+            "r4c4",
+            "r5c4"
+          ]
+        ],
+        "score": 12850
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 21
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-ice.1",
+        "family": "irrigation-ice",
+        "difficulty": "trial",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 20,
+        "seed": 1930860186,
+        "steps": 22
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r4c1",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r4c5",
+            "r4c6",
+            "r5c5",
+            "r4c4",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r3c1",
+            "r4c0",
+            "r4c1",
+            "r5c2",
+            "r5c3",
+            "r4c4",
+            "r5c5"
+          ],
+          [
+            "r4c0",
+            "r5c0",
+            "r6c1"
+          ],
+          [
+            "r4c3",
+            "r5c2",
+            "r5c3"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r5c3"
+          ],
+          [
+            "r4c1",
+            "r5c1",
+            "r5c2",
+            "r5c3"
+          ],
+          [
+            "r5c1",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r3c1",
+            "r4c0",
+            "r4c1",
+            "r5c1",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r4c3",
+            "r4c4",
+            "r5c3",
+            "r4c2",
+            "r4c1",
+            "r5c0",
+            "r6c0"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r6c5"
+          ],
+          [
+            "r0c3",
+            "r1c2",
+            "r2c1",
+            "r3c1",
+            "r4c0",
+            "r5c0",
+            "r5c1"
+          ],
+          [
+            "r2c0",
+            "r2c1",
+            "r2c2"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c2",
+            "r2c3"
+          ],
+          [
+            "r1c2",
+            "r1c3",
+            "r1c4"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c3",
+            "r2c3",
+            "r2c4",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r4c1",
+            "r4c2",
+            "r4c3"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r2c2"
+          ],
+          [
+            "r5c3",
+            "r6c3",
+            "r5c4",
+            "r6c5",
+            "r5c6"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r6c3",
+            "r5c2",
+            "r5c1"
+          ],
+          [
+            "r5c3",
+            "r5c4",
+            "r6c5"
+          ]
+        ],
+        "score": 14450
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 21
+        },
+        {
+          "policy": "irrigation-first",
+          "moves": 27
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-ice.2",
+        "family": "irrigation-ice",
+        "difficulty": "trial",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 20,
+        "seed": 1423942184,
+        "steps": 18
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r2c2",
+            "r3c1",
+            "r4c0",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r4c1",
+            "r5c2",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r0c4",
+            "r1c5",
+            "r2c4",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r1c2",
+            "r1c3",
+            "r1c4",
+            "r2c4",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r1c2",
+            "r2c3",
+            "r1c3",
+            "r0c4",
+            "r1c5"
+          ],
+          [
+            "r1c1",
+            "r2c2",
+            "r2c1",
+            "r3c0",
+            "r4c0"
+          ],
+          [
+            "r1c2",
+            "r2c1",
+            "r3c2",
+            "r4c1",
+            "r5c1",
+            "r5c2",
+            "r6c1"
+          ],
+          [
+            "r4c2",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r5c4",
+            "r5c5",
+            "r6c4"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r0c4",
+            "r0c5",
+            "r1c4",
+            "r1c5",
+            "r2c5",
+            "r3c4",
+            "r2c3",
+            "r3c3",
+            "r4c2",
+            "r5c2"
+          ],
+          [
+            "r2c4",
+            "r1c5",
+            "r2c6",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r0c4",
+            "r1c5",
+            "r2c5",
+            "r3c4",
+            "r2c3",
+            "r2c2",
+            "r3c3"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c1",
+            "r1c2",
+            "r0c3",
+            "r0c4"
+          ],
+          [
+            "r1c2",
+            "r1c1",
+            "r2c0"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c3"
+          ],
+          [
+            "r2c6",
+            "r1c5",
+            "r0c4",
+            "r1c3",
+            "r2c4",
+            "r3c3",
+            "r3c2"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r1c5"
+          ]
+        ],
+        "score": 17950
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 17
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 28
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-ice.3",
+        "family": "irrigation-ice",
+        "difficulty": "trial",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 20,
+        "seed": 3344724985,
+        "steps": 21
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r0c5",
+            "r1c6",
+            "r2c6",
+            "r3c5",
+            "r4c5",
+            "r4c6"
+          ],
+          [
+            "r4c2",
+            "r5c3",
+            "r4c4",
+            "r5c4",
+            "r4c5",
+            "r5c6"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r4c0",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r3c6",
+            "r4c5",
+            "r4c6"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r1c6",
+            "r2c6",
+            "r3c5",
+            "r3c6",
+            "r4c5"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r1c2",
+            "r2c1"
+          ],
+          [
+            "r2c6",
+            "r3c6",
+            "r4c5"
+          ],
+          [
+            "r1c6",
+            "r2c5",
+            "r3c5",
+            "r4c4",
+            "r5c4"
+          ],
+          [
+            "r4c5",
+            "r5c4",
+            "r5c5"
+          ],
+          [
+            "r0c1",
+            "r1c1",
+            "r2c1",
+            "r3c2"
+          ],
+          [
+            "r2c0",
+            "r2c1",
+            "r3c1",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r2c3",
+            "r3c2",
+            "r4c1",
+            "r5c2",
+            "r6c3"
+          ],
+          [
+            "r2c6",
+            "r2c5",
+            "r3c4",
+            "r4c5"
+          ],
+          [
+            "r5c1",
+            "r4c2",
+            "r5c3",
+            "r6c4"
+          ],
+          [
+            "r4c1",
+            "r5c2",
+            "r6c2"
+          ],
+          [
+            "r5c2",
+            "r6c2",
+            "r6c3",
+            "r5c4"
+          ],
+          [
+            "r4c4",
+            "r3c3",
+            "r4c2",
+            "r3c1",
+            "r2c1",
+            "r3c0",
+            "r4c1",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r4c0",
+            "r5c1",
+            "r5c2"
+          ],
+          [
+            "r5c3",
+            "r6c3",
+            "r6c4"
+          ]
+        ],
+        "score": 10900
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 20
+        },
+        {
+          "policy": "irrigation-first",
+          "moves": 27
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-crate-ice.0",
+        "family": "irrigation-crate-ice",
+        "difficulty": "trial",
+        "layout": 0,
+        "mirror": false,
+        "colors": 6,
+        "amount": 20,
+        "seed": 1768332121,
+        "steps": 27
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r2c2",
+            "r1c1",
+            "r2c0",
+            "r3c0"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c0",
+            "r3c1"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c0"
+          ],
+          [
+            "r1c0",
+            "r2c0",
+            "r3c1"
+          ],
+          [
+            "r1c6",
+            "r0c5",
+            "r1c4",
+            "r1c3",
+            "r1c2",
+            "r2c1"
+          ],
+          [
+            "r1c3",
+            "r0c4",
+            "r1c5"
+          ],
+          [
+            "r0c6",
+            "r1c5",
+            "r2c5"
+          ],
+          [
+            "r2c3",
+            "r2c4",
+            "r1c5",
+            "r2c6"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r1c4",
+            "r0c5",
+            "r1c6",
+            "r2c6"
+          ],
+          [
+            "r0c6",
+            "r1c5",
+            "r0c4",
+            "r1c3",
+            "r1c2"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r2c4",
+            "r2c3",
+            "r1c2",
+            "r1c1"
+          ],
+          [
+            "r1c5",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r1c5",
+            "r2c5",
+            "r3c4"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r1c4",
+            "r0c5",
+            "r1c6"
+          ],
+          [
+            "r0c5",
+            "r0c6",
+            "r1c5",
+            "r1c6",
+            "r2c6"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r1c6",
+            "r2c5",
+            "r2c4",
+            "r2c3"
+          ],
+          [
+            "r0c3",
+            "r1c3",
+            "r2c3",
+            "r3c4"
+          ],
+          [
+            "r1c1",
+            "r0c2",
+            "r0c3",
+            "r0c4",
+            "r1c3",
+            "r2c4"
+          ],
+          [
+            "r1c1",
+            "r2c2",
+            "r2c3",
+            "r3c4",
+            "r2c5",
+            "r3c6"
+          ],
+          [
+            "r4c1",
+            "r5c0",
+            "r6c1"
+          ],
+          [
+            "r1c5",
+            "r1c6",
+            "r2c6"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r3c6"
+          ],
+          [
+            "r0c1",
+            "r0c2",
+            "r0c3",
+            "r1c4",
+            "r2c4",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r3c6",
+            "r4c6",
+            "r5c6",
+            "r6c6"
+          ],
+          [
+            "r0c2",
+            "r0c1",
+            "r1c0"
+          ],
+          [
+            "r0c0",
+            "r0c1",
+            "r1c0"
+          ]
+        ],
+        "score": 16400
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 26
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-crate-ice.1",
+        "family": "irrigation-crate-ice",
+        "difficulty": "trial",
+        "layout": 1,
+        "mirror": true,
+        "colors": 6,
+        "amount": 20,
+        "seed": 1779612211,
+        "steps": 28
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r1c5",
+            "r2c6",
+            "r3c5",
+            "r4c6"
+          ],
+          [
+            "r0c2",
+            "r1c3",
+            "r2c3",
+            "r2c4",
+            "r2c5"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r4c2"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r0c3"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r0c4",
+            "r1c4"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r2c4",
+            "r3c5"
+          ],
+          [
+            "r0c4",
+            "r1c3",
+            "r2c4"
+          ],
+          [
+            "r3c5",
+            "r4c6",
+            "r5c5"
+          ],
+          [
+            "r5c5",
+            "r6c5",
+            "r6c6"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r4c5"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r4c2",
+            "r5c2"
+          ],
+          [
+            "r4c1",
+            "r4c2",
+            "r4c3"
+          ],
+          [
+            "r5c3",
+            "r5c4",
+            "r5c5"
+          ],
+          [
+            "r4c2",
+            "r5c2",
+            "r6c1"
+          ],
+          [
+            "r4c6",
+            "r4c5",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r4c2",
+            "r4c3",
+            "r5c4"
+          ],
+          [
+            "r2c1",
+            "r3c1",
+            "r4c1"
+          ],
+          [
+            "r3c1",
+            "r4c0",
+            "r4c1",
+            "r4c2",
+            "r5c2",
+            "r6c3"
+          ],
+          [
+            "r4c0",
+            "r4c1",
+            "r5c2",
+            "r4c3",
+            "r5c3"
+          ],
+          [
+            "r3c1",
+            "r4c2",
+            "r5c3"
+          ],
+          [
+            "r4c3",
+            "r4c2",
+            "r5c1",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r5c2",
+            "r5c1",
+            "r6c0"
+          ],
+          [
+            "r1c3",
+            "r2c2",
+            "r2c1",
+            "r3c1",
+            "r4c1",
+            "r5c2",
+            "r4c3",
+            "r5c4",
+            "r4c5",
+            "r4c6"
+          ],
+          [
+            "r1c4",
+            "r1c5",
+            "r2c6",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r4c3",
+            "r5c3",
+            "r6c2",
+            "r6c3"
+          ]
+        ],
+        "score": 11150
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 27
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-crate-ice.2",
+        "family": "irrigation-crate-ice",
+        "difficulty": "trial",
+        "layout": 2,
+        "mirror": false,
+        "colors": 6,
+        "amount": 20,
+        "seed": 3838164516,
+        "steps": 27
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r5c6",
+            "r6c5",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r4c6",
+            "r4c5",
+            "r5c4",
+            "r5c3"
+          ],
+          [
+            "r0c1",
+            "r1c1",
+            "r2c2"
+          ],
+          [
+            "r2c5",
+            "r3c4",
+            "r3c5"
+          ],
+          [
+            "r4c4",
+            "r4c5",
+            "r5c4",
+            "r5c5"
+          ],
+          [
+            "r0c5",
+            "r1c4",
+            "r1c3",
+            "r2c3",
+            "r2c4",
+            "r3c4",
+            "r3c5",
+            "r3c6",
+            "r4c5",
+            "r5c5"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c0",
+            "r3c0",
+            "r4c1",
+            "r4c2",
+            "r5c3",
+            "r6c4"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r3c1",
+            "r3c2",
+            "r4c1",
+            "r5c1"
+          ],
+          [
+            "r4c6",
+            "r5c5",
+            "r6c5"
+          ],
+          [
+            "r2c4",
+            "r3c4",
+            "r4c5",
+            "r4c6"
+          ],
+          [
+            "r4c5",
+            "r5c4",
+            "r6c3",
+            "r6c4"
+          ],
+          [
+            "r4c6",
+            "r5c5",
+            "r5c4",
+            "r6c5",
+            "r6c4",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r4c6",
+            "r4c5",
+            "r4c4",
+            "r5c3",
+            "r4c2",
+            "r5c1"
+          ],
+          [
+            "r3c0",
+            "r4c1",
+            "r3c2"
+          ],
+          [
+            "r2c0",
+            "r3c1",
+            "r4c2",
+            "r5c1"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r2c5"
+          ],
+          [
+            "r1c2",
+            "r2c3",
+            "r1c4"
+          ],
+          [
+            "r1c1",
+            "r1c2",
+            "r2c3",
+            "r3c2",
+            "r2c1",
+            "r3c0",
+            "r4c1",
+            "r5c2",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r2c1",
+            "r3c0",
+            "r4c0"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c4",
+            "r0c3",
+            "r1c2"
+          ],
+          [
+            "r0c2",
+            "r1c2",
+            "r0c3",
+            "r0c4",
+            "r0c5"
+          ],
+          [
+            "r2c1",
+            "r3c2",
+            "r3c3",
+            "r4c4",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r2c6",
+            "r2c5",
+            "r2c4",
+            "r3c4",
+            "r4c4",
+            "r4c5"
+          ],
+          [
+            "r2c4",
+            "r3c4",
+            "r4c5"
+          ],
+          [
+            "r2c6",
+            "r3c5",
+            "r4c4",
+            "r4c5",
+            "r5c6",
+            "r6c5"
+          ],
+          [
+            "r0c5",
+            "r1c5",
+            "r2c6"
+          ]
+        ],
+        "score": 26250
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 26
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.trial.irrigation-crate-ice.3",
+        "family": "irrigation-crate-ice",
+        "difficulty": "trial",
+        "layout": 5,
+        "mirror": true,
+        "colors": 6,
+        "amount": 20,
+        "seed": 1464927320,
+        "steps": 28
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r0c5",
+            "r1c4",
+            "r1c5",
+            "r2c6"
+          ],
+          [
+            "r1c2",
+            "r2c3",
+            "r3c4",
+            "r3c5"
+          ],
+          [
+            "r3c4",
+            "r4c5",
+            "r3c6"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r1c2",
+            "r0c1",
+            "r1c0"
+          ],
+          [
+            "r2c3",
+            "r3c4",
+            "r4c4",
+            "r5c4",
+            "r6c4"
+          ],
+          [
+            "r3c6",
+            "r4c5",
+            "r3c4",
+            "r4c4",
+            "r5c4",
+            "r6c4"
+          ],
+          [
+            "r3c5",
+            "r4c5",
+            "r5c5"
+          ],
+          [
+            "r4c5",
+            "r4c4",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r4c1",
+            "r5c1",
+            "r6c2",
+            "r5c3",
+            "r6c3"
+          ],
+          [
+            "r4c6",
+            "r4c5",
+            "r3c4",
+            "r4c4",
+            "r5c3",
+            "r6c3",
+            "r6c4"
+          ],
+          [
+            "r2c3",
+            "r3c3",
+            "r4c4",
+            "r5c3"
+          ],
+          [
+            "r4c4",
+            "r4c5",
+            "r5c4"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r1c2"
+          ],
+          [
+            "r0c4",
+            "r0c3",
+            "r1c2"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r5c4"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r5c2",
+            "r6c3",
+            "r6c4"
+          ],
+          [
+            "r2c3",
+            "r1c4",
+            "r2c5",
+            "r2c6",
+            "r3c6"
+          ],
+          [
+            "r4c6",
+            "r5c6",
+            "r5c5",
+            "r4c4",
+            "r5c3"
+          ],
+          [
+            "r0c1",
+            "r1c0",
+            "r2c0",
+            "r3c0",
+            "r3c1",
+            "r4c0"
+          ],
+          [
+            "r0c2",
+            "r0c1",
+            "r1c0"
+          ],
+          [
+            "r0c2",
+            "r0c3",
+            "r1c4",
+            "r2c5",
+            "r2c6"
+          ],
+          [
+            "r3c3",
+            "r3c4",
+            "r4c5"
+          ],
+          [
+            "r4c6",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r1c5",
+            "r1c6",
+            "r2c6"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r1c6",
+            "r2c6"
+          ],
+          [
+            "r1c4",
+            "r2c3",
+            "r3c2",
+            "r3c1"
+          ],
+          [
+            "r5c0",
+            "r5c1",
+            "r5c2"
+          ]
+        ],
+        "score": 10550
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 27
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.teaching.0",
+        "family": "irrigation",
+        "difficulty": "teaching",
+        "layout": 0,
+        "mirror": false,
+        "colors": 4,
+        "amount": 10,
+        "seed": 757866442,
+        "steps": 12
+      },
+      "reference": {
+        "policy": "harvest-first",
+        "actions": [
+          [
+            "r4c4",
+            "r5c3",
+            "r5c4",
+            "r6c3"
+          ],
+          [
+            "r5c4",
+            "r5c5",
+            "r6c5",
+            "r6c6"
+          ],
+          [
+            "r5c1",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r5c4",
+            "r5c5",
+            "r5c6",
+            "r6c5",
+            "r6c4"
+          ],
+          [
+            "r5c3",
+            "r6c3",
+            "r6c4"
+          ],
+          [
+            "r5c1",
+            "r6c2",
+            "r5c3"
+          ],
+          [
+            "r4c1",
+            "r5c1",
+            "r6c1"
+          ],
+          [
+            "r2c0",
+            "r3c0",
+            "r4c1",
+            "r5c2",
+            "r6c3",
+            "r5c3",
+            "r4c4",
+            "r5c5",
+            "r4c6",
+            "r3c6"
+          ]
+        ],
+        "score": 4650
+      },
+      "evaluations": [
+        {
+          "policy": "harvest-first",
+          "moves": 8
+        },
+        {
+          "policy": "irrigation-first",
+          "moves": 15
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.teaching.1",
+        "family": "irrigation",
+        "difficulty": "teaching",
+        "layout": 2,
+        "mirror": false,
+        "colors": 4,
+        "amount": 10,
+        "seed": 2096040811,
+        "steps": 9
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r0c2",
+            "r0c3",
+            "r0c4",
+            "r1c4",
+            "r2c3",
+            "r3c4",
+            "r4c5",
+            "r4c6"
+          ],
+          [
+            "r4c0",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r4c1",
+            "r3c2",
+            "r3c3",
+            "r2c4",
+            "r3c5",
+            "r4c5"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r2c1",
+            "r3c0",
+            "r3c1",
+            "r4c1",
+            "r3c2",
+            "r3c3",
+            "r2c3",
+            "r1c4",
+            "r0c5",
+            "r1c5"
+          ],
+          [
+            "r3c5",
+            "r4c4",
+            "r5c4",
+            "r6c4",
+            "r6c5"
+          ]
+        ],
+        "score": 9200
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 5
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 12
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.teaching.2",
+        "family": "irrigation",
+        "difficulty": "teaching",
+        "layout": 1,
+        "mirror": false,
+        "colors": 4,
+        "amount": 10,
+        "seed": 2461707863,
+        "steps": 12
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r2c0",
+            "r3c1",
+            "r4c2",
+            "r5c2",
+            "r6c1"
+          ],
+          [
+            "r5c2",
+            "r6c3",
+            "r5c4",
+            "r5c5",
+            "r6c5"
+          ],
+          [
+            "r0c1",
+            "r1c1",
+            "r1c2",
+            "r0c3"
+          ],
+          [
+            "r5c1",
+            "r5c2",
+            "r5c3",
+            "r4c4",
+            "r5c4",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r3c5",
+            "r4c5",
+            "r5c5",
+            "r6c5",
+            "r6c6"
+          ],
+          [
+            "r2c4",
+            "r2c5",
+            "r3c5"
+          ],
+          [
+            "r0c1",
+            "r1c2",
+            "r2c1",
+            "r2c2",
+            "r1c3",
+            "r1c4",
+            "r2c4"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r2c1"
+          ]
+        ],
+        "score": 5050
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 8
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 9
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.practice.0",
+        "family": "irrigation",
+        "difficulty": "normal",
+        "layout": 0,
+        "mirror": false,
+        "colors": 5,
+        "amount": 12,
+        "practice": true,
+        "seed": 3672132545,
+        "steps": 21
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r5c1",
+            "r6c1",
+            "r5c2",
+            "r6c3",
+            "r5c4"
+          ],
+          [
+            "r4c1",
+            "r5c0",
+            "r5c1"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r6c4"
+          ],
+          [
+            "r3c6",
+            "r3c5",
+            "r4c4",
+            "r5c5",
+            "r5c6"
+          ],
+          [
+            "r0c0",
+            "r1c1",
+            "r0c2"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r0c6"
+          ],
+          [
+            "r5c2",
+            "r6c1",
+            "r6c2"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c2",
+            "r3c1"
+          ],
+          [
+            "r0c2",
+            "r1c1",
+            "r2c1"
+          ],
+          [
+            "r5c3",
+            "r5c4",
+            "r6c3",
+            "r6c4"
+          ],
+          [
+            "r0c4",
+            "r0c5",
+            "r0c6"
+          ],
+          [
+            "r2c5",
+            "r2c6",
+            "r3c6",
+            "r3c5",
+            "r4c4"
+          ],
+          [
+            "r0c3",
+            "r1c4",
+            "r0c5",
+            "r0c6"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r5c2",
+            "r5c1"
+          ],
+          [
+            "r0c3",
+            "r0c4",
+            "r1c5"
+          ],
+          [
+            "r1c3",
+            "r2c3",
+            "r2c4"
+          ],
+          [
+            "r2c5",
+            "r3c4",
+            "r4c4",
+            "r5c4"
+          ],
+          [
+            "r4c4",
+            "r5c3",
+            "r5c4",
+            "r6c4"
+          ]
+        ],
+        "score": 3300
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 18
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 22
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "irrigation.v1.practice.1",
+        "family": "irrigation",
+        "difficulty": "normal",
+        "layout": 2,
+        "mirror": false,
+        "colors": 5,
+        "amount": 12,
+        "practice": true,
+        "seed": 2911575298,
+        "steps": 13
+      },
+      "reference": {
+        "policy": "irrigation-first",
+        "actions": [
+          [
+            "r2c3",
+            "r3c3",
+            "r4c2"
+          ],
+          [
+            "r1c3",
+            "r2c2",
+            "r2c3",
+            "r2c4"
+          ],
+          [
+            "r2c6",
+            "r2c5",
+            "r2c4",
+            "r3c4",
+            "r4c4",
+            "r5c5",
+            "r6c4",
+            "r6c3",
+            "r6c2",
+            "r5c2",
+            "r4c1",
+            "r4c2"
+          ],
+          [
+            "r3c0",
+            "r3c1",
+            "r4c1",
+            "r4c2",
+            "r5c1",
+            "r6c2"
+          ],
+          [
+            "r1c3",
+            "r2c4",
+            "r1c5"
+          ],
+          [
+            "r0c4",
+            "r1c4",
+            "r2c3",
+            "r3c2",
+            "r3c3",
+            "r4c4",
+            "r4c5"
+          ],
+          [
+            "r1c0",
+            "r1c1",
+            "r2c0"
+          ],
+          [
+            "r5c2",
+            "r5c3",
+            "r5c4",
+            "r6c3",
+            "r6c4",
+            "r6c5"
+          ],
+          [
+            "r5c2",
+            "r5c3",
+            "r6c2"
+          ],
+          [
+            "r4c4",
+            "r5c5",
+            "r4c6"
+          ]
+        ],
+        "score": 11750
+      },
+      "evaluations": [
+        {
+          "policy": "irrigation-first",
+          "moves": 10
+        },
+        {
+          "policy": "harvest-first",
+          "moves": 10
+        }
+      ]
+    }
+  ]
+}

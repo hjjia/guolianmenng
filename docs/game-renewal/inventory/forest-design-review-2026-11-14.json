@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-14",
+  "title": "森林棋盘设计审阅与接续清单",
+  "phase": "implemented_and_validated",
+  "branch": "feat/forest-ocean-gameplay",
+  "baselineCommit": "1cb7b2c",
+  "source": {
+    "conversationTitle": "恢复解锁逻辑并提交代码",
+    "latestUserRequestAt": "2026-11-14T22:26:46+08:00",
+    "scope": "接续最后一轮森林视觉设计；标题中的解锁恢复已经完成。",
+    "approvalInstruction": "你可以先设计出来给我确定之后……你先出设计稿，我确定之后，你在改吧。",
+    "latestDirection": [
+      "等待救援可以用食人花的样式。",
+      "蘑菇和宝箱之前的配色就挺好。",
+      "左右门与开门叶子使用配套颜色，并让叶子开关更有辨识度。",
+      "救援路线通过不同颜色的边框、背景或植物突出，保持整体风格。",
+      "所有棋子上不要文字。"
+    ],
+    "implementationClarifications": [
+      "生长桥保留原有小树苗格子和头部桥图，不重新设计。",
+      "叶子与花朵使用不同颜色。"
+    ],
+    "latestBridgeRequest": "样式和逻辑跟feat/new-game保持一致。"
+  },
+  "verifiedCompleted": [
+    {
+      "task": "默认恢复真实关卡解锁",
+      "commit": "2706e0b",
+      "evidence": "assets/scripts/gameplay/levels/WorldCatalog.ts：unlockAll、samples 默认 false。"
+    },
+    {
+      "task": "园区改为探险经验等级解锁，忽略旧解锁名单",
+      "commits": [
+        "f6e2c60",
+        "ccdd113"
+      ],
+      "levels": [
+        1,
+        6,
+        16,
+        26,
+        36,
+        46,
+        56,
+        66,
+        76
+      ],
+      "evidence": [
+        "assets/scripts/gameplay/levels/WorldCatalog.ts",
+        "tests/gameplay/world-progression.test.cjs"
+      ]
+    },
+    {
+      "task": "森林救援与海洋投递玩法",
+      "commit": "985b6d9"
+    },
+    {
+      "task": "森林清路、桥教学、木根与草层区分",
+      "commits": [
+        "740e642",
+        "16b3717"
+      ]
+    },
+    {
+      "task": "蘑菇、双门、滚木、宝箱，专属收集与工坊",
+      "commit": "3abdf4c"
+    },
+    {
+      "task": "目标动物驱动生长桥、三列通关奖励、寻宝结算与新版森林兑换",
+      "commit": "1cb7b2c",
+      "note": "本次提交中的对战视觉被用户否定，需要按下方清单单独替换；不可整批 revert，以免丢失要求保留的逻辑。"
+    }
+  ],
+  "preserve": [
+    {
+      "task": "生长桥按feat/new-game的原样式、连线档位计能和原关卡阈值实现；保留分段生长与独立教学。历史目标计能仅保留在进行中的V5对局。",
+      "paths": [
+        "assets/scripts/gameplay/levels/forest/ForestCampaign.ts",
+        "assets/scripts/gameplay/LevelSession.ts",
+        "tests/gameplay/forest-bridge-course.test.cjs"
+      ]
+    },
+    {
+      "task": "森林通关弹框沿用水果三列奖励布局。",
+      "paths": [
+        "assets/scripts/ui/gameplay/dialogs/ResultDialog.ts"
+      ]
+    },
+    {
+      "task": "现有机关、存档和奖励结算逻辑；本轮未获授权重新调整经济。",
+      "note": "当前森林20个新关开放工坊；40徽记合1契印、6契印换头像；常规1/1/2，宝箱额外1；重玩只补差额。"
+    }
+  ],
+  "proposedVisuals": {
+    "ordinary": "原有奶油底、暖木框与绿叶，动物原画保持同一显示尺寸。",
+    "route": "绿色叶片、紫色花朵、紫藤木框与淡紫底色；一层疏藤、两层编藤；清除后恢复干净的浅色路线。",
+    "waiting": "莓红色食人花围合待救动物，花瓣只在边缘，动物五官保持完整可见。",
+    "rescued": "同一食人花舒展，动物离开后只留金星。",
+    "gateAndSwitch": "蓝金植物木门，绿色叶片与浅桃花饰；开关使用配套绿叶、蓝金底座；通过门板实际开闭区分通路。",
+    "mushroom": "保留原红帽、米白斑点和金色弹簧；灰色底图保住轮廓，原色随进度变亮，沿用命中缩放反馈。",
+    "chest": "保留原木金色和绿叶纹样；灰色底图与原色透明度表达进度，完成切换开盖素材。",
+    "bridge": "直接沿用feat/new-game的桥组件、桥图、主题格内预览图标和普通格素材，不再单独设计森林桥。",
+    "hardConstraints": [
+      "所有棋盘格、动物、机关、营地上无文字或数字。",
+      "每格只有一个植物或木质边框，不叠加粗白内框和额外轮廓。",
+      "普通、路线、待救动物显示尺寸一致，藤蔓不遮五官。",
+      "撤掉新增的特效箭头和紫色描边，保留原有特效素材和动画。",
+      "进度文字和操作说明仅放头部或说明弹框。"
+    ]
+  },
+  "implementationChecklist": [
+    {
+      "id": "review",
+      "status": "accepted_with_clarifications",
+      "task": "用户回复要求保留原生长桥图并让花叶分色；依此接入确认稿。"
+    },
+    {
+      "id": "special-effects",
+      "status": "implemented",
+      "task": "移除1cb7b2c新增的SpecialOutline与箭头，保留原有SpecialMarker、特效与丰收动画。",
+      "paths": [
+        "assets/scripts/ui/gameplay/BoardFeedback.ts"
+      ]
+    },
+    {
+      "id": "route-art",
+      "status": "implemented",
+      "task": "按确认稿替换路线与草层素材；移除额外绘制的粗边和连接框；保留棋子同尺寸。",
+      "paths": [
+        "assets/scripts/ui/gameplay/GameplayAssets.ts",
+        "assets/scripts/ui/gameplay/mechanics/forest/ForestRescuePresentation.ts"
+      ]
+    },
+    {
+      "id": "rescue-art",
+      "status": "implemented",
+      "task": "制作食人花待救/展开素材；保留动物回营动画；成功原位留花与金星。",
+      "paths": [
+        "assets/scripts/ui/gameplay/mechanics/forest/ForestRescuePresentation.ts",
+        "assets/scripts/ui/gameplay/BoardView.ts"
+      ]
+    },
+    {
+      "id": "cell-text",
+      "status": "implemented",
+      "task": "去掉待救、已救回、营地、叶子开关、木支撑、门状态及宝箱计数等格内文字。",
+      "paths": [
+        "assets/scripts/ui/gameplay/mechanics/forest/ForestRescuePresentation.ts",
+        "assets/scripts/ui/gameplay/mechanics/forest/ForestDeviceView.ts"
+      ]
+    },
+    {
+      "id": "device-art",
+      "status": "implemented",
+      "task": "已接入蓝金门、绿叶开关和浅桃花饰；蘑菇/宝箱明暗反馈，宝箱开盖；说明与数值保留头部。",
+      "paths": [
+        "assets/scripts/ui/gameplay/mechanics/forest/ForestDeviceView.ts",
+        "assets/scripts/ui/gameplay/GameplayAssets.ts"
+      ]
+    },
+    {
+      "id": "sapling",
+      "status": "implemented",
+      "task": "撤掉本轮生长桥的水面/木桥皮肤，恢复小树苗及自然生长视觉；不改目标收集规则。",
+      "paths": [
+        "assets/scripts/ui/gameplay/BoardView.ts",
+        "assets/scripts/ui/gameplay/dialogs/BridgeHelpDialog.ts"
+      ]
+    },
+    {
+      "id": "validation-and-commit",
+      "status": "validated",
+      "task": "类型检查、312项规则测试、网页构建、15组关卡及8个试玩入口、最终4组定向复查与果园/工坊/主动结算回归通过，随本清单一起提交。"
+    }
+  ],
+  "validation": {
+    "scope": "本次运行时代码与正式资源的验证。",
+    "typecheck": {
+      "command": "npm run gameplay:typecheck",
+      "status": "passed"
+    },
+    "tests": {
+      "command": "npm run test:gameplay",
+      "status": "passed",
+      "total": 312,
+      "failed": 0
+    },
+    "browserAndBuild": "网页构建通过；15组森林/海洋关卡、8个独立试玩入口、最终4组定向复查，以及果园、森林工坊、三比例主动结算回归通过。详细报告见forest-vines-2026-11-14.json。"
+  },
+  "existingUnrelatedChanges": {
+    "preserved": [
+      "assets/bundles/theme-pet/ui/forest_long_log.webp.meta",
+      "output/"
+    ],
+    "note": "会话开始前已存在，不纳入本轮提交。"
+  },
+  "artifacts": [
+    {
+      "path": "art-handoff/forest-design-review-2026-11-14-v3/01-花蔓秘境-棋子与机关状态.png",
+      "sha256": "ff21f75d7f7b32ef9a1fff97566c82becbaa0247a8e2b15764c4481d451b2b60",
+      "size": 2556836,
+      "dimensions": [
+        1448,
+        1086
+      ],
+      "bitDepth": 8,
+      "colorType": 2,
+      "status": "design_proposal_not_implemented",
+      "generator": "built-in image_gen",
+      "purpose": "棋子与机关状态对照稿",
+      "prompt": "Use case: ui-mockup. Create ONE polished LANDSCAPE game art direction approval sheet for the existing Chinese woodland animal link puzzle 果连萌. This is a DESIGN PROPOSAL ONLY, not an implemented screen. Professional cohesive production game art, matching the supplied warm hand-painted 2D forest assets, carved wood, soft rounded volumes, detailed but restrained material shading. Approximately 2048x1536 landscape composition with spacious warm ivory parchment margins. Small refined Chinese captions OUTSIDE individual tiles. Do not put any letters, numerals, badges, labels or captions ON the tiles or devices. No watermarks.\n\nREFERENCE ROLES: image1 = existing original ordinary tile and its exact material style, preserve it. image2 = original hamster face identity; use that SAME face, SAME apparent face diameter, SAME expression for all animal-bearing comparison tiles. image3 = original RED mushroom with IVORY spots and GOLD spring; preserve this existing design and palette. image4 = original GOLDEN WOODEN CHEST with green leaf crest; preserve it. image5 = original forest game screenshot, palette/style density reference only. The user explicitly rejects the later white/cyan road frames, red rectangle rescue plaques, double outlines and arrows on effect pieces. Avoid those.\n\nTitle outside artwork: \"森林棋盘 · 花蔓秘境\". Subtitle: \"植物形态与色彩区分 · 棋子同尺寸 · 格内无文字\".\n\nROW 1, six equally sized tile examples, each with only ONE organic perimeter, face remains approximately 70–75% of tile width:\n1 caption below \"普通棋子\": the original cream center and single warm amber wooden frame with four green leaves, unchanged.\n2 caption \"单层花蔓\": rescue route represented by a SINGLE sculptural muted AMETHYST / WISTERIA vine perimeter, a pale lavender earth center; sparse wisteria leaves and one fine vine around lower corners. All vines remain at edges, same large hamster face.\n3 caption \"双层花蔓\": same wisteria route, deeper dusty lilac center and visibly thicker braided violet woody vine at lower corners with two small petals. Show depth by thicker entanglement, NOT two concentric frames, NO vines across eyes or muzzle; exact same face size.\n4 caption \"路线已清\": SINGLE open wisteria-purple vine perimeter, very sparse pale mauve foliage, clean quiet light lavender ground. Visibly distinct from amber ordinary tiles at small scale. No creature; tiny faint paw impression tucked into lower corner, no labels. Border is organic plant volume, not a flat purple UI stroke, no glowing white inner edge. Lilac route uses recognizable purple plant leaves, not just ordinary frame recoloring.\n5 caption \"等待救援\": a FRIENDLY fantasy CARNIVOROUS FLOWER cradling the SAME full-size hamster. A berry coral pink / raspberry flytrap cup with two curved fleshy petal jaws forming the SINGLE rounded square silhouette around the tile edge, 4 tiny cream rounded tooth-like tips at side perimeter only, plum shadow around base and small sage calyx leaves below. Sweet magical botanical flower, no scary mouth, no eyes on the plant, no violence. Animal face must not be obscured, bitten, shrunk, squeezed or covered by center bars; the bloom encircles the animal at the edge. No underlying wooden square behind the flower; ONE frame only.\n6 caption \"已救回\": same coral flower now BLOOMED OPEN outward, softer relaxed petals with a large warm golden STAR at its center, NO animal remaining. Footprint same size as every other tile, no pedestal, no labels or ticks.\n\nROW 2, two clearly spaced device progress groups. Use original existing vivid device artwork materials, NOT generic redesigned icons. Left group heading OUTSIDE \"蘑菇蓄力\": three identical RED-cap, IVORY-dot, GOLD-spring mushrooms from reference3, at subdued 40% visual opacity, brighter 70%, fully lit 100% with restrained warm sparkles and a subtly extended spring. Retain RED and GOLD even in first state: muted opacity, not a new color palette, not monochrome. Captions UNDER objects \"未蓄满\", \"蓄力中\", \"已就绪\". Right heading \"宝箱开启\": three original leaf-crested wooden gold chests from reference4, dim at 40%, brighter at 70%, then lid visibly OPEN at 100% with tiny jade leaf emblem and restrained amber light. Captions beneath \"未开启\", \"开启中\", \"已开启\". No beads, numerical counters or bars on any object. No floating arrows.\n\nROW 3, five mechanism states at SAME tile scale and spacing, group heading \"花叶机关 · 同色联动\". A cohesive elegant PEACOCK BLUE / INDIGO carved living-wood door family with subdued warm gold hardware and curled blue-green botanical edges; color clearly different from violet route and pink waiting flower. First caption \"左门关闭\": closed peacock-blue botanical door, small TWO-Lobed leaf emblem integrated in wood. Next \"右门开启\": matching open double-leaf door with a clean clear passage. Center \"叶子开关\": a distinctive sculptural paired cobalt/blue-teal leaf rosette on a small antique gold branch hinge, SAME blue and gold palette and SAME two-lobed botanical motif as the doors, thick readable silhouette, no circular arrow symbol, NO animal. Next \"左门开启\": matching open doorway. Last \"右门关闭\": closed matching blue botanical gate. Show real openings through shape, no text stamped on gates or switch.\n\nROW 4, restrained small botanical progress samples, heading \"生长桥 · 保留小树苗\". Three gentle original-world green sapling progression icons, first small green sapling in earth, second sapling with one grown vine segment, third a short living leafy wooden bridge. Caption outside underneath: \"消除指定动物，逐段生长\". Keep green sapling identity, no water textures, no new cold mechanical style.\n\nALL art consistent with supplied existing puzzle style: warm woodland fairy-tale hand-painted 2D game sprites, soft gold edging only when present in original material, not luxurious metallic jewelry. Clean hierarchy. Main non-ordinary colors appear ONLY on their matching botanical mechanisms, no rainbow scatter. Every animal face stays SAME SIZE and EXACT same original hamster art. One frame per tile. Generous spacing. Text only on parchment outside sprites. No large banner slabs or UI panels, no pixel art, no flat vector, no purple effect badges, no direction arrows. Make actual phone-scale readability the primary design criterion."
+    },
+    {
+      "path": "art-handoff/forest-design-review-2026-11-14-v3/02-花蔓秘境-整屏设计.png",
+      "sha256": "9dd90633b79e98682b8e6efe5cbe84a7c25321fe5859a5be47aac5a2457c3979",
+      "size": 2452029,
+      "dimensions": [
+        852,
+        1846
+      ],
+      "bitDepth": 8,
+      "colorType": 2,
+      "status": "design_proposal_not_implemented",
+      "generator": "built-in image_gen",
+      "purpose": "整屏布局与色彩辨识稿",
+      "prompt": "Use case: precise-object-edit, ui-mockup. Create ONE high-resolution PORTRAIT APPROVAL MOCKUP of the existing forest game shown in image1. This is a visual proposal for review, NOT implementation and NOT a new game layout. Keep the same 390:844 portrait ratio, render crisp around1170x2532. Preserve the original forest background, treehouse lighting, header's size/placement, top coin/gear buttons, stage plaque, same 7 by7 board with four corners omitted, exact grid positions/spacing, original ordinary tile art and animal faces, and original bottom wood tool tray. Warm charming hand-painted 2D woodland fantasy, match the art from the game. Do not make a flat UI or metallic luxury UI. Improve ONLY the forest rescue route, waiting flower and special woodland door/switch art. The SAME animal faces must remain the SAME apparent full-size diameter on every playable tile.\n\nREFERENCES: image1 edit target and original layout/style; image2 original ordinary warm cream/amber tile to preserve; image3 original animal face style; image4 original red mushroom/gold spring to preserve in future design, do not add unrelated mushrooms.\n\nBOARD COORDINATES counted from TOP and LEFT, 7rows x7columns, four corner cells omitted. The forest rescue path is column2 and column6 from row1 throughrow6, joined by row6 columns2 through6, then row7 column4 camp. Make this path immediately readable through actual COLORED PLANT ART:\n- Ordinary non-path tiles stay EXACTLY original warm cream background, amber wood frame, green corner leaves.\n- Path cells use a SINGLE organically sculpted WISTERIA-PURPLE vine frame with muted amethyst shadows and lavender foliage. Cleaned route centers are softly LIGHT LAVENDER / lilac earth, clearly different from ordinary warm cream; no saturated neon. The purple vine is a real curved plant material, not an outline overlay; it REPLACES the ordinary frame, ONE perimeter only, no double frames, no white inset curb, no purple badges.\n- Obstructed path cell row2 column2 and row2 column6: a sparse single lilac vine at bottom/perimeter, clean same-size face. Row3 column2 and row3 column6: thicker braided purple vine roots with two small wisteria petals at bottom corners; depth through density and silhouette. Keep all animal faces center-size same as ordinary tiles. No vines over eyes or mouths.\n- Top of left path, row1 column2: FRIENDLY CARNIVOROUS FLOWER \"waiting to be rescued\" frame. A berry/coral-pink fantasy flytrap flower cradles the SAME full-size original cute kitten face; curved fleshy petal jaws ring the perimeter with only tiny soft ivory tooth tips at sides, sage green calyx at base. The animal is comfortable in an open cup, not bitten, not swallowed. No eyes/face on the flower, no scary monster, no bars. Flower itself is the SINGLE tile boundary; NO underlying wooden square, no rectangular plaque. Do not shrink the animal to make room.\n- Top of right path, row1 column6: matching coral flower now opened/relaxed outwards with a large gold STAR replacing the animal. NO animal in completed cell.\n- Row4 column2 and row4 column6 replace the old brown fence graphics with a matching PEACOCK-BLUE / INDIGO botanical double-door family. Left gate closed with rounded blue living-wood panels, small golden branch hinges and a two-lobed leaf emblem. Right gate visibly OPEN, doors folded to sides, route behind continuous and clearly unobstructed. Subtle blue-green leaves at edges; no extraneous box behind doors. Door color differs clearly from lavender route and coral waiting flower.\n- At row5 column4, ordinary animal tile remains full-sized; a distinctive small PAIR of cobalt/blue-teal leaves on a warm-gold branch hinge is integrated at LOWER right as the leaf switch. Same leaf motif and palette as the two gates so association is visually obvious. It is a stylized leaf rosette, NOT a rotation arrow symbol; do not cover animal eyes. NO label.\n- Bottom camp row7 column4: keep the original tiny green-and-gold TENT, same footprint, on a light lavender route end. NO caption on camp.\n- Do not add any arrows, badges, purple edge highlights or plaques to match-effect pieces; their original original-star special effect stays intact.\n- No water or blue river terrain. If any unfinished bridge space occurs, show the original cute GREEN SAPLING, preserve natural woodland tree-growth theme.\n\nHARD RULE: ZERO text, letters, words, numerals, badges or labels ON ANY BOARD TILE including camp, gates, waiting flower, route, animals or switch. Remove the original \"待救伙伴\", \"营地\", layer digits and tiny markers from cells. Original header/footer text and counters OUTSIDE the board can remain exactly as image1. Do not add editorial labels to this actual full-screen mockup. Main interface chrome/background must remain as original. All animal faces equally big and unobstructed. One organic perimeter per tile, no extra drawn grid/rims/connections/rails. Clear hierarchy at REAL PHONE SCALE: warm amber ordinary tiles, lilac route, berry flower, blue-gold gates/switch. Harmonious restrained woodland palette, not rainbow glows. No watermarks."
+    }
+  ],
+  "generator": "built-in image_gen",
+  "implementationStatus": "确认稿与花叶分色修订已接入并验证通过；森林格内无文字、单一植物框，原有桥图及特效保留。",
+  "reviewNotes": [
+    "历史两张审阅稿保留在本地art-handoff；最终资源依据用户补充改为绿色叶片与紫色/浅桃色花朵。",
+    "生长桥后续按用户要求进一步将样式与计能逻辑统一到feat/new-game；详细规则、旧局兼容和最新验证见forest-bridge-parity-2026-11-14.json。",
+    "正式资源已接入，实际游戏截图和验证报告见forest-vines-2026-11-14.json。",
+    "本次未修改玩法、经济、存档规则或通关弹框；原有未提交的long_log元数据和output目录保留。"
+  ],
+  "assetInventory": "forest-vines-2026-11-14.json",
+  "bridgeAlignmentReport": "forest-bridge-parity-2026-11-14.json"
+}

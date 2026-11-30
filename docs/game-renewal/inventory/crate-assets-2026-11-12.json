@@ -1,0 +1,28 @@
+{
+  "feature": "F02 crate obstacles",
+  "date": "2026-11-12",
+  "mode": "built-in imagegen",
+  "masters": "art-handoff/crate-obstacles (ignored source copies)",
+  "assets": [
+    {
+      "file": "assets/bundles/gameplay-ui/global/crate.webp",
+      "source": "art-handoff/crate-obstacles/crate-source.png",
+      "prompt": "Use case: stylized-concept. Asset type: small mobile puzzle game obstacle sprite. One single wooden packing crate, front face almost straight-on with a tiny top and right face visible, square silhouette, golden honey oak planks with one broad diagonal wood brace, dark seams and rounded corners, polished whimsical hand-painted fantasy garden game art. Bold readable shapes at 80 pixels, warm top-left highlights, restrained depth. Centered, full isolated object fills 90% of square canvas, no ground or scenery or drop shadow outside object. Real transparent background. No text, no numbers, no UI, no leaves, no coins, no extra objects."
+    },
+    {
+      "file": "assets/bundles/gameplay-ui/global/crate_reinforced.webp",
+      "source": "art-handoff/crate-obstacles/crate-reinforced-source.png",
+      "reference": "crate-source.png",
+      "prompt": "Use case: precise-object-edit. Asset type: reinforced two-hit variant of a mobile puzzle obstacle sprite. Edit this wooden crate: add two wide dark bronze metal bands vertically near left and right edges, with a few large round gold rivets. Preserve exactly the square silhouette, dimensions, front-facing camera, golden wood planks, diagonal brace, rounded corners, hand-painted fantasy garden style and lighting of the reference. Make the armor bold and readable at 80 pixels. Full isolated object centered, real transparent background, no ground, no outside drop shadow, no text, no numbers, no other items."
+    }
+  ],
+  "export": {
+    "dimensions": [
+      256,
+      256
+    ],
+    "format": "WebP",
+    "command": "cwebp -q 90 -alpha_q 100 -resize 256 256",
+    "transparent": true
+  }
+}

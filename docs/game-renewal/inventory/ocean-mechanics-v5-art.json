@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-16",
+  "tool": "image_gen.imagegen",
+  "assets": [
+    {
+      "key": "shell_one",
+      "name": "ocean_shell_one_v2.webp",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-86f49106-3879-44a9-a148-c7928e9c29ca.png",
+      "prompt": "Use case: stylized-concept. One production game sprite: a THIN single-layer translucent scallop-shell armor overlay for a 2.5D underwater matching puzzle. Transparent square canvas. A broad scalloped fan silhouette occupying 90% width/height, seen from front slightly above, softly iridescent pearl-white and lilac crystal. Very slim edges and delicate fan ribs near the perimeter, one thin beveled lower lip. The LARGE CENTER must be truly CLEAR/TRANSPARENT so a colorful fish drawn underneath remains fully visible, like the clear middle of a thin ice tile. This is a light shell-shaped transparent protective sheet, NOT a solid shell animal, NOT a clam bowl, no pearl, no background plate. Material thickness visible along the rim only. Polished hand-painted casual fairytale game art, ivory/pale rose/lilac with cool teal reflected light, subtle champagne rim details, crisp readability at 90px. No text, numbers, badges, icons, fish, arrows, glow or surrounding scene.",
+      "reference": null,
+      "asset": "assets/bundles/theme-ocean/ui/ocean_shell_one_v2.webp",
+      "master": "art-handoff/ocean-mechanics-v5-2026-11-16/ocean_shell_one_v2.png",
+      "sha256": "b7b9a1885dded8e37b1be01a9eab382c4ce4e357d055231d887ca06a46ae67ff",
+      "bytes": 32812
+    },
+    {
+      "key": "shell_two",
+      "name": "ocean_shell_two_v2.webp",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-10b77530-8c16-46e2-82e8-7cddb7434bdc.png",
+      "prompt": "Edit this thin transparent shell armor overlay into its TWO-LAYER / THICK shell state. Keep exactly the same transparent square canvas, shell outline, position and center opening. Add a second clear crystal-shell plate visibly offset behind the first and a substantially thicker doubled beveled rim, especially the bottom and side edges. The double layer must be obvious without numbers: overlapping stepped ridges, richer cool lilac/sea-glass edges and visible thickness. Keep the large middle genuinely transparent to show a fish underneath. This is transparent protective armor, not an opaque object or solid filled background. Preserve the clean casual 2.5D art style and softly scalloped rim. No numbers, text, badges, arrows, pearl, fish, outside halo, smoke or opaque scene. Genuine transparent background and clear center.",
+      "reference": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-86f49106-3879-44a9-a148-c7928e9c29ca.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_shell_two_v2.webp",
+      "master": "art-handoff/ocean-mechanics-v5-2026-11-16/ocean_shell_two_v2.png",
+      "sha256": "32601886901d98479f47bd049ead9c508a7afab938437d356c1d3ca0ef30be1d",
+      "bytes": 21694
+    },
+    {
+      "key": "reef_three_clean",
+      "name": "ocean_reef_three_v1.webp",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-5330ceb5-c26c-40c8-8be3-b35864a8f803.png",
+      "prompt": "Edit this three-layer coral reef obstacle: preserve ALL THREE stacked stone ledges, teal rock core, coral details and composition exactly. Remove the entire pale white mist/glow/background surrounding the object. Outside the hard stone/coral silhouette must become genuinely transparent with crisp anti-aliased edges and NO ambient haze. Keep the obstacle fully opaque, hand-painted game art, no text or numbers. Do not add or remove any stone layers.",
+      "reference": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-b5affa32-cdf2-462a-ab35-cf889582f5e9.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_reef_three_v1.webp",
+      "master": "art-handoff/ocean-mechanics-v5-2026-11-16/ocean_reef_three_v1.png",
+      "sha256": "1133a220a21f82d5427b205709b6f08e74024ebe003719e52165067b5a28b352",
+      "bytes": 19226
+    },
+    {
+      "key": "reef_two",
+      "name": "ocean_reef_two_v1.webp",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-5d2c93b0-6f04-49ee-86c2-2c5abd260574.png",
+      "prompt": "Edit this coral reef obstacle into its TWO-LAYER remaining state. Keep the same square transparent canvas and base contact line at the lower 90% of the image. Reduce the stack from THREE thick ivory rock ledges to exactly TWO ledges and a shorter teal core; the top of this shorter object is around 25% from top. Keep similar pink coral sprouts, sea-green barnacles and hand-painted casual-game lighting. Two stepped stone layers should be clearly countable at 90px. Remove ALL white mist, halo and background around the silhouette; genuine transparent background with crisp object edges. Do not fill the newly empty area above the shorter object. No text, numbers, UI badges, fish or extra items.",
+      "reference": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-b5affa32-cdf2-462a-ab35-cf889582f5e9.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_reef_two_v1.webp",
+      "master": "art-handoff/ocean-mechanics-v5-2026-11-16/ocean_reef_two_v1.png",
+      "sha256": "f0a91f777b5711ef3436937e383670c5c1218156d70921587ed217bec26799f3",
+      "bytes": 14376
+    },
+    {
+      "key": "reef_one",
+      "name": "ocean_reef_one_v1.webp",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-433d4e7c-0c80-477c-b5c1-513bee6a8117.png",
+      "prompt": "Edit this coral reef obstacle into its ONE-LAYER remaining state. Same square transparent canvas and same centered base contact line near the lower 90%. Exactly ONE low thick ivory stone ledge on a short compact teal reef core, around 45% of the original three-layer height, leaving transparent empty room above. A few small pink coral tips and sea-green barnacles on its top, same original style and lighting. The silhouette must be visibly lower and lighter than a two/three-layer obstacle while still reading as an opaque reef block, not rubble. Remove all white mist/halo/background outside the hard silhouette. Genuine clean alpha transparency. No text, numbers, badges, fish or new decorations.",
+      "reference": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-b5affa32-cdf2-462a-ab35-cf889582f5e9.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_reef_one_v1.webp",
+      "master": "art-handoff/ocean-mechanics-v5-2026-11-16/ocean_reef_one_v1.png",
+      "sha256": "30d407124bf9aa494a0586720402bbd74c0c784d8b65f0610f7fb916b061e2cf",
+      "bytes": 8154
+    },
+    {
+      "key": "bubble_conch",
+      "name": "ocean_bubble_conch_v1.webp",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-d3870699-212e-4b96-8351-ce2b0d224a49.png",
+      "prompt": "Use case: stylized-concept. One production device sprite for an underwater matching puzzle: a magical BUBBLE-LIFT CONCH NOZZLE, transparent square background. Centered compact cream-and-pearl spiral conch shell resting on a low teal stone foot, its open round bell points STRAIGHT UP toward the top of the image. Distinct stepped spiral silhouette and a gold lip around its upward-facing opening, small lilac reflections and restrained pale pink coral at the base. Hand-painted polished 2.5D casual fairytale mobile game art matching pearl-white/gold underwater architecture. Broad readable forms at 80px. Only the conch and low base; emitted bubbles will be added by the game, so do NOT paint any bubbles, glow, particles, arrows or water jet. No text, numbers, badges, pearls, fish, clam bowl, gate, wooden parts or scenery. Occupies 80% of the square, front view from slightly above.",
+      "reference": null,
+      "asset": "assets/bundles/theme-ocean/ui/ocean_bubble_conch_v1.webp",
+      "master": "art-handoff/ocean-mechanics-v5-2026-11-16/ocean_bubble_conch_v1.png",
+      "sha256": "e85479ad2f1f63c73a324de785de2a5d5a283bda99cfa58c5b60a61f927c4fbd",
+      "bytes": 15470
+    }
+  ],
+  "transparentBackground": true,
+  "masterDirectory": "art-handoff/ocean-mechanics-v5-2026-11-16"
+}

@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-25",
+  "branch": "feat/camp-spirit-home",
+  "unitTests": {
+    "passed": 669,
+    "failed": 0,
+    "command": "npm run test:gameplay"
+  },
+  "typecheck": {
+    "status": "passed",
+    "command": "npm run gameplay:typecheck"
+  },
+  "creatorBuild": {
+    "status": "passed",
+    "platform": "web-mobile",
+    "output": "build/local-gameplay-release/web-mobile",
+    "command": "node tools/build-gameplay-preview.js --release"
+  },
+  "browser": {
+    "status": "passed",
+    "checks": [
+      "Real first-level victory links to camp; free invitation reveals the clean-forehead spirit fox and preserves assets.",
+      "Existing sign-in, workshop and collection remain reachable and return to the living camp.",
+      "Native go-play action resumes stage two; a real touch victory enables the first home upgrade.",
+      "A validated later-progress archive fixture displays and builds the leaf shelter and wooden home.",
+      "Authored font, color and actor position survive repeated binding; primary action remains visible at short and tall phone sizes.",
+      "Reload restores the invited companion and completed dwelling without additional charges or construction."
+    ],
+    "errors": [],
+    "editor": {
+      "font": 35,
+      "color": [
+        90,
+        70,
+        45
+      ],
+      "x": -58,
+      "y": 91,
+      "original": {
+        "x": -58,
+        "y": 91
+      }
+    },
+    "moves": 5,
+    "command": "PLAYWRIGHT_MODULE=/path/to/playwright npm run test:camp-home:browser",
+    "screenshots": "output/camp-spirit-home-2026-11-25"
+  },
+  "fontAudit": {
+    "status": "passed",
+    "labels": 697,
+    "runtimeStyleOverrides": 0
+  },
+  "wechatBuild": "not run in this branch"
+}

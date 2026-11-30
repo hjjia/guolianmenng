@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "roofs": {
+    "fruit-intro": 0.025,
+    "fruit-advanced": 0.025,
+    "fruit-master": 0.025,
+    "pet-intro": 0.025,
+    "pet-advanced": 0.025,
+    "pet-master": 0.025,
+    "ocean-intro": 0.025,
+    "ocean-advanced": 0.025,
+    "ocean-master": 0.005
+  }
+}

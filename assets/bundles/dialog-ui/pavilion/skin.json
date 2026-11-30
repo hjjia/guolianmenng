@@ -1,0 +1,29 @@
+{
+  "skins": [
+    {
+      "key": "adventure",
+      "frameWidth": 700,
+      "top": 158,
+      "bottom": 36,
+      "titleRect": [
+        128,
+        49,
+        444,
+        89
+      ],
+      "closePoint": [
+        650,
+        45
+      ],
+      "palette": {
+        "title": "#234B34",
+        "ink": "#234B34",
+        "muted": "#60765D",
+        "accent": "#27774A",
+        "close": "#438C45",
+        "closeInk": "#FFF5D6",
+        "rim": "#D6B45F"
+      }
+    }
+  ]
+}

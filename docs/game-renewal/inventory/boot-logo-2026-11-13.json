@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-13",
+  "source": "assets/bundles/launch-ui/art/logo-guolianmeng.webp",
+  "sourceSha256": "1904b4c1648dc3a7875642ef4363e4087527d719f730018875509f8b17910d7c",
+  "target": "settings/splash.png",
+  "targetSha256": "0ca09a225889a064b8e5405cc160f5aba9184ba37bcdf2acd39700f9d78ecc5e",
+  "targetBytes": 313289,
+  "backup": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-13/boot-splash/splash-before.png",
+  "previousSha256": "526f299ae6d3356b92171ae01612a388e9c1377d745640e727ac2eeadd216e54"
+}

@@ -2,6 +2,7 @@ function __initApp () {  // init app
 globalThis.__wxRequire = require;  // FIX: require cannot work in separate engine 
 require('./web-adapter');
 const firstScreen = require('./first-screen');
+const { bootWechat } = require('./boot');
 
 <%- include(cocosTemplate, {}) %>
 
@@ -44,30 +45,15 @@ System.warmup({
     },
 });
 
-firstScreen.start('<%= alpha %>', '<%= antialias %>', '<%= useWebgl2 %>').then(() => {
-    return System.import('<%= applicationJs %>');
-}).then((module) => {
-    return firstScreen.setProgress(0.2).then(() => Promise.resolve(module));
-}).then(({ Application }) => {
-    return new Application();
-}).then((application) => {
-    return firstScreen.setProgress(0.4).then(() => Promise.resolve(application));
-}).then((application) => {
-    return onApplicationCreated(application);
-}).catch((err) => {
-    console.error(err);
+void bootWechat({
+    firstScreen,
+    startSplash: () => firstScreen.start('<%= alpha %>', '<%= antialias %>', '<%= useWebgl2 %>'),
+    loadApplication: () => System.import('<%= applicationJs %>'),
+    loadEngine: () => System.import('cc'),
+    installAdapter: () => require('./engine-adapter'),
+    platform: wx,
+    nativeFiles: window.fsUtils,
 });
-
-function onApplicationCreated(application) {
-    return System.import('cc').then((module) => {
-        return firstScreen.setProgress(0.6).then(() => Promise.resolve(module));
-    }).then((cc) => {
-        require('./engine-adapter');
-        return application.init(cc);
-    }).then(() => {
-        return firstScreen.end().then(() => application.start());
-    });
-}
 
 }  // init app
 

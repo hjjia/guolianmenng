@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cocos 界面与逻辑分离"
+  short_description: "让 Cocos 持有界面配置，代码处理逻辑，保持低耦合与可维护性"
+  default_prompt: "使用 $cocos-ui-architecture 开发或重构这个 Cocos 项目，让界面在编辑器中可调整且运行时不被覆盖。"

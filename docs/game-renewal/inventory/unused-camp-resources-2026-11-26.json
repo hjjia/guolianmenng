@@ -1,0 +1,351 @@
+{
+  "date": "2026-11-26",
+  "baseline": "053ce173f30450f60bee012273c42723981e6fd5",
+  "backupRoot": "/Users/jia/Documents/workplaces/co/guolianmeng-resource-archive/2026-11-26-camp-ui",
+  "method": "UUID/脚本引用审计，结合运行时动态路径及已替换资源清单核验；完整复制并核对SHA-256后移出assets。",
+  "assets": [
+    {
+      "path": "assets/bundles/growth-ui/art/AT-COLLECTION-DESK.webp",
+      "bytes": 36338,
+      "sha256": "462be6214a4f2a458622549b3bb7dc71bcee8b8e565d392305846586125d199a",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/AT-COLLECTION-DESK.webp.meta",
+        "bytes": 2848,
+        "sha256": "44d7ee975a1988af488819ec34400bd5792fbeaab4ff0396cd5cbd927b263e70"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/AT-CRAFT-ALTAR.webp",
+      "bytes": 72144,
+      "sha256": "d32f4015febfdc49798a6d151cbc377a71031e5e296929d5fe7b2d61a6707b7a",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/AT-CRAFT-ALTAR.webp.meta",
+        "bytes": 2840,
+        "sha256": "db94e980c2b317f328d2629e5869e7040d3e2ca7fa059fe6d25b841db5aa0428"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/AT-GIFT-HERO.webp",
+      "bytes": 62390,
+      "sha256": "4741cbfb148b339ec4d431adf56b4be5bc1ba3dd9ef8c23fac3dcc1a00071ed0",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/AT-GIFT-HERO.webp.meta",
+        "bytes": 2836,
+        "sha256": "5966c40dbb215f15d066d42fedc8b9bbcc2beee4ce81ab8ae6c20bd157cbc353"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/AT-INVENTORY-SLOT.webp",
+      "bytes": 17720,
+      "sha256": "2656f975ce750431c1cf8bfcf251c782804dfb378b7e369f98dc5d0e2033c4d9",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/AT-INVENTORY-SLOT.webp.meta",
+        "bytes": 2858,
+        "sha256": "2dec5d4edac4c1c3e1fe77f23511144dc8e67318b7b53c299df3f2b0e0a81b16"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/AT-WORKSHOP-V6.webp",
+      "bytes": 46994,
+      "sha256": "b33e707d1680b493b6bb40d33d6870bcdc9fa7198cae0af71e9de6b733e3a23a",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/AT-WORKSHOP-V6.webp.meta",
+        "bytes": 2840,
+        "sha256": "a09e69561dfc5d6fee83fd22f38344d5ae7aea96f0a59893c01a9911e00097ac"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/FU-05.webp",
+      "bytes": 50800,
+      "sha256": "c312d7206f9744925f0f8b95f198187fc4561b2854085ec12efd062481423e7d",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/FU-05.webp.meta",
+        "bytes": 2834,
+        "sha256": "2c6c7b9443089788a8a69cd7edebfa89ed08f95397081e37f7956ed25bd63346"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/FU-06.webp",
+      "bytes": 75340,
+      "sha256": "2b6e6f0c7ca8138839a9c15f6961e2e0019a13a6e72afce63b5a927f1859ec93",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/FU-06.webp.meta",
+        "bytes": 2834,
+        "sha256": "dcad6b62d033fdc7550a6690149b0a52199e903b67d139136c1a7184fb78df21"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/IC-01.webp",
+      "bytes": 21910,
+      "sha256": "221c4f1057fa7d40494dfcbedf80d4da68911bf3b7b960920fef277956f1a6ad",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/IC-01.webp.meta",
+        "bytes": 2822,
+        "sha256": "7bf5be1905ceb0f659e8a575abb9a1d1f6cf31ca687669247b25b18804527b29"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/MD-01.webp",
+      "bytes": 90298,
+      "sha256": "110b40dc09ebe6072f400db358f5d06fbd72146e3494bfe171db1aba7b0a3cc3",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/MD-01.webp.meta",
+        "bytes": 2834,
+        "sha256": "c70d5f97f4a25af6a5716da5d909da06fb9fa784b7920ab827b8c113d2a5af06"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/NAV-supply.webp",
+      "bytes": 18594,
+      "sha256": "6c1857103081c54d12b4746a6a2c7c9298badeab8956c152e7dcaa27f7eaf136",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/NAV-supply.webp.meta",
+        "bytes": 2838,
+        "sha256": "5dafc31b6711b096ef6890cce7e6f19e144ed5dc601dbe2a1fd9a86e4a0bbb28"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/NV-02.webp",
+      "bytes": 17658,
+      "sha256": "e348abedf267c7a617858cf6e452c8acf4c964d90ce988f07a2705ccb3233719",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/NV-02.webp.meta",
+        "bytes": 2822,
+        "sha256": "793fc9b5693d2ce821fcd9b10ebc7f72acc428a15b897fc8257cca23b7d57016"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/NV-03.webp",
+      "bytes": 17806,
+      "sha256": "4e20b2a9830d247f72431de64ff6c119dd6f07b821d8e1af572998d7fdcf068a",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/NV-03.webp.meta",
+        "bytes": 2822,
+        "sha256": "5b28b70928804d42324c3a7d3fcbb30e5835fe210fea1818c334e735276fa58a"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/SHOP-AVATAR-CARD.webp",
+      "bytes": 18374,
+      "sha256": "21867ca75d082f4d53e79616b4ac6d4815aefe02bf90657d2ce1e6162e0d1caa",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/SHOP-AVATAR-CARD.webp.meta",
+        "bytes": 2856,
+        "sha256": "5c577731be088bfe3cc5ca3228727454b0c5665aa9b4d2dc5444c1cf2aef5e91"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/SHOP-BG.webp",
+      "bytes": 120016,
+      "sha256": "8869dd91adb47fcbbb5020a6401df87582bfff8817d6b2b20911594901f84084",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/SHOP-BG.webp.meta",
+        "bytes": 2831,
+        "sha256": "22459741bda0ad986446b957695297bcc9a394f358a79cdb3d49da38f2c029b2"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/SHOP-OPEN-TRAY.webp",
+      "bytes": 12564,
+      "sha256": "04980c752513e33bfb56f0e395f866a26eed4e706ee890345d3ae47276b972f8",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/SHOP-OPEN-TRAY.webp.meta",
+        "bytes": 2834,
+        "sha256": "24dbedb7998e8a6789bf73f43509912ecb0f9ac17594bac46ec761cc30f28c95"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/SHOP-TAB-ACTIVE.webp",
+      "bytes": 7170,
+      "sha256": "9c797d65d40b9a8c31f5bfbfe2fbbe517678cd7a800db3e007db3121d6b6e47d",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/SHOP-TAB-ACTIVE.webp.meta",
+        "bytes": 2842,
+        "sha256": "bc4cb269adf0dfaf455bbe2f02d5e3120b7497c8c29cea0215399885984185cb"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/SHOP-TAB.webp",
+      "bytes": 6956,
+      "sha256": "458384bc500cc95b14e4d56e5c1b5cdba3e9734ec9bbc0900a70a1a1a6f8b88e",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/SHOP-TAB.webp.meta",
+        "bytes": 2828,
+        "sha256": "f609d87c8bb209ea1d129b9f7e518a22b2c730479bc14588f3e196ef7b0bb8db"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/UI-01.webp",
+      "bytes": 33068,
+      "sha256": "a15b85a505a8a0798ab69ecd1f04300bbaf07bb7eb23bce2e0cfae465a4e175a",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/UI-01.webp.meta",
+        "bytes": 2840,
+        "sha256": "15a84e6cf45a009412b54d4d4df1696685a224c3a14eb42162c0da1f69c93273"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/UI-02.webp",
+      "bytes": 22666,
+      "sha256": "ae280a878d8388deda548623cb837d9df57598b9aae95340bc20317405234c2b",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/UI-02.webp.meta",
+        "bytes": 2828,
+        "sha256": "4a4dadcade1684bb8a3349b98a31a6698f764be7140192f6d6d2a7651542c784"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/UI-03.webp",
+      "bytes": 19142,
+      "sha256": "a95b1ed6824180450239589fc3630d09971b754de5d8ee3873ca6daf1c9c6e54",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/UI-03.webp.meta",
+        "bytes": 2828,
+        "sha256": "d86430e4f3d746af88b031459a1aabd15726bab65ce12b0bb5cd6f11fa1dd729"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/UI-10.webp",
+      "bytes": 17198,
+      "sha256": "a0fd97c1c54e02b196a75eceaad39c7b6d00b17428742eb5b093a0322548a329",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/UI-10.webp.meta",
+        "bytes": 2816,
+        "sha256": "7d782e38dc9a709360ec81a3a0b2f9dd7d6c56d0a6776a01b9af17ebf4b22a87"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/UI-R03.webp",
+      "bytes": 12384,
+      "sha256": "c2ac6775eabd847d706939763abb9abc13b37d0fbdf64336c80c07a2766e1695",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/UI-R03.webp.meta",
+        "bytes": 2814,
+        "sha256": "0cb2fddfd443dcff5770ffa3259a9714fe46c3c473bb86f71525535b6f59853a"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/art/UI-R04.webp",
+      "bytes": 9826,
+      "sha256": "30ec3602f543add25c5cde10627a6cabf1d667bf84c6f2c15ecfde7a08c410c7",
+      "meta": {
+        "path": "assets/bundles/growth-ui/art/UI-R04.webp.meta",
+        "bytes": 2826,
+        "sha256": "6055cb2075144c921f65bafb17d42dbe9a29eaae6a1aa485cc8ab3b094844219"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/AvatarChoiceItem.prefab",
+      "bytes": 23738,
+      "sha256": "db6ba1693770fc24de5e51eb3badaa9fa485dffe43bf453212d22ebfd4d8b03a",
+      "meta": {
+        "path": "assets/bundles/growth-ui/prefabs/AvatarChoiceItem.prefab.meta",
+        "bytes": 224,
+        "sha256": "566ad80895dda0505576922d50e8b3d04983736c44c77f081a03eab5e905bdc3"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/CosmeticItem.prefab",
+      "bytes": 32967,
+      "sha256": "b4891c7f208c1f41b95a0717cf290db869ee4e64885e1d3836fe54d8a912598d",
+      "meta": {
+        "path": "assets/bundles/growth-ui/prefabs/CosmeticItem.prefab.meta",
+        "bytes": 220,
+        "sha256": "5d123cff434a4b66ce5c80d28e24e799542364461d18610d30e1aa124110f08e"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/IngredientItem.prefab",
+      "bytes": 15688,
+      "sha256": "ff5ac971f5922c2952da159206802f4947e1234ab2d044f28aeccced468a2912",
+      "meta": {
+        "path": "assets/bundles/growth-ui/prefabs/IngredientItem.prefab.meta",
+        "bytes": 222,
+        "sha256": "71cbec4a07bcd178d5e434c8590f901fe71777a37d3ed7e2070663727175b8c6"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-home/camp-clearing.webp",
+      "bytes": 346564,
+      "sha256": "9ffe127e9c7e8fb20e918225ca3c503262001411b56c2dec711fe7d2380080ad",
+      "meta": {
+        "path": "assets/bundles/growth-ui/camp-home/camp-clearing.webp.meta",
+        "bytes": 2843,
+        "sha256": "a83d6095353132ec233d2aa90513cb6851ef4bd6f6d85b81d1f2771ca06e0a2e"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-home/camp-leaf-shelter.webp",
+      "bytes": 69632,
+      "sha256": "327d89eca10c5c3dc4b094d95298e1dfd1d8de662d8b2a16c5f49db82e163997",
+      "meta": {
+        "path": "assets/bundles/growth-ui/camp-home/camp-leaf-shelter.webp.meta",
+        "bytes": 2846,
+        "sha256": "4a95af540a21a3e85c3354142edd3380c24fa219a684f4a39063698f0edf055c"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-home/camp-wood-home.webp",
+      "bytes": 49730,
+      "sha256": "e37376be990f377cace6f79cf1f4845c54d0d9c469b2ce07d6451865f3a9096f",
+      "meta": {
+        "path": "assets/bundles/growth-ui/camp-home/camp-wood-home.webp.meta",
+        "bytes": 2840,
+        "sha256": "48fcd5d2e4c4f2e5e9b6536c0e8e253fba884db48a188ee73a5135f0588b497f"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/growth-ui/animations/WorkshopOutputFocus.anim",
+      "bytes": 21531,
+      "sha256": "ba241377874704291696580290f5c485386d892a7cb86e9b8a924a6e692f27bd",
+      "meta": {
+        "path": "assets/bundles/growth-ui/animations/WorkshopOutputFocus.anim.meta",
+        "bytes": 227,
+        "sha256": "321fc42ffef74014415465af68f325ef7aec67168d953a94284535cdaf3bbf99"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/compass.webp",
+      "bytes": 47814,
+      "sha256": "9bf199bce0cad77c89b595afb5a1a68be37b76c97b7444982cca0c7996ed15f7",
+      "meta": {
+        "path": "assets/bundles/map-hud-ui/art/compass.webp.meta",
+        "bytes": 2826,
+        "sha256": "bd171b91ea95af99a64b1467e0f6c0a9fe97bad3fe406cadfa0a4b1ba4669c5d"
+      },
+      "reason": "已由花庭原生界面、营地庭院资源或共享世界导航取代；无保留入口引用。"
+    }
+  ],
+  "emptyDirectories": [],
+  "folderMetadata": []
+}

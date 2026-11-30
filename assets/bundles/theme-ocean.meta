@@ -1,0 +1,13 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "63e89f10-7bd4-41f3-a0c0-fe577ebb7332",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "theme-ocean",
+    "priority": 1
+  }
+}

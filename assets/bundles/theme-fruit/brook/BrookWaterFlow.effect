@@ -1,0 +1,107 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: brook-vs:vert
+      frag: brook-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        flowParams: { value: [0.19, 0.8, 0.11, 0] }
+        flowShape: { value: [0, 1, 0, 0] }
+}%
+
+CCProgram brook-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 uv0;
+  out vec4 color;
+  vec4 vert () {
+    vec4 position = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      position = cc_matWorld * position;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return cc_matViewProj * position;
+  }
+}%
+
+CCProgram brook-fs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <builtin/internal/embedded-alpha>
+  in vec2 uv0;
+  in vec4 color;
+  uniform BrookFlow {
+    // Cycles per second, moving texture weight, safe texture inset, phase offset.
+    vec4 flowParams;
+    vec4 flowShape;
+  };
+  #if USE_TEXTURE
+    #pragma builtin(local)
+    layout(set = 2, binding = 12) uniform sampler2D cc_spriteTexture;
+    // Same top-to-right quarter turn as OceanWaterCurve. Radius measures across the current.
+    vec2 turnUV (vec2 uv) {
+      vec2 delta = vec2(1.0 - uv.x, uv.y);
+      return vec2(length(delta), atan(delta.y, max(delta.x, 0.0001)) / 1.5707963);
+    }
+    float laneWeight (float across) {
+      float edgeDistance = across - 0.5;
+      return exp(-16.0 * edgeDistance * edgeDistance);
+    }
+    vec3 surfaceAt (vec2 channelUV, float phase) {
+      float first = fract(channelUV.y - phase);
+      float second = fract(first + 0.5);
+      float inset = flowParams.z;
+      float across = min(channelUV.x, 1.0);
+      vec2 a = mix(vec2(inset), vec2(1.0 - inset), vec2(across, first));
+      vec2 b = mix(vec2(inset), vec2(1.0 - inset), vec2(across, second));
+      // Both samples move in the same direction. Fade out each sample at its wrap seam.
+      float blend = 0.5 - 0.5 * cos(first * 6.2831853);
+      return mix(CCSampleWithAlphaSeparated(cc_spriteTexture, b).rgb,
+                 CCSampleWithAlphaSeparated(cc_spriteTexture, a).rgb, blend);
+    }
+    vec3 waterSurface (vec3 still, float phase) {
+      // The material selects the exits relative to the top inlet: right, ahead, left.
+      if (flowShape.x + flowShape.y + flowShape.z < 1.5) {
+        vec2 channelUV = flowShape.x > 0.5 ? turnUV(uv0) : uv0;
+        float influence = 1.0 - 0.58 * smoothstep(0.94, 1.30, channelUV.x);
+        return mix(still, surfaceAt(channelUV, phase), influence * flowParams.y);
+      }
+      vec2 right = turnUV(uv0);
+      vec2 left = turnUV(vec2(1.0 - uv0.x, uv0.y));
+      vec3 weights = vec3(laneWeight(right.x), laneWeight(uv0.x), laneWeight(left.x)) * flowShape.xyz;
+      vec3 flowing = vec3(0.0);
+      if (flowShape.x > 0.5) flowing += surfaceAt(right, phase) * weights.x;
+      if (flowShape.y > 0.5) flowing += surfaceAt(uv0, phase) * weights.y;
+      if (flowShape.z > 0.5) flowing += surfaceAt(left, phase) * weights.z;
+      float total = weights.x + weights.y + weights.z;
+      return mix(still, flowing / max(total, 0.0001), flowParams.y);
+    }
+  #endif
+  vec4 frag () {
+    #if USE_TEXTURE
+      vec4 original = CCSampleWithAlphaSeparated(cc_spriteTexture, uv0);
+      float phase = cc_time.x * flowParams.x + flowParams.w;
+      vec3 surface = waterSurface(original.rgb, phase);
+      return vec4(surface, original.a) * color;
+    #else
+      return color;
+    #endif
+  }
+}%

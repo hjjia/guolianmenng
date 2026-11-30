@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-13",
+  "cause": "WeChat package whitelist excludes .webp, and its storage adapter returns an empty string for absent keys",
+  "buildDirectory": "build/local-wechatgame-release/wechatgame",
+  "devtools": "2.02.2609240",
+  "baseLibrary": "3.18.0",
+  "subpackagesLoaded": 17,
+  "imagesAccessible": 383,
+  "reportedImagesDecoded": 5,
+  "views": [
+    "Launch",
+    "AtlasMap",
+    "GardenMap",
+    "Shop",
+    "Backpack",
+    "Battle"
+  ],
+  "firstConnection": {
+    "score": 150,
+    "steps": 7,
+    "saved": true
+  },
+  "tests": 239,
+  "typecheck": "passed",
+  "webBuild": "passed",
+  "wechatBuild": "passed",
+  "imageContentsUnchanged": true,
+  "outputRootRetained": true,
+  "devtoolsPrivateSettingsRetained": true,
+  "mainBytes": 2844166,
+  "totalBytes": 23712853
+}

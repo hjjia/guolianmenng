@@ -1,0 +1,13 @@
+{
+  "date": "2026-11-13",
+  "generator": "built-in image_gen",
+  "prompt": "Create a single production game inventory currency icon for an enchanted orchard match puzzle game: one large golden amber fruit nectar dew drop, softly translucent honey-orange with bright pearlescent specular highlights, cradled by two tiny emerald green leaves and a small tasteful gold curling stem. Fantasy hand-painted polished 3D mobile casual game art, warm sunlight, elegant natural gold and green palette, readable at 64 pixels. Centered isolated icon, silhouette fills 78 percent of the square canvas, generous transparent margins, no container or frame, no text, no numbers, no shadow rectangle, no extra objects, no background scene. The drop should clearly look like collected fruit nectar, distinct from a coin or a leaf energy bud. Transparent background with real alpha.",
+  "transparent_background": true,
+  "source": "art-handoff/fruit-dew-2026-11-13/original.png",
+  "asset": "assets/bundles/gameplay-ui/global/fruit_dew.webp",
+  "size": [
+    256,
+    256
+  ],
+  "sha256": "92e12dd880c0ccd8fafe6a25bcf5cd47d88dd043be2d86ab9224a8998c2c6d7d"
+}

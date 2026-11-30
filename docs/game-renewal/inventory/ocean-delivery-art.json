@@ -1,0 +1,68 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "date": "2026-11-16",
+  "transparentBackground": true,
+  "masterDirectory": "art-handoff/ocean-delivery-2026-11-16",
+  "assets": [
+    {
+      "name": "ocean_pearl_v1",
+      "prompt": "Use case: stylized-concept. Asset type: production mobile puzzle game cargo sprite, one isolated pearl. Create exactly ONE large precious pearl, centered, occupying 80 percent of a square canvas with genuine transparent background. It must be unmistakably a solid luminous pearl, not a soap bubble: opaque warm ivory sphere, soft pink/lilac iridescent reflected bands, tiny concentrated upper-left specular highlight, soft shaded lower-right volume. A restrained fine gold crescent cradle touches its lower edge, with a small blue teardrop jewel below, making its silhouette distinct from round fish pieces. Polished hand-painted 2.5D casual fairytale game art, like high-quality shell-and-gold underwater puzzle UI. Bold readable contour at a final 80px size, restrained highlights, no fog or glow extending beyond object. Front view, soft top-left lighting, no scene or background, no text, no numbers, no extra pearls, no outer bubble or circular badge.",
+      "master": "art-handoff/ocean-delivery-2026-11-16/ocean_pearl_v1.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_pearl_v1.webp",
+      "sha256": "f14f8cd7398a0fa013139ba6614ea7238b7a6197c626045aea0c525f5f747b85",
+      "bytes": 11724
+    },
+    {
+      "name": "ocean_route_v1",
+      "prompt": "Use case: stylized-concept. Asset type: ONE background tile for a vertical pearl-delivery waterway in a polished 2.5D hand-painted underwater mobile puzzle game. Centered square tile with genuinely transparent rounded outer corners, exact overhead view with almost no perspective. A pale sand/ivory stone channel bed, two slim creamy pearl-stone embankments on the LEFT and RIGHT edges with tiny restrained gold joints. A flat light turquoise water stripe flows VERTICALLY, exits straight at top and bottom edges so repeated tiles join into one uninterrupted canal. Keep middle 70% VERY calm and light, no central objects, no markings or text. Different silhouette and palette from a dark blue glossy fish tile: architectural straight channel, not a bubble, not a framed button, no bottom shell ornament. Broad simple readable forms, low contrast texture, soft top-left light, cool sea glass and warm ivory. No fish, no pearls, no gate, no arrows, no glow, no scene background. Fill 96% of canvas.",
+      "master": "art-handoff/ocean-delivery-2026-11-16/ocean_route_v1.png",
+      "asset": "art-handoff/ocean-delivery-2026-11-16/ocean_route_v1.webp",
+      "sha256": "d6780986e01214755e565105b188f62b56ba59c97dc0b2a6e1057bf955868e7c",
+      "bytes": 16860,
+      "status": "superseded by ocean_route_v2"
+    },
+    {
+      "name": "ocean_tide_closed_v1",
+      "prompt": "Use case: stylized-concept. Asset type: one isolated CLOSED tidal gate sprite for a hand-painted 2.5D casual underwater puzzle game. Genuine transparent square background. Centered FRONT VIEW small arched floodgate, not a building. Pearl-white carved shell arch with a restrained gold rim, two solid deep teal-blue scallop door leaves meeting tightly in the middle, visible seam and tiny central gold latch; door fills entire opening with NO passage showing. Pale lilac shell top crest and tiny coral feet, no vegetation. Chunky readable silhouette, clean contours, matching high-quality shell-and-gold mobile puzzle UI. Occupies 85% of square canvas. Symmetric, softly rounded, substantial ivory side posts. No text, numbers, badge, fish, surrounding scenery, water cloud or aura. At 90 pixels it must clearly read as a closed physical obstacle.",
+      "master": "art-handoff/ocean-delivery-2026-11-16/ocean_tide_closed_v1.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_tide_closed_v1.webp",
+      "sha256": "a6c678490dd1496fd82d2abd7c5ddfc3ef029ed33218cf8b79346c026f1cb800",
+      "bytes": 21170
+    },
+    {
+      "name": "ocean_tide_open_v1",
+      "prompt": "Use case: precise-object-edit. Edit target: this CLOSED tidal gate game sprite. Make its OPEN state. Keep exactly the same square transparent canvas, identical ivory arch, gold trim, lilac shell crest, side posts and coral feet in exactly the same positions and scale. The ONLY change is opening the two dark teal door leaves outward so each leaf becomes a narrow folded strip against its corresponding inner side post, leaving the central 65 percent of the arch's opening genuinely TRANSPARENT all the way down to the floor. Remove the central latch where the doors met; do not add any center object. Looking through it should show alpha transparency, no blue painted backdrop or water plane. Preserve all other artwork, front view, lighting, outlines, and existing transparent background. No text, numbers, glow or scene.",
+      "master": "art-handoff/ocean-delivery-2026-11-16/ocean_tide_open_v1.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_tide_open_v1.webp",
+      "sha256": "eb4d8d6bfae707f024c34ac1a90cff61be2e6c051a45aa3901cef06615e7faa3",
+      "bytes": 15464
+    },
+    {
+      "name": "ocean_port_v1",
+      "prompt": "Use case: stylized-concept. Asset type: ONE isolated pearl receiving dock for a polished hand-painted 2.5D underwater puzzle game, transparent square background. View from slightly above, centered large open clamshell bowl sitting on a short oval ivory platform with a restrained gold rim and two small teal gems at its left and right. The bowl is EMPTY with a clear calm turquoise oval hollow ready to catch a falling pearl; rear shell fans upward slightly, front lip is low so a pearl can be seen inside. Broad simple clean silhouette readable at 80px, iridescent ivory/lilac shell, warm fine gold details, soft top-left lighting. Matches casual fairytale shell-and-gold game UI. No actual pearl, no fish or animal face, no text or numbers, no arrow, no background scene, no mist or glow. The empty catcher's bowl is visually distinct from a flat round puzzle piece. Occupies 85% of canvas.",
+      "master": "art-handoff/ocean-delivery-2026-11-16/ocean_port_v1.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_port_v1.webp",
+      "sha256": "911136095ea83c54d534d2ae9bbc3ce1ac69a2ece41510cef6d19af12d1324e9",
+      "bytes": 19704
+    },
+    {
+      "name": "ocean_route_v2",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: precise-object-edit. Edit target: the attached square mobile puzzle waterway tile. Redesign this tile's entire palette, water pattern and bank proportions to visibly convey WATER FLOWING FROM THE TOP OF THE IMAGE TOWARD THE BOTTOM, without using any arrows, chevrons, V-shapes, icons, lettering or symbols. Keep the top-down square format and transparent outer corners. Two much SLIMMER pearlescent ivory stone banks run down the far left and far right, each about 7% of total width, with a very fine muted champagne-gold inner edge; no bulky marble columns or horizontal gold bands. The water covers the central 84%. Water color: layered clear ocean teal, blue-green and sea-glass blue, deeper teal near the banks, lighter turquoise through the center; richer and cooler than the original pale mint, but never dark navy. Create a small number of graceful long vertical water ribbons, subtle elongated S-shaped current lines and delicate narrow white foam trails, all traveling DOWNWARD: rounded bright heads are at each trail's LOWER end, feathered tails trail UPWARD. Natural hydrodynamic motion, absolutely no arrows or pointed V marks. Concentrate the most readable moving current motifs in the outer thirds of the water so fish drawn over the center will not hide the direction. Keep the center calm enough for colorful game pieces. This should read as a narrow continuous flowing canal, not a swimming pool. Water and banks continue out of both top and bottom edges without end caps; top and bottom should tile seamlessly into a longer vertical waterway, without horizontal seams. Same polished hand-painted 2.5D pearl-and-shell casual game art style, soft highlights, simple readable detail at 100px display size, restrained colors matching ivory/lilac shells and gold teal gates. No fish, pearl, bowl, gate, ornaments, extra items, border across the top or bottom, scene background, bloom or opaque background. Transparent background only outside the banks.",
+      "reference": "art-handoff/ocean-delivery-2026-11-16/ocean_route_v1.png",
+      "master": "art-handoff/ocean-delivery-2026-11-16/ocean_route_v2.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_route_v2.webp",
+      "sha256": "196bdb07f36426477dce2c60ecd4821881d7dcf61484fb47d384ff98e910182d",
+      "bytes": 21010
+    },
+    {
+      "name": "ocean_tide_counter_v1",
+      "tool": "built-in image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: ONE small empty countdown medallion for a hand-painted 2.5D underwater mobile puzzle game. Transparent square canvas, centered isolated HORIZONTAL OVAL badge occupying about 88% of image width and 54% of image height. Shape is a softly scalloped pearl-shell oval, NOT a rectangle, not a signboard, not a button with thick glossy rims. The broad CENTER is opaque warm pearl white with a whisper of pale sea-glass mint, smooth and EMPTY so a large dark teal number can be overlaid in game. A very fine champagne gold rim follows the scalloped ivory edge. Two tiny iridescent shell folds at the far left and right gently cradle the oval; subtle lilac/rose reflections, no large decorations. Polished casual fairytale game UI, consistent with ivory-and-gold shell architecture and teal tide gates. Crisp readable silhouette at a final 56px width, low contrast texture, soft upper-left light. No text, no digits, no multiplication sign, no clock, no arrows, no fish, no pearl sphere, no surrounding glow, no scene background. Keep the central 65% visually quiet. Genuine alpha transparency outside the single badge.",
+      "master": "art-handoff/ocean-delivery-2026-11-16/ocean_tide_counter_v1.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_tide_counter_v1.webp",
+      "sha256": "53417f238b2ad8338e0d1d48f4cf06a2530314dd9ba881d681ce86a9d325ded6",
+      "bytes": 8072
+    }
+  ]
+}

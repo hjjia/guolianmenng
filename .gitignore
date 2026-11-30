@@ -4,14 +4,21 @@
 #///////////////////////////
 library/
 temp/
+library_backup/
+temp_backup/
 local/
 build/
+release/
 profiles/
 native
+theme-backups/
 #//////////////////////////
 # NPM
 #//////////////////////////
 node_modules/
+id_rsa.conf
+.env.local
+.env.*.local
 
 #//////////////////////////
 # VSCode
@@ -24,3 +31,20 @@ node_modules/
 .idea/
 .creator/
 .claude/
+.DS_Store
+
+art-handoff
+/backup/
+
+# Generated local screenshots, browser traces and review videos.
+/output/
+
+# Local connection-effect comparisons; production keeps the original effect.
+/output/connection-color-comparison-v1/
+
+# Python authoring-tool caches
+__pycache__/
+*.py[cod]
+
+# Local design prototypes and review artifacts stay outside source publication.
+/docs/game-renewal/designs/

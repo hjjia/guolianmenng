@@ -1,0 +1,104 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: route-guide-vs:vert
+      frag: route-guide-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        flowColor: { value: [1, 0.88, 0.34, 0.98], editor: { type: color, tooltip: '箭头亮部颜色与透明度。' } }
+        glowColor: { value: [1, 0.63, 0.08, 0.65], editor: { type: color, tooltip: '外围柔光颜色与透明度。' } }
+        edgeColor: { value: [0.23, 0.17, 0.03, 0.8], editor: { type: color, tooltip: '箭头细描边，保证浅色棋盘上的辨识度。' } }
+        flowParams: { value: [1.4, 2, 0.62, 0.5], editor: { tooltip: '每秒移动格数、光点间距、未通路亮度、初始相位。' } }
+        arrowParams: { value: [0.21, 0.038, 0.72, 0.28], editor: { tooltip: '箭头长度、线条半宽、纵向范围、两端避让比例。' } }
+        edgeParams: { value: [0.08, 0.075, 0.16, 0.04], editor: { tooltip: '端部渐隐、柔光宽度、轨迹亮度、描边厚度。' } }
+        haloParams: { value: [0.42, 0.018, 0.85, 0.06], editor: { tooltip: '端点光环半径、宽度、呼吸速度、扩散距离。' } }
+        routeData: { value: [0, 1, 1, 0], editor: { visible: false } }
+        uvRect: { value: [0, 0, 1, 1], editor: { visible: false } }
+}%
+
+CCProgram route-guide-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 uv0;
+  out vec4 color;
+  vec4 vert () {
+    vec4 position = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      position = cc_matWorld * position;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return cc_matViewProj * position;
+  }
+}%
+
+CCProgram route-guide-fs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  in vec2 uv0;
+  in vec4 color;
+  uniform RouteGuide {
+    vec4 flowColor;
+    vec4 glowColor;
+    vec4 edgeColor;
+    vec4 flowParams;
+    vec4 arrowParams;
+    vec4 edgeParams;
+    vec4 haloParams;
+    // Distance from origin, segment length, passability, line/source/target role.
+    vec4 routeData;
+    vec4 uvRect;
+  };
+  vec4 frag () {
+    vec2 uv = (uv0 - uvRect.xy) * uvRect.zw;
+    float core;
+    float rim;
+    float glow;
+    float alpha;
+    if (routeData.w > 0.5) {
+      float radius = length(uv - vec2(0.5));
+      float phase = fract(cc_time.x * haloParams.z);
+      float target = step(1.5, routeData.w);
+      float ringRadius = haloParams.x + haloParams.w * mix(0.25 * sin(phase * 6.2831853), 1.0 - 2.0 * phase, target);
+      float distanceToRing = abs(radius - ringRadius);
+      core = 1.0 - smoothstep(haloParams.y, haloParams.y * 1.8, distanceToRing);
+      rim = 1.0 - smoothstep(haloParams.y * 2.2, haloParams.y * 3.0, distanceToRing);
+      glow = exp(-distanceToRing * distanceToRing / max(haloParams.w * haloParams.w, 0.00001));
+      alpha = mix(0.58, 1.0, target) * (0.62 + 0.38 * sin(phase * 3.1415927));
+    } else {
+      float across = (uv.y - 0.5) * 2.0;
+      float distance = uv.x * routeData.y + routeData.x + flowParams.w - cc_time.x * flowParams.x;
+      float localX = mod(distance, flowParams.y) - flowParams.y * 0.5;
+      // A > shaped chevron always moves from the first cell towards the next cell.
+      float line = abs(localX + abs(across) * arrowParams.x);
+      core = 1.0 - smoothstep(arrowParams.y, arrowParams.y + 0.02, line);
+      rim = 1.0 - smoothstep(arrowParams.y + edgeParams.w, arrowParams.y + edgeParams.w + 0.02, line);
+      glow = exp(-line * line / max(edgeParams.y * edgeParams.y, 0.00001));
+      float vertical = 1.0 - smoothstep(arrowParams.z, arrowParams.z + 0.12, abs(across));
+      float ends = smoothstep(arrowParams.w, arrowParams.w + edgeParams.x, uv.x)
+        * (1.0 - smoothstep(1.0 - arrowParams.w - edgeParams.x, 1.0 - arrowParams.w, uv.x));
+      alpha = vertical * ends * mix(flowParams.z, 1.0, routeData.z);
+      glow += exp(-across * across * 24.0) * edgeParams.z;
+    }
+    vec3 tint = mix(edgeColor.rgb, flowColor.rgb, core);
+    tint = mix(tint, glowColor.rgb, glow * (1.0 - rim) * 0.35);
+    float opacity = max(core * flowColor.a, rim * edgeColor.a) + glow * glowColor.a * 0.32;
+    return vec4(tint * color.rgb, clamp(opacity * alpha * color.a, 0.0, 1.0));
+  }
+}%

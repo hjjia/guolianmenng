@@ -1,0 +1,192 @@
+{
+  "date": "2026-11-17",
+  "scope": [
+    "Shop",
+    "Backpack shared controls",
+    "Camp"
+  ],
+  "font": {
+    "status": "passed",
+    "labels": 665,
+    "fontAsset": "assets/bundles/gameplay-ui/fonts/title.ttf",
+    "syntheticBold": false
+  },
+  "nativeDesignWidth": 720,
+  "editablePrefabs": 31,
+  "nativeAnimations": 15,
+  "typecheck": "passed",
+  "editorAssetChecks": {
+    "passed": 6
+  },
+  "businessChecks": {
+    "checks": [
+      "authored title position and font survive business rerenders",
+      "item prefab edits drive newly instantiated rows without code geometry",
+      "real target → craft material+coins → redeem → equip, no duplicate fee",
+      "coin collectibles purchase once and equip independently",
+      "save failure rolls back purchase; retry charges once",
+      "backpack → matching workshop → selected backpack → original shop → map, no return loop",
+      "camp sign-in stays on page and cannot double claim",
+      "native wheel clip ends at its authored winning pose and completes transaction feedback",
+      "flower wheel saves before animation and scene reload does not repay",
+      "commission claim credits exact regional material once",
+      "coin life requires confirmation, charges current price, preserves ads",
+      "map return restores prior viewport, equipped avatar frame visible",
+      "fresh map stamina entry initializes native dialog and confirms second price",
+      "equipped profile scenery uses purchased artwork",
+      "material source opens its exact garden without replacing active run",
+      "garden map native stamina uses third price, fills at cap and exhausts coin quota",
+      "short-screen dialogs fit; garden return preserves viewport and unfinished board"
+    ],
+    "errors": []
+  },
+  "visualChecks": {
+    "checks": [
+      "native game font renders at 720px with no enlarged 390px label textures",
+      "one complete garden background stays fixed while content scrolls",
+      "all four gift offers occupy two real two-column shelves",
+      "workshop recipes, craft controls and wheel action visible at 360x640",
+      "workshop recipes, craft controls and wheel action visible at 390x667",
+      "workshop recipes, craft controls and wheel action visible at 390x700",
+      "workshop recipes, craft controls and wheel action visible at 390x844",
+      "workshop recipes, craft controls and wheel action visible at 430x932",
+      "collection categories stay available while browsing the complete framed cards"
+    ],
+    "errors": [],
+    "nativeFont": {
+      "designWidth": 720,
+      "scale": 1,
+      "font": "89b43a83-21cb-58bb-a4a5-cd0c787edf3a",
+      "system": false
+    }
+  },
+  "art": {
+    "images": 93,
+    "bytes": 2905116,
+    "excludedTextures": 15,
+    "generationRecord": "../designs/growth-art-v2/repair-v1/generation-record.json"
+  },
+  "web": {
+    "directory": "build/local-gameplay/web-mobile",
+    "preview": "http://127.0.0.1:8767/"
+  },
+  "wechat": {
+    "directory": "build/local-wechatgame-unprotected-release/wechatgame",
+    "codeProtection": false,
+    "uploaded": false,
+    "nativeDeviceRenderChecked": false,
+    "packageAudit": {
+      "root": "/Users/jia/Documents/workplaces/co/guolianmeng/build/local-wechatgame-unprotected-release/wechatgame",
+      "limits": {
+        "main": 4194304,
+        "total": 31457280
+      },
+      "limitSource": "https://docs.cocos.com/creator/3.8/manual/zh/editor/publish/subpackage.html",
+      "measurement": "Raw exported files, before WeChat DevTools upload compilation",
+      "officialSourceMapsExcluded": 0,
+      "totalBytes": 31298407,
+      "mainBytes": 3317729,
+      "subpackages": [
+        {
+          "name": "internal",
+          "root": "subpackages/internal/",
+          "bytes": 500978
+        },
+        {
+          "name": "resources",
+          "root": "subpackages/resources/",
+          "bytes": 241786
+        },
+        {
+          "name": "main",
+          "root": "subpackages/main/",
+          "bytes": 9180263
+        },
+        {
+          "name": "growth-portraits",
+          "root": "subpackages/growth-portraits/",
+          "bytes": 590251
+        },
+        {
+          "name": "growth-ui",
+          "root": "subpackages/growth-ui/",
+          "bytes": 494099
+        },
+        {
+          "name": "atlas-map-ui",
+          "root": "subpackages/atlas-map-ui/",
+          "bytes": 5315
+        },
+        {
+          "name": "dialog-ui",
+          "root": "subpackages/dialog-ui/",
+          "bytes": 2703031
+        },
+        {
+          "name": "gameplay-effects",
+          "root": "subpackages/gameplay-effects/",
+          "bytes": 830778
+        },
+        {
+          "name": "gameplay-ui",
+          "root": "subpackages/gameplay-ui/",
+          "bytes": 986635
+        },
+        {
+          "name": "garden-map-art",
+          "root": "subpackages/garden-map-art/",
+          "bytes": 5151384
+        },
+        {
+          "name": "garden-map-ui",
+          "root": "subpackages/garden-map-ui/",
+          "bytes": 817720
+        },
+        {
+          "name": "map-features",
+          "root": "subpackages/map-features/",
+          "bytes": 1140644
+        },
+        {
+          "name": "map-hud-ui",
+          "root": "subpackages/map-hud-ui/",
+          "bytes": 3743
+        },
+        {
+          "name": "map-marker-fx",
+          "root": "subpackages/map-marker-fx/",
+          "bytes": 308650
+        },
+        {
+          "name": "park-map-ui",
+          "root": "subpackages/park-map-ui/",
+          "bytes": 2000
+        },
+        {
+          "name": "theme-fruit",
+          "root": "subpackages/theme-fruit/",
+          "bytes": 648257
+        },
+        {
+          "name": "theme-ocean",
+          "root": "subpackages/theme-ocean/",
+          "bytes": 1457010
+        },
+        {
+          "name": "theme-pet",
+          "root": "subpackages/theme-pet/",
+          "bytes": 2872300
+        },
+        {
+          "name": "world-map-ui",
+          "root": "subpackages/world-map-ui/",
+          "bytes": 45834
+        }
+      ],
+      "withinLimits": true
+    },
+    "businessCodeSDKSimulation": "passed: six scenes, actual clearing gesture, sharing and archive preservation"
+  },
+  "screenshots": "output/growth-visual-repair-v1",
+  "comparison": "output/growth-visual-repair-v1/comparison.png"
+}

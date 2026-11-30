@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2019",
+    "module": "ES2015",
+    "moduleResolution": "node",
+    "strict": true,
+    "types": [],
+    "skipLibCheck": true,
+    "experimentalDecorators": true,
+    "noEmit": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "files": [
+    "../temp/declarations/cc.d.ts",
+    "../temp/declarations/cc.env.d.ts"
+  ],
+  "include": [
+    "../assets/scripts/gameplay/**/*.ts",
+    "../assets/scripts/shared/random/**/*.ts",
+    "../assets/scripts/themes/ThemeCatalog.ts",
+    "../assets/scripts/ui/gameplay/**/*.ts"
+  ]
+}

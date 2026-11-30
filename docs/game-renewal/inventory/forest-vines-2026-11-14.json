@@ -1,0 +1,200 @@
+{
+  "date": "2026-11-14",
+  "generator": "built-in image_gen",
+  "purpose": "确认稿落地：花叶分色、无格内文字、单一植物框；保留原生长桥图与目标收集逻辑。",
+  "userClarifications": [
+    "生长桥之前保留之前的就好，之前棋子里面是小树苗，头部是桥，保持一致即可。",
+    "叶子和花的颜色区分开，花和叶子不要相同颜色。"
+  ],
+  "policy": {
+    "preserveUUIDs": true,
+    "ordinaryAnimalsUnchanged": true,
+    "mushroomAndClosedChestUnchanged": true,
+    "bridgeHeaderArtUnchanged": true,
+    "gameRulesAndEconomyUnchanged": true,
+    "runtimeSize": [
+      256,
+      256
+    ],
+    "encoding": "cwebp -quiet -lossless -exact -resize 256 256 <source> -o <target>",
+    "masters": "保留本地art-handoff原始PNG，运行资源无损WebP保留透明度。"
+  },
+  "assets": [
+    {
+      "key": "route",
+      "asset": "assets/bundles/theme-pet/ui/forest_route_v2.webp",
+      "source": "art-handoff/forest-vines-2026-11-14/forest_route_v2.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP, exact alpha",
+      "sha256": "a6f550af47afcff74cb267fc52848246507385a092849d449b7ed19494022409",
+      "bytes": 63914,
+      "uuid": "85f92acf-e7dd-4633-bbde-31d158701701",
+      "prompt": "Use case: stylized-concept. ONE production-ready 2D sprite for the supplied hand-painted warm woodland animal mobile puzzle. Single centered object on a genuinely TRANSPARENT alpha background, square canvas. Crisp readable at 100px. Object fills 94% of canvas, complete silhouette not cropped. Soft storybook painted shading, same polished original material. NO text, letters, digits, labels, animals, faces, counters, UI badges or watermark. This is an actual isolated game asset, not a sheet or mockup. Match the approved concept sheet with this correction: LEAVES ARE NATURAL GREEN, FLOWERS HAVE A DIFFERENT COLOR. Produce the CLEANED ROUTE TILE like the top-row fourth wisteria tile in reference1, WITHOUT animal. ONE slim rounded-square perimeter of warm muted mauve/violet living woody vine, light lilac earthy center, quiet central 80% reserved for overlaying a large animal face. Only a few NATURAL JADE GREEN leaves at perimeter and two small PURPLE WISTERIA flower bells tucked into lower corners. Leaves green, blossoms purple, different hue clearly. NO purple leaves, no green flowers. Single perimeter, no inner white/gold outline, no second frame, no inserted wood square. Restrained corner decoration, no center vines, no paw icon. Opaque pale lilac inner ground, alpha outside frame. Exact square tile footprint and corner roundness like reference2. This is the cleared zero-cover state, so very few vines, open clean face space."
+    },
+    {
+      "key": "waiting",
+      "asset": "assets/bundles/theme-pet/ui/forest_waiting_v2.webp",
+      "source": "art-handoff/forest-vines-2026-11-14/forest_waiting_v2.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP, exact alpha",
+      "sha256": "429a4b150556bd85723643f6b436300d4ebc492db914be0cd0737c43754a2c94",
+      "bytes": 55268,
+      "uuid": "3e6751ba-205e-442e-a97b-54d82a3fd257",
+      "prompt": "Use case: stylized-concept. ONE production-ready 2D sprite for the supplied hand-painted warm woodland animal mobile puzzle. Single centered object on a genuinely TRANSPARENT alpha background, square canvas. Crisp readable at 100px. Object fills 94% of canvas, complete silhouette not cropped. Soft storybook painted shading, same polished original material. NO text, letters, digits, labels, animals, faces, counters, UI badges or watermark. This is an actual isolated game asset, not a sheet or mockup. Match the approved concept sheet with this correction: LEAVES ARE NATURAL GREEN, FLOWERS HAVE A DIFFERENT COLOR. Produce only the EMPTY WAITING CARNIVOROUS FLOWER frame from reference1 top-row fifth, with NO hamster or animal inside. Friendly raspberry/coral-pink flytrap cup around a rounded-square opening, plump plant-petal jaws with 4 small rounded ivory tooth tips at extreme side edges and small NATURAL SAGE GREEN calyx leaves at bottom. NO pink leaves; only petals are coral. Pale warm creamy pink EMPTY center (opaque, completely blank), center70% clear for separately overlaid full-size animal face. Flower perimeter thin enough not to overlap the face. No scary monster face, no mouth tongue, no eyes, no violence. Same single rounded-square footprint as normal tiles. NO underlying wooden frame, no extra border, no pedestal. Petals form the sole frame. Natural soft plant texture, premium cute woodland game sprite. Outside silhouette true alpha."
+    },
+    {
+      "key": "gate_closed",
+      "asset": "assets/bundles/theme-pet/ui/forest_gate_closed.webp",
+      "source": "art-handoff/forest-vines-2026-11-14/forest_gate_closed.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP, exact alpha",
+      "sha256": "fdfcdd6314a498928f620a0b020458d12d8e52c32f8d074bfd11327e8faa2c2c",
+      "bytes": 82764,
+      "uuid": "32b5ad01-b8da-4762-8285-c13a23b1506e",
+      "prompt": "Use case: stylized-concept. ONE production-ready 2D sprite for the supplied hand-painted warm woodland animal mobile puzzle. Single centered object on a genuinely TRANSPARENT alpha background, square canvas. Crisp readable at 100px. Object fills 94% of canvas, complete silhouette not cropped. Soft storybook painted shading, same polished original material. NO text, letters, digits, labels, animals, faces, counters, UI badges or watermark. This is an actual isolated game asset, not a sheet or mockup. Match the approved concept sheet with this correction: LEAVES ARE NATURAL GREEN, FLOWERS HAVE A DIFFERENT COLOR. Produce only the CLOSED BLUE BOTANICAL GATE from reference1 row3 first. Frontal view, rounded arch in peacock-blue living wood, paired closed blue door panels, gold branch hinges and simple gold hardware, a distinctive TWO NATURAL EMERALD GREEN LEAVES motif centered across door panels. Natural GREEN foliage around arch with two small IVORY/PALE PEACH flowers at lower corners, never blue flowers or blue leaves. Wood is BLUE, leaves GREEN, flowers CREAM/PEACH, metal GOLD. Same sturdy hand-painted material and readable silhouette as reference2, but blue painted wood and gold fine hardware instead of crossed boards. One gate fills square footprint, arch about 92% high. NO square tile/background behind it, no interior label, no glowing outlines. Door genuinely CLOSED."
+    },
+    {
+      "key": "chest_open",
+      "asset": "assets/bundles/theme-pet/ui/forest_treasure_open.webp",
+      "source": "art-handoff/forest-vines-2026-11-14/forest_treasure_open.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP, exact alpha",
+      "sha256": "2655d059b871db8a95efaf30c9db7dfafcd05bf920d8592f45d97a9279f8e9cf",
+      "bytes": 62938,
+      "uuid": "cd043bb2-6803-5c3e-a269-f3039e8b08db",
+      "prompt": "Use case: stylized-concept. ONE production-ready 2D sprite for the supplied hand-painted warm woodland animal mobile puzzle. Single centered object on a genuinely TRANSPARENT alpha background, square canvas. Crisp readable at 100px. Object fills 94% of canvas, complete silhouette not cropped. Soft storybook painted shading, same polished original material. NO text, letters, digits, labels, animals, faces, counters, UI badges or watermark. This is an actual isolated game asset, not a sheet or mockup. Match the approved concept sheet with this correction: LEAVES ARE NATURAL GREEN, FLOWERS HAVE A DIFFERENT COLOR. Produce an OPEN LID version of the EXACT gold-trimmed warm wooden treasure chest from reference1, same camera front slightly from above, same bowed lid, golden bands, central keyhole and NATURAL GREEN twin leaf crest. Match original closed chest visual proportions and material. Lid hinges upward behind the back edge, dark warm inside, a tiny green leaf-shaped emblem inside and very restrained warm glow. Keep decorative gold rim and two tiny stars like original. NO different chest model, no scattering treasure, no enormous beams. Open lid state must be unmistakable and remain readable when shrunk. Square footprint, no background plate. Real transparent background."
+    },
+    {
+      "key": "grass_one",
+      "asset": "assets/bundles/theme-pet/ui/forest_grass_one_v2.webp",
+      "source": "art-handoff/forest-vines-2026-11-14/forest_grass_one_v2.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP, exact alpha",
+      "sha256": "6bee47a082fee7c94690419659a3c505ad99b864f53095b714bfa923eb775e2a",
+      "bytes": 69360,
+      "uuid": "7301c6eb-37c0-426f-ad47-d9d39097a22e",
+      "prompt": "Use case: precise-object-edit. ONE actual woodland puzzle SPRITE, not a sheet or screenshot. Genuine transparent alpha outside the silhouette. Preserve source square canvas, scale, exact outer footprint and centered placement. Match all original warm hand-painted brushwork/material, lighting and outlines. NO text, labels, digits, animals, faces, counters or watermarks. Natural GREEN LEAVES must be a different color from PURPLE/CORAL FLOWER PETALS. No second tile frame, no white inner outline. Edit the reference wisteria route tile into its SINGLE-LAYER OBSTRUCTED state. Preserve outer purple living-wood perimeter and few purple bell flowers with GREEN foliage. Add ONE slender green ivy strand across lower corners/sides INSIDE the existing perimeter, lightly encroaching into lower15% of center, never across central face area. Center is darker muted lilac/moss earth than the clear reference, not black, NO paw. Animal overlay central70% must stay EMPTY and unobstructed; NO drawn animal. One sparse entanglement state. Preserve canvas and outer silhouette."
+    },
+    {
+      "key": "grass_two",
+      "asset": "assets/bundles/theme-pet/ui/forest_grass_two_v2.webp",
+      "source": "art-handoff/forest-vines-2026-11-14/forest_grass_two_v2.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP, exact alpha",
+      "sha256": "6220ae33589fb607ca8b96bb0adefa395eac4a35c29f65569cadb1db02f67ded",
+      "bytes": 71320,
+      "uuid": "03ed1a98-6c5c-4209-98bc-0f34e5d65060",
+      "prompt": "Use case: precise-object-edit. ONE actual woodland puzzle SPRITE, not a sheet or screenshot. Genuine transparent alpha outside the silhouette. Preserve source square canvas, scale, exact outer footprint and centered placement. Match all original warm hand-painted brushwork/material, lighting and outlines. NO text, labels, digits, animals, faces, counters or watermarks. Natural GREEN LEAVES must be a different color from PURPLE/CORAL FLOWER PETALS. No second tile frame, no white inner outline. Edit reference wisteria route tile into DOUBLE-LAYER OBSTRUCTED state. Keep SAME outer lilac wood perimeter/footprint; add thicker TWISTED WOODY ROOT coils only around lower corners and lower edge INSIDE the single perimeter, with denser natural GREEN leaves and a couple of PURPLE wisteria blossoms. A paired chunky root knot at bottom corners clearly distinguishes two layers from sparse single ivy. Quiet deep muted PLUM/LILAC earth center, distinctly darker than cleared pale lavender. Keep center70% EMPTY for the SAME full-size separately overlaid animal. Roots must not cross that face area. NO drawn animal, no extra rectangular frame, no double concentric outline. Recognizable planted entanglement, restrained design at tiny phone scale."
+    },
+    {
+      "key": "rescued",
+      "asset": "assets/bundles/theme-pet/ui/forest_rescued_v2.webp",
+      "source": "art-handoff/forest-vines-2026-11-14/forest_rescued_v2.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP, exact alpha",
+      "sha256": "54324c1a8528df6e6fc42742efd100c2e23b7e9218f91b4591e3e1086f6e0a0d",
+      "bytes": 56064,
+      "uuid": "16013b41-a9e7-41db-8e2d-ac8432d15e4d",
+      "prompt": "Use case: precise-object-edit. ONE actual woodland puzzle SPRITE, not a sheet or screenshot. Genuine transparent alpha outside the silhouette. Preserve source square canvas, scale, exact outer footprint and centered placement. Match all original warm hand-painted brushwork/material, lighting and outlines. NO text, labels, digits, animals, faces, counters or watermarks. Natural GREEN LEAVES must be a different color from PURPLE/CORAL FLOWER PETALS. No second tile frame, no white inner outline. Edit this waiting carnivorous flower into its RELAXED OPEN BLOOM state after rescue. SAME coral/raspberry petal material, same GREEN bottom calyx, same square footprint. Petal jaws unfold outward into six to eight soft open petals, NO teeth now, not a circular wreath. Center remains a blank warm pale pink recess, roomy and quiet, intended for a SEPARATELY OVERLAID gold star. IMPORTANT: do NOT draw a star, animal, face, tick, badge, pedestal or wood frame. Only the open flower sprite. Keep overall placement/padding same as source so switching frames does not jump. True alpha outside, filled pale center."
+    },
+    {
+      "key": "gate_open",
+      "asset": "assets/bundles/theme-pet/ui/forest_gate_open.webp",
+      "source": "art-handoff/forest-vines-2026-11-14/forest_gate_open.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP, exact alpha",
+      "sha256": "5a175157b6e063706bdf79fb4b5511dc327a748f6f9b9737c4e8618d3bb6c205",
+      "bytes": 56802,
+      "uuid": "0baa4200-9b8a-4680-9273-b7a798081e5e",
+      "prompt": "Use case: precise-object-edit. ONE actual woodland puzzle game SPRITE, genuine transparent alpha background, square canvas. Same warm hand-painted blue living wood, natural GREEN leaves, GOLD hardware and IVORY/PEACH flowers as reference. Green leaves and cream flowers MUST stay different colors; BLUE only on wood. Match the soft detailed polished game art. No labels, text, letters, digits, animals, watermarks, extra base tile or UI frame. Make the OPEN state of the EXACT reference gate, preserving size and placement of its arch, green ivy, pale peach corner flowers, gold hinges and wood texture. Swing BOTH blue door leaves out to sides around their gold hinges, an unmistakably EMPTY passage through the entire central70% with TRUE TRANSPARENCY (NO backboard, foliage wall, color fill or floor in passage). The gate is open and can be walked through. Preserve a slim outer blue/gold botanical arch and green leaves around edges. Keep all panels within square canvas, do not crop. The open and closed frames must align without jumping. Small two green leaves motif remains on outward door panels."
+    },
+    {
+      "key": "switch",
+      "asset": "assets/bundles/theme-pet/ui/forest_switch.webp",
+      "source": "art-handoff/forest-vines-2026-11-14/forest_switch.png",
+      "width": 256,
+      "height": 256,
+      "encoding": "lossless WebP, exact alpha",
+      "sha256": "b22138f9b04d2aadb473219280c97f9303a556c2fd0578e818b67b6b3a2838ed",
+      "bytes": 49880,
+      "uuid": "822b269c-c6b7-4ce6-a0a2-7e205fcdff33",
+      "prompt": "Use case: precise-object-edit. ONE actual woodland puzzle game SPRITE, genuine transparent alpha background, square canvas. Same warm hand-painted blue living wood, natural GREEN leaves, GOLD hardware and IVORY/PEACH flowers as reference. Green leaves and cream flowers MUST stay different colors; BLUE only on wood. Match the soft detailed polished game art. No labels, text, letters, digits, animals, watermarks, extra base tile or UI frame. Design the matching LEAF SWITCH for the reference gate: TWO large sculptural NATURAL EMERALD GREEN leaves splayed upward in a distinctive V, with bright clear leaf veins and rounded friendly silhouette, mounted on a small PEACOCK BLUE enamel / carved blue branch hinge with GOLD curved wooden hardware at base. The same twin-green-leaf motif appears on the closed gate, and blue/gold base visually links the switch to the door. One very small IVORY/PEACH flower can sit at the hinge, never green and never blue. Leaves themselves GREEN, small flower CREAM/PEACH, base BLUE/GOLD. This is a compact isolated mechanism emblem, not a framed tile: NO square plaque behind it, no circular rim, no circular-arrow symbol. Transparent outside. Full centered silhouette fills90% of canvas, works as a46px corner overlay on an animal tile."
+    }
+  ],
+  "implementation": [
+    "绿色叶片与紫色藤花分色；蓝金门饰浅桃花，叶子开关为绿叶与蓝金底座。",
+    "食人花单框承托待救动物，动物尺寸与普通棋子一致；成功后花瓣展开并显示独立金星。",
+    "移除路线额外描边、格内文字、机关数字及新增SpecialOutline箭头；保留原特效素材和动画。",
+    "蘑菇和宝箱保留灰色底图轮廓，原色叠图随存档进度提高透明度，沿用命中缩放动画；宝箱完成切换开盖素材，头部显示精确进度。",
+    "森林生长桥格内恢复已有小树苗素材，头部保留原桥图、进度条；移除该桥额外水面与木桥皮肤。",
+    "保留目标收集、机关规则、旧存档、寻宝结算与三列奖励。"
+  ],
+  "validation": {
+    "typecheck": "passed",
+    "rules": {
+      "passed": 312,
+      "failed": 0
+    },
+    "webBuild": {
+      "status": "passed",
+      "log": "temp/forest-vines-final-build.log"
+    },
+    "browser": {
+      "fullGardenRegression": {
+        "status": "passed",
+        "cases": 15,
+        "isolatedEntries": 8,
+        "report": "temp/gameplay-checks/forest-vines/browser/browser.json",
+        "note": "整体UI回归；最终灰色底图调整另有下方定向复查。"
+      },
+      "finalGraySilhouetteAndBridge": {
+        "status": "passed",
+        "cases": 4,
+        "report": "temp/gameplay-checks/forest-vines/final/browser-selected.json",
+        "checks": [
+          "小屏轮廓可见、无格内文字、植物单框",
+          "机关明暗/开箱状态、刷新恢复",
+          "小树苗格子、原头部桥图、指定目标增长",
+          "触屏操作与三比例布局"
+        ]
+      },
+      "orchard": {
+        "status": "passed",
+        "report": "temp/gameplay-checks/orchard-complete/report.json"
+      },
+      "forestWorkshop": {
+        "status": "passed",
+        "report": "temp/gameplay-checks/forest-devices/workshop/report.json"
+      },
+      "optionalFinish": {
+        "status": "passed",
+        "viewports": 3,
+        "report": "temp/gameplay-checks/forest-clarity/finish/report.json"
+      }
+    },
+    "assetVerification": {
+      "count": 9,
+      "preservedExistingUUIDs": 8,
+      "newAssets": 1,
+      "realPNGAlpha": true,
+      "sha256": "passed",
+      "originalBridgeMushroomAndClosedChestUnchanged": true
+    }
+  },
+  "screenshots": [
+    "temp/gameplay-checks/forest-vines/browser/pet-7-opening.png",
+    "temp/gameplay-checks/forest-vines/final/pet-4-opening.png",
+    "temp/gameplay-checks/forest-vines/final/pet-6-after-first.png",
+    "temp/gameplay-checks/forest-vines/final/pet-9-win.png"
+  ],
+  "scopeCommit": "93c9e70",
+  "bridgePolicySupersededBy": "forest-bridge-parity-2026-11-14.json"
+}

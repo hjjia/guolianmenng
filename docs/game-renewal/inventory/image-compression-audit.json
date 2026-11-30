@@ -1,0 +1,4727 @@
+{
+  "date": "2026-11-12",
+  "method": "cwebp -m 6 -exact; lossless uses -lossless -q 100; lossy uses -q 90 or 95 -alpha_q 100 -sharp_yuv. No resizing. File sizes are measured on local temporary copies; lossy output requires visual and seam review before adoption.",
+  "formalImagesModified": false,
+  "currentImages": {
+    "count": 337,
+    "bytes": 45543752
+  },
+  "groups": [
+    {
+      "name": "pngLossless",
+      "files": 279,
+      "sourceBytes": 16877615,
+      "outputBytes": 12098516,
+      "savedBytes": 4779099,
+      "savedPercent": 28.32
+    },
+    {
+      "name": "gardenQ95",
+      "files": 9,
+      "sourceBytes": 21487628,
+      "outputBytes": 6601398,
+      "savedBytes": 14886230,
+      "savedPercent": 69.28
+    },
+    {
+      "name": "gardenQ90",
+      "files": 9,
+      "sourceBytes": 21487628,
+      "outputBytes": 5210756,
+      "savedBytes": 16276872,
+      "savedPercent": 75.75
+    },
+    {
+      "name": "jpegBeneficialQ90",
+      "files": 9,
+      "sourceBytes": 3672634,
+      "outputBytes": 2587130,
+      "savedBytes": 1085504,
+      "savedPercent": 29.56
+    },
+    {
+      "name": "atlasQ90",
+      "files": 5,
+      "sourceBytes": 2369096,
+      "outputBytes": 1744804,
+      "savedBytes": 624292,
+      "savedPercent": 26.35
+    },
+    {
+      "name": "battleQ90",
+      "files": 3,
+      "sourceBytes": 1123025,
+      "outputBytes": 674910,
+      "savedBytes": 448115,
+      "savedPercent": 39.9
+    },
+    {
+      "name": "dialogFramesLossless",
+      "files": 4,
+      "sourceBytes": 2921891,
+      "outputBytes": 2070076,
+      "savedBytes": 851815,
+      "savedPercent": 29.15
+    }
+  ],
+  "images": [
+    {
+      "path": "assets/bundles/atlas-map-ui/art/cloud-bank.png",
+      "bytes": 309694,
+      "width": 900,
+      "height": 890,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 252140,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/landmarks/fruit-advanced.webp",
+      "bytes": 89788,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/landmarks/fruit-intro.webp",
+      "bytes": 82964,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/landmarks/fruit-master.webp",
+      "bytes": 84088,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/landmarks/ocean-advanced.webp",
+      "bytes": 94970,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/landmarks/ocean-intro.webp",
+      "bytes": 78110,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/landmarks/ocean-master.webp",
+      "bytes": 90132,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/landmarks/pet-advanced.webp",
+      "bytes": 107300,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/landmarks/pet-intro.webp",
+      "bytes": 81888,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/landmarks/pet-master.webp",
+      "bytes": 102806,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll/forest-ocean.jpg",
+      "bytes": 236445,
+      "width": 720,
+      "height": 480,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 178218,
+        "alphaIdentical": true,
+        "rgbPsnr": 37.28
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll/forest.jpg",
+      "bytes": 682244,
+      "width": 720,
+      "height": 2160,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 523208,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.43
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll/fruit-forest.jpg",
+      "bytes": 229703,
+      "width": 720,
+      "height": 480,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 171998,
+        "alphaIdentical": true,
+        "rgbPsnr": 37.25
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll/fruit.jpg",
+      "bytes": 655869,
+      "width": 720,
+      "height": 2160,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 477174,
+        "alphaIdentical": true,
+        "rgbPsnr": 38.98
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll/ocean.jpg",
+      "bytes": 564835,
+      "width": 720,
+      "height": 2160,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 394206,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.99
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/adventure/frame.png",
+      "bytes": 615067,
+      "width": 640,
+      "height": 960,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 438020,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      },
+      "q90": {
+        "bytes": 73060,
+        "alphaIdentical": true,
+        "rgbPsnr": 34.14
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/common/button_destructive.png",
+      "bytes": 84030,
+      "width": 539,
+      "height": 152,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 61976,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/common/button_secondary.png",
+      "bytes": 59464,
+      "width": 409,
+      "height": 152,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 43600,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/common/recovery_book.png",
+      "bytes": 160047,
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 114208,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/common/settings_divider.png",
+      "bytes": 9527,
+      "width": 512,
+      "height": 25,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 8990,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/forest/frame.png",
+      "bytes": 908349,
+      "width": 640,
+      "height": 960,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 623956,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      },
+      "q90": {
+        "bytes": 150442,
+        "alphaIdentical": true,
+        "rgbPsnr": 34.83
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/forest/primary.png",
+      "bytes": 118103,
+      "width": 522,
+      "height": 152,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 83196,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/fruit/frame.png",
+      "bytes": 698971,
+      "width": 640,
+      "height": 960,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 509988,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      },
+      "q90": {
+        "bytes": 102484,
+        "alphaIdentical": true,
+        "rgbPsnr": 33
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/intro/close_pearl.png",
+      "bytes": 30198,
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 22684,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/intro/close_ruby.png",
+      "bytes": 28354,
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 20770,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/intro/close_wood.png",
+      "bytes": 30522,
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 21508,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/intro/forest_vignette.png",
+      "bytes": 380525,
+      "width": 640,
+      "height": 360,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 293998,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      },
+      "q90": {
+        "bytes": 103538,
+        "alphaIdentical": true,
+        "rgbPsnr": 32.7
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/intro/fruit_vignette.png",
+      "bytes": 354931,
+      "width": 640,
+      "height": 360,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 288754,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      },
+      "q90": {
+        "bytes": 97596,
+        "alphaIdentical": true,
+        "rgbPsnr": 30.81
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/intro/leaf_sprig.png",
+      "bytes": 7268,
+      "width": 96,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5992,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/intro/ocean_vignette.png",
+      "bytes": 374419,
+      "width": 640,
+      "height": 360,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 308246,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      },
+      "q90": {
+        "bytes": 104010,
+        "alphaIdentical": true,
+        "rgbPsnr": 29.09
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/ocean/frame.png",
+      "bytes": 699504,
+      "width": 640,
+      "height": 960,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 498112,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      },
+      "q90": {
+        "bytes": 99868,
+        "alphaIdentical": true,
+        "rgbPsnr": 35.21
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/profile/destination_banner.png",
+      "bytes": 202894,
+      "width": 640,
+      "height": 149,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 157664,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/profile/experience_card.png",
+      "bytes": 52423,
+      "width": 384,
+      "height": 109,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 38586,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/profile/experience_fill.png",
+      "bytes": 51162,
+      "width": 640,
+      "height": 51,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 39260,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/profile/experience_track.png",
+      "bytes": 53869,
+      "width": 640,
+      "height": 66,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 42290,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/profile/return_button.png",
+      "bytes": 96439,
+      "width": 584,
+      "height": 127,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 75138,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/profile/stat_laurels.png",
+      "bytes": 12738,
+      "width": 220,
+      "height": 62,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 11000,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/progression/chapter_crest_fruit.png",
+      "bytes": 280775,
+      "width": 512,
+      "height": 352,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 219242,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/progression/destination_card.png",
+      "bytes": 253526,
+      "width": 768,
+      "height": 208,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 192832,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/progression/destination_tag.png",
+      "bytes": 30338,
+      "width": 320,
+      "height": 80,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 23520,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/progression/locked_forest.png",
+      "bytes": 371915,
+      "width": 640,
+      "height": 384,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 243418,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      },
+      "q90": {
+        "bytes": 89174,
+        "alphaIdentical": true,
+        "rgbPsnr": 36.15
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/progression/locked_fruit.png",
+      "bytes": 317676,
+      "width": 640,
+      "height": 384,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 206464,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      },
+      "q90": {
+        "bytes": 74192,
+        "alphaIdentical": true,
+        "rgbPsnr": 35.33
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/progression/locked_ocean.png",
+      "bytes": 357972,
+      "width": 640,
+      "height": 384,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 238414,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      },
+      "q90": {
+        "bytes": 83634,
+        "alphaIdentical": true,
+        "rgbPsnr": 32.55
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/shop/hammer_fruit.png",
+      "bytes": 168211,
+      "width": 384,
+      "height": 384,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 114938,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/win/celebration_glow.png",
+      "bytes": 121078,
+      "width": 512,
+      "height": 512,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 92362,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/win/rating_ribbon.png",
+      "bytes": 85351,
+      "width": 640,
+      "height": 160,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 66790,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/win/reward_card_forest.png",
+      "bytes": 65230,
+      "width": 384,
+      "height": 144,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 48738,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/win/reward_crest.png",
+      "bytes": 80316,
+      "width": 256,
+      "height": 224,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 64404,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/win/reward_shelf_fruit.png",
+      "bytes": 101127,
+      "width": 640,
+      "height": 160,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 77894,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/win/reward_shelf_ocean.png",
+      "bytes": 117925,
+      "width": 640,
+      "height": 160,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 90824,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/win/score_forest.png",
+      "bytes": 88197,
+      "width": 576,
+      "height": 128,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 64320,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/win/score_fruit.png",
+      "bytes": 74626,
+      "width": 576,
+      "height": 128,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 56026,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/dialog-ui/win/score_ocean.png",
+      "bytes": 92341,
+      "width": 576,
+      "height": 128,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 69800,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/clear/burst_01.png",
+      "bytes": 4111,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 2726,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/clear/burst_02.png",
+      "bytes": 7062,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4554,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/clear/burst_03.png",
+      "bytes": 8685,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5446,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/clear/burst_04.png",
+      "bytes": 10777,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6854,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/clear/burst_05.png",
+      "bytes": 13194,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 8452,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/clear/burst_06.png",
+      "bytes": 13526,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 8634,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/clear/burst_07.png",
+      "bytes": 12086,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 7680,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/clear/burst_08.png",
+      "bytes": 8036,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4930,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/collection/glow.png",
+      "bytes": 4225,
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 1232,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/connection/beam.png",
+      "bytes": 5784,
+      "width": 136,
+      "height": 34,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 3784,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/connection/sparkle.png",
+      "bytes": 4225,
+      "width": 32,
+      "height": 32,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 1232,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/guide/hand.png",
+      "bytes": 8492,
+      "width": 88,
+      "height": 79,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5104,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/score/bonus_digits.png",
+      "bytes": 19368,
+      "width": 330,
+      "height": 43,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 14662,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/score/normal_digits.png",
+      "bytes": 21748,
+      "width": 330,
+      "height": 43,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 17110,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_01.png",
+      "bytes": 16670,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 8240,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_02.png",
+      "bytes": 25514,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 12872,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_03.png",
+      "bytes": 35785,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 18618,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_04.png",
+      "bytes": 41934,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 25056,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_05.png",
+      "bytes": 82907,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 40868,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_06.png",
+      "bytes": 84211,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 41528,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_07.png",
+      "bytes": 70367,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 34026,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_08.png",
+      "bytes": 62124,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 26624,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_09.png",
+      "bytes": 66978,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 24486,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_10.png",
+      "bytes": 56910,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 19360,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/burst/tex/trigger_frame_11.png",
+      "bytes": 51411,
+      "width": 450,
+      "height": 450,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 16366,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/tex/trigger_frame_01.png",
+      "bytes": 637,
+      "width": 720,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 204,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/tex/trigger_frame_02.png",
+      "bytes": 1042,
+      "width": 720,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 376,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/tex/trigger_frame_03.png",
+      "bytes": 1329,
+      "width": 720,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 552,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/tex/trigger_frame_04.png",
+      "bytes": 2487,
+      "width": 720,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 1118,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/tex/trigger_frame_05.png",
+      "bytes": 3171,
+      "width": 720,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 1528,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/tex/trigger_frame_06.png",
+      "bytes": 5724,
+      "width": 720,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 2974,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/tex/trigger_frame_07.png",
+      "bytes": 5481,
+      "width": 720,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 2906,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/tex/trigger_frame_08.png",
+      "bytes": 3750,
+      "width": 720,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 1628,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/tex/trigger_frame_09.png",
+      "bytes": 2808,
+      "width": 720,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 1092,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/tex/trigger_frame_10.png",
+      "bytes": 1911,
+      "width": 720,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 702,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/trigger_glow.png",
+      "bytes": 49233,
+      "width": 720,
+      "height": 106,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 35046,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/line/trigger_trail.png",
+      "bytes": 11528,
+      "width": 256,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6918,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/markers/marker_beam.png",
+      "bytes": 3329,
+      "width": 49,
+      "height": 59,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 1768,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/markers/marker_glow.png",
+      "bytes": 22740,
+      "width": 128,
+      "height": 128,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 13686,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/star/star_core.png",
+      "bytes": 6790,
+      "width": 80,
+      "height": 80,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 2618,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/special/star/star_glow.png",
+      "bytes": 8142,
+      "width": 80,
+      "height": 80,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 3536,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/victory/celebration_1.png",
+      "bytes": 4385,
+      "width": 177,
+      "height": 177,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 1886,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/victory/celebration_2.png",
+      "bytes": 9986,
+      "width": 355,
+      "height": 355,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 2478,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/victory/celebration_3.png",
+      "bytes": 16132,
+      "width": 533,
+      "height": 533,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 2630,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-effects/effects/victory/celebration_4.png",
+      "bytes": 22504,
+      "width": 711,
+      "height": 711,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 2768,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/battle/pearl-tray.png",
+      "bytes": 81118,
+      "width": 960,
+      "height": 215,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 68916,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/battle/wood-tray.png",
+      "bytes": 89722,
+      "width": 960,
+      "height": 210,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 78754,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/global/coin.png",
+      "bytes": 20061,
+      "width": 115,
+      "height": 118,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 14358,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/global/experience.png",
+      "bytes": 124641,
+      "width": 323,
+      "height": 336,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 87308,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/global/experience_band.png",
+      "bytes": 75724,
+      "width": 538,
+      "height": 124,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 57620,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/global/frost.png",
+      "bytes": 94707,
+      "width": 268,
+      "height": 266,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 66384,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/global/map_leaf.png",
+      "bytes": 33847,
+      "width": 147,
+      "height": 168,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 24282,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/global/map_primary.png",
+      "bytes": 145149,
+      "width": 672,
+      "height": 180,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 104378,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/global/profile_crest.png",
+      "bytes": 223327,
+      "width": 538,
+      "height": 293,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 159296,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/global/rank_ribbon.png",
+      "bytes": 42507,
+      "width": 404,
+      "height": 99,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 31218,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/global/reward_shelf.png",
+      "bytes": 77916,
+      "width": 538,
+      "height": 134,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 57652,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-art/backgrounds-v3/forest_moon/a-loop.webp",
+      "bytes": 2376244,
+      "width": 720,
+      "height": 2120,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "WEBP",
+      "q90": {
+        "bytes": 565418,
+        "alphaIdentical": true,
+        "rgbPsnr": 36.17
+      },
+      "q95": {
+        "bytes": 725630,
+        "alphaIdentical": true,
+        "rgbPsnr": 37.55
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-art/backgrounds-v3/forest_pine/a-loop.webp",
+      "bytes": 2448782,
+      "width": 720,
+      "height": 2120,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "WEBP",
+      "q90": {
+        "bytes": 632708,
+        "alphaIdentical": true,
+        "rgbPsnr": 35.32
+      },
+      "q95": {
+        "bytes": 801654,
+        "alphaIdentical": true,
+        "rgbPsnr": 36.57
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-art/backgrounds-v3/forest_treehouse/a-loop.webp",
+      "bytes": 2511978,
+      "width": 720,
+      "height": 2120,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "WEBP",
+      "q90": {
+        "bytes": 662168,
+        "alphaIdentical": true,
+        "rgbPsnr": 34.02
+      },
+      "q95": {
+        "bytes": 821956,
+        "alphaIdentical": true,
+        "rgbPsnr": 34.86
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-art/backgrounds-v3/fruit_brook/a-loop.webp",
+      "bytes": 2543924,
+      "width": 720,
+      "height": 2120,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "WEBP",
+      "q90": {
+        "bytes": 637320,
+        "alphaIdentical": true,
+        "rgbPsnr": 34.2
+      },
+      "q95": {
+        "bytes": 817506,
+        "alphaIdentical": true,
+        "rgbPsnr": 35.21
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-art/backgrounds-v3/fruit_dew/a-loop.webp",
+      "bytes": 2477140,
+      "width": 720,
+      "height": 2120,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "WEBP",
+      "q90": {
+        "bytes": 604134,
+        "alphaIdentical": true,
+        "rgbPsnr": 33.64
+      },
+      "q95": {
+        "bytes": 760640,
+        "alphaIdentical": true,
+        "rgbPsnr": 34.44
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-art/backgrounds-v3/fruit_golden/a-loop.webp",
+      "bytes": 2377054,
+      "width": 720,
+      "height": 2120,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "WEBP",
+      "q90": {
+        "bytes": 563132,
+        "alphaIdentical": true,
+        "rgbPsnr": 34.02
+      },
+      "q95": {
+        "bytes": 712338,
+        "alphaIdentical": true,
+        "rgbPsnr": 34.84
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-art/backgrounds-v3/ocean_abyss/a-loop.webp",
+      "bytes": 2305338,
+      "width": 720,
+      "height": 2120,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "WEBP",
+      "q90": {
+        "bytes": 519636,
+        "alphaIdentical": true,
+        "rgbPsnr": 35.27
+      },
+      "q95": {
+        "bytes": 669490,
+        "alphaIdentical": true,
+        "rgbPsnr": 36.35
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-art/backgrounds-v3/ocean_coral/a-loop.webp",
+      "bytes": 2425684,
+      "width": 720,
+      "height": 2120,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "WEBP",
+      "q90": {
+        "bytes": 600206,
+        "alphaIdentical": true,
+        "rgbPsnr": 33.05
+      },
+      "q95": {
+        "bytes": 747396,
+        "alphaIdentical": true,
+        "rgbPsnr": 33.72
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-art/backgrounds-v3/ocean_pearl/a-loop.webp",
+      "bytes": 2021484,
+      "width": 720,
+      "height": 2120,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "WEBP",
+      "q90": {
+        "bytes": 426034,
+        "alphaIdentical": true,
+        "rgbPsnr": 35.29
+      },
+      "q95": {
+        "bytes": 544788,
+        "alphaIdentical": true,
+        "rgbPsnr": 36.11
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/common/current_glow.png",
+      "bytes": 11607,
+      "width": 192,
+      "height": 192,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 10968,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/common/soft_fill.png",
+      "bytes": 245,
+      "width": 8,
+      "height": 128,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 128,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/common/solid.png",
+      "bytes": 78,
+      "width": 2,
+      "height": 2,
+      "mode": "RGBA",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 30,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/fog/forest_edge.png",
+      "bytes": 61634,
+      "width": 360,
+      "height": 180,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 47814,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/fog/fruit_edge.png",
+      "bytes": 154460,
+      "width": 360,
+      "height": 320,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 119062,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/fog/ocean_edge.png",
+      "bytes": 65067,
+      "width": 360,
+      "height": 180,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 51074,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/nodes-v2/fruit-current.webp",
+      "bytes": 77162,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/nodes-v2/fruit-locked.webp",
+      "bytes": 69340,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/nodes-v2/fruit-passed.webp",
+      "bytes": 69554,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/nodes-v2/ocean-current.webp",
+      "bytes": 87096,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/nodes-v2/ocean-locked.webp",
+      "bytes": 76310,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/nodes-v2/pet-current.webp",
+      "bytes": 91886,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/nodes-v2/pet-locked.webp",
+      "bytes": 84872,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/nodes-v2/pet-passed.webp",
+      "bytes": 84216,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/garden-map-ui/nodes-v3/ocean-passed.webp",
+      "bytes": 56336,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/launch-ui/art/account-panel.webp",
+      "bytes": 93746,
+      "width": 960,
+      "height": 730,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/launch-ui/art/background.webp",
+      "bytes": 273834,
+      "width": 720,
+      "height": 1560,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/launch-ui/art/button-secondary.png",
+      "bytes": 46538,
+      "width": 301,
+      "height": 112,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 34540,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/launch-ui/art/logo-guolianmeng.webp",
+      "bytes": 164496,
+      "width": 1024,
+      "height": 583,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-features/art/book.png",
+      "bytes": 121261,
+      "width": 640,
+      "height": 510,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5086,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/chest.png",
+      "bytes": 26071,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 18858,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/menu.png",
+      "bytes": 26766,
+      "width": 390,
+      "height": 202,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6172,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/milestone.png",
+      "bytes": 4697,
+      "width": 290,
+      "height": 270,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 2012,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/mini.png",
+      "bytes": 9917,
+      "width": 510,
+      "height": 408,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 3030,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/product.png",
+      "bytes": 38750,
+      "width": 288,
+      "height": 250,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 15340,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/quest.png",
+      "bytes": 144339,
+      "width": 604,
+      "height": 547,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 19032,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/shop.jpg",
+      "bytes": 180513,
+      "width": 720,
+      "height": 1280,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 167416,
+        "alphaIdentical": true,
+        "rgbPsnr": 41.78
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/art/wheel.png",
+      "bytes": 47543,
+      "width": 552,
+      "height": 552,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 13792,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/icons/dot.png",
+      "bytes": 517,
+      "width": 24,
+      "height": 24,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 232,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/icons/gifts.png",
+      "bytes": 7249,
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5756,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/icons/signin.png",
+      "bytes": 5839,
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4674,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/icons/spin.png",
+      "bytes": 8354,
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5946,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-features/icons/ticket.png",
+      "bytes": 1206,
+      "width": 96,
+      "height": 96,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 376,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/camp.webp",
+      "bytes": 45888,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/coin.webp",
+      "bytes": 43864,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/compass.webp",
+      "bytes": 47814,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/continue-frame.webp",
+      "bytes": 44218,
+      "width": 1024,
+      "height": 239,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/experience-leaf.webp",
+      "bytes": 40828,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/experience-track.webp",
+      "bytes": 9994,
+      "width": 384,
+      "height": 92,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/settings.webp",
+      "bytes": 46238,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/shop.webp",
+      "bytes": 52102,
+      "width": 418,
+      "height": 418,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/title-left.webp",
+      "bytes": 23502,
+      "width": 343,
+      "height": 133,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/title-right.webp",
+      "bytes": 25590,
+      "width": 339,
+      "height": 134,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "WEBP"
+    },
+    {
+      "path": "assets/bundles/map-hud-ui/art/white.png",
+      "bytes": 78,
+      "width": 2,
+      "height": 2,
+      "mode": "RGBA",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 30,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/avatars/boy.png",
+      "bytes": 12367,
+      "width": 160,
+      "height": 160,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 9854,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/avatars/girl.png",
+      "bytes": 12862,
+      "width": 160,
+      "height": 160,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 10120,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/building/rays.png",
+      "bytes": 25499,
+      "width": 384,
+      "height": 384,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 21580,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/common/arcs.png",
+      "bytes": 3209,
+      "width": 192,
+      "height": 192,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 2934,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/common/avatar_pin.png",
+      "bytes": 2231,
+      "width": 96,
+      "height": 108,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 1998,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/common/ground_glow.png",
+      "bytes": 2348,
+      "width": 192,
+      "height": 96,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 2080,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/common/spark.png",
+      "bytes": 554,
+      "width": 48,
+      "height": 48,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 470,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_00.png",
+      "bytes": 5524,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4654,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_01.png",
+      "bytes": 5545,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4676,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_02.png",
+      "bytes": 5500,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4626,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_03.png",
+      "bytes": 5748,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4898,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_04.png",
+      "bytes": 5616,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4744,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_05.png",
+      "bytes": 5786,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4902,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_06.png",
+      "bytes": 5880,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5012,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_07.png",
+      "bytes": 5802,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5092,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_08.png",
+      "bytes": 5700,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4926,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_09.png",
+      "bytes": 5600,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4848,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_10.png",
+      "bytes": 5623,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4936,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_11.png",
+      "bytes": 5774,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4886,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_12.png",
+      "bytes": 5779,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5056,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_13.png",
+      "bytes": 5650,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4776,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_14.png",
+      "bytes": 5647,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4690,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_15.png",
+      "bytes": 5666,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4922,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_16.png",
+      "bytes": 5734,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4860,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_17.png",
+      "bytes": 5309,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4562,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_18.png",
+      "bytes": 5368,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4332,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_19.png",
+      "bytes": 5548,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4800,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_20.png",
+      "bytes": 5578,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4856,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_21.png",
+      "bytes": 5447,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4646,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_22.png",
+      "bytes": 5303,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4488,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_23.png",
+      "bytes": 5450,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4618,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_24.png",
+      "bytes": 5541,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4636,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_25.png",
+      "bytes": 5362,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4508,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_26.png",
+      "bytes": 5465,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4700,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_27.png",
+      "bytes": 5505,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4578,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_28.png",
+      "bytes": 5612,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4770,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_29.png",
+      "bytes": 5709,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4726,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_30.png",
+      "bytes": 5752,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4802,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_31.png",
+      "bytes": 5776,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4788,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_32.png",
+      "bytes": 5730,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4880,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_33.png",
+      "bytes": 5666,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5006,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_34.png",
+      "bytes": 5832,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4940,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_35.png",
+      "bytes": 5773,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4956,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_36.png",
+      "bytes": 5532,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4832,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_37.png",
+      "bytes": 5591,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4958,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_38.png",
+      "bytes": 5484,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4812,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_39.png",
+      "bytes": 5674,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4974,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_40.png",
+      "bytes": 5282,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4674,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_41.png",
+      "bytes": 5549,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4926,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_42.png",
+      "bytes": 5313,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4712,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_43.png",
+      "bytes": 5651,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4840,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_44.png",
+      "bytes": 5636,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4698,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_45.png",
+      "bytes": 5598,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4766,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_46.png",
+      "bytes": 5530,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4622,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/textures/level/spiral_47.png",
+      "bytes": 5611,
+      "width": 160,
+      "height": 150,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4578,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/park-map-ui/icons/forest_pine_open.png",
+      "bytes": 138139,
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 108294,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/park-map-ui/icons/fruit_dew_locked.png",
+      "bytes": 152872,
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 131666,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/park-map-ui/icons/fruit_dew_open.png",
+      "bytes": 152137,
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 130548,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/park-map-ui/icons/ocean_pearl_open.png",
+      "bytes": 146412,
+      "width": 320,
+      "height": 320,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 118970,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/maps/district_0.jpg",
+      "bytes": 128015,
+      "width": 720,
+      "height": 640,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 147976,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.24
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/maps/district_1.jpg",
+      "bytes": 123479,
+      "width": 720,
+      "height": 640,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 143200,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.84
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/maps/district_2.jpg",
+      "bytes": 120829,
+      "width": 720,
+      "height": 640,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 138940,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.75
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/maps/node.png",
+      "bytes": 45755,
+      "width": 202,
+      "height": 136,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 31788,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/apple.png",
+      "bytes": 6306,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5294,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/apple_selected.png",
+      "bytes": 8367,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6190,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/grapes.png",
+      "bytes": 6802,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5812,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/grapes_selected.png",
+      "bytes": 8852,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6786,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/orange.png",
+      "bytes": 5913,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5104,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/orange_selected.png",
+      "bytes": 8078,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6246,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/peach.png",
+      "bytes": 6002,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5012,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/peach_selected.png",
+      "bytes": 8020,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5972,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/pear.png",
+      "bytes": 6050,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5192,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/pear_selected.png",
+      "bytes": 8233,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6322,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/strawberry.png",
+      "bytes": 6727,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5730,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/pieces/strawberry_selected.png",
+      "bytes": 8848,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6752,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/badge.png",
+      "bytes": 147182,
+      "width": 299,
+      "height": 286,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 108714,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/battle.jpg",
+      "bytes": 388710,
+      "width": 720,
+      "height": 1280,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 234228,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.37
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/battle_header.png",
+      "bytes": 165188,
+      "width": 960,
+      "height": 456,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 141748,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/cell.png",
+      "bytes": 48033,
+      "width": 236,
+      "height": 234,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 33004,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/device.png",
+      "bytes": 86086,
+      "width": 404,
+      "height": 163,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 62154,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/dialog_title.png",
+      "bytes": 234407,
+      "width": 672,
+      "height": 347,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 169880,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/emblem.png",
+      "bytes": 89030,
+      "width": 236,
+      "height": 211,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 67860,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/energy.png",
+      "bytes": 13374,
+      "width": 96,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 10480,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/hammer.png",
+      "bytes": 50811,
+      "width": 178,
+      "height": 202,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 35814,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/hint.png",
+      "bytes": 52011,
+      "width": 189,
+      "height": 202,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 39242,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/modal.png",
+      "bytes": 57257,
+      "width": 286,
+      "height": 141,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 42256,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/node.png",
+      "bytes": 54920,
+      "width": 184,
+      "height": 180,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 39842,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/panel.png",
+      "bytes": 116057,
+      "width": 290,
+      "height": 284,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 84840,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/plaque.png",
+      "bytes": 55682,
+      "width": 293,
+      "height": 127,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 42034,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/primary.png",
+      "bytes": 50137,
+      "width": 301,
+      "height": 120,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 36596,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/secondary.png",
+      "bytes": 46538,
+      "width": 301,
+      "height": 112,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 34540,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/settings.png",
+      "bytes": 17069,
+      "width": 100,
+      "height": 98,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 12726,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/shuffle.png",
+      "bytes": 46010,
+      "width": 202,
+      "height": 153,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 33240,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/star.png",
+      "bytes": 61819,
+      "width": 239,
+      "height": 225,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 43662,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-fruit/ui/star_empty.png",
+      "bytes": 44930,
+      "width": 239,
+      "height": 225,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 26784,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/maps/district_0.jpg",
+      "bytes": 112603,
+      "width": 720,
+      "height": 640,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 124048,
+        "alphaIdentical": true,
+        "rgbPsnr": 40.01
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/maps/district_1.jpg",
+      "bytes": 112586,
+      "width": 720,
+      "height": 640,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 123682,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.79
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/maps/district_2.jpg",
+      "bytes": 94645,
+      "width": 720,
+      "height": 640,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 102308,
+        "alphaIdentical": true,
+        "rgbPsnr": 40.98
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/maps/node.png",
+      "bytes": 40905,
+      "width": 202,
+      "height": 143,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 30290,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/blue_tang.png",
+      "bytes": 6857,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5784,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/blue_tang_selected.png",
+      "bytes": 8031,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6276,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/clownfish.png",
+      "bytes": 6818,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5700,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/clownfish_selected.png",
+      "bytes": 8026,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6360,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/crab.png",
+      "bytes": 5928,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4928,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/crab_selected.png",
+      "bytes": 6905,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5490,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/octopus.png",
+      "bytes": 5564,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4552,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/octopus_selected.png",
+      "bytes": 6551,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5070,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/pufferfish.png",
+      "bytes": 6055,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5154,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/pufferfish_selected.png",
+      "bytes": 7289,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5952,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/sea_turtle.png",
+      "bytes": 6460,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5186,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/pieces/sea_turtle_selected.png",
+      "bytes": 7610,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5970,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/badge.png",
+      "bytes": 152250,
+      "width": 307,
+      "height": 279,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 111894,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/battle.jpg",
+      "bytes": 316491,
+      "width": 720,
+      "height": 1280,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 180106,
+        "alphaIdentical": true,
+        "rgbPsnr": 40.65
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/battle_header.png",
+      "bytes": 144896,
+      "width": 960,
+      "height": 446,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 122486,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/cell.png",
+      "bytes": 84065,
+      "width": 233,
+      "height": 236,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 59016,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/device.png",
+      "bytes": 98726,
+      "width": 313,
+      "height": 204,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 78928,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/dialog_title.png",
+      "bytes": 323467,
+      "width": 672,
+      "height": 346,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 229194,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/emblem.png",
+      "bytes": 76215,
+      "width": 236,
+      "height": 186,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 56766,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/energy.png",
+      "bytes": 13406,
+      "width": 83,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 11404,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/hammer.png",
+      "bytes": 47747,
+      "width": 176,
+      "height": 202,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 33736,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/hint.png",
+      "bytes": 41623,
+      "width": 148,
+      "height": 202,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 30112,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/modal.png",
+      "bytes": 77812,
+      "width": 293,
+      "height": 176,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 56816,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/node.png",
+      "bytes": 47970,
+      "width": 184,
+      "height": 161,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 36118,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/panel.png",
+      "bytes": 133619,
+      "width": 299,
+      "height": 297,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 97088,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/plaque.png",
+      "bytes": 45750,
+      "width": 301,
+      "height": 124,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 33910,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/primary.png",
+      "bytes": 50450,
+      "width": 310,
+      "height": 109,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 36750,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/secondary.png",
+      "bytes": 50121,
+      "width": 305,
+      "height": 108,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 36212,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/settings.png",
+      "bytes": 16661,
+      "width": 100,
+      "height": 99,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 12722,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/shuffle.png",
+      "bytes": 61765,
+      "width": 189,
+      "height": 202,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 45628,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/star.png",
+      "bytes": 70012,
+      "width": 242,
+      "height": 222,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 50182,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-ocean/ui/star_empty.png",
+      "bytes": 49266,
+      "width": 242,
+      "height": 222,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 29210,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/maps/district_0.jpg",
+      "bytes": 130427,
+      "width": 720,
+      "height": 640,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 153610,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.6
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/maps/district_1.jpg",
+      "bytes": 133239,
+      "width": 720,
+      "height": 640,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 157638,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.3
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/maps/district_2.jpg",
+      "bytes": 129120,
+      "width": 720,
+      "height": 640,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 151376,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.93
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/maps/node.png",
+      "bytes": 46723,
+      "width": 202,
+      "height": 132,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 33476,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/calf.png",
+      "bytes": 6388,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4916,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/calf_selected.png",
+      "bytes": 8158,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6068,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/hamster.png",
+      "bytes": 5933,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4688,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/hamster_selected.png",
+      "bytes": 7445,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5652,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/kitten.png",
+      "bytes": 6232,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5440,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/kitten_selected.png",
+      "bytes": 7916,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6374,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/koala.png",
+      "bytes": 5490,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4248,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/koala_selected.png",
+      "bytes": 7137,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5290,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/puppy.png",
+      "bytes": 6187,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5002,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/puppy_selected.png",
+      "bytes": 7892,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5948,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/rabbit.png",
+      "bytes": 6198,
+      "width": 86,
+      "height": 86,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 4812,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/pieces/rabbit_selected.png",
+      "bytes": 7838,
+      "width": 100,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5822,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/badge.png",
+      "bytes": 137598,
+      "width": 294,
+      "height": 280,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 102956,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/battle.jpg",
+      "bytes": 417824,
+      "width": 720,
+      "height": 1280,
+      "mode": "RGB",
+      "transparent": false,
+      "format": "JPEG",
+      "q90": {
+        "bytes": 260576,
+        "alphaIdentical": true,
+        "rgbPsnr": 39.53
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/battle_header.png",
+      "bytes": 175881,
+      "width": 960,
+      "height": 453,
+      "mode": "P",
+      "transparent": false,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 152420,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/cell.png",
+      "bytes": 81582,
+      "width": 235,
+      "height": 236,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 56780,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/device.png",
+      "bytes": 91137,
+      "width": 307,
+      "height": 180,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 74638,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/dialog_title.png",
+      "bytes": 271094,
+      "width": 672,
+      "height": 361,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 192760,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/emblem.png",
+      "bytes": 110776,
+      "width": 236,
+      "height": 230,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 83296,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/energy.png",
+      "bytes": 12634,
+      "width": 100,
+      "height": 82,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 10604,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/hammer.png",
+      "bytes": 46788,
+      "width": 178,
+      "height": 202,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 33692,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/hint.png",
+      "bytes": 45931,
+      "width": 143,
+      "height": 202,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 34270,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/modal.png",
+      "bytes": 59470,
+      "width": 290,
+      "height": 139,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 43470,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/node.png",
+      "bytes": 57482,
+      "width": 184,
+      "height": 168,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 41572,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/panel.png",
+      "bytes": 108127,
+      "width": 266,
+      "height": 288,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 78136,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/plaque.png",
+      "bytes": 58548,
+      "width": 293,
+      "height": 131,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 44260,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/primary.png",
+      "bytes": 46696,
+      "width": 299,
+      "height": 119,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 33612,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/secondary.png",
+      "bytes": 47097,
+      "width": 296,
+      "height": 119,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 33742,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/settings.png",
+      "bytes": 16889,
+      "width": 99,
+      "height": 100,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 12476,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/shuffle.png",
+      "bytes": 56942,
+      "width": 202,
+      "height": 181,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 43554,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/star.png",
+      "bytes": 63244,
+      "width": 233,
+      "height": 220,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 45982,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/theme-pet/ui/star_empty.png",
+      "bytes": 47542,
+      "width": 233,
+      "height": 220,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 28710,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/shadows/name_shadow.png",
+      "bytes": 7395,
+      "width": 384,
+      "height": 128,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 5078,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/ui/button_arrow_right.png",
+      "bytes": 4529,
+      "width": 64,
+      "height": 64,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 3720,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/ui/button_compass.png",
+      "bytes": 21244,
+      "width": 96,
+      "height": 98,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 15704,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/ui/button_plate.png",
+      "bytes": 109438,
+      "width": 640,
+      "height": 144,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 79488,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/ui/lock_marker.png",
+      "bytes": 17800,
+      "width": 96,
+      "height": 120,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 13890,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/ui/name_flourish.png",
+      "bytes": 8590,
+      "width": 256,
+      "height": 49,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 6968,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/ui/nav_gardens_v2.png",
+      "bytes": 108326,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 80196,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/ui/nav_world_v2.png",
+      "bytes": 83327,
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "transparent": true,
+      "format": "PNG",
+      "lossless": {
+        "bytes": 57266,
+        "alphaIdentical": true,
+        "rgbaIdentical": true
+      }
+    }
+  ]
+}

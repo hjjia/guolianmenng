@@ -1,0 +1,612 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "tools",
+      "name": "道具",
+      "heading": "道具补给",
+      "icon": "BT-01"
+    },
+    {
+      "id": "stamina",
+      "name": "体力",
+      "heading": "体力补给",
+      "icon": "CU-02"
+    },
+    {
+      "id": "avatars",
+      "name": "头像",
+      "heading": "旅途头像",
+      "icon": "VS-avatar"
+    },
+    {
+      "id": "frames",
+      "name": "头像框",
+      "heading": "精美头像框",
+      "icon": "VS-frame"
+    },
+    {
+      "id": "backgrounds",
+      "name": "背景",
+      "heading": "旅途风景",
+      "icon": "VS-background"
+    }
+  ],
+  "products": [
+    {
+      "id": "hint.single",
+      "categoryId": "tools",
+      "kind": "tool",
+      "title": "灵光提示",
+      "icon": "BT-01",
+      "amount": 1,
+      "price": {
+        "currency": "coins",
+        "amount": 90,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "在关卡中点亮一条可以连接的路线。",
+      "summary": "已有 3 个",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "hammer.single",
+      "categoryId": "tools",
+      "kind": "tool",
+      "title": "探索锤子",
+      "icon": "BT-02",
+      "amount": 1,
+      "price": {
+        "currency": "coins",
+        "amount": 1080,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "在关卡中选择一格，敲除其中的棋子。",
+      "summary": "已有 3 个",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "shuffle.single",
+      "categoryId": "tools",
+      "kind": "tool",
+      "title": "重新排列",
+      "icon": "BT-03",
+      "amount": 1,
+      "price": {
+        "currency": "coins",
+        "amount": 360,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "重新排列棋子，寻找新的连线机会。",
+      "summary": "已有 3 个",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "hint.pack",
+      "categoryId": "tools",
+      "kind": "bundle",
+      "title": "提示补给",
+      "icon": "IC-07-green",
+      "amount": 5,
+      "price": {
+        "currency": "coins",
+        "amount": 405,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "包含灵光提示 × 5。",
+      "summary": "灵光提示 × 5",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "hammer.pack",
+      "categoryId": "tools",
+      "kind": "bundle",
+      "title": "锤子补给",
+      "icon": "IC-07",
+      "amount": 3,
+      "price": {
+        "currency": "coins",
+        "amount": 2880,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "包含探索锤子 × 3。",
+      "summary": "探索锤子 × 3",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "shuffle.pack",
+      "categoryId": "tools",
+      "kind": "bundle",
+      "title": "重排补给",
+      "icon": "IC-07-green",
+      "amount": 5,
+      "price": {
+        "currency": "coins",
+        "amount": 1620,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "包含重新排列 × 5。",
+      "summary": "重新排列 × 5",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "explorer.pack",
+      "categoryId": "tools",
+      "kind": "bundle",
+      "title": "旅途礼箱",
+      "icon": "IC-07",
+      "amount": 1,
+      "price": {
+        "currency": "coins",
+        "amount": 4320,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "包含探索锤子 × 3、重新排列 × 5。",
+      "summary": "锤子 3 · 重排 5",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "stamina.coin",
+      "categoryId": "stamina",
+      "kind": "stamina",
+      "title": "金币体力",
+      "icon": "CU-02",
+      "amount": 1,
+      "price": {
+        "currency": "coins",
+        "amount": 900,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "每次恢复 1 格体力，每天最多购买 3 次。依次消耗 900 / 1200 / 1800 金币。",
+      "summary": "今日可购 3 次",
+      "action": "stamina-coin",
+      "permanent": false,
+      "illustrationKey": "coins"
+    },
+    {
+      "id": "stamina.video",
+      "categoryId": "stamina",
+      "kind": "stamina",
+      "title": "视频恢复",
+      "icon": "CU-02",
+      "amount": 1,
+      "description": "完整观看一次激励视频，恢复1格体力。每天最多5次。",
+      "summary": "今日剩余 5 次",
+      "action": "stamina-video",
+      "button": "看视频",
+      "permanent": false,
+      "illustrationKey": "video"
+    },
+    {
+      "id": "frame.laurel",
+      "categoryId": "frames",
+      "kind": "frame",
+      "title": "月桂肖像框",
+      "icon": "UI-08",
+      "amount": 1,
+      "price": {
+        "currency": "coins",
+        "amount": 1800,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "永久头像框。拥有后可在收藏中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "background.garden",
+      "categoryId": "backgrounds",
+      "kind": "scenery",
+      "title": "花庭风景",
+      "icon": "IC-08",
+      "amount": 1,
+      "price": {
+        "currency": "coins",
+        "amount": 2400,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "永久风景，装备后在个人旅程中展示。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.herbalist",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "花灵药师",
+      "icon": "AV-01",
+      "world": "world.fruit",
+      "amount": 1,
+      "price": {
+        "currency": "world.fruit",
+        "icon": "BD-01",
+        "name": "丰收徽章",
+        "amount": 4
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.pastry",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "莓莓甜点师",
+      "icon": "AV-02",
+      "world": "world.fruit",
+      "amount": 1,
+      "price": {
+        "currency": "world.fruit",
+        "icon": "BD-01",
+        "name": "丰收徽章",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.druid",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "森语德鲁伊",
+      "icon": "AV-03",
+      "world": "world.pet",
+      "amount": 1,
+      "price": {
+        "currency": "world.pet",
+        "icon": "BD-02",
+        "name": "森灵契印",
+        "amount": 4
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.swordsman",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "月华剑修",
+      "icon": "AV-04",
+      "world": "world.pet",
+      "amount": 1,
+      "price": {
+        "currency": "world.pet",
+        "icon": "BD-02",
+        "name": "森灵契印",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.diver",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "复古潜航员",
+      "icon": "AV-05",
+      "world": "world.ocean",
+      "amount": 1,
+      "price": {
+        "currency": "world.ocean",
+        "icon": "BD-03",
+        "name": "海潮徽章",
+        "amount": 4
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.dragon",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "星海龙姬",
+      "icon": "AV-06",
+      "world": "world.ocean",
+      "amount": 1,
+      "price": {
+        "currency": "world.ocean",
+        "icon": "BD-03",
+        "name": "海潮徽章",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.ink",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "水墨侠客",
+      "icon": "AV-07",
+      "world": "world.pet",
+      "amount": 1,
+      "price": {
+        "currency": "world.pet",
+        "icon": "BD-02",
+        "name": "森灵契印",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.opera",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "国风戏伶",
+      "icon": "AV-08",
+      "world": "world.fruit",
+      "amount": 1,
+      "price": {
+        "currency": "world.fruit",
+        "icon": "BD-01",
+        "name": "丰收徽章",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.cyber",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "赛博少女",
+      "icon": "AV-09",
+      "world": "world.ocean",
+      "amount": 1,
+      "price": {
+        "currency": "world.ocean",
+        "icon": "BD-03",
+        "name": "海潮徽章",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.engineer",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "蒸汽机械师",
+      "icon": "AV-10",
+      "world": "world.pet",
+      "amount": 1,
+      "price": {
+        "currency": "world.pet",
+        "icon": "BD-02",
+        "name": "森灵契印",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.fox",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "绒绒狐仙",
+      "icon": "AV-11",
+      "world": "world.fruit",
+      "amount": 1,
+      "price": {
+        "currency": "world.fruit",
+        "icon": "BD-01",
+        "name": "丰收徽章",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.robot",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "星际机器人",
+      "icon": "AV-12",
+      "world": "world.ocean",
+      "amount": 1,
+      "price": {
+        "currency": "world.ocean",
+        "icon": "BD-03",
+        "name": "海潮徽章",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.healer",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "听雨医仙",
+      "icon": "XF-01",
+      "world": "world.fruit",
+      "amount": 1,
+      "price": {
+        "currency": "world.fruit",
+        "icon": "BD-01",
+        "name": "丰收徽章",
+        "amount": 4
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.scarlet",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "绯月灵姬",
+      "icon": "XF-02",
+      "world": "world.fruit",
+      "amount": 1,
+      "price": {
+        "currency": "world.fruit",
+        "icon": "BD-01",
+        "name": "丰收徽章",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.frost",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "霜华剑仙",
+      "icon": "XF-03",
+      "world": "world.pet",
+      "amount": 1,
+      "price": {
+        "currency": "world.pet",
+        "icon": "BD-02",
+        "name": "森灵契印",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.warrior",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "逐风女侠",
+      "icon": "XF-04",
+      "world": "world.pet",
+      "amount": 1,
+      "price": {
+        "currency": "world.pet",
+        "icon": "BD-02",
+        "name": "森灵契印",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.musician",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "竹音琴仙",
+      "icon": "XF-05",
+      "world": "world.pet",
+      "amount": 1,
+      "price": {
+        "currency": "world.pet",
+        "icon": "BD-02",
+        "name": "森灵契印",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.peach",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "桃铃花仙",
+      "icon": "XF-06",
+      "world": "world.fruit",
+      "amount": 1,
+      "price": {
+        "currency": "world.fruit",
+        "icon": "BD-01",
+        "name": "丰收徽章",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.sun",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "曦曜天女",
+      "icon": "XF-07",
+      "world": "world.ocean",
+      "amount": 1,
+      "price": {
+        "currency": "world.ocean",
+        "icon": "BD-03",
+        "name": "海潮徽章",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    },
+    {
+      "id": "portrait.night",
+      "categoryId": "avatars",
+      "kind": "avatar",
+      "title": "夜澜巫女",
+      "icon": "XF-08",
+      "world": "world.ocean",
+      "amount": 1,
+      "price": {
+        "currency": "world.ocean",
+        "icon": "BD-03",
+        "name": "海潮徽章",
+        "amount": 10
+      },
+      "description": "永久头像。兑换只消耗对应大园成品，拥有后在旅途收藏或背包中装备。",
+      "summary": "永久拥有",
+      "action": "purchase",
+      "permanent": true
+    }
+  ]
+}

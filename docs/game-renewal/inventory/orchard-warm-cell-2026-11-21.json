@@ -1,0 +1,13 @@
+{
+  "tool": "built-in image_gen",
+  "mode": "edit",
+  "transparent_background": true,
+  "reference": "assets/bundles/theme-fruit/ui/cell.webp at b4b7ddc9",
+  "source": "output/orchard-cell-warm-v1/cell-warm-source.png",
+  "asset": "assets/bundles/theme-fruit/ui/cell.webp",
+  "uuid": "45651b41-b309-53f5-a159-7eacf900012e",
+  "purpose": "Warm ivory/apricot normal fruit cells distinguish light blue ice overlays from the ordinary board.",
+  "prompt": "Use case: precise-object-edit. Asset type: production Cocos mobile fruit puzzle board cell background, one empty tile with actual transparent background. Edit target: the supplied cyan rounded-square tile sprite. Change only its surface color/material to a soft low-saturation warm ivory-apricot ceramic cushion, to distinguish normal cells from light blue ice overlays. Preserve exactly the original rounded-square silhouette, nearly full-canvas placement, frontal view, corner radius, border thickness, gentle bevel, visual weight, and small upper-left highlight. Center face: light warm oatmeal/ivory with a very subtle apricot tint (approximately #F1D7AE at center), slightly darker warm sandy bevel (#C9A579), pale cream thin upper edge. Keep the center calm and uncluttered so saturated fruits remain recognizable. Reduce the hard glassy reflections and make the finish softly satin, but keep the existing casual hand-painted polished game art quality. No gold trim, no orange saturation, no cyan/blue/green tint, no frost or ice, no fruit, no text, no objects, no background, no floor, no dramatic cast shadow. One tile centered, matching the reference artwork's roughly 3% transparent outer padding. The exterior must be genuinely transparent, with clean alpha edges; tile interior should be opaque. This is a color/material revision of the same sprite, not a new shape.",
+  "conversion": "cwebp -lossless -q 100 -exact -resize 236 234",
+  "scope": "Fruit board cell artwork only. Existing ice, fruit, other themes and gameplay unchanged."
+}

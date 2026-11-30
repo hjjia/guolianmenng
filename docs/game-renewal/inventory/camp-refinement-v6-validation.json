@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-18",
+  "baseline": "e506b71",
+  "result": "passed",
+  "unit": {
+    "command": "npm run test:gameplay",
+    "passed": 450,
+    "failed": 0
+  },
+  "typecheck": {
+    "command": "npm run gameplay:typecheck",
+    "result": "passed"
+  },
+  "fontAudit": {
+    "command": "npm run gameplay:fonts",
+    "result": "passed",
+    "labels": 808,
+    "offenders": [],
+    "glyphPreservationReport": "docs/game-renewal/inventory/camp-font-coverage-v6.json"
+  },
+  "nativeBrowserChecks": [
+    {
+      "report": "output/camp-v6/report.json",
+      "passed": 16,
+      "errors": []
+    },
+    {
+      "report": "output/camp-v6/regression/report.json",
+      "passed": 17,
+      "errors": []
+    },
+    {
+      "report": "output/camp-v6/shop-regression/report.json",
+      "passed": 12,
+      "errors": []
+    }
+  ],
+  "nativeBrowserTotal": 45,
+  "viewports": [
+    {
+      "width": 360,
+      "height": 640
+    },
+    {
+      "width": 390,
+      "height": 667
+    },
+    {
+      "width": 390,
+      "height": 844
+    },
+    {
+      "width": 430,
+      "height": 932
+    }
+  ],
+  "builds": [
+    {
+      "platform": "web-mobile",
+      "command": "npm run gameplay:build",
+      "result": "passed",
+      "path": "build/local-gameplay/web-mobile"
+    },
+    {
+      "platform": "wechatgame",
+      "command": "npm run gameplay:build:wechat:unprotected",
+      "result": "passed",
+      "path": "build/local-wechatgame-unprotected-release/wechatgame",
+      "mainMiB": 3.16,
+      "totalMiB": 29.56,
+      "subpackages": 19,
+      "distribution": "local unprotected test package"
+    }
+  ],
+  "screenshots": "output/camp-v6/overview.png",
+  "newArt": "docs/game-renewal/designs/camp-refinement-v6/generation-record.json",
+  "authoritativeLayout": "assets/bundles/growth-ui/prefabs",
+  "businessCode": "data binding, navigation and transactions only"
+}

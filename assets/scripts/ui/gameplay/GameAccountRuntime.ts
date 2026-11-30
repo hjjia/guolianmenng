@@ -1,0 +1,186 @@
+import { installGameAdAnalytics, stopGameAdAnalytics } from './GameAdAnalyticsRuntime';
+import { game, Game, settings, sys } from 'cc';
+import { DEBUG } from 'cc/env';
+import { installLaunchAccountProvider, LaunchAccountIdentity, LaunchLoginMethod } from '../../gameplay/application/LaunchAccount';
+import { WechatAccount, WechatAPI } from '../../gameplay/platform/gameapi/wechat';
+import { AccountConfig, AccountError, configured } from '../../gameplay/platform/gameapi/types';
+import { loadAssetBundle } from './AssetBundleLoader';
+import { DevelopmentAccount, DevelopmentSettings } from '../../gameplay/platform/gameapi/browser-preview';
+import { CloudPlayTransactions } from '../../gameplay/application/CloudPlayTransactions';
+import type { PlaySyncStatus } from '../../gameplay/application/CloudPlayTransactions';
+import type { LocalStoragePort } from '../../gameplay/application/LocalPlaySession';
+import { loadPreferences, savePreferences } from './controllers/AdventurePreferences';
+import { installGameActivity, recordGameplayScene, stopGameActivity } from './GameActivityRuntime';
+
+export type GameAccount = WechatAccount | DevelopmentAccount;
+interface AccountConfiguration { account?: AccountConfig; developmentAccount?: DevelopmentSettings; showAccountEntry?: boolean; }
+export function gameAccountConfiguration<T extends AccountConfiguration>(source: T): T {
+    const environment = settings.querySettings<AccountConfiguration>('gameEnvironment', 'configuration');
+    return environment ? { ...source, ...environment } : source;
+}
+let account: GameAccount | null = null;
+let installationError: unknown;
+let developmentSettings: DevelopmentSettings | undefined;
+let transactions: CloudPlayTransactions | undefined;
+let ensureFlight: Promise<GameAccount> | undefined;
+let authenticationFlight: Promise<GameAccount> | undefined;
+let authenticatedThisRun = false;
+let refreshRequested = true;
+let restoreBeforePlay = true;
+let retryTimer: ReturnType<typeof setTimeout> | undefined;
+let retryDelay = 2000;
+let backgroundStarted = false;
+let hidden = false;
+const observers = new Set<(status: PlaySyncStatus) => void>();
+interface NetworkEvents {
+    wx?: { onNetworkStatusChange?(callback: (value: { isConnected: boolean }) => void): void; offNetworkStatusChange?(callback: (value: { isConnected: boolean }) => void): void };
+    addEventListener?(name: string, callback: () => void): void;
+    removeEventListener?(name: string, callback: () => void): void;
+}
+const connectivity = globalThis as unknown as NetworkEvents;
+function connectivityRestored(): void { refreshRequested = true; requestGameSync(true); }
+function networkChanged(value: { isConnected: boolean }): void { if (value.isConnected) connectivityRestored(); }
+
+export function gameStorage(): LocalStoragePort { return transactions?.storage || sys.localStorage; }
+export function gameSyncStatus(): PlaySyncStatus { return transactions?.syncStatus() || { state: 'local', pending: 0, conflicts: 0 }; }
+export function observeGameSync(observer: (status: PlaySyncStatus) => void): () => void {
+    observers.add(observer); observer(gameSyncStatus()); return () => observers.delete(observer);
+}
+function publish(status: PlaySyncStatus): void {
+    // Creator's loose ES5 spread transform treats a Set as one array element.
+    for (const observer of Array.from(observers)) {
+        try { observer(status); } catch (error) { console.warn('[GameSync] 状态视图更新失败', error); }
+    }
+}
+function prepareTransactions(config?: AccountConfig, development?: DevelopmentSettings): void {
+    if (transactions || !(config?.enabled || development?.enabled)) return;
+    const scope = config?.enabled ? [config.environment, config.baseUrl, config.gameId].join(':') : ['development', development!.baseUrl, development!.gameCode].join(':');
+    transactions = new CloudPlayTransactions(null, sys.localStorage, () => {
+        const preferences = loadPreferences(sys.localStorage);
+        return { avatar: preferences.avatar, ...(preferences.avatarFrame ? { avatarFrame: preferences.avatarFrame } : {}), ...(preferences.profileBackground ? { profileBackground: preferences.profileBackground } : {}) };
+    }, equipment => {
+        const preferences = loadPreferences(sys.localStorage);
+        preferences.avatar = equipment?.avatar || 'boy'; preferences.avatarFrame = equipment?.avatarFrame; preferences.profileBackground = equipment?.profileBackground;
+        savePreferences(sys.localStorage, preferences);
+    }, { scope, canReconcile: () => restoreBeforePlay, canUpload: () => !hidden, onQueued: () => requestGameSync(), onStatus: publish });
+}
+export function holdGameSyncRestore(): void { restoreBeforePlay = false; }
+/** SceneNavigation calls this before constructing the destination's views. */
+export function reconcileGameAccount(scene: string): void {
+    recordGameplayScene(scene);
+    if (scene !== 'Battle') transactions?.reconcile(true);
+    restoreBeforePlay = scene === 'Launch';
+    requestGameSync();
+}
+export function startGameAccountSync(): void {
+    if (!transactions || backgroundStarted) return;
+    backgroundStarted = true;
+    hidden = false;
+    game.on(Game.EVENT_HIDE, pauseSync);
+    game.on(Game.EVENT_SHOW, resumeSync);
+    connectivity.addEventListener?.('online', connectivityRestored);
+    connectivity.wx?.onNetworkStatusChange?.(networkChanged);
+    requestGameSync(true);
+}
+function pauseSync(): void { hidden = true; if (retryTimer !== undefined) clearTimeout(retryTimer); retryTimer = undefined; }
+function resumeSync(): void { hidden = false; refreshRequested = true; requestGameSync(true); }
+export function stopGameAccountSync(): void {
+    stopGameActivity(); stopGameAdAnalytics();
+    backgroundStarted = false; pauseSync();
+    game.off(Game.EVENT_HIDE, pauseSync); game.off(Game.EVENT_SHOW, resumeSync);
+    connectivity.removeEventListener?.('online', connectivityRestored);
+    connectivity.wx?.offNetworkStatusChange?.(networkChanged);
+}
+export function requestGameSync(immediate = false): void {
+    if (!backgroundStarted || hidden || authenticationFlight) return;
+    if (retryTimer !== undefined) { if (!immediate) return; clearTimeout(retryTimer); }
+    retryTimer = setTimeout(() => {
+        retryTimer = undefined;
+        void authenticateGameAccount().then(() => {
+            retryDelay = 2000;
+            if (gameSyncStatus().pending) requestGameSync();
+        }, () => {
+            if (!backgroundStarted || hidden) return;
+            // Retry state is internal. Network outages never turn into a launch modal.
+            retryTimer = setTimeout(() => { retryTimer = undefined; requestGameSync(true); }, retryDelay);
+            retryDelay = Math.min(retryDelay * 2, 60000);
+        });
+    }, immediate ? 0 : 150);
+}
+export async function authenticateGameAccount(): Promise<GameAccount> {
+    if (!authenticationFlight) authenticationFlight = (async () => {
+        const value = await ensureGameAccount();
+        if (!authenticatedThisRun || !value.client.hasCredentials()) {
+            if (value.mode === 'wechat') await value.ensureSession();
+            else await value.signIn();
+            authenticatedThisRun = true;
+        }
+        installGameActivity(value.client, !hidden); installGameAdAnalytics(value.client, !hidden);
+        transactions!.attachAccount(value.client);
+        if (refreshRequested) { refreshRequested = false; await transactions!.connect(); }
+        else await transactions!.flush();
+        return value;
+    })().catch(error => {
+        if (error instanceof AccountError && ['reauth_required', 'account_changed', 'invalid_refresh_response'].includes(error.code)) authenticatedThisRun = false;
+        throw error;
+    }).finally(() => { authenticationFlight = undefined; });
+    return authenticationFlight;
+}
+export function gameAccount(): GameAccount | null { return account; }
+/** A cached session must be checked this run before it can authorize a native profile prompt. */
+export function gameAccountAuthenticated(): boolean { return authenticatedThisRun && !!account?.client.hasCredentials(); }
+export function developmentLoginAvailable(): boolean {
+    const host = globalThis as unknown as { wx?: WechatAPI; tt?: unknown; location?: { hostname: string } };
+    return DEBUG && sys.isBrowser && !!developmentSettings?.enabled && developmentSettings.environment === 'development' && !host.wx?.login && !host.tt
+        && ['localhost', '127.0.0.1', '[::1]'].includes(host.location?.hostname || '');
+}
+function register(value: GameAccount): void {
+    account = value;
+    const methods: LaunchLoginMethod[] = value.mode === 'development' ? ['development'] : ['wechat'];
+    installLaunchAccountProvider({ methods,
+        currentAccount: () => { const current = value.client.current(); return current ? { id: current.player.id, displayName: current.profile.display_name } : null; },
+        signIn: async (method): Promise<LaunchAccountIdentity> => {
+            if (!methods.includes(method)) throw new AccountError('login_method_unavailable');
+            await authenticateGameAccount(); const current = value.client.current()!; return { id: current.player.id, displayName: current.profile.display_name };
+        } });
+}
+export function installGameAccount(config?: AccountConfig, development?: DevelopmentSettings): void {
+    const environment = gameAccountConfiguration({ account: config, developmentAccount: development });
+    config = environment.account; development = environment.developmentAccount;
+    if (development) developmentSettings = development;
+    try {
+        prepareTransactions(config, development);
+        const host = globalThis as unknown as { wx?: WechatAPI; tt?: unknown };
+        if (!account && config && configured(config) && !host.tt && host.wx?.login) register(new WechatAccount(config, sys.localStorage, host.wx));
+    } catch (error) { installationError = error; }
+}
+export async function ensureGameAccount(): Promise<GameAccount> {
+    if (account) return account;
+    if (installationError) throw installationError;
+    if (!ensureFlight) ensureFlight = (async () => {
+        const bundle = await loadAssetBundle('launch-ui');
+        const config = await new Promise<AccountConfiguration>((resolve, reject) => {
+            bundle.load('configs/launch', (error, asset) => error || !asset ? reject(new AccountError('account_configuration_failed')) : resolve((asset as unknown as { json: AccountConfiguration }).json));
+        });
+        installGameAccount(config.account, developmentSettings || config.developmentAccount);
+        if (!account && developmentLoginAvailable()) register(await DevelopmentAccount.connect(developmentSettings!, sys.localStorage));
+        if (!account) throw installationError || new AccountError('account_not_configured');
+        return account;
+    })().finally(() => { ensureFlight = undefined; });
+    return ensureFlight;
+}
+export function accountMessage(error: unknown): string {
+    const code = error instanceof AccountError ? error.code : '';
+    if (code === 'development_server_mismatch') return '开发登录配置不匹配，请核对后端环境和游戏编码';
+    if (code === 'development_configuration_invalid') return '开发登录配置无效，请核对地址和开发者账号';
+    if (code === 'login_limited') return '连接过于频繁，请稍后重试';
+    if (code === 'account_not_configured') return '账号服务暂未开放，游戏进度已保存在本机';
+    if (code === 'account_cache_invalid') return '账号缓存读取失败，游戏存档已保留';
+    if (code === 'rules_version_conflict') return '游戏数据等待更新，本机进度已保留';
+    if (code === 'state_cache_invalid') return '同步记录读取失败，原始数据已保留';
+    if (code === 'account_changed') return '微信账号已变化，请重新打开游戏以切换存档';
+    if (code === 'privacy_not_authorized') return '头像昵称未授权，继续使用默认资料';
+    if (code === 'privacy_unavailable') return '当前微信版本暂不支持资料授权';
+    if (code === 'version_conflict') return '头像昵称已更新，请重试';
+    return '暂未连接，游戏进度已保存在本机并会自动同步';
+}

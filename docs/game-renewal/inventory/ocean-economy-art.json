@@ -1,0 +1,46 @@
+{
+  "mode": "built-in image_gen",
+  "transparent_background": true,
+  "assets": [
+    {
+      "id": "tidal-crystal",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-415575a0-ba82-4003-beeb-07f2ccd6618c.png",
+      "master": "art-handoff/ocean-economy-2026-11-16/tidal-crystal.png",
+      "production": "assets/bundles/gameplay-ui/global/tidal_crystal.webp",
+      "prompt": "Use case: stylized-concept. One isolated production inventory icon for a polished hand-painted 2.5D underwater mobile puzzle game. A compact cluster of THREE translucent sea-glass crystals: one taller teal/cyan faceted crystal and two short turquoise/lilac shards growing from a tiny pearl-white coral-rock base. Gentle internal light and a few gold mineral veins, strong readable outline at 64px, softly rounded fantasy cut facets. Genuine transparent square background, object centered at 80% canvas height/width. Match shell-and-gold fairytale underwater architecture, warm top-left light. This is harvested TIDAL CRYSTAL material, clearly angular and different from a round pearl or ordinary blue fish. No face, fish, pearl, coins, text, numbers, badge, arrows, glow halo, loose particles or scenery.",
+      "reference": null,
+      "masterSha256": "2b9af726d92514ed42040abdedd75ba96a6e5f0b4b4135474ef3d32e3c1c1066",
+      "productionSha256": "0bc41b15e971e8395438c07ccb16aab630c630147ba337084401951d036a97c3"
+    },
+    {
+      "id": "tide-badge",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-77a0c1bc-ad1c-4546-b186-eb96fad98206.png",
+      "master": "art-handoff/ocean-economy-2026-11-16/tide-badge.png",
+      "production": "assets/bundles/gameplay-ui/global/tide_badge.webp",
+      "prompt": "Use case: stylized-concept. One isolated production crafted-material icon for a polished hand-painted 2.5D underwater mobile puzzle game: a SEA TIDE BADGE. A round embossed warm-gold medallion with an elegant sea-green ENAMEL CURLING WAVE relief in its center, a tiny ivory scallop crest at the top and a restrained lilac jewel at the bottom. Broad bold readable shapes at 64px, slightly domed metallic volume, front view slightly above, soft top-left light, refined gold rim and no ribbon. Genuine transparent square canvas, fills 82%, centered. Match a fairytale pearl-and-gold underwater UI. It must read as a crafted permanent collection token, not a pearl, monetary coin, gate or ordinary fish. No lettering, digits, faces, arrows, particles, outside glow, background plate or surrounding scene.",
+      "reference": null,
+      "masterSha256": "2ec444f7bf0230a0c1bf777cc027fb4048bd10833d3b3c4d4bbce7e99a2dc5de",
+      "productionSha256": "f93ebeaa9be7767dc365bf176d3a4cc8e1e77ab6d0802d8bee1f5140bafbde44"
+    },
+    {
+      "id": "ocean-warden-boy",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-a8b7e934-daf6-48ff-8339-2987720b1b37.png",
+      "master": "art-handoff/ocean-economy-2026-11-16/ocean-warden-boy.png",
+      "production": "assets/bundles/map-marker-fx/avatars/ocean-warden-boy.webp",
+      "prompt": "Create an OCEAN WARDEN BOY permanent avatar for the same polished hand-painted fantasy mobile game. Reference is for style, complete circular gold frame, friendly young-adult proportions, smile and head-and-shoulders composition. Genuine transparent exterior, pale warm pearl background INSIDE the circle. Replace forest oak leaves, acorns and green cloak with a sea-glass teal and ivory cape, fine gold wave embroidery, a small shell clasp and delicate coral-and-shell circlet. Friendly smiling young adult man with wavy dark teal-brown hair and blue-green eyes, fully clothed, three-quarter view similar to reference. Clear face at 80px, elegant casual fairytale art. No text, numbers, weapons, scenery, outside glow or second frame. Exactly one complete circular portrait, centered and not cut off.",
+      "reference": "/Users/jia/Documents/workplaces/co/guolianmeng/assets/bundles/map-marker-fx/avatars/forest-ranger-boy.webp",
+      "masterSha256": "d9bf14555928e22f61ca016df8e1cc6bff6bf367e48d208808d87826cf077871",
+      "productionSha256": "cf74f50685b8ae6859fc2f9726d0fcfabfa68b6797092c39edd8fdc343d16b97"
+    },
+    {
+      "id": "ocean-warden-girl",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-48a9745b-b2f6-40ec-94d2-ef6f3effe5df.png",
+      "master": "art-handoff/ocean-economy-2026-11-16/ocean-warden-girl.png",
+      "production": "assets/bundles/map-marker-fx/avatars/ocean-warden-girl.webp",
+      "prompt": "Create an OCEAN WARDEN GIRL permanent avatar for the same polished hand-painted fantasy mobile game. Reference is for style, complete circular gold framing, friendly young-adult proportions, smile and head-and-shoulders composition. Genuine transparent exterior, pale warm pearl background INSIDE the circle. Replace forest oak leaves, acorns and green cloak with a sea-glass teal and ivory cape, fine gold wave embroidery, small shell clasp and delicate coral-and-shell circlet. Friendly smiling young adult woman with dark teal-brown hair in a loose side braid and blue-green eyes, fully clothed, three-quarter view similar to reference. Clear face at 80px, elegant casual fairytale art. No lettering, digits, weapons, scenery, outside glow or second frame. Exactly one complete circular portrait, centered and not cut off.",
+      "reference": "/Users/jia/Documents/workplaces/co/guolianmeng/assets/bundles/map-marker-fx/avatars/forest-ranger-girl.webp",
+      "masterSha256": "1cbf71ecf02edd20335eb2faf0b7ca799abcf4c18781f98925742a030686a9c2",
+      "productionSha256": "781dc19619f7ebcfbb8d2e8e85f76e4a24ebcdae051e13292a63f3b1d5920cd7"
+    }
+  ]
+}

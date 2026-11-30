@@ -1,0 +1,66 @@
+[
+  {
+    "asset": "assets/bundles/theme-pet/ui/forest_grass_one_v2.webp",
+    "source": "art-handoff/forest-clarity-2026-11-14/forest_grass_one_v2.png",
+    "generator": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. One polished warm hand-painted woodland fantasy mobile puzzle sprite. Genuine transparent alpha outside shape. Crisp at80px. No text, animals or watermark. Dark muted teal center; ivory white gold curb; grass at bottom corners only.",
+    "sha256": "ff8ee5617804ef5f549cac24e6590eb0fd62ffd1a87f0c2728a5cc0503dd4865",
+    "size": 62620
+  },
+  {
+    "asset": "assets/bundles/theme-pet/ui/forest_route_v2.webp",
+    "source": "art-handoff/forest-clarity-2026-11-14/forest_route_v2.png",
+    "generator": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. One polished warm hand-painted woodland fantasy mobile puzzle sprite. Genuine transparent alpha outside shape. Crisp at80px. No text, animals or watermark. Aqua turquoise road, bold ivory white curb edged gold, small paw bottom right. Quiet center80%.",
+    "sha256": "9fd2cf61f32584d1d4d66c465651d5a8410db3c8d1e6235f3b365b218074cced",
+    "size": 50762
+  },
+  {
+    "asset": "assets/bundles/theme-pet/ui/forest_grass_two_v2.webp",
+    "source": "art-handoff/forest-clarity-2026-11-14/forest_grass_two_v2.png",
+    "generator": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. One polished warm hand-painted woodland fantasy mobile puzzle sprite. Genuine transparent alpha outside shape. Crisp at80px. No text, animals or watermark. Dark teal center, white curb, chunky wood roots only along bottom and sides.",
+    "sha256": "bf25d63115b6ffdd7d60f78ef0c4a00ef483e992cf36ec13f5615680b393e055",
+    "size": 58604
+  },
+  {
+    "asset": "assets/bundles/theme-pet/ui/forest_waiting_v2.webp",
+    "source": "art-handoff/forest-clarity-2026-11-14/forest_waiting_v2.png",
+    "generator": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. One polished warm hand-painted woodland fantasy mobile puzzle sprite. Genuine transparent alpha outside shape. Crisp at80px. No text, animals or watermark. Coral red rescue plinth, broad white gold rim, quiet burgundy center75%, no bars, red pennant top.",
+    "sha256": "2a6de23d0332b0d5bcd5565aa280a31033543f6d73d2fb8863d593b1a23ab176",
+    "size": 58820
+  },
+  {
+    "asset": "assets/bundles/theme-pet/ui/forest_rescued_v2.webp",
+    "source": "art-handoff/forest-clarity-2026-11-14/forest_rescued_v2.png",
+    "generator": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. One polished warm hand-painted woodland fantasy mobile puzzle sprite. Genuine transparent alpha outside shape. Crisp at80px. No text, animals or watermark. Gold cream frame, dark cool teal center, green banner bottom, empty star cavity.",
+    "sha256": "2840a3d83fb00a84d37439c13cba86bf5bf9d55310aeee65d214a674943d0d19",
+    "size": 62426
+  },
+  {
+    "asset": "assets/bundles/theme-pet/ui/forest_long_log.webp",
+    "source": "art-handoff/forest-clarity-2026-11-14/forest_long_log.png",
+    "generator": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. One polished warm hand-painted woodland fantasy mobile puzzle sprite. Genuine transparent alpha outside shape. Crisp at80px. No text, animals or watermark. Long horizontal log, length to diameter3:1, warm woodland hand painted material.",
+    "sha256": "28be135e97bbe8d05308b0a82e25156eaced706e9589c5123238c7baac635120",
+    "size": 43002
+  },
+  {
+    "asset": "assets/bundles/theme-pet/ui/forest_water_gap.webp",
+    "source": "art-handoff/forest-clarity-2026-11-14/forest_water_gap.png",
+    "generator": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. One polished warm hand-painted woodland fantasy mobile puzzle sprite. Genuine transparent alpha outside shape. Crisp at80px. No text, animals or watermark. Azure flowing creek, white foam, mossy banks top bottom, no bridge.",
+    "sha256": "147a4882306c8f13bdaeea0a4b0f5af570878519735ba489a7a1f7a73a521aed",
+    "size": 104912
+  },
+  {
+    "asset": "assets/bundles/theme-pet/ui/forest_bridge_deck.webp",
+    "source": "art-handoff/forest-clarity-2026-11-14/forest_bridge_deck.png",
+    "generator": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. One polished warm hand-painted woodland fantasy mobile puzzle sprite. Genuine transparent alpha outside shape. Crisp at80px. No text, animals or watermark. Top down golden plank bridge over azure creek, ivory gold curb rope side rails, quiet center80%.",
+    "sha256": "6897a82426134d267a8d3fdfa372b313029a95cabadd6b13f5511555e88bdbc0",
+    "size": 92858
+  }
+]

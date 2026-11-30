@@ -1,0 +1,134 @@
+{
+  "ver": "1.0.26",
+  "importer": "image",
+  "imported": true,
+  "uuid": "9b053c2d-679e-4db2-a5df-dbc64abea79f",
+  "files": [
+    ".json",
+    ".png"
+  ],
+  "subMetas": {
+    "6c48a": {
+      "importer": "texture",
+      "uuid": "9b053c2d-679e-4db2-a5df-dbc64abea79f@6c48a",
+      "displayName": "capybara_selected",
+      "id": "6c48a",
+      "name": "texture",
+      "userData": {
+        "wrapModeS": "clamp-to-edge",
+        "wrapModeT": "clamp-to-edge",
+        "imageUuidOrDatabaseUri": "9b053c2d-679e-4db2-a5df-dbc64abea79f",
+        "isUuid": true,
+        "visible": false,
+        "minfilter": "linear",
+        "magfilter": "linear",
+        "mipfilter": "none",
+        "anisotropy": 0
+      },
+      "ver": "1.0.22",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    },
+    "f9941": {
+      "importer": "sprite-frame",
+      "uuid": "9b053c2d-679e-4db2-a5df-dbc64abea79f@f9941",
+      "displayName": "capybara_selected",
+      "id": "f9941",
+      "name": "spriteFrame",
+      "userData": {
+        "trimType": "auto",
+        "trimThreshold": 1,
+        "rotated": false,
+        "offsetX": 0,
+        "offsetY": 0.5,
+        "trimX": 14,
+        "trimY": 19,
+        "width": 72,
+        "height": 61,
+        "rawWidth": 100,
+        "rawHeight": 100,
+        "borderTop": 0,
+        "borderBottom": 0,
+        "borderLeft": 0,
+        "borderRight": 0,
+        "packable": true,
+        "pixelsToUnit": 100,
+        "pivotX": 0.5,
+        "pivotY": 0.5,
+        "meshType": 0,
+        "vertices": {
+          "rawPosition": [
+            -36,
+            -30.5,
+            0,
+            36,
+            -30.5,
+            0,
+            -36,
+            30.5,
+            0,
+            36,
+            30.5,
+            0
+          ],
+          "indexes": [
+            0,
+            1,
+            2,
+            2,
+            1,
+            3
+          ],
+          "uv": [
+            14,
+            81,
+            86,
+            81,
+            14,
+            20,
+            86,
+            20
+          ],
+          "nuv": [
+            0.14,
+            0.2,
+            0.86,
+            0.2,
+            0.14,
+            0.81,
+            0.86,
+            0.81
+          ],
+          "minPos": [
+            -36,
+            -30.5,
+            0
+          ],
+          "maxPos": [
+            36,
+            30.5,
+            0
+          ]
+        },
+        "isUuid": true,
+        "imageUuidOrDatabaseUri": "9b053c2d-679e-4db2-a5df-dbc64abea79f@6c48a",
+        "atlasUuid": ""
+      },
+      "ver": "1.0.12",
+      "imported": true,
+      "files": [
+        ".json"
+      ],
+      "subMetas": {}
+    }
+  },
+  "userData": {
+    "type": "sprite-frame",
+    "fixAlphaTransparencyArtifacts": true,
+    "hasAlpha": true,
+    "redirect": "9b053c2d-679e-4db2-a5df-dbc64abea79f@f9941"
+  }
+}

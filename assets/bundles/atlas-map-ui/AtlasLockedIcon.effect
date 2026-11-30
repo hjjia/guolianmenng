@@ -1,0 +1,73 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: locked-icon-vs:vert
+      frag: locked-icon-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        sourceLightness: { value: [0.40754485, 0.23221876, 0.0, 0.0] }
+        lockedTone: { value: [0.65, 0.10, 0.38, 0.88] }
+        lockedTint: { value: [0.92, 0.97, 1.0, 1.0], editor: { type: color } }
+}%
+
+CCProgram locked-icon-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 uv0;
+  out vec4 color;
+
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      pos = cc_matWorld * pos;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return cc_matViewProj * pos;
+  }
+}%
+
+CCProgram locked-icon-fs %{
+  precision highp float;
+  #include <builtin/internal/embedded-alpha>
+  in vec2 uv0;
+  in vec4 color;
+  uniform LockedIcon {
+    // Source mean and deviation; every world shares the same target tone and tint.
+    vec4 sourceLightness;
+    // Target mean, deviation, shadow floor and highlight ceiling.
+    vec4 lockedTone;
+    vec4 lockedTint;
+  };
+  #if USE_TEXTURE
+    #pragma builtin(local)
+    layout(set = 2, binding = 12) uniform sampler2D cc_spriteTexture;
+  #endif
+
+  vec4 frag () {
+    vec4 texel = vec4(1.0);
+    #if USE_TEXTURE
+      texel = CCSampleWithAlphaSeparated(cc_spriteTexture, uv0);
+    #endif
+    float lightness = dot(texel.rgb, vec3(0.2126, 0.7152, 0.0722));
+    float normalized = (lightness - sourceLightness.x) / max(sourceLightness.y, 0.0001);
+    float tone = clamp(lockedTone.x + normalized * lockedTone.y, lockedTone.z, lockedTone.w);
+    return vec4(vec3(tone) * lockedTint.rgb * color.rgb, texel.a * lockedTint.a * color.a);
+  }
+}%

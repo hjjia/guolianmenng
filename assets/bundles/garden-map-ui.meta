@@ -1,0 +1,13 @@
+{
+  "ver": "1.2.0",
+  "importer": "directory",
+  "imported": true,
+  "uuid": "0b717ef3-89a1-5612-8cc2-0a6419bd3553",
+  "files": [],
+  "subMetas": {},
+  "userData": {
+    "isBundle": true,
+    "bundleName": "garden-map-ui",
+    "priority": 1
+  }
+}

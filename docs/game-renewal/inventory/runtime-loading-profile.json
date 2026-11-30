@@ -1,0 +1,79 @@
+{
+  "date": "2026-11-12",
+  "baselineCommit": "feceebe",
+  "environment": {
+    "runtime": "Creator 3.8.0 QR browser preview (localhost mirror)",
+    "browser": "Desktop Chrome headless, software WebGL",
+    "simulation": true,
+    "cpuThrottle": 4,
+    "latencyMilliseconds": 60,
+    "downloadBytesPerSecond": 1048576,
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "freshBrowserPerSample": true,
+    "atlasIdleMilliseconds": 250,
+    "gardenIdleMilliseconds": 0,
+    "samplesPerVersion": {
+      "before": 1,
+      "after": 2
+    }
+  },
+  "note": "Controlled local simulation, not a physical-phone or release-build measurement. Each interval includes awaited scene/resource loading and stops when the destination is interactive.",
+  "timings": [
+    {
+      "name": "atlasToGarden",
+      "beforeMilliseconds": 12780,
+      "afterMilliseconds": 9003,
+      "reductionPercent": 29.6
+    },
+    {
+      "name": "gardenToPlayableBattle",
+      "beforeMilliseconds": 25263,
+      "afterMilliseconds": 8459,
+      "reductionPercent": 66.5
+    },
+    {
+      "name": "clearRefillAndUnlock",
+      "beforeMilliseconds": 1188,
+      "afterMilliseconds": 777,
+      "reductionPercent": 34.6
+    }
+  ],
+  "refill": {
+    "pieces": 30,
+    "beforeReusedNodes": 0,
+    "afterReusedNodes": 27,
+    "turnsCommitted": 1
+  },
+  "pageErrors": {
+    "before": [],
+    "after": []
+  },
+  "reproduce": "PLAYWRIGHT_MODULE=/path/to/playwright npm run gameplay:profile -- latest",
+  "reportPath": "temp/gameplay-checks/performance-latest.json",
+  "verificationRun": {
+    "command": "npm run gameplay:profile -- latest",
+    "timings": [
+      {
+        "name": "atlasToGarden",
+        "milliseconds": 8970
+      },
+      {
+        "name": "gardenToPlayableBattle",
+        "milliseconds": 8781
+      },
+      {
+        "name": "clearRefillAndUnlock",
+        "milliseconds": 778
+      }
+    ],
+    "moveAfter": {
+      "pieces": 30,
+      "turn": 1,
+      "reusedNodes": 27
+    },
+    "errors": []
+  }
+}

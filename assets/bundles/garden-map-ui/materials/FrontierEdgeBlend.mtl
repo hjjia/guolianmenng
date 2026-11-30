@@ -1,0 +1,40 @@
+{
+  "__type__": "cc.Material",
+  "_name": "FrontierEdgeBlend",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "ed2f6b4b-d14f-40a4-882c-43ad901b8c3b",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true,
+      "IS_GRAY": false,
+      "CC_USE_EMBEDDED_ALPHA": false
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "blendParams": {
+        "__type__": "cc.Vec4",
+        "x": 0.18,
+        "y": 0,
+        "z": 0,
+        "w": 0
+      }
+    }
+  ]
+}

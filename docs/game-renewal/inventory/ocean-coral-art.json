@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-16",
+  "tool": "built-in image_gen.imagegen",
+  "transparentBackground": true,
+  "assets": [
+    {
+      "state": "dormant",
+      "name": "ocean_coral_dormant_v1.webp",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-d2116e12-59b9-414f-9274-e02c13e3b91e.png",
+      "prompt": "Edit this living coral game sprite to its DORMANT / UNRESTORED state. Preserve exactly the same transparent square canvas, centered sea-green rock foot and bottom contact line, viewpoint, and hand-painted material style. Reduce the coral to a SHORT compact cluster with three blunt curled stubs at roughly 40% of the original height and 45% width, leaving genuinely transparent empty space above and around it. The body is desaturated dusky lavender/grey-rose, sea-green base, faint pale closed polyp tips, no bright pink bloom. It should look asleep but alive, not dead rubble or a stone blocking obstacle. All silhouette edges crisp with no outside mist or white haze. Do not recenter or enlarge the small object to fill the canvas. No text, numbers, faces, bubbles, arrows, UI badges or extra objects. Genuine transparent background.",
+      "reference": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-abd0c53e-3c11-4356-8418-ef2a73385245.png",
+      "master": "art-handoff/ocean-coral-2026-11-16/ocean_coral_dormant_v1.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_coral_dormant_v1.webp",
+      "sha256": "ddc99e77caa8db7a39146eb044fd389383d714ff490825803e68898b15386df5"
+    },
+    {
+      "state": "growing",
+      "name": "ocean_coral_growing_v1.webp",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-04bb423d-2854-41c2-96fa-8a8ce36d5a51.png",
+      "prompt": "Edit this fully blooming coral game sprite to its intermediate GROWING / HALF-RESTORED state. Keep the exact transparent square canvas, same centered sea-green rock foot, bottom contact line, viewpoint and hand-painted material style. Simplify to THREE main coral branches at around 65% of the original height and width with a few short rounded side buds; leave transparent empty room above and to the sides. Color the lower branches warm rose-pink transitioning to lavender tips, with small ivory closed polyp buds. Less full and less vivid than the original mature fan, visibly more alive and branched than a small dormant stump. Preserve clear readable forms at 85px. No haze, outside glow, background, text, numbers, faces, bubbles, arrows or status badges. Do not enlarge the shorter object to fill the canvas. Genuine transparent background.",
+      "reference": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-abd0c53e-3c11-4356-8418-ef2a73385245.png",
+      "master": "art-handoff/ocean-coral-2026-11-16/ocean_coral_growing_v1.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_coral_growing_v1.webp",
+      "sha256": "893172950fcbcd8ba455663fad86bc19cf6b2094ee9449a35148cdaf61d34b42"
+    },
+    {
+      "state": "bloom",
+      "name": "ocean_coral_bloom_v1.webp",
+      "source": "/Users/jia/.codex/generated_images/01a1e2dc-03af-74c0-9f05-5f302270ea1a/exec-abd0c53e-3c11-4356-8418-ef2a73385245.png",
+      "prompt": "Use case: stylized-concept. One production sprite for a polished hand-painted 2.5D underwater mobile matching game, genuine transparent square background. A LIVING RESTORED CORAL in its fully BLOOMING growth state: a compact branching pink/lilac staghorn coral fan, branching upward in a wide graceful V, three large readable softly rounded branches with smaller ivory-tipped polyp buds, luminous sea-green lower stalk and a low smooth teal rock foot. Same pearl-white, rose, lavender and sea-glass palette as ornate fairytale underwater shell architecture. This is a living branching plant to cultivate, clearly different from a layered solid reef obstacle or a fish. No anthropomorphic face. Centered front view slightly from above, crisp silhouette at 85px, controlled gentle highlight without outside glow. Composition occupies 82% square width, top at 8%, bottom contact line at 90%; transparent empty corners. No pearl, shells, wooden box, water background, digits, text, arrows, UI frame, status badges, bubbles, particles or surrounding scenery. Individual isolated game sprite, not a sheet.",
+      "reference": null,
+      "master": "art-handoff/ocean-coral-2026-11-16/ocean_coral_bloom_v1.png",
+      "asset": "assets/bundles/theme-ocean/ui/ocean_coral_bloom_v1.webp",
+      "sha256": "7c2d046831681e205b45764536ce6ca63c2e7daf0b44983a5c94722f155f7c21"
+    }
+  ]
+}

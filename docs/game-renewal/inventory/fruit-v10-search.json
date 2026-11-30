@@ -1,0 +1,1741 @@
+{
+  "humanRates": false,
+  "identity": {
+    "recipeVersion": 10,
+    "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+    "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+    "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+  },
+  "seeds": {
+    "offset": 2048,
+    "count": 32
+  },
+  "rows": [
+    {
+      "name": "planning",
+      "search": {
+        "candidates": 12,
+        "samples": 4,
+        "depth": 3,
+        "branches": 3
+      },
+      "runs": 384,
+      "wins": 177,
+      "seedClusterInterval95": [
+        0.3984375,
+        0.5260416666666666
+      ],
+      "seconds": 609.37,
+      "executionWorkers": [
+        1
+      ],
+      "simulationsPerGame": 2930.5390625,
+      "cases": [
+        {
+          "tier": "intro",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 20,
+          "winInterval95": [
+            0.4525440735307745,
+            0.7706611269054578
+          ],
+          "simulations": 111597,
+          "averageBudget": 25,
+          "averageSpare": 8.8,
+          "failed": {
+            "collect": 0,
+            "crates": 7,
+            "ice": 0,
+            "plants": 8,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "c71ddf538ab2609df0ad9b329ccb74fce73dc026f288dd19f504b76fed94589d",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 12,
+          "winInterval95": [
+            0.22933887309454212,
+            0.5474559264692255
+          ],
+          "simulations": 113952,
+          "averageBudget": 19,
+          "averageSpare": 4.25,
+          "failed": {
+            "collect": 0,
+            "crates": 0,
+            "ice": 9,
+            "plants": 14,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "1b4808641ed4244996de32f38c96e02a6a4131a9695f976a835613427c0839b5",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 10,
+          "winInterval95": [
+            0.17952541633609734,
+            0.4856667830095541
+          ],
+          "simulations": 64209,
+          "averageBudget": 12,
+          "averageSpare": 2.4,
+          "failed": {
+            "collect": 0,
+            "crates": 20,
+            "ice": 0,
+            "plants": 8,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "d5af2d7f83588776c7ceeec67f91890811d79f7c7826633a8d2db90d1c788833",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 25,
+          "winInterval95": [
+            0.6124500635075647,
+            0.8897616374739581
+          ],
+          "simulations": 123045,
+          "averageBudget": 24,
+          "averageSpare": 7.48,
+          "failed": {
+            "collect": 0,
+            "crates": 3,
+            "ice": 5,
+            "plants": 3,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "6353075e761fa855104cfba55579ba8a9b523a30879fe766da7525821c01375e",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 13,
+          "winInterval95": [
+            0.2551963484266544,
+            0.5773997512461713
+          ],
+          "simulations": 111567,
+          "averageBudget": 19,
+          "averageSpare": 5.153846153846154,
+          "failed": {
+            "collect": 0,
+            "crates": 11,
+            "ice": 0,
+            "plants": 16,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "bd8d49078c6a35062a044ac9dc7b042376fd2b05dc2a72c108069e0bc9057e28",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 14,
+          "winInterval95": [
+            0.2816533111504036,
+            0.6067440886314801
+          ],
+          "simulations": 105166,
+          "averageBudget": 16,
+          "averageSpare": 3,
+          "failed": {
+            "collect": 3,
+            "crates": 0,
+            "ice": 10,
+            "plants": 11,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "19640bbaf5f608ab1b50173df76aa2df4f1d17a00bb6df341e8d4b6dd3ba8382",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 14,
+          "winInterval95": [
+            0.2816533111504036,
+            0.6067440886314801
+          ],
+          "simulations": 58852,
+          "averageBudget": 12,
+          "averageSpare": 2.2857142857142856,
+          "failed": {
+            "collect": 0,
+            "crates": 16,
+            "ice": 0,
+            "plants": 8,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "3f7c10e7a791398d50ff2a055f2b0f0cd5fea20806ceb8b34ce27befd245cd3e",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 16,
+          "winInterval95": [
+            0.33630882869327483,
+            0.6636911713067252
+          ],
+          "simulations": 93631,
+          "averageBudget": 17,
+          "averageSpare": 4.8125,
+          "failed": {
+            "collect": 0,
+            "crates": 11,
+            "ice": 9,
+            "plants": 3,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "65804d0d2ac11029479cb375001a73149e5a18b1bddbeb6bf8f61295c771981e",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 16,
+          "winInterval95": [
+            0.33630882869327483,
+            0.6636911713067252
+          ],
+          "simulations": 100874,
+          "averageBudget": 19,
+          "averageSpare": 3.9375,
+          "failed": {
+            "collect": 4,
+            "crates": 7,
+            "ice": 0,
+            "plants": 12,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "bfea114b3c98f7d857b53f7a9c2c9bfee31e0d79bf44ebc5edcb12ae8f9837c9",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 10,
+          "winInterval95": [
+            0.17952541633609734,
+            0.4856667830095541
+          ],
+          "simulations": 97384,
+          "averageBudget": 15,
+          "averageSpare": 1.5,
+          "failed": {
+            "collect": 13,
+            "crates": 0,
+            "ice": 15,
+            "plants": 15,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "ed2ec3b328acff5fee79138969ea28d37fc45c80e75391f6381eebbeae83ac1c",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 14,
+          "winInterval95": [
+            0.2816533111504036,
+            0.6067440886314801
+          ],
+          "simulations": 55462,
+          "averageBudget": 11,
+          "averageSpare": 1.8571428571428572,
+          "failed": {
+            "collect": 0,
+            "crates": 15,
+            "ice": 0,
+            "plants": 13,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "80574a81dc3f6575e5469488a0d5ea03a142ba596e1eb78ae186d6ac6cdd6e01",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "planning",
+          "runs": 32,
+          "wins": 13,
+          "winInterval95": [
+            0.2551963484266544,
+            0.5773997512461713
+          ],
+          "simulations": 89588,
+          "averageBudget": 14,
+          "averageSpare": 3.076923076923077,
+          "failed": {
+            "collect": 0,
+            "crates": 12,
+            "ice": 11,
+            "plants": 3,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "887eed3c8d6ca3694964f5208983959f1c61750fecb1bf0a66bbab8dd87f4b47",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        }
+      ]
+    },
+    {
+      "name": "mcts-24",
+      "search": {
+        "iterations": 24,
+        "depth": 5,
+        "candidates": 12,
+        "branches": 3
+      },
+      "runs": 384,
+      "wins": 138,
+      "seedClusterInterval95": [
+        0.3046875,
+        0.4140625
+      ],
+      "seconds": 572.05,
+      "executionWorkers": [
+        1
+      ],
+      "simulationsPerGame": 1743.515625,
+      "cases": [
+        {
+          "tier": "intro",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 17,
+          "winInterval95": [
+            0.3644951711897464,
+            0.6913061289193116
+          ],
+          "simulations": 77107,
+          "averageBudget": 25,
+          "averageSpare": 7.588235294117647,
+          "failed": {
+            "collect": 0,
+            "crates": 8,
+            "ice": 0,
+            "plants": 8,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "c71ddf538ab2609df0ad9b329ccb74fce73dc026f288dd19f504b76fed94589d",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 13,
+          "winInterval95": [
+            0.2551963484266544,
+            0.5773997512461713
+          ],
+          "simulations": 65008,
+          "averageBudget": 19,
+          "averageSpare": 2.8461538461538463,
+          "failed": {
+            "collect": 1,
+            "crates": 0,
+            "ice": 13,
+            "plants": 12,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "1b4808641ed4244996de32f38c96e02a6a4131a9695f976a835613427c0839b5",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 6,
+          "winInterval95": [
+            0.08889544689565954,
+            0.3530915520137596
+          ],
+          "simulations": 38621,
+          "averageBudget": 12,
+          "averageSpare": 2.6666666666666665,
+          "failed": {
+            "collect": 0,
+            "crates": 23,
+            "ice": 0,
+            "plants": 15,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "d5af2d7f83588776c7ceeec67f91890811d79f7c7826633a8d2db90d1c788833",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 17,
+          "winInterval95": [
+            0.3644951711897464,
+            0.6913061289193116
+          ],
+          "simulations": 76793,
+          "averageBudget": 24,
+          "averageSpare": 5.823529411764706,
+          "failed": {
+            "collect": 0,
+            "crates": 8,
+            "ice": 6,
+            "plants": 4,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "6353075e761fa855104cfba55579ba8a9b523a30879fe766da7525821c01375e",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 12,
+          "winInterval95": [
+            0.22933887309454212,
+            0.5474559264692255
+          ],
+          "simulations": 64432,
+          "averageBudget": 19,
+          "averageSpare": 3.3333333333333335,
+          "failed": {
+            "collect": 3,
+            "crates": 10,
+            "ice": 0,
+            "plants": 15,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "bd8d49078c6a35062a044ac9dc7b042376fd2b05dc2a72c108069e0bc9057e28",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 10,
+          "winInterval95": [
+            0.17952541633609734,
+            0.4856667830095541
+          ],
+          "simulations": 54556,
+          "averageBudget": 16,
+          "averageSpare": 2.6,
+          "failed": {
+            "collect": 10,
+            "crates": 0,
+            "ice": 15,
+            "plants": 16,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "19640bbaf5f608ab1b50173df76aa2df4f1d17a00bb6df341e8d4b6dd3ba8382",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 14,
+          "winInterval95": [
+            0.2816533111504036,
+            0.6067440886314801
+          ],
+          "simulations": 37629,
+          "averageBudget": 12,
+          "averageSpare": 1.7142857142857142,
+          "failed": {
+            "collect": 0,
+            "crates": 16,
+            "ice": 0,
+            "plants": 11,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "3f7c10e7a791398d50ff2a055f2b0f0cd5fea20806ceb8b34ce27befd245cd3e",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 14,
+          "winInterval95": [
+            0.2816533111504036,
+            0.6067440886314801
+          ],
+          "simulations": 55901,
+          "averageBudget": 17,
+          "averageSpare": 3.142857142857143,
+          "failed": {
+            "collect": 0,
+            "crates": 10,
+            "ice": 13,
+            "plants": 4,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "65804d0d2ac11029479cb375001a73149e5a18b1bddbeb6bf8f61295c771981e",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 14,
+          "winInterval95": [
+            0.2816533111504036,
+            0.6067440886314801
+          ],
+          "simulations": 63941,
+          "averageBudget": 19,
+          "averageSpare": 3.142857142857143,
+          "failed": {
+            "collect": 6,
+            "crates": 15,
+            "ice": 0,
+            "plants": 11,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "bfea114b3c98f7d857b53f7a9c2c9bfee31e0d79bf44ebc5edcb12ae8f9837c9",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 6,
+          "winInterval95": [
+            0.08889544689565954,
+            0.3530915520137596
+          ],
+          "simulations": 52158,
+          "averageBudget": 15,
+          "averageSpare": 1.6666666666666667,
+          "failed": {
+            "collect": 20,
+            "crates": 0,
+            "ice": 13,
+            "plants": 15,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "ed2ec3b328acff5fee79138969ea28d37fc45c80e75391f6381eebbeae83ac1c",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 8,
+          "winInterval95": [
+            0.1325240091850904,
+            0.4210655899424448
+          ],
+          "simulations": 35784,
+          "averageBudget": 11,
+          "averageSpare": 1.25,
+          "failed": {
+            "collect": 0,
+            "crates": 21,
+            "ice": 0,
+            "plants": 15,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "80574a81dc3f6575e5469488a0d5ea03a142ba596e1eb78ae186d6ac6cdd6e01",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 7,
+          "winInterval95": [
+            0.11023836252604186,
+            0.3875499364924353
+          ],
+          "simulations": 47580,
+          "averageBudget": 14,
+          "averageSpare": 2.142857142857143,
+          "failed": {
+            "collect": 0,
+            "crates": 16,
+            "ice": 17,
+            "plants": 5,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "887eed3c8d6ca3694964f5208983959f1c61750fecb1bf0a66bbab8dd87f4b47",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        }
+      ]
+    },
+    {
+      "name": "mcts-64",
+      "search": {
+        "iterations": 64,
+        "depth": 5,
+        "candidates": 12,
+        "branches": 3
+      },
+      "runs": 384,
+      "wins": 169,
+      "seedClusterInterval95": [
+        0.3880208333333333,
+        0.4921875
+      ],
+      "seconds": 1577.2,
+      "executionWorkers": [
+        1
+      ],
+      "simulationsPerGame": 4288.434895833333,
+      "cases": [
+        {
+          "tier": "intro",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 23,
+          "winInterval95": [
+            0.5462549057408342,
+            0.8443541950225723
+          ],
+          "simulations": 187427,
+          "averageBudget": 25,
+          "averageSpare": 7,
+          "failed": {
+            "collect": 0,
+            "crates": 6,
+            "ice": 0,
+            "plants": 5,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "c71ddf538ab2609df0ad9b329ccb74fce73dc026f288dd19f504b76fed94589d",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 18,
+          "winInterval95": [
+            0.3932559113685198,
+            0.7183466888495963
+          ],
+          "simulations": 158846,
+          "averageBudget": 19,
+          "averageSpare": 3.388888888888889,
+          "failed": {
+            "collect": 0,
+            "crates": 0,
+            "ice": 9,
+            "plants": 9,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "1b4808641ed4244996de32f38c96e02a6a4131a9695f976a835613427c0839b5",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 9,
+          "winInterval95": [
+            0.15564580497742764,
+            0.45374509425916565
+          ],
+          "simulations": 98327,
+          "averageBudget": 12,
+          "averageSpare": 1.8888888888888888,
+          "failed": {
+            "collect": 0,
+            "crates": 20,
+            "ice": 0,
+            "plants": 10,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "d5af2d7f83588776c7ceeec67f91890811d79f7c7826633a8d2db90d1c788833",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 22,
+          "winInterval95": [
+            0.5143332169904459,
+            0.8204745836639026
+          ],
+          "simulations": 181754,
+          "averageBudget": 24,
+          "averageSpare": 6.7272727272727275,
+          "failed": {
+            "collect": 0,
+            "crates": 3,
+            "ice": 7,
+            "plants": 1,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "6353075e761fa855104cfba55579ba8a9b523a30879fe766da7525821c01375e",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 17,
+          "winInterval95": [
+            0.3644951711897464,
+            0.6913061289193116
+          ],
+          "simulations": 155816,
+          "averageBudget": 19,
+          "averageSpare": 4,
+          "failed": {
+            "collect": 1,
+            "crates": 12,
+            "ice": 0,
+            "plants": 10,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "bd8d49078c6a35062a044ac9dc7b042376fd2b05dc2a72c108069e0bc9057e28",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 9,
+          "winInterval95": [
+            0.15564580497742764,
+            0.45374509425916565
+          ],
+          "simulations": 138215,
+          "averageBudget": 16,
+          "averageSpare": 3.2222222222222223,
+          "failed": {
+            "collect": 8,
+            "crates": 0,
+            "ice": 14,
+            "plants": 14,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "19640bbaf5f608ab1b50173df76aa2df4f1d17a00bb6df341e8d4b6dd3ba8382",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 12,
+          "winInterval95": [
+            0.22933887309454212,
+            0.5474559264692255
+          ],
+          "simulations": 95122,
+          "averageBudget": 12,
+          "averageSpare": 2.5833333333333335,
+          "failed": {
+            "collect": 0,
+            "crates": 16,
+            "ice": 0,
+            "plants": 9,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "3f7c10e7a791398d50ff2a055f2b0f0cd5fea20806ceb8b34ce27befd245cd3e",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 15,
+          "winInterval95": [
+            0.30869387108068835,
+            0.6355048288102536
+          ],
+          "simulations": 138922,
+          "averageBudget": 17,
+          "averageSpare": 3.8,
+          "failed": {
+            "collect": 0,
+            "crates": 11,
+            "ice": 9,
+            "plants": 5,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "65804d0d2ac11029479cb375001a73149e5a18b1bddbeb6bf8f61295c771981e",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 15,
+          "winInterval95": [
+            0.30869387108068835,
+            0.6355048288102536
+          ],
+          "simulations": 156957,
+          "averageBudget": 19,
+          "averageSpare": 4.466666666666667,
+          "failed": {
+            "collect": 4,
+            "crates": 11,
+            "ice": 0,
+            "plants": 12,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "bfea114b3c98f7d857b53f7a9c2c9bfee31e0d79bf44ebc5edcb12ae8f9837c9",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 9,
+          "winInterval95": [
+            0.15564580497742764,
+            0.45374509425916565
+          ],
+          "simulations": 130726,
+          "averageBudget": 15,
+          "averageSpare": 2.5555555555555554,
+          "failed": {
+            "collect": 12,
+            "crates": 0,
+            "ice": 12,
+            "plants": 14,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "ed2ec3b328acff5fee79138969ea28d37fc45c80e75391f6381eebbeae83ac1c",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 10,
+          "winInterval95": [
+            0.17952541633609734,
+            0.4856667830095541
+          ],
+          "simulations": 88437,
+          "averageBudget": 11,
+          "averageSpare": 1.9,
+          "failed": {
+            "collect": 0,
+            "crates": 18,
+            "ice": 0,
+            "plants": 9,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "80574a81dc3f6575e5469488a0d5ea03a142ba596e1eb78ae186d6ac6cdd6e01",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 10,
+          "winInterval95": [
+            0.17952541633609734,
+            0.4856667830095541
+          ],
+          "simulations": 116210,
+          "averageBudget": 14,
+          "averageSpare": 3.2,
+          "failed": {
+            "collect": 0,
+            "crates": 17,
+            "ice": 12,
+            "plants": 5,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "identical-inputs-engine-and-policy",
+            "definitionsSha256": "887eed3c8d6ca3694964f5208983959f1c61750fecb1bf0a66bbab8dd87f4b47",
+            "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857"
+          }
+        }
+      ]
+    },
+    {
+      "name": "mcts-128",
+      "search": {
+        "iterations": 128,
+        "depth": 5,
+        "candidates": 12,
+        "branches": 3
+      },
+      "runs": 384,
+      "wins": 185,
+      "seedClusterInterval95": [
+        0.4322916666666667,
+        0.5364583333333334
+      ],
+      "seconds": 758.249,
+      "executionWorkers": [
+        3,
+        6
+      ],
+      "simulationsPerGame": 8237.395833333334,
+      "cases": [
+        {
+          "tier": "intro",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 25,
+          "winInterval95": [
+            0.6124500635075647,
+            0.8897616374739581
+          ],
+          "simulations": 341843,
+          "averageBudget": 25,
+          "averageSpare": 8.24,
+          "failed": {
+            "collect": 0,
+            "crates": 6,
+            "ice": 0,
+            "plants": 4,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 18,
+          "winInterval95": [
+            0.3932559113685198,
+            0.7183466888495963
+          ],
+          "simulations": 302800,
+          "averageBudget": 19,
+          "averageSpare": 4.222222222222222,
+          "failed": {
+            "collect": 0,
+            "crates": 0,
+            "ice": 10,
+            "plants": 8,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 13,
+          "winInterval95": [
+            0.2551963484266544,
+            0.5773997512461713
+          ],
+          "simulations": 188361,
+          "averageBudget": 12,
+          "averageSpare": 2.076923076923077,
+          "failed": {
+            "collect": 0,
+            "crates": 18,
+            "ice": 0,
+            "plants": 7,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "intro",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 28,
+          "winInterval95": [
+            0.7193169451834978,
+            0.9502986561251991
+          ],
+          "simulations": 314455,
+          "averageBudget": 24,
+          "averageSpare": 7.928571428571429,
+          "failed": {
+            "collect": 0,
+            "crates": 1,
+            "ice": 3,
+            "plants": 0,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 17,
+          "winInterval95": [
+            0.3644951711897464,
+            0.6913061289193116
+          ],
+          "simulations": 299810,
+          "averageBudget": 19,
+          "averageSpare": 4.588235294117647,
+          "failed": {
+            "collect": 2,
+            "crates": 11,
+            "ice": 0,
+            "plants": 9,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 13,
+          "winInterval95": [
+            0.2551963484266544,
+            0.5773997512461713
+          ],
+          "simulations": 267798,
+          "averageBudget": 16,
+          "averageSpare": 2.6153846153846154,
+          "failed": {
+            "collect": 6,
+            "crates": 0,
+            "ice": 8,
+            "plants": 14,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 14,
+          "winInterval95": [
+            0.2816533111504036,
+            0.6067440886314801
+          ],
+          "simulations": 183597,
+          "averageBudget": 12,
+          "averageSpare": 2.642857142857143,
+          "failed": {
+            "collect": 0,
+            "crates": 17,
+            "ice": 0,
+            "plants": 4,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "advanced",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 14,
+          "winInterval95": [
+            0.2816533111504036,
+            0.6067440886314801
+          ],
+          "simulations": 280374,
+          "averageBudget": 17,
+          "averageSpare": 3.2142857142857144,
+          "failed": {
+            "collect": 0,
+            "crates": 13,
+            "ice": 6,
+            "plants": 6,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "hard",
+          "family": "crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 13,
+          "winInterval95": [
+            0.2551963484266544,
+            0.5773997512461713
+          ],
+          "simulations": 324786,
+          "averageBudget": 19,
+          "averageSpare": 3.1538461538461537,
+          "failed": {
+            "collect": 4,
+            "crates": 10,
+            "ice": 0,
+            "plants": 15,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "ice-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 5,
+          "winInterval95": [
+            0.0686442028250571,
+            0.3175414959753039
+          ],
+          "simulations": 262919,
+          "averageBudget": 15,
+          "averageSpare": 2.2,
+          "failed": {
+            "collect": 15,
+            "crates": 0,
+            "ice": 16,
+            "plants": 18,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "crate-bridge-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 12,
+          "winInterval95": [
+            0.22933887309454212,
+            0.5474559264692255
+          ],
+          "simulations": 169992,
+          "averageBudget": 11,
+          "averageSpare": 2.1666666666666665,
+          "failed": {
+            "collect": 0,
+            "crates": 17,
+            "ice": 0,
+            "plants": 7,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        },
+        {
+          "tier": "master",
+          "difficulty": "trial",
+          "family": "ice-crate-plant",
+          "strategy": "mcts",
+          "runs": 32,
+          "wins": 13,
+          "winInterval95": [
+            0.2551963484266544,
+            0.5773997512461713
+          ],
+          "simulations": 226425,
+          "averageBudget": 14,
+          "averageSpare": 2.4615384615384617,
+          "failed": {
+            "collect": 0,
+            "crates": 9,
+            "ice": 10,
+            "plants": 5,
+            "bridge": 0
+          },
+          "seedOffset": 2048,
+          "sourceIdentity": {
+            "recipeVersion": 10,
+            "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+            "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+            "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+          },
+          "verification": {
+            "kind": "fresh-simulation"
+          }
+        }
+      ]
+    }
+  ],
+  "convergence": [
+    {
+      "from": "mcts-24",
+      "to": "mcts-64",
+      "total": 384,
+      "firstPathChanges": 209,
+      "gained": 81,
+      "lost": 50,
+      "pairedWinRateChange": 0.08072916666666667,
+      "pairedSeedInterval95": [
+        0.018229166666666668,
+        0.1484375
+      ]
+    },
+    {
+      "from": "mcts-64",
+      "to": "mcts-128",
+      "total": 384,
+      "firstPathChanges": 152,
+      "gained": 69,
+      "lost": 53,
+      "pairedWinRateChange": 0.041666666666666664,
+      "pairedSeedInterval95": [
+        -0.0026041666666666665,
+        0.09114583333333333
+      ]
+    }
+  ],
+  "limitation": "Stochastic bounded search; budget stability and completion rates do not establish optimal play or human difficulty. Compare simulations/game for cost; wall time uses different worker counts and concurrent load."
+}

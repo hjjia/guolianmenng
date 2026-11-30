@@ -1,0 +1,21 @@
+{
+  "version": 6,
+  "collection": "Left category rail with shared inventory art",
+  "activities": {
+    "wheel": "WheelActivityDialog",
+    "quests": "QuestActivityDialog",
+    "commissions": "CommissionActivityDialog"
+  },
+  "card": "AT-CARD-V6",
+  "workshop": "AT-WORKSHOP-V6",
+  "wheelPrizeIconSize": 26,
+  "buttonInsets": {
+    "UI-R01": {
+      "right": 92
+    },
+    "UI-R02": {
+      "right": 105
+    }
+  },
+  "nativeWidth": 720
+}

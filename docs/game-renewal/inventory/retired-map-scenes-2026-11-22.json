@@ -1,0 +1,253 @@
+{
+  "version": 1,
+  "date": "2026-11-22",
+  "baseline": "0072d5182625ff0699aa97b56ca9d4f4a2f3878b",
+  "backupRoot": "/Users/jia/Documents/workplaces/co/guolianmeng-art-backup/2026-11-22/retired-map-scenes",
+  "method": "Removed superseded physical scenes from build roots; reviewed Cocos dependencies and runtime navigation; all shared current-scene assets stay in place. Copy the complete reviewed set and verify SHA-256 before removal.",
+  "assets": [
+    {
+      "path": "assets/bundles/atlas-map-ui/AtlasTransitionBlend.mtl",
+      "bytes": 723,
+      "sha256": "fd9ee1f0dd849c56d7d205dcc3d771aa1f2f13ee3a98126ae621da56f8e4e32b",
+      "uuid": "e3b4f716-4eba-538b-af37-ddf35ddc8baa",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/atlas-map-ui/AtlasTransitionBlend.mtl.meta",
+        "bytes": 184,
+        "sha256": "c1d8bfd8244796d4a3a7023d3f7b24edf397356203685a95ef34fa2e9dd9fca6"
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/cloud-bank.webp",
+      "bytes": 173882,
+      "sha256": "2c9cd30c4fd0bf3a4b58579856a2eb889708d2acd7319ad86caf17f02f2255e4",
+      "uuid": "232cf365-e039-50af-a645-41a5d7fb7161",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/atlas-map-ui/art/cloud-bank.webp.meta",
+        "bytes": 2832,
+        "sha256": "cf04d557749373af1a293518274f8b69494373c0ac52702a1a4cff46b5d9e92b"
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll/forest-ocean.webp",
+      "bytes": 135502,
+      "sha256": "b05e1b8571cc39eeb7fcedd770b40c14db4aca566c130ee2a6a7495caba50741",
+      "uuid": "30bd42fe-65b6-547d-a6e7-3fbd68b85205",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/atlas-map-ui/art/scroll/forest-ocean.webp.meta",
+        "bytes": 2837,
+        "sha256": "bab21227129bac43bda83a3167793e007d2e39160c550dadd2325c7b0619a49c"
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll/forest.webp",
+      "bytes": 355316,
+      "sha256": "8fe676b3eacba792ee37d0e0eb74b9cd8ae5283880fce10aacc7c2443701b9d9",
+      "uuid": "5aa3b842-6941-5d4e-a6f9-19180ba0fa40",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/atlas-map-ui/art/scroll/forest.webp.meta",
+        "bytes": 2835,
+        "sha256": "6465faceef6dd6856334844adad51bd6535398d75ce0f8e613654a1c2d3fe2bb"
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll/fruit-forest.webp",
+      "bytes": 129666,
+      "sha256": "872267b84b6e457ff8d03d81b22a8471f7d515b436d0dcf161eae7602071fc1a",
+      "uuid": "ebd7b613-c333-5934-aa16-bec047e64553",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/atlas-map-ui/art/scroll/fruit-forest.webp.meta",
+        "bytes": 2837,
+        "sha256": "a759aa54104ac0cb0603f9ac38386becac9eea96a35f2efe335bf6caf8098561"
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll/fruit.webp",
+      "bytes": 321988,
+      "sha256": "e992453e21fc2b334b58654d074cefe1d628ed011ec2f953f73b88b48816336b",
+      "uuid": "f542fc87-c473-5bcd-a672-1a486dc2d35c",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/atlas-map-ui/art/scroll/fruit.webp.meta",
+        "bytes": 2833,
+        "sha256": "5eb73c517605211e789c77ed748c17db300050a551eb3570759b39aca7d88920"
+      }
+    },
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll/ocean.webp",
+      "bytes": 260798,
+      "sha256": "b01cf20c9add372fb14c30029be475cb2ab6fdaf22915e45b48c2616c00fb756",
+      "uuid": "51f30fc8-94ab-58c7-a8ef-0b4b0fc290aa",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/atlas-map-ui/art/scroll/ocean.webp.meta",
+        "bytes": 2833,
+        "sha256": "640b690e1b231edf7e9aa23ca0e81e263491100205a04d9d53d86155d40803f7"
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/animations/BuildingRadiance.anim",
+      "bytes": 50853,
+      "sha256": "a7e31be8896c6e59746369e7775ff81874db626638b7cec0e169443b78e64704",
+      "uuid": "a751a095-0df5-579a-a799-bfd9b1ec072b",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/map-marker-fx/animations/BuildingRadiance.anim.meta",
+        "bytes": 224,
+        "sha256": "cbea21df8169bea4816a1df01c4cdb9781bb5769780f1933ee51d52e2320e992"
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/animations/BuildingRadiance_Demo.anim",
+      "bytes": 50858,
+      "sha256": "bed19a78ff360e62015b7371b008cc571795c389cdb2b974d79258a2a995bd9f",
+      "uuid": "7f94e533-49be-50c8-aeb5-1d47aeca0e46",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/map-marker-fx/animations/BuildingRadiance_Demo.anim.meta",
+        "bytes": 229,
+        "sha256": "fff3d113069cb63b4b5a9d28c5a1b8a14ce97834baa2b2199305b2e0f69ba29d"
+      }
+    },
+    {
+      "path": "assets/bundles/map-marker-fx/prefabs/BuildingCurrentMarker.prefab",
+      "bytes": 24031,
+      "sha256": "157a823b73e61373b791d5840af6c929ef5a7876b51c0db3f86c3df390e2ecb6",
+      "uuid": "81dad320-6303-527f-a95b-d205834669e6",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/map-marker-fx/prefabs/BuildingCurrentMarker.prefab.meta",
+        "bytes": 229,
+        "sha256": "4e278e5e3340064538980f4b13bb81831413edd3046475960c919666a7f198fa"
+      }
+    },
+    {
+      "path": "assets/bundles/park-map-ui/icons/fruit_dew_locked.webp",
+      "bytes": 131666,
+      "sha256": "711e017605d5fd3f9228d47c6e773f605dcd25e4edd0ca126dcaf91416cd37f3",
+      "uuid": "4bbbed24-20b6-5f93-bac5-dd3b4728c84a",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/park-map-ui/icons/fruit_dew_locked.webp.meta",
+        "bytes": 2844,
+        "sha256": "460b2edafa50dc8e999f9c2608774721556b2bfc86906e15d6b09a62b13361ac"
+      }
+    },
+    {
+      "path": "assets/bundles/park-map-ui/layouts/SmallGardenEntry.prefab",
+      "bytes": 38411,
+      "sha256": "c41de77951e58cb4bd8f11a40425a3e36b4d4da0088cc2d0ded0858e739da1e2",
+      "uuid": "7ed473a6-1998-5d6a-8ea4-c406928edf57",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/park-map-ui/layouts/SmallGardenEntry.prefab.meta",
+        "bytes": 224,
+        "sha256": "1510f453b0c2263b8356ba7b7d172abd4365a75527793ea7a8dd81f76ed562d2"
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/shadows/name_shadow.webp",
+      "bytes": 5078,
+      "sha256": "c2346f8f2cb1a053b6a691a5ca9c1bafa5f0f2022365034a87e6cd2d9a109f15",
+      "uuid": "f0a7342e-8c1a-5a71-bce6-ad5862d11ee4",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/world-map-ui/shadows/name_shadow.webp.meta",
+        "bytes": 2828,
+        "sha256": "ef2392fd7febf8acf7b32a90856981bff192ede053835f46b9146f16b4cb7133"
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/ui/name_flourish_forest_v2.webp",
+      "bytes": 29654,
+      "sha256": "36cfb415aea8ff97ab5f8b699f5d7a872eacc1d8f3426933fa7e00afded14f0e",
+      "uuid": "8e2475ba-440a-57f6-acc7-39cd8b99b258",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/world-map-ui/ui/name_flourish_forest_v2.webp.meta",
+        "bytes": 2848,
+        "sha256": "a16dc815ad70c0d7f4ef471803054e8a1782a70376c999c16f483d9417bc6c3b"
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/ui/name_flourish_fruit_v2.webp",
+      "bytes": 24672,
+      "sha256": "702a595adcc64209959acc0bce4da71cc377239dfb6ad747a32011985712f974",
+      "uuid": "75eed705-35c8-5a6b-a56c-44433eaa682b",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/world-map-ui/ui/name_flourish_fruit_v2.webp.meta",
+        "bytes": 2858,
+        "sha256": "dff33391b5ee08b7436e661384bd914e9f42e4745cb80bebbdc69b6dffe39db4"
+      }
+    },
+    {
+      "path": "assets/bundles/world-map-ui/ui/name_flourish_ocean_v2.webp",
+      "bytes": 24440,
+      "sha256": "121255241e4ff10559e0d5e7c92b9f7c81da313a3399d7f120a19529401e2611",
+      "uuid": "db5760f9-5bec-51d7-a446-7fc23c2964b9",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/bundles/world-map-ui/ui/name_flourish_ocean_v2.webp.meta",
+        "bytes": 2846,
+        "sha256": "a95fb07237112aad4ea6f90e8387ebcad960e69b4783827d611ede8b2138312e"
+      }
+    },
+    {
+      "path": "assets/scenes/AtlasMap.scene",
+      "bytes": 177721,
+      "sha256": "18fccf437e624b684ba417d68b861dfee4292c0183777fc1b45b4c9722c1bbe4",
+      "uuid": "b9d5dc66-226b-53ca-a240-9a3fc336e947",
+      "reason": "Superseded map scene; navigation resolves to AtlasMapV4 or a dedicated world route scene",
+      "meta": {
+        "path": "assets/scenes/AtlasMap.scene.meta",
+        "bytes": 181,
+        "sha256": "815f70b58e507aec14e58fdd6a14635b83ef888e5bb487a89b19b148a15f5b6e"
+      }
+    },
+    {
+      "path": "assets/scenes/GardenMap.scene",
+      "bytes": 39970,
+      "sha256": "cff4a962821a26e8c98b735b220524f98632b20ab70f062c630ce29a5a3bab5b",
+      "uuid": "0e70560d-e707-49cf-a065-c9206e1d2718",
+      "reason": "Superseded map scene; navigation resolves to AtlasMapV4 or a dedicated world route scene",
+      "meta": {
+        "path": "assets/scenes/GardenMap.scene.meta",
+        "bytes": 181,
+        "sha256": "06d316c9c0f92f49a2854f3b2408124281970a0198cd305d25a7e5beb4f59472"
+      }
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/AtlasFogView.ts",
+      "bytes": 822,
+      "sha256": "97881d151ae19e9a03ee3e9f3d0c1cce679feb08e65fe44d592de809d0aac1c3",
+      "uuid": "389a1b73-582b-55b0-a759-4b7e5f529af4",
+      "reason": "Only referenced by the superseded AtlasMap or its exclusive prefabs",
+      "meta": {
+        "path": "assets/scripts/ui/gameplay/AtlasFogView.ts.meta",
+        "bytes": 171,
+        "sha256": "fb94a827b1adc714988686ed755c0c057fa903c1e3df65eeedc060b1d799038d"
+      }
+    }
+  ],
+  "folderMetadata": [
+    {
+      "path": "assets/bundles/atlas-map-ui/art/scroll.meta",
+      "bytes": 169,
+      "sha256": "4ccd218e832796a128eea4eca6866f45f5b99da9563984c41474182d9930348c"
+    },
+    {
+      "path": "assets/bundles/park-map-ui/layouts.meta",
+      "bytes": 169,
+      "sha256": "c955bd4b626be57cf3de612a666c14d0546d6fd1998493ff0fefc77929e75fa6"
+    }
+  ],
+  "emptyDirectories": [
+    "assets/bundles/atlas-map-ui/art/scroll",
+    "assets/bundles/park-map-ui/layouts"
+  ]
+}

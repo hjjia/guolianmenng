@@ -1,0 +1,54 @@
+{
+  "__type__": "cc.Material",
+  "_name": "MapIconContrast",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "7418fb4e-58e4-42cc-8485-b769b02c5157",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true,
+      "IS_GRAY": false,
+      "CC_USE_EMBEDDED_ALPHA": false
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "iconParams": {
+        "__type__": "cc.Vec4",
+        "x": 1.25,
+        "y": 0.026041666666666668,
+        "z": 0.052083333333333336,
+        "w": 0.86
+      },
+      "outlineColor": {
+        "__type__": "cc.Vec4",
+        "x": 1,
+        "y": 0.95,
+        "z": 0.78,
+        "w": 0.98
+      },
+      "shadowColor": {
+        "__type__": "cc.Vec4",
+        "x": 0.025,
+        "y": 0.075,
+        "z": 0.085,
+        "w": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-13",
+  "assets": [
+    {
+      "asset": "assets/bundles/map-marker-fx/avatars/orchard-guardian-boy.webp",
+      "source": "art-handoff/garden-workshop-2026-11-13/orchard_guardian_boy.png",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: permanent premium fantasy mobile puzzle game avatar icon. Create one charming young male orchard guardian portrait, curly chestnut hair, friendly expressive face, apple-red and emerald green short cape with golden leaf embroidery, small apple blossom and leaf crown, a tiny amber dew jewel brooch. Hand-painted polished 3D casual fantasy game artwork, warm gold light, beautiful clean gold circular portrait rim. Head and shoulders tightly framed centered inside one round medallion filling 88 percent of a square canvas. Light cream backdrop only INSIDE the medallion, outside the round rim truly transparent alpha. Readable facial expression at 64px, suitable alongside whimsical boy/girl travel portraits. No letters, no words, no numbers, no watermark, no extra medallions, no background scene.",
+      "transparent_background": true,
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "a2141240808ca8daa9f0e62e44cd4faeec729e658465162961f1e1f00a224593"
+    },
+    {
+      "asset": "assets/bundles/map-marker-fx/avatars/orchard-guardian-girl.webp",
+      "source": "art-handoff/garden-workshop-2026-11-13/orchard_guardian_girl.png",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: permanent premium fantasy mobile puzzle game avatar icon. Create one charming young female orchard guardian portrait, chestnut braided hair, friendly expressive face, apple-red and emerald green cloak with golden leaf embroidery, delicate apple blossom and leaf crown, a tiny amber dew jewel brooch. Hand-painted polished 3D casual fantasy game artwork, warm gold light, beautiful clean gold circular portrait rim. Head and shoulders tightly framed centered inside one round medallion filling 88 percent of a square canvas. Light cream backdrop only INSIDE the medallion, outside the round rim truly transparent alpha. Readable facial expression at 64px, suitable alongside whimsical boy/girl travel portraits. No letters, no words, no numbers, no watermark, no extra medallions, no background scene.",
+      "transparent_background": true,
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "f7a3be3b23790c25fe5e24466cd8bfab3e6ebb17508eed42d265fec254132065"
+    },
+    {
+      "asset": "assets/bundles/gameplay-ui/global/harvest_badge.webp",
+      "source": "art-handoff/garden-workshop-2026-11-13/harvest_badge.png",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: stylized-concept. Asset type: crafted material inventory icon for an enchanted orchard mobile puzzle game. One compact gorgeous harvest emblem: a large ruby red apple with two vivid emerald leaves set in a round polished gold wreath of tiny fruit blossoms and wheat-like gold leaves, with a small honey amber jewel at the bottom. Distinct gold and red crafted medallion silhouette, not a coin, not a water droplet, no character. Polished painterly 3D mobile fantasy game inventory art. Centered readable at 48px; one emblem fills 82 percent of square canvas with generous clear margins. True transparent alpha background outside the emblem. No ribbon text, no letters, no words, no numerals, no rectangular background, no watermark.",
+      "transparent_background": true,
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "3250c1f76c48adc6686ca05690a3aa827ef8d3abb2f1c682b58782adbd971806"
+    }
+  ]
+}

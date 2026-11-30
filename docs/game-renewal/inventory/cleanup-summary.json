@@ -1,0 +1,159 @@
+{
+  "date": "2026-11-12",
+  "baseline": "67d046f",
+  "scenes": {
+    "startScene": "Launch",
+    "scenes": [
+      "Launch",
+      "AtlasMap",
+      "GardenMap",
+      "Battle",
+      "Shop"
+    ]
+  },
+  "before": {
+    "files": 1447,
+    "bytes": 120110458,
+    "scripts": 164
+  },
+  "after": {
+    "assets": {
+      "files": 549,
+      "bytes": 52940200
+    },
+    "protected": {
+      "files": 549,
+      "bytes": 52940200
+    },
+    "outside": {
+      "files": 0,
+      "bytes": 0
+    },
+    "scripts": 79,
+    "outsideScripts": 0
+  },
+  "reductionPercent": 55.92,
+  "artwork": {
+    "retainedBinaryFilesChecked": 350,
+    "changedBinaryFiles": [],
+    "isolatedBuildMismatches": []
+  },
+  "archive": {
+    "directory": "art-handoff/project-cleanup-2026-11-12",
+    "date": "2026-11-12",
+    "files": 4944,
+    "bytes": 1710237771,
+    "errors": [],
+    "manifestSha256": "44bc58201025acfbd57340e30d799467466f9258f2f925dcac5193ab598eb636",
+    "trackedDeletedFilesVerified": 4536,
+    "unpreservedTrackedDeletions": [],
+    "gitIgnored": true
+  },
+  "references": {
+    "unresolvedResources": 0,
+    "unresolvedScriptClasses": 0
+  },
+  "checks": {
+    "typecheck": "passed",
+    "ruleTests": {
+      "passed": 123,
+      "failed": 0
+    },
+    "webBuild": "passed",
+    "mapPreviewBuild": "passed",
+    "wechatExport": "passed",
+    "assetRegeneration": "identical to baseline",
+    "launchAuthoring": "idempotent",
+    "launch": {
+      "status": "passed",
+      "viewports": 5,
+      "exactResume": true,
+      "resetReturnsLaunch": true,
+      "errors": [],
+      "failed": []
+    },
+    "gardenPlaytest": {
+      "status": "passed",
+      "gardens": 9,
+      "battleThemes": 3,
+      "exactResume": true,
+      "normalProgression": {
+        "opened": 1,
+        "forest": false,
+        "second": false
+      }
+    },
+    "roundTrip": {
+      "status": "passed",
+      "cases": [
+        "fruit: level 50, connection, shop return and exact resume",
+        "pet: level 50, connection, shop return and exact resume",
+        "ocean: level 50, connection, shop return and exact resume"
+      ],
+      "legacyShopReturnMigration": true,
+      "bgm": true,
+      "exactArchivePreservation": true,
+      "errors": [],
+      "failed": []
+    },
+    "gardenScrolling": {
+      "status": "passed",
+      "gardens": 9,
+      "frames": 9,
+      "viewports": 4,
+      "furthestStage": 10002,
+      "physicalSegments": 3,
+      "fixedHud": true,
+      "errors": []
+    },
+    "atlasCoverage": {
+      "status": "passed",
+      "unlockStates": 3,
+      "viewports": 4,
+      "samples": 138,
+      "errors": []
+    },
+    "victory": {
+      "status": "passed",
+      "wins": 6,
+      "themes": 3,
+      "firstClearAndReplay": true,
+      "experienceBrowsingReadOnly": true,
+      "savedOceanWinRestored": true,
+      "errors": []
+    }
+  },
+  "postReview": {
+    "removedUnusedFiles": 5,
+    "removedMainBytes": 291520,
+    "reason": "Exact feature loader roots retire MapCommonUI and its four private / obsolete navigation icons",
+    "launchScene": "Editor-saved 15 prefab layout overrides; native Web build and five-viewport launch regression passed",
+    "runtimeRegression": {
+      "status": "passed",
+      "cases": [
+        "fruit: level 50, connection, shop return and exact resume",
+        "pet: level 50, connection, shop return and exact resume",
+        "ocean: level 50, connection, shop return and exact resume"
+      ],
+      "legacyShopReturnMigration": true,
+      "bgm": true,
+      "exactArchivePreservation": true,
+      "errors": [],
+      "failed": []
+    },
+    "compressionAudit": "image-compression-audit.json",
+    "formalImagesModified": false
+  },
+  "currentCompression": {
+    "manifest": "image-compression-applied.json",
+    "assets": {
+      "files": 549,
+      "bytes": 29924442
+    },
+    "images": {
+      "files": 337,
+      "bytes": 22527994
+    },
+    "savedBytes": 23015758
+  }
+}

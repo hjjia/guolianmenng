@@ -1,0 +1,25 @@
+{
+  "result": "passed",
+  "ruleAndResourceTests": 441,
+  "nativeBrowserChecks": 38,
+  "fontLabelsChecked": 652,
+  "webBuild": "build/local-gameplay/web-mobile",
+  "wechatBuild": "build/local-wechatgame-unprotected-release/wechatgame",
+  "wechatPackageMiB": 29.08,
+  "normalProductLayout": "open tray, name above price",
+  "avatarLayout": "independent flat portrait card",
+  "permanentAttribute": "corner tag",
+  "ownershipProseOnProductCards": false,
+  "duplicatePurchasesPrevented": true,
+  "dialogSourcePrefab": "assets/bundles/dialog-ui/layouts/DialogShell.prefab",
+  "dialogSkin": "adventure",
+  "inheritedDialogBodies": 10,
+  "uploaded": false,
+  "assetSha256": {
+    "assets/bundles/growth-ui/prefabs/ShopProductItem.prefab": "e42f6bef41155bbb1407b67956ec670ca50e9ff02e8ca1292830c2aa798c931c",
+    "assets/bundles/growth-ui/prefabs/ShopAvatarItem.prefab": "19d258afdbcdab7fed8ed0e5373540d1420bb1a7669c7276c7e006cf2fa4d6e9",
+    "assets/bundles/growth-ui/prefabs/ShopCatalog.prefab": "858aef426aafa5f7be7c0b7d32e27dbf1d0c2f09eba2ac7c41992c55ddebc0be",
+    "assets/bundles/growth-ui/prefabs/PurchaseDialog.prefab": "70566bc5ee9593812dcca2ccc9e57d4fb1e669c2a4307cd6dd380167f284c20e",
+    "assets/bundles/dialog-ui/layouts/DialogShell.prefab": "3fd541c1887d838915ebe140e8a823779d9a1c32501d3b5d2131f78fee0d9370"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "convention": "Top of visible roof at image centerline; fraction of original untrimmed height.",
+  "roofs": {
+    "forest_open": 0.132812,
+    "fruit_open": 0.111979,
+    "ocean_open": 0.270833,
+    "forest_moon_open": 0.090625,
+    "forest_pine_open": 0.15625,
+    "forest_treehouse_open": 0.0875,
+    "fruit_brook_open": 0.190625,
+    "fruit_dew_open": 0.1,
+    "fruit_golden_open": 0.090625,
+    "ocean_abyss_open": 0.0875,
+    "ocean_coral_open": 0.23125,
+    "ocean_pearl_open": 0.1
+  }
+}

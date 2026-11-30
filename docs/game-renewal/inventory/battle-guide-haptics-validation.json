@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-18",
+  "result": "passed",
+  "behavior": {
+    "guide": "Only on first battle entry; dismiss or confirm saves battleGuideSeen without changing board, moves or wallet. Existing pre-feature battle history migrates to seen. Explicit new-journey reset restores unseen.",
+    "vibration": "False by default. Separate persistent setting on map and in battle. Requests light WeChat feedback or a 10 ms browser pulse on eligible user-touched pieces. Repeated hits, invalid extensions, backtracking, hints and hammer mode do not trigger new pulses. Requests are limited to once per 45 ms."
+  },
+  "editableAssets": [
+    "assets/bundles/dialog-ui/dialogs/DialogBattleGuide.prefab",
+    "assets/bundles/dialog-ui/dialogs/DialogSettings.prefab",
+    "assets/bundles/dialog-ui/animations/GuideDrag.anim"
+  ],
+  "newBitmapAssets": 0,
+  "art": "Existing shared dialog skins, actual game pieces and the existing guide hand. No generated raster replacements.",
+  "unit": {
+    "passed": 460,
+    "failed": 0
+  },
+  "typecheck": "passed",
+  "fontAudit": {
+    "labels": 794,
+    "offenders": [],
+    "preservedGlyphOutlinesAndMetrics": 1111,
+    "report": "docs/game-renewal/inventory/battle-guide-font-coverage.json"
+  },
+  "browser": [
+    {
+      "report": "output/battle-guide/report.json",
+      "passed": 12,
+      "errors": []
+    },
+    {
+      "report": "output/battle-guide/board-release/report.json",
+      "passed": 6,
+      "errors": []
+    }
+  ],
+  "browserTotal": 18,
+  "sizes": [
+    "360x640",
+    "390x667",
+    "390x844",
+    "430x932"
+  ],
+  "themes": [
+    "fruit",
+    "forest",
+    "ocean"
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "webBuild": "passed",
+  "wechatTestBuild": {
+    "result": "passed",
+    "images": 488,
+    "fonts": 3,
+    "mainMiB": 3.16,
+    "totalMiB": 29.54,
+    "subpackages": 19,
+    "distribution": "local unprotected test build"
+  },
+  "hardwareVerification": "Real Cocos touch/mouse events and stubbed vibration API requests were verified. Physical haptic feel still requires a supporting phone.",
+  "apiReferences": [
+    "https://github.com/wechat-miniprogram/api-typings/blob/master/types/wx/lib.wx.api.d.ts",
+    "https://www.w3.org/TR/vibration/"
+  ],
+  "preview": "output/battle-guide/overview.png"
+}

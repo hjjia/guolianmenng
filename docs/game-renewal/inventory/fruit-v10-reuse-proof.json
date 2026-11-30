@@ -1,0 +1,749 @@
+{
+  "identity": {
+    "recipeVersion": 10,
+    "rulesSha256": "b54a47a52fabb32245828b2097e34e2ae86b50ac2f299757ad4937b7e7e1f5b3",
+    "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+    "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+  },
+  "original": {
+    "recipeVersion": 10,
+    "rulesSha256": "dbdfc0e620f2e28506d9c8bd3f9f27d827ce7ec5fbc316615fa5455702dc02dd",
+    "evaluatorSha256": "9d9d354346af649ee85f69457cc4dce6171e80fb747e57aeaade973031f4e305",
+    "harnessSha256": "fceae508c495888befdb17b8ac555b364f094d7a60894fab3c7535071692349f"
+  },
+  "runtime": {
+    "node": "v25.8.1",
+    "platform": "darwin",
+    "arch": "arm64"
+  },
+  "reports": [
+    "validation-full-goals-4096",
+    "validation-full-long-4096",
+    "validation-representative-planning-4096",
+    "search-planning",
+    "search-mcts-24",
+    "search-mcts-64",
+    "search-mcts-128",
+    "master-cases"
+  ],
+  "engineSha256": "04e3a31886f1cf9e4586574412b20edd77fd6cc27ff5116bedb833b764c9a857",
+  "methodology": "SHA-256 over every seed and complete LevelDefinition, identical engine bytecode and evaluator source. Changed case excluded and independently rerun.",
+  "proofs": [
+    {
+      "case": "intro/collect/rest/256/4096",
+      "definitionsSha256": "2a93bf7a57e547057a4f74c34fa35995c7cc6e42730b0733daf5983493dcb1ec"
+    },
+    {
+      "case": "intro/collect/normal/256/4096",
+      "definitionsSha256": "dfff9b9d5286e0c0d930a56687943be7e43c8f92bdf2e19d1f46035efebbc79b"
+    },
+    {
+      "case": "intro/collect/hard/256/4096",
+      "definitionsSha256": "b08615cc1327d3cef3ad693cc056bc88bb61709c8ae08620abd2b832916c2177"
+    },
+    {
+      "case": "intro/collect/trial/256/4096",
+      "definitionsSha256": "d92b94f1f83e251adb61b4e6e72b46d1efcd3d5612ff0288816dac739f40faaf"
+    },
+    {
+      "case": "intro/crate/rest/256/4096",
+      "definitionsSha256": "a3878e6bf1457b888000267812756c287dac0712eecd79c23bda7be2ceb77ca1"
+    },
+    {
+      "case": "intro/crate/normal/256/4096",
+      "definitionsSha256": "97388d1e0ee3ac765f45443a8910a75ef9c6223d3a73ec846a3ca4079a27db21"
+    },
+    {
+      "case": "intro/crate/hard/256/4096",
+      "definitionsSha256": "f2569ee152be336de220bd2d318687a3a6aae45d180709f264b9d8d94c606955"
+    },
+    {
+      "case": "intro/crate/trial/256/4096",
+      "definitionsSha256": "1ba55768706dffd86c175bcc6a684e11455fc6656d53751b52cfe4074fa441ce"
+    },
+    {
+      "case": "intro/bridge/rest/256/4096",
+      "definitionsSha256": "795cd1287d93e14d5c0bab17316e9604aa85a81fcbdabae8026f733166d84e50"
+    },
+    {
+      "case": "intro/bridge/normal/256/4096",
+      "definitionsSha256": "01ce46ae11460e1b47f781f20bff1b29d99d32329c11079e4be132d3d7e88209"
+    },
+    {
+      "case": "intro/bridge/hard/256/4096",
+      "definitionsSha256": "8b15a4d29869cb9ea8fa86422e04adb2f86cc07213d26ad8c489002e0868d2ce"
+    },
+    {
+      "case": "intro/bridge/trial/256/4096",
+      "definitionsSha256": "4d6e3693c82c887f9e6fd182e1740317526262a9ce071f3a81caa81fe04a45ce"
+    },
+    {
+      "case": "intro/plant/rest/256/4096",
+      "definitionsSha256": "bd6527288f6d5586ca653786b73aca791456657ae0d641a3498503e8d02dfa19"
+    },
+    {
+      "case": "intro/plant/normal/256/4096",
+      "definitionsSha256": "f748ff33a6e281fc4e654ac0436bac0aca6dc3770815f4d31c221829392ace8b"
+    },
+    {
+      "case": "intro/plant/hard/256/4096",
+      "definitionsSha256": "ad5c57be1421584c58a47fcf99055a7611a04c111035f2fd5cb0c3bdb920fb1c"
+    },
+    {
+      "case": "intro/plant/trial/256/4096",
+      "definitionsSha256": "5543957a028613ef1e0ab5d42a7fc813e96d9ced31437fa685211467cf8ea36f"
+    },
+    {
+      "case": "intro/ice/rest/256/4096",
+      "definitionsSha256": "fcbe60dd215918f46574980b78597b6afff9697766cdb51bfc4297316bbf8af9"
+    },
+    {
+      "case": "intro/ice/normal/256/4096",
+      "definitionsSha256": "6c19d1bfae4dd8e496089c6d170a688b6b6aec3aa3a329006f8bc47edb694661"
+    },
+    {
+      "case": "intro/ice/hard/256/4096",
+      "definitionsSha256": "c01ce3119985a825eb3949cd38ca5b09482f0fefa5f7c2b4e0b2b648a9ff78e9"
+    },
+    {
+      "case": "intro/ice/trial/256/4096",
+      "definitionsSha256": "49d198ef77ebc1c8e2f19a7ee939cee1de608c246cc46889c958fa6a003923e6"
+    },
+    {
+      "case": "intro/crate-bridge/rest/256/4096",
+      "definitionsSha256": "5d68f52db381116dee995c3a1bb40a7cc0dffbc03c6fc9d4fdce4200ecf22d05"
+    },
+    {
+      "case": "intro/crate-bridge/normal/256/4096",
+      "definitionsSha256": "e6d2d21512cb8e9c4510a2175847dd78c15ec12a9eb58c9233ea03b13e2c0981"
+    },
+    {
+      "case": "intro/crate-bridge/hard/256/4096",
+      "definitionsSha256": "731f9d94b023cdee79d2e930ef7a6f27060025428b12a6a563c87ee44e6515f3"
+    },
+    {
+      "case": "intro/crate-bridge/trial/256/4096",
+      "definitionsSha256": "8eabdbe7060dd3680f172727c55d2ab5acf6c182699a3f3897d05448db193fce"
+    },
+    {
+      "case": "intro/crate-plant/rest/256/4096",
+      "definitionsSha256": "ba7e1bc6b05b846393e541775bb4df1ee639e9ef92a7c4ba7c507cfed2d7c866"
+    },
+    {
+      "case": "intro/crate-plant/normal/256/4096",
+      "definitionsSha256": "6a8d91dc85389f024b9c36a5efc980acda3a4972bd534d4229c931c1156877de"
+    },
+    {
+      "case": "intro/crate-plant/hard/256/4096",
+      "definitionsSha256": "8549a5728cea9d20807ce15e4734e6d82b2a600f72ea782990f311ec5db674ce"
+    },
+    {
+      "case": "intro/crate-plant/trial/256/4096",
+      "definitionsSha256": "17bddcf140a29b2f8e692f319514fa5018519841cf6f7524f361c2ca71aedf13"
+    },
+    {
+      "case": "intro/ice-plant/rest/256/4096",
+      "definitionsSha256": "d2c3012584652eea5dcaed043f59bc3d2e073e69fcb165554f883931b16f2df5"
+    },
+    {
+      "case": "intro/ice-plant/normal/256/4096",
+      "definitionsSha256": "c7a3211b594bd234158eb0060d9ef01058f096236c66010d669ac48db7609a89"
+    },
+    {
+      "case": "intro/ice-plant/hard/256/4096",
+      "definitionsSha256": "a4e5fe42444614b0579271abf1a24749e226e123902533c7da5de6ed0f96bcb7"
+    },
+    {
+      "case": "intro/ice-plant/trial/256/4096",
+      "definitionsSha256": "16c2f3e4295ec4072fa6738c482cfc2724632fb4cbb200048ab2882f39dafca6"
+    },
+    {
+      "case": "intro/ice-crate/rest/256/4096",
+      "definitionsSha256": "cd91602e1c6da0973ede58526a3e9ff179e27c2369d651b0a3751d34884099f0"
+    },
+    {
+      "case": "intro/ice-crate/normal/256/4096",
+      "definitionsSha256": "bedb1a0279ba12edc254d18c34276390898e83b809a2a88bb299785dad51a03c"
+    },
+    {
+      "case": "intro/ice-crate/hard/256/4096",
+      "definitionsSha256": "e27f8b6161789f9187a6da5f6fb924968e97f21863803667a47086021763149c"
+    },
+    {
+      "case": "intro/ice-crate/trial/256/4096",
+      "definitionsSha256": "ecd59e19922caa0cc58a62abb63b1d7dea28c6677ba281ba6aceee1a8a47f1ae"
+    },
+    {
+      "case": "intro/bridge-plant/rest/256/4096",
+      "definitionsSha256": "c833fce8600ed8e7b98dcf81916765786e0718d2595bcb1a27bc85a9fc8969f2"
+    },
+    {
+      "case": "intro/bridge-plant/normal/256/4096",
+      "definitionsSha256": "076e6c19c0923fde67bea7a7b8d279653f1289b23a5fc37a7d225bef014a8b3b"
+    },
+    {
+      "case": "intro/bridge-plant/hard/256/4096",
+      "definitionsSha256": "aff78e3646f9a86528380f9b08cd788473b28cbfe11b266fa899b82e4f43da65"
+    },
+    {
+      "case": "intro/bridge-plant/trial/256/4096",
+      "definitionsSha256": "a310e5703c3b7dee7392e5aa3d8ea14f2ae79225bcb3f14c36e8d909990a906c"
+    },
+    {
+      "case": "intro/ice-bridge/rest/256/4096",
+      "definitionsSha256": "6787f4375c02bf57e78b67526bf28a9018e913cc869444f05f2cea3c07ac3788"
+    },
+    {
+      "case": "intro/ice-bridge/normal/256/4096",
+      "definitionsSha256": "33dadfc76b7a59db628f9460d55bec5ae68c1f8b9853e123e52be8b5c9df5346"
+    },
+    {
+      "case": "intro/ice-bridge/hard/256/4096",
+      "definitionsSha256": "dabaefe6d84ef237edf4c86f50862514820c9b2983e8d5f4569000c9a9778a27"
+    },
+    {
+      "case": "intro/ice-bridge/trial/256/4096",
+      "definitionsSha256": "d93a2babe4e215f54408c0e6f646932b3476c049f3089226f65a3773bbe20449"
+    },
+    {
+      "case": "intro/crate-bridge-plant/normal/256/4096",
+      "definitionsSha256": "ca3572793193bea6e6a134894b0444e4e6fa983863ee12c01fb77ecff62f9649"
+    },
+    {
+      "case": "intro/crate-bridge-plant/hard/256/4096",
+      "definitionsSha256": "d9f7a4a7e48a74bb2e162474f61f72caf8719f6cfd82f09de3544aebe3ae28aa"
+    },
+    {
+      "case": "intro/crate-bridge-plant/trial/256/4096",
+      "definitionsSha256": "245eccec2512ea69b95ce92fc4e1c71a5000b915e8d3972bbaeaca962fc73e19"
+    },
+    {
+      "case": "intro/ice-crate-bridge/normal/256/4096",
+      "definitionsSha256": "2543da3cea0cace43690375ea9b1f1bdec57e4fa9645fc9052a430df9e94a9f0"
+    },
+    {
+      "case": "intro/ice-crate-bridge/hard/256/4096",
+      "definitionsSha256": "aacbf11bdf566130b2a93cdfdcdadeab45a3931bd87b93fd6efb96bbf8d998a8"
+    },
+    {
+      "case": "intro/ice-crate-bridge/trial/256/4096",
+      "definitionsSha256": "5f492657a2155c240463cba656203417bde15290dfc63bd2e7cbb56879669cb4"
+    },
+    {
+      "case": "intro/ice-crate-plant/normal/256/4096",
+      "definitionsSha256": "ec1f37c4250f031e2ea35d36a3965d1c649649e3cb337791df0e69ec0f9ea90d"
+    },
+    {
+      "case": "intro/ice-crate-plant/hard/256/4096",
+      "definitionsSha256": "91a078ee6fed2e08623ca5ac9ecc81cb0d3e6d0fb22250382903c14adc2c5d3c"
+    },
+    {
+      "case": "intro/ice-crate-plant/trial/256/4096",
+      "definitionsSha256": "b41a338e201389b49121b5c9624c6a7cde79bcf2f42aecee89a7460017caac29"
+    },
+    {
+      "case": "intro/ice-bridge-plant/normal/256/4096",
+      "definitionsSha256": "eb0330dc51b41a245d9457a4fe14ed2ac84b9ffbcdfce0a553e96ed37d1ca1cb"
+    },
+    {
+      "case": "intro/ice-bridge-plant/hard/256/4096",
+      "definitionsSha256": "90bca029d66b53152478f705d613658128ef4102bd0099fe081564b97ff0ec90"
+    },
+    {
+      "case": "intro/ice-bridge-plant/trial/256/4096",
+      "definitionsSha256": "6f153b578bec6ae9a114b78841240c15f775a95be47ea94c002b119844d28b58"
+    },
+    {
+      "case": "advanced/collect/rest/256/4096",
+      "definitionsSha256": "a953237e6b1c33e3ba441684f9b0a89dfab7c056c13c58d085677f5a5846d082"
+    },
+    {
+      "case": "advanced/collect/normal/256/4096",
+      "definitionsSha256": "a6edb5d94ef40f1ff236a92fede35642a71585becfb20d045b7baf45a4819f64"
+    },
+    {
+      "case": "advanced/collect/hard/256/4096",
+      "definitionsSha256": "5c7ab4f8eb7bb794054f3d733f91d604ed16b51d5294b8004e0762f9ec785475"
+    },
+    {
+      "case": "advanced/collect/trial/256/4096",
+      "definitionsSha256": "cf56a89b5a905552e967713d2131503a6c295edd580db75301d62e824e3fcc6f"
+    },
+    {
+      "case": "advanced/crate/rest/256/4096",
+      "definitionsSha256": "37783efe51000d80de3fa132920cb83d972e0b0f036e5f3f2668ff13a84ac1e2"
+    },
+    {
+      "case": "advanced/crate/normal/256/4096",
+      "definitionsSha256": "5b3248c07a475c8b624a73fd0f44c42c44220e15bc0634ef57e5f735d1424e25"
+    },
+    {
+      "case": "advanced/crate/hard/256/4096",
+      "definitionsSha256": "96ccaf59932efe3e4185dda5c4ce320d13343ef5e2d0f06143f545660277480c"
+    },
+    {
+      "case": "advanced/crate/trial/256/4096",
+      "definitionsSha256": "c0d3f38c36841445c455ff0ef11a25dd98ac37643fa173574b96deaffbae53de"
+    },
+    {
+      "case": "advanced/bridge/rest/256/4096",
+      "definitionsSha256": "835bf8228f907ace69a278cc018d15cd40c11cc51a781affbeac107542f53e86"
+    },
+    {
+      "case": "advanced/bridge/normal/256/4096",
+      "definitionsSha256": "470247a1d08dc531418e17d6a388ac9a1597a21cbc23b809efe5c71b2b811d18"
+    },
+    {
+      "case": "advanced/bridge/hard/256/4096",
+      "definitionsSha256": "8a6b9131d99902aba9108faf7f7247570774b436a9f93f36979e01f8a76adabb"
+    },
+    {
+      "case": "advanced/bridge/trial/256/4096",
+      "definitionsSha256": "e9f958a947dba84036ee4db00a91317286d3a873cf535797cbce0dd8dbb2778f"
+    },
+    {
+      "case": "advanced/plant/rest/256/4096",
+      "definitionsSha256": "dfaae32119bfe346da5309d63effa3dec33760cdca72806e01322b9de21487ff"
+    },
+    {
+      "case": "advanced/plant/normal/256/4096",
+      "definitionsSha256": "0427734051120865115fcc1c9f9bb648aabb53df43f6738627b905e30993bec4"
+    },
+    {
+      "case": "advanced/plant/hard/256/4096",
+      "definitionsSha256": "029bd7cdf33628ee5ff8bd3da22e6587086d0d97e114ecfa77ffa2f51a127377"
+    },
+    {
+      "case": "advanced/plant/trial/256/4096",
+      "definitionsSha256": "f5ff1fc9e4117d94a3c49705124dbac9f8503c35aba3b790cd8e47be0b94dcff"
+    },
+    {
+      "case": "advanced/ice/rest/256/4096",
+      "definitionsSha256": "712d23a01980ca47b3c3d8e42a3b312d4ea3407c67ddd0ead7b04306be62caf9"
+    },
+    {
+      "case": "advanced/ice/normal/256/4096",
+      "definitionsSha256": "5dd24191324649a7ebb1b0013752dc9ae52b016fa378a807759f0b9d084d42be"
+    },
+    {
+      "case": "advanced/ice/hard/256/4096",
+      "definitionsSha256": "deab045cba5a85dbf3895cae8789cdec9921a6d2695c25b310d8bfcea4d49793"
+    },
+    {
+      "case": "advanced/ice/trial/256/4096",
+      "definitionsSha256": "edc4757591340367caa90044ed16bf649c244567f3deae8576c976f131eec2ff"
+    },
+    {
+      "case": "advanced/crate-bridge/rest/256/4096",
+      "definitionsSha256": "40fb26411ca733f4b7e3111f2f4f2876999613ebb8e852339a07c3e9e1fe3c53"
+    },
+    {
+      "case": "advanced/crate-bridge/normal/256/4096",
+      "definitionsSha256": "4a9d97f0958bdb57fb3cab5449f1568e7dd43d83e2c57f34dd4eb85d6552978c"
+    },
+    {
+      "case": "advanced/crate-bridge/hard/256/4096",
+      "definitionsSha256": "722d96b0bd13a308f85c6f6ab28d48087d38dc5e354c851d4364b9ca9d7fe170"
+    },
+    {
+      "case": "advanced/crate-bridge/trial/256/4096",
+      "definitionsSha256": "c6e9ecc309ef81c56fa4e687643ebebb198e6a5bfc507aa5c8e686c3b4a7df62"
+    },
+    {
+      "case": "advanced/crate-plant/rest/256/4096",
+      "definitionsSha256": "18d05ad9d8b07d531a90392cf4d29cf29025bed163d55bc092d591f63998e909"
+    },
+    {
+      "case": "advanced/crate-plant/normal/256/4096",
+      "definitionsSha256": "5fa85abc16902787999d3db60b6ab76920adeb3a7789178525a7b80efd710608"
+    },
+    {
+      "case": "advanced/crate-plant/hard/256/4096",
+      "definitionsSha256": "e60c519c5b4dd1519cfea8d418c71688b033bfc0f7611d1ee74876bd945b8790"
+    },
+    {
+      "case": "advanced/crate-plant/trial/256/4096",
+      "definitionsSha256": "427cd95c717b20eeffa1e427932b070a08ada55312e90a910b2c40b75e41323c"
+    },
+    {
+      "case": "advanced/ice-plant/rest/256/4096",
+      "definitionsSha256": "346fe8a534d3bee0f689b42dab2be305c11772ce989b296ff88b6c7572f55b7f"
+    },
+    {
+      "case": "advanced/ice-plant/normal/256/4096",
+      "definitionsSha256": "811d08c23327a4a76b3bb8b9a74b63966b96f787ee54c6396c06f518fbb96dfc"
+    },
+    {
+      "case": "advanced/ice-plant/hard/256/4096",
+      "definitionsSha256": "5aabc76a6fe1661194f5e485d10fa4502cabcee78d80f7f0c65c83e18ceb072c"
+    },
+    {
+      "case": "advanced/ice-plant/trial/256/4096",
+      "definitionsSha256": "3099e641fb53ef88211605f69a98e880ea5500b0e170ab5461acbe0415c6a747"
+    },
+    {
+      "case": "advanced/ice-crate/rest/256/4096",
+      "definitionsSha256": "6b9ae6d46e9b843fcf0f318740fcd79e5510a10949dab086947641ef5927feee"
+    },
+    {
+      "case": "advanced/ice-crate/normal/256/4096",
+      "definitionsSha256": "2cd8d388313f835c8df7f4c60ec291df0e4f8beeba671c43d2bdf11f648436bf"
+    },
+    {
+      "case": "advanced/ice-crate/hard/256/4096",
+      "definitionsSha256": "4c07c9c9820534e861e1c8a0e3df50b7daf06e1ba6ee6b38fcdf4ceb3b714454"
+    },
+    {
+      "case": "advanced/ice-crate/trial/256/4096",
+      "definitionsSha256": "083685412a0afe6c9f0fae11fbc5b49e6b1d8addc4b176a56b66b2fee52d2170"
+    },
+    {
+      "case": "advanced/bridge-plant/rest/256/4096",
+      "definitionsSha256": "479d1756f149624e8bef8a44bf5b49c5c1e31bc0c3c03cc44d1589ce9bc456bd"
+    },
+    {
+      "case": "advanced/bridge-plant/normal/256/4096",
+      "definitionsSha256": "9ed79966e6e3758ea750ab7fa02b81922e00acda82e773b9487ba70bbcdb425e"
+    },
+    {
+      "case": "advanced/bridge-plant/hard/256/4096",
+      "definitionsSha256": "dd4e28b73f5f0b72d016dcb501bd98ca8a5f907cbdb4292f50c89488318a4592"
+    },
+    {
+      "case": "advanced/bridge-plant/trial/256/4096",
+      "definitionsSha256": "16aa60c65ea92f9ec8bd0530aff986a61bc2c53c8c3fbbb55d4041ee1bd1b606"
+    },
+    {
+      "case": "advanced/ice-bridge/rest/256/4096",
+      "definitionsSha256": "5cd0a99b504022822fb4c935693670a6c83667f647860c27b7c710e2f561ca0c"
+    },
+    {
+      "case": "advanced/ice-bridge/normal/256/4096",
+      "definitionsSha256": "75b0ee24c93f46bfd32baa9b0da6317c13f0ad1ed54a8d63aecda82e6e399b22"
+    },
+    {
+      "case": "advanced/ice-bridge/hard/256/4096",
+      "definitionsSha256": "ceb72e8e078a07af61938c7b6bd7d8e6f449639715bc625c843e5f682a712ada"
+    },
+    {
+      "case": "advanced/ice-bridge/trial/256/4096",
+      "definitionsSha256": "3e4b3cdd76b59cb07febc33fc95bfa2e0c01428f79f4dcaeb4c0a279ec1b8d09"
+    },
+    {
+      "case": "advanced/crate-bridge-plant/normal/256/4096",
+      "definitionsSha256": "20d27cfa3aca76b966efd0e41d85a6bf6f12a45f527f0e906cc68308bb5e8b71"
+    },
+    {
+      "case": "advanced/crate-bridge-plant/hard/256/4096",
+      "definitionsSha256": "641a65e5e9dba909f59e37c9ab5621e3c1f83a7c27085892acfefbd55c154e37"
+    },
+    {
+      "case": "advanced/crate-bridge-plant/trial/256/4096",
+      "definitionsSha256": "f3e5f2361633ca966ec1a0031ccc640e32e90de012146afae01e30d2cafa16fa"
+    },
+    {
+      "case": "advanced/ice-crate-bridge/normal/256/4096",
+      "definitionsSha256": "8954ff5b317e428b4a401c3ce2a49e935ff9579c6efbf8c1f0b2a346c259ae03"
+    },
+    {
+      "case": "advanced/ice-crate-bridge/hard/256/4096",
+      "definitionsSha256": "2424b95dd401e30c3b0da0d8e6ec32ea630c01d4e9c182e549870a864bf34107"
+    },
+    {
+      "case": "advanced/ice-crate-bridge/trial/256/4096",
+      "definitionsSha256": "24029792248c2d12c9de5735d4747fbf017c565f861219e37c994ee61f8c93bb"
+    },
+    {
+      "case": "advanced/ice-crate-plant/normal/256/4096",
+      "definitionsSha256": "dfc9f2bd142b0b9d5022c467af6c08609b37d46199363bf7dd052b39fb73cf4b"
+    },
+    {
+      "case": "advanced/ice-crate-plant/hard/256/4096",
+      "definitionsSha256": "fe0c87bb3e1cc52884fdb1e0d908ddfbae3ea8a4e261d8f25b6ea1c62000e0d4"
+    },
+    {
+      "case": "advanced/ice-crate-plant/trial/256/4096",
+      "definitionsSha256": "0cad7e017a97cfff74c7655d781c6b5123187a889dade8ffc0756ebb9c17def4"
+    },
+    {
+      "case": "advanced/ice-bridge-plant/normal/256/4096",
+      "definitionsSha256": "3d5b6cdd0b764842d9841de68c0650d75de9269a996c89269ea6fc5377e70274"
+    },
+    {
+      "case": "advanced/ice-bridge-plant/hard/256/4096",
+      "definitionsSha256": "c5a18f7fa32a0e2033a1f5f3f195fd0d3b3328cc84c5fa199e421a0c1de964eb"
+    },
+    {
+      "case": "advanced/ice-bridge-plant/trial/256/4096",
+      "definitionsSha256": "374e10eb0e1d85ca98e60457881c428f487aacf4f7bb7ba7da5eea2c809a640c"
+    },
+    {
+      "case": "master/collect/rest/256/4096",
+      "definitionsSha256": "1c68333a472387fd15c9e14305cbabfd808e62396a552b9c91458de37f6f4f05"
+    },
+    {
+      "case": "master/collect/normal/256/4096",
+      "definitionsSha256": "57eeb70c5e2604505b50fd409f98bc162a90f4ab7a8d1946068ac3bded8567e1"
+    },
+    {
+      "case": "master/collect/hard/256/4096",
+      "definitionsSha256": "3857a27f3ecf9aa9da87f1bb87f5ad25b065bc4f28326cfab20c47337ab1e700"
+    },
+    {
+      "case": "master/collect/trial/256/4096",
+      "definitionsSha256": "d89743935e2eabc9b7563b2051aef39048c8e95f1ee45a5cbe2d036fe1b43ad9"
+    },
+    {
+      "case": "master/crate/rest/256/4096",
+      "definitionsSha256": "87b3c876cacdc772826cd2e095da968de08a7f74641187c1f82f4073eb997bd8"
+    },
+    {
+      "case": "master/crate/normal/256/4096",
+      "definitionsSha256": "dffc626e51954dbc60fe270f090d87c04b83ea14febc925eefdd7fd09e449e13"
+    },
+    {
+      "case": "master/crate/hard/256/4096",
+      "definitionsSha256": "e5f6b3dbaad003c321bfa742ee21f835d05dce9449b6a60dd1c5611a62ce5d1f"
+    },
+    {
+      "case": "master/crate/trial/256/4096",
+      "definitionsSha256": "6fe2f81bb1834a00102aed4eadf8fa0b800f367a823026465a2a8a90bb694db6"
+    },
+    {
+      "case": "master/bridge/rest/256/4096",
+      "definitionsSha256": "afad3957c60363adab0c60e1418cd92d27382489f46dc122f1ea30e054fcf89e"
+    },
+    {
+      "case": "master/bridge/normal/256/4096",
+      "definitionsSha256": "c4ed18415f4c098911708735b4e32d5e4b9cd27f89bf3f63c1b9371592085c75"
+    },
+    {
+      "case": "master/bridge/hard/256/4096",
+      "definitionsSha256": "b3ea7368ff7302d8c7f7f3cfcb9bc6ade514cbc4c33c853f477bc7b65754058a"
+    },
+    {
+      "case": "master/bridge/trial/256/4096",
+      "definitionsSha256": "1e83555cdb7c37855c2b4b69f92eeda9c041cd0352f98e195c15bb3919cff2b5"
+    },
+    {
+      "case": "master/plant/rest/256/4096",
+      "definitionsSha256": "39560f9e78ac13546f10365f2427a9f808b6bed262d98d0460c27f5108f99100"
+    },
+    {
+      "case": "master/plant/normal/256/4096",
+      "definitionsSha256": "3b1e62568531317a6c76ba9d5b1af29cd763ef9c2602a1ee20bc6825783a604d"
+    },
+    {
+      "case": "master/plant/hard/256/4096",
+      "definitionsSha256": "9bd026138d9556ff25f39b52c0938f656d2ef0da6b258b211d16ec2a495c156c"
+    },
+    {
+      "case": "master/plant/trial/256/4096",
+      "definitionsSha256": "da10710ea2bb144d1553d1e0fbf302178ebcdb7da8a34159b23679d0e294f901"
+    },
+    {
+      "case": "master/ice/rest/256/4096",
+      "definitionsSha256": "490180d1d0ff5c3c5c94fb0e7bee9d958c54aac25beacfc061d90edc75a5819d"
+    },
+    {
+      "case": "master/ice/normal/256/4096",
+      "definitionsSha256": "eda95e9d9025bcdf4b81bf8c6152ab0ad592c09f9dc005919f047dac8cc7ebf3"
+    },
+    {
+      "case": "master/ice/hard/256/4096",
+      "definitionsSha256": "5b2395a316a1d36e774ab3b2af79d255039d12e9ba528fe092618fb31c47b736"
+    },
+    {
+      "case": "master/ice/trial/256/4096",
+      "definitionsSha256": "751c02a528325044dc7d4e87a58bcaec0b17c4f488a874b0174dd730ff064410"
+    },
+    {
+      "case": "master/crate-bridge/rest/256/4096",
+      "definitionsSha256": "e0b8da961b82d54dde0403ffaad54cc3d04ca9a17d70726634284db772d54333"
+    },
+    {
+      "case": "master/crate-bridge/normal/256/4096",
+      "definitionsSha256": "55af3dfc6d71766a0b14487b0963cd8e6803d13ddd0d829a78e9ef6e308d6333"
+    },
+    {
+      "case": "master/crate-bridge/trial/256/4096",
+      "definitionsSha256": "53329eb04de6b3d4998d57e8a5780ec35a7e0ef1d2aeac004a444233282dd23a"
+    },
+    {
+      "case": "master/crate-plant/rest/256/4096",
+      "definitionsSha256": "dc736af7230ebc525104805e515bc01e1ce928417ae1ed5a90937f29d0a12031"
+    },
+    {
+      "case": "master/crate-plant/normal/256/4096",
+      "definitionsSha256": "068816791f9eb09c20153e4b2e845c6623cc7e86aadee20c4025a01e824809fa"
+    },
+    {
+      "case": "master/crate-plant/hard/256/4096",
+      "definitionsSha256": "fca2e686d7c4e6ec1572929b98d59dca19ae09c05c3c24cbd8459614fa0af340"
+    },
+    {
+      "case": "master/crate-plant/trial/256/4096",
+      "definitionsSha256": "8d77613cdc8debcb23f6b9497f43e7edce8b0413fa22365f0988ec1a9e69516e"
+    },
+    {
+      "case": "master/ice-plant/rest/256/4096",
+      "definitionsSha256": "c5b3ce2706ad289e8d38123d9d7651a81dcaf478a85ec640b08624ce9d54b2c0"
+    },
+    {
+      "case": "master/ice-plant/normal/256/4096",
+      "definitionsSha256": "21c3e7c46e65f7a7650f765d91a8905a488695d450a4b9f3e660356d291c19fb"
+    },
+    {
+      "case": "master/ice-plant/hard/256/4096",
+      "definitionsSha256": "30ae116ca831dfd3f412ba479a084bbc86572d4f51b9d3effe7000569c851f49"
+    },
+    {
+      "case": "master/ice-plant/trial/256/4096",
+      "definitionsSha256": "245baff08d550be50e6fd9789ea41ffe919392ebd59ab92f3b95f92e87056526"
+    },
+    {
+      "case": "master/ice-crate/rest/256/4096",
+      "definitionsSha256": "402eb678de6e81554a6385a60007034897ded7655b322da30d0144edc1e6610a"
+    },
+    {
+      "case": "master/ice-crate/normal/256/4096",
+      "definitionsSha256": "11ac298b9599fa537a3998865ae891b47044de76aee8ce98ea802efc3e9bd988"
+    },
+    {
+      "case": "master/ice-crate/hard/256/4096",
+      "definitionsSha256": "454a8f815d39266059afeed35d04e1715090b931f244e3044e0b25fc2ab06506"
+    },
+    {
+      "case": "master/ice-crate/trial/256/4096",
+      "definitionsSha256": "ea63dd439e1f1dea203c84b5a7daaeb46515c5c5d154b1b94678c9188a06f926"
+    },
+    {
+      "case": "master/bridge-plant/rest/256/4096",
+      "definitionsSha256": "a6bcdcd9cd7f9a516ba0b98ca49cf83f01b4ce3798c395fc3e345cfa931bd132"
+    },
+    {
+      "case": "master/bridge-plant/normal/256/4096",
+      "definitionsSha256": "586a6883f8c445f00148643469036b9c4a4e87f74a31261e3500add8caa20368"
+    },
+    {
+      "case": "master/bridge-plant/hard/256/4096",
+      "definitionsSha256": "17418947156c8f8040ae95c1d663f64901680b60a93d73d3d71b245f00ca2319"
+    },
+    {
+      "case": "master/bridge-plant/trial/256/4096",
+      "definitionsSha256": "b9914bc03ece01c31931d2331c13bc2658c0e88e303683e973829e18c3e17e9a"
+    },
+    {
+      "case": "master/ice-bridge/rest/256/4096",
+      "definitionsSha256": "badc007df4f63a3b92f2f136cf6b295f34b32e3f59cf2c783cfad8f4abe027f8"
+    },
+    {
+      "case": "master/ice-bridge/normal/256/4096",
+      "definitionsSha256": "572ebb41040196eff0667fddb0579112616a38f23ca9b9119724cf1f47e3e719"
+    },
+    {
+      "case": "master/ice-bridge/hard/256/4096",
+      "definitionsSha256": "901fcf634342d262958d1d41230081da7d7464517f5a99458433f417f068375b"
+    },
+    {
+      "case": "master/ice-bridge/trial/256/4096",
+      "definitionsSha256": "d676928a6e49156339ccc31e32c54ee769be9ac154b27fc582826dcb2b53463c"
+    },
+    {
+      "case": "master/crate-bridge-plant/normal/256/4096",
+      "definitionsSha256": "0ddd5c6355c2b9ef9a504b8bb75be4340365136118d02f23882418f08bd6d966"
+    },
+    {
+      "case": "master/crate-bridge-plant/hard/256/4096",
+      "definitionsSha256": "9af1b20f1e81009a6feed4b9dbc9e0d928dd731f7a55a8a37e84d5b10fc3e562"
+    },
+    {
+      "case": "master/crate-bridge-plant/trial/256/4096",
+      "definitionsSha256": "0b14ff78765829d631991ba8f34ebd18639f18fddd0b7f632ded34506b632bf5"
+    },
+    {
+      "case": "master/ice-crate-bridge/normal/256/4096",
+      "definitionsSha256": "15cc53d20e87b0925765181663703e9ee0266c6f12c8ad482eafc30263ecfde9"
+    },
+    {
+      "case": "master/ice-crate-bridge/hard/256/4096",
+      "definitionsSha256": "1f06203f64a6e717a147716eb77a3cf1ae5fa4898561bcf5eb5504a77f1add3d"
+    },
+    {
+      "case": "master/ice-crate-bridge/trial/256/4096",
+      "definitionsSha256": "a2fe6703745c7eb3c0e84f8d3a0b86da019fa0f34b844adeb35ca136979f4621"
+    },
+    {
+      "case": "master/ice-crate-plant/normal/256/4096",
+      "definitionsSha256": "33cd31501aefa343c382c9806f4ad5f4b2e1fcea8d14bb56ced408bbfe95204e"
+    },
+    {
+      "case": "master/ice-crate-plant/hard/256/4096",
+      "definitionsSha256": "76687e61452a6413221097a8133c6a17848458ad9cfdf24188eafafe6a37c31d"
+    },
+    {
+      "case": "master/ice-crate-plant/trial/256/4096",
+      "definitionsSha256": "fd575093b02e2b21c296ca55b2159e76f5c4a4dcf45eba68b44f925921281631"
+    },
+    {
+      "case": "master/ice-bridge-plant/normal/256/4096",
+      "definitionsSha256": "3788c3f8af71f5ae3baafd1e6725ba0a5516a62255b042e05c100ff538cdf62b"
+    },
+    {
+      "case": "master/ice-bridge-plant/hard/256/4096",
+      "definitionsSha256": "610f02cd5bf7d96f6f7c783a451d93bd94b49b5caf16ca054f2aff1fee51deb8"
+    },
+    {
+      "case": "master/ice-bridge-plant/trial/256/4096",
+      "definitionsSha256": "c9a83b43d20f19822c730c96afee1104c2491c6f259778a89062405b868a2723"
+    },
+    {
+      "case": "intro/crate-plant/hard/32/2048",
+      "definitionsSha256": "c71ddf538ab2609df0ad9b329ccb74fce73dc026f288dd19f504b76fed94589d"
+    },
+    {
+      "case": "intro/ice-plant/trial/32/2048",
+      "definitionsSha256": "1b4808641ed4244996de32f38c96e02a6a4131a9695f976a835613427c0839b5"
+    },
+    {
+      "case": "intro/crate-bridge-plant/trial/32/2048",
+      "definitionsSha256": "d5af2d7f83588776c7ceeec67f91890811d79f7c7826633a8d2db90d1c788833"
+    },
+    {
+      "case": "intro/ice-crate-plant/trial/32/2048",
+      "definitionsSha256": "6353075e761fa855104cfba55579ba8a9b523a30879fe766da7525821c01375e"
+    },
+    {
+      "case": "advanced/crate-plant/hard/32/2048",
+      "definitionsSha256": "bd8d49078c6a35062a044ac9dc7b042376fd2b05dc2a72c108069e0bc9057e28"
+    },
+    {
+      "case": "advanced/ice-plant/trial/32/2048",
+      "definitionsSha256": "19640bbaf5f608ab1b50173df76aa2df4f1d17a00bb6df341e8d4b6dd3ba8382"
+    },
+    {
+      "case": "advanced/crate-bridge-plant/trial/32/2048",
+      "definitionsSha256": "3f7c10e7a791398d50ff2a055f2b0f0cd5fea20806ceb8b34ce27befd245cd3e"
+    },
+    {
+      "case": "advanced/ice-crate-plant/trial/32/2048",
+      "definitionsSha256": "65804d0d2ac11029479cb375001a73149e5a18b1bddbeb6bf8f61295c771981e"
+    },
+    {
+      "case": "master/crate-plant/hard/32/2048",
+      "definitionsSha256": "bfea114b3c98f7d857b53f7a9c2c9bfee31e0d79bf44ebc5edcb12ae8f9837c9"
+    },
+    {
+      "case": "master/ice-plant/trial/32/2048",
+      "definitionsSha256": "ed2ec3b328acff5fee79138969ea28d37fc45c80e75391f6381eebbeae83ac1c"
+    },
+    {
+      "case": "master/crate-bridge-plant/trial/32/2048",
+      "definitionsSha256": "80574a81dc3f6575e5469488a0d5ea03a142ba596e1eb78ae186d6ac6cdd6e01"
+    },
+    {
+      "case": "master/ice-crate-plant/trial/32/2048",
+      "definitionsSha256": "887eed3c8d6ca3694964f5208983959f1c61750fecb1bf0a66bbab8dd87f4b47"
+    }
+  ]
+}
