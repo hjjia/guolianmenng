@@ -542,5 +542,30 @@
     },
     "wechatPhysicalDevice": "not run",
     "published": false
+  },
+  "mergePreview": {
+    "sourceCommit": "53075da8d4b63d8c258bf5d0c3321192997e902e",
+    "targetCommit": "f25eb7ce0997019c2b7e02f073db38626e6a3c46",
+    "simulationOnly": true,
+    "conflictCount": 16,
+    "conflictFiles": [
+      "assets/bundles/gameplay-ui/fonts/title.ttf",
+      "assets/bundles/growth-ui/catalog.json",
+      "assets/bundles/growth-ui/prefabs/CampGarden.prefab",
+      "assets/bundles/growth-ui/prefabs/CampGardenPlot.prefab",
+      "assets/bundles/growth-ui/prefabs/CampHomePage.prefab",
+      "assets/bundles/growth-ui/prefabs/CampUI.prefab",
+      "assets/bundles/growth-ui/prefabs/GardenOrdersDialog.prefab",
+      "assets/bundles/growth-ui/shop-catalog.json",
+      "assets/scripts/ui/gameplay/CampGardenPlotView.ts",
+      "assets/scripts/ui/gameplay/CampGardenView.ts",
+      "assets/scripts/ui/gameplay/GrowthHubController.ts",
+      "assets/scripts/ui/gameplay/GrowthHubView.ts",
+      "assets/scripts/ui/gameplay/GrowthInventoryData.ts",
+      "docs/game-renewal/README.md",
+      "tests/gameplay/camp-garden-browser.cjs",
+      "tests/gameplay/camp-home-layout-browser.cjs"
+    ],
+    "integrationPlan": "The unified branch already contains the restored camp functionality. Carry subsequent entry and release fixes as focused commits; preserve unified presentation and review its bindings instead of overwriting its folders with classic UI assets."
   }
 }
