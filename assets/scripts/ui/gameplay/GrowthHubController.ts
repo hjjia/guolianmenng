@@ -20,6 +20,10 @@ import { ShopCatalogView } from './ShopCatalogView';
 import { GrowthDialogShell } from './GrowthDialogShell';
 import { GrowthHubView, HUB_TITLES, shopPage, rewardCaption } from './GrowthHubView';
 import { CampHomeView } from './CampHomeView';
+import { CampGardenOrdersView } from './CampGardenOrdersView';
+import { isCampGardenCommand } from '../../gameplay/application/CampGarden';
+import type { CampGardenCommand } from '../../gameplay/application/CampGarden';
+import { CAMP_GARDEN_CATALOG_VERSION, CAMP_GARDEN_PRODUCTS } from '../../gameplay/application/CampGardenCatalog';
 import { freshHubState } from './GrowthHubState';
 import type { HubState, HubPage } from './GrowthHubState';
 import { readShopReturn, readBackpackReturn, readCampReturn, saveHubReturn, rememberCampSourcePage, openShop, openBackpack, openCamp, returnFromShop, returnFromBackpack, returnFromCamp, returnToHubMap, openMaterialGarden, continueCampAdventure, loadAdventureScene } from './SceneNavigation';
@@ -94,7 +98,7 @@ export abstract class GrowthHubController extends Component {
             this.state.page = this.context.shopPage || 'workshop';
             this.state.world = world;
             if (this.context.shopPage === 'supply') {
-                this.state.shopCategory = undefined;
+                this.state.shopCategory = this.context.shopCategory === 'planting' ? 'planting' : undefined;
                 this.state.shopWorld = 'all';
             }
         }
@@ -420,7 +424,7 @@ export abstract class GrowthHubController extends Component {
             n.destroy(); });
         this.editorView.flush();
     }
-    private async openHub(scene: HubScene, page?: HubPage, remember = false, options: {backpackKind?:HubState['bagCosmetic'];world?:GrowthWorld;collectionAvatar?:CollectionAvatarId} = {}): Promise<void> {
+    private async openHub(scene: HubScene, page?: HubPage, remember = false, options: {backpackKind?:HubState['bagCosmetic'];world?:GrowthWorld;collectionAvatar?:CollectionAvatarId;shopCategory?:'planting'} = {}): Promise<void> {
         if (this.busy)
             return;
         this.saveState();
@@ -429,6 +433,7 @@ export abstract class GrowthHubController extends Component {
         const context: ShopReturnContext = { ...this.context, hubTrail: trail, returnToBackpack: false, returnHub: remember ? this.sceneName : undefined, shopCategory: undefined, shopLegacy: undefined, shopPage: undefined, campPage: undefined,campCollectionAvatar:options.collectionAvatar };
         if (scene === 'Shop' && page && shopPage(page))
             context.shopPage = page as 'supply' | 'workshop' | 'collection';
+        if (scene === 'Shop' && options.shopCategory) context.shopCategory = options.shopCategory;
         if (scene === 'Camp')
             context.campPage = (page || 'camp') as ShopReturnContext['campPage'];
         context.workshopWorld = options.world || this.state.world;
@@ -489,14 +494,13 @@ export abstract class GrowthHubController extends Component {
         try {
             if (action === 'camp-garden') {
                 if (this.state.page !== 'camp') return;
-                const [intent, plot, revision] = arg.split(':');
-                if (!['seeds','open','plant','water','fertilize','harvest','deliver'].includes(intent)) return;
-                this.commit(() => gameTransaction(this.app, () => this.app.campGardenAction(intent as import('../../gameplay/application/CampGarden').CampGardenAction, Number(plot), Number(revision))), () => {
-                    this.render();
-                    const message = ({ seeds:'花种收好啦，点空地把它种下吧。', open:'又开出一块新地啦，可以播种了。', plant:'种下啦！记得浇水哦。', water:'慢慢长大吧，我会陪着它。', fertilize:'施好肥啦，会更快开花哦。', harvest:'花开得真好看，花种也收好啦！', deliver:'谢谢你的花！金币和肥料已经收好啦。' } as Record<string,string>)[intent];
-                    this.base?.getComponent(CampHomeView)?.playReaction(message);
-                }); return;
+                const command: unknown = JSON.parse(arg);
+                if (isCampGardenCommand(command)) this.gardenCommand(command);
+                return;
             }
+            if (action === 'garden-orders') { if (this.state.page === 'camp') this.openGardenOrders(); return; }
+            if (action === 'garden-shop') { await this.openHub('Shop', 'supply', true, { shopCategory: 'planting' }); return; }
+            if (action === 'garden-hint') { this.notice(arg); return; }
             if (action === 'camp-primary') {
                 const status = this.app.campHomeStatus();
                 if (status.unlocked && !status.invited) {
@@ -712,8 +716,47 @@ export abstract class GrowthHubController extends Component {
         this.closeModal(); view.off('canvas-resize', this.resize, this); game.off(Game.EVENT_SHOW, this.resume, this);
     }
     // Transaction dialogs are defined below, keeping wallet mutation out of the view.
+    private gardenCommand(command: CampGardenCommand): void {
+        void this.commit(() => gameTransaction(this.app, () => this.app.campGardenCommand(command)), () => {
+            const orders = this.modal?.getComponent(CampGardenOrdersView);
+            if (orders && this.base) { this.presentation.camp(this.base); orders.refresh(); this.editorView.flush(); }
+            else this.render();
+            const message = ({ claimSeeds:'花种收好啦，选好花种再播种吧。', open:'又开出一块新地啦，可以播种了。', plant:'种下啦！记得浇水哦。', water:'慢慢长大吧，我会陪着它。', fertilize:'施好肥啦，会更快开花哦。', harvest:'花开得真好看，花种也收好啦！', deliver:'谢谢你的花！订单奖励已经收好啦。' } as Record<string,string>)[command.type];
+            const overnightGift = command.type === 'deliver' && (command.orderId === 'welcome' || command.orderId === 'overnight');
+            if (overnightGift || message) this.base?.getComponent(CampHomeView)?.playReaction(overnightGift ? '玉露兰花种收好啦！种下它，明天一起看花吧。' : message);
+        });
+    }
+    private openGardenOrders(): void {
+        this.dialog('GardenOrdersDialog', '花束订单', () => {
+            const orders = this.modal?.getComponent(CampGardenOrdersView);
+            if (!orders) throw Error('花束订单缺少原生 View。');
+            orders.bind(() => this.app.campGardenStatus(), () => this.busy, command => this.gardenCommand(command));
+        });
+    }
+    private buyGardenProduct(id: string): void {
+        const offer = this.app.campGardenStatus().products.find(row => row.id === id);
+        if (!offer) return;
+        if (!this.prepareDialogArt([offer.art], () => this.buyGardenProduct(id))) return;
+        const status = this.app.campGardenStatus(), revision = status.revision;
+        this.dialog('PurchaseDialog', offer.name, content => {
+            this.bindings.image(content, 'PurchaseArt', offer.art);
+            this.modalText(content, 'PurchaseItems', offer.available ? offer.name + ' ×' + offer.amount + '\n' + offer.description : offer.hint);
+            this.modalText(content, 'PurchaseCost', '合计 ' + offer.coins + ' 金币');
+            this.modalText(content, 'PurchaseBalance', '已有 ' + offer.owned + ' · 余额 ' + status.coins + ' 金币');
+            if (!offer.available) {
+                this.modalButton(content, 'ConfirmPurchase', '前往营地', () => { void this.openHub('Camp', 'camp', true); });
+            } else {
+                this.modalButton(content, 'ConfirmPurchase', status.coins < offer.coins ? '金币不足' : '确认购买', () => {
+                    void this.commit(() => gameTransaction(this.app, () => this.app.campGardenCommand({ type: 'buy', productId: offer.id, revision, catalogVersion: CAMP_GARDEN_CATALOG_VERSION, coins: offer.coins })), () => {
+                        this.render(); this.notice('购买成功，花种与花肥可在背包查看。');
+                    });
+                }, status.coins >= offer.coins);
+            }
+        });
+    }
     private shopProduct(id:string):void {
         if(this.state.page!=='supply')return;
+        if(CAMP_GARDEN_PRODUCTS.some(row=>row.id===id)){this.buyGardenProduct(id);return;}
         if(SHOP_OFFERS.some(o=>o.id===id)){this.buy(id);return;}
         if(id==='stamina.coin'){this.stamina('',true);return;}
         if(id==='stamina.video'){void this.shopVideo();return;}

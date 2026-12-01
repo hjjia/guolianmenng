@@ -1,0 +1,546 @@
+{
+  "branch": "release/classic-entry-2026-12-01",
+  "baseBranch": "feat/gameapi-integration",
+  "baseCommit": "fce969fa9662824abe52d2a95e755def07f93774",
+  "preservedUiBranch": "feat/unified-ui-2026-11-30",
+  "preservedUiCommit": "f25eb7ce0997019c2b7e02f073db38626e6a3c46",
+  "sharedBuildSourceCommit": "a1f067d923d6e0184e783567c9affb4670336fb2",
+  "sharedBuildCherryPick": "f475e6ac74ecd558146ab1d404d6c6b37fcf7e69",
+  "preUiSource": "art-handoff/ui-implementation-handoff-2026-11-30/workspace-baseline.json",
+  "migratedFeatures": [
+    "Six selectable flower species and their existing growth rules",
+    "Flower bouquet orders and one-time overnight seed rewards",
+    "Seed and fertilizer shop entries with existing single-purchase confirmation",
+    "Backpack inventory and return-to-garden navigation",
+    "Native editable camp prefabs, flower art and matching original font",
+    "Existing WeChat release compression and environment handling"
+  ],
+  "deferredWork": [
+    "Map daily-entry arrangement and simplified camp layout",
+    "Unified UI visual assets and layouts",
+    "Bulk purchase API and cloud-rules version changes",
+    "UI theme selection and remote theme distribution"
+  ],
+  "sourceFiles": [
+    {
+      "path": ".gitignore",
+      "sha256": "e07f88ded78a34f9034c22886cf4d0f4eb55263a771a81c2254cfc0adf6e8e95"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1e5fd80f9a4d0834c76cc1d733672a048a21192af8b756e0d8e08f5ed3b9c101"
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/fonts/title.ttf",
+      "sha256": "fa05aabb99b96511622a6ee5d1688133aa37564dc7220de27b3cb1eef36f4923"
+    },
+    {
+      "path": "assets/bundles/growth-ui/catalog.json",
+      "sha256": "d3835625972bec685f25ad5169078c5434849148d48e49341937d830a507946e"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/CampGarden.prefab",
+      "sha256": "bff02c90d678bd08320dc5da7cfc71a51ce85fbe98a67c750c3e528e87b8de87"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/CampGardenPlot.prefab",
+      "sha256": "05a8fdbb8c225ef56e72ec1ac5918876bed79346d8483555fe384c5bb1b7249e"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/CampHomePage.prefab",
+      "sha256": "7d9521484b16ab4eabe6c11fb07485adb50dc9d93273f77c796c10ed181dab9e"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/CampUI.prefab",
+      "sha256": "9aea44edaf361caba6256d3ce11fe866406aca88c5a7b1811e0e9e5700fe85ee"
+    },
+    {
+      "path": "assets/bundles/growth-ui/shop-catalog.json",
+      "sha256": "b08325166d010c7feea28d60cdb3627984ffd9bb3dbc85bf36ceabe9d88b9971"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/CampGardenPlotView.ts",
+      "sha256": "67bb2c288f4323100e7cd7e6b702160de9882ea99e435b9a85e818d2c8bb187e"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/CampGardenView.ts",
+      "sha256": "ea19e1047f3fcfc03c2f05bd4a73ad9fc568fe7bc265522b49c209e9f1bf739f"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/GrowthHubController.ts",
+      "sha256": "22d65352d40cc74e43845436efffeecd321b475550abe00fc3f77bd2cd966443"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/GrowthHubView.ts",
+      "sha256": "1e987aefc1662a49ae63dd5201e8f481cb904dbd84ad8f39fc9de358f8c021f2"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/GrowthInventoryData.ts",
+      "sha256": "66dd971c276b5b1bd80cff66f530b001d748f77aea19343a82fa1f39a2745e8c"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/SceneNavigation.ts",
+      "sha256": "9744e8ca749c74283673b84217f4cfe1cbe4d077c5ce691f2f7dd2559d5e8fc7"
+    },
+    {
+      "path": "docs/game-renewal/132-微信官方加固包与导出背景编码.md",
+      "sha256": "8a6c53da2cf9dba89c44a047abd464523e81e4fe4fcfa7f52e08c6b65fe3531f"
+    },
+    {
+      "path": "docs/game-renewal/75-微信代码加固与分享素材.md",
+      "sha256": "e62ce2548bf032c9830b0faa5e65a8a5bd4328b787dce2257b7e846f478f8cf6"
+    },
+    {
+      "path": "docs/game-renewal/implementation/camp-ui-2026-11-26.md",
+      "sha256": "0e42dc3166e199f5302aad20d96042895523ca146db85a71c3c57a02658e1985"
+    },
+    {
+      "path": "docs/game-renewal/inventory/game-font-coverage-v3.json",
+      "sha256": "cc361639dc2ed1c7054d7420639f5fe20104a7c8c6b63f77d2c65354fe5c16ad"
+    },
+    {
+      "path": "package.json",
+      "sha256": "1c8bcbfd4eb8328bf912f81b086520693c7830defe6d415a772af543c305dc9a"
+    },
+    {
+      "path": "tests/gameplay/camp-decoration-retirement-browser.cjs",
+      "sha256": "dab89c2ddaa794b92957589411d5d507ac443c4a1f579170596fe45d2e4a7b04"
+    },
+    {
+      "path": "tests/gameplay/camp-garden-browser.cjs",
+      "sha256": "da8baaf92cd3adec1a5fdb7622e9e42baafc57debef91d3c0f295e5c9b92a1de"
+    },
+    {
+      "path": "tests/gameplay/helpers/wechat-web-host.cjs",
+      "sha256": "9df9bef869aa29c4065fe4277da6f8d32a61d7aca5183b4a013a5741e0d35344"
+    },
+    {
+      "path": "tests/gameplay/wechat-boot.test.cjs",
+      "sha256": "1a8e0c08c7c8ba55be07953dc94d6fad9e7aefd63d4efc8665b8e10d31e4bf80"
+    },
+    {
+      "path": "tests/gameplay/wechat-candidate-packing.test.cjs",
+      "sha256": "e9894ac9547bbfbd5f894a31e651595f0c222e52589ada27f0285931aef15aef"
+    },
+    {
+      "path": "tools/build-gameplay-preview.js",
+      "sha256": "d889a95e23c41ff0aaff57f54a4aad2286b9aa13cb6a396fc2f256b2a42c0837"
+    },
+    {
+      "path": "tools/fortify-wechat-code.cjs",
+      "sha256": "c45f1df583da0b094ca1f734e5fe8065c1914684f30ad05897423d1d4dd5cd73"
+    },
+    {
+      "path": "tools/lib/wechat-candidate-packing.cjs",
+      "sha256": "ed3b6bf600b11aa73f89cd369c87f39c1e829e3cd7ab4dafb7a77ebbdf8f6354"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/bell-bloom.webp",
+      "sha256": "e3cea7f34f61ce3b247c4de21e3e97e4579ee7ed588c84c7e44db34af5c16132"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/bell-bloom.webp.meta",
+      "sha256": "87f020b2c3325c29ddef5aad9f206d2c4a603d6b8fd237bc4d167fc6d77d5500"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/daisy-bloom.webp",
+      "sha256": "4f0098c2bf141841a48c48e2839530f56fd5607589dc79b352a546cfac927073"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/daisy-bloom.webp.meta",
+      "sha256": "42ebf7701b279f0ff31930658d156fe804c629653a4f5c977af74099de6dd659"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/lotus-bloom.webp",
+      "sha256": "f90733fbc40781daa234611840ede713925f09a160f39db23d0f4493bb26d799"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/lotus-bloom.webp.meta",
+      "sha256": "812ee28d356be9870eda5e3723af8398b33de5786326f0817b67548fcc9defce"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/orchid-bloom.webp",
+      "sha256": "02efc3be45cf506cd1d50cd8445165b01bcd4b0132b3c6afb977d21c2b6695d5"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/orchid-bloom.webp.meta",
+      "sha256": "ce76efa5ff783830c5b14b5289a4e6c39cd47ca64dbd788b9ccd85ae32e287e2"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/peony-bloom.webp",
+      "sha256": "33393606030c64b0aa38c5f66314df4cdb73fca4268158b5b9f41b3b48294925"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/peony-bloom.webp.meta",
+      "sha256": "b02ce3a862318712d2c4d6ba4b09d71611191b53b7ecc8cc190e85a968386677"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/GardenOrdersDialog.prefab",
+      "sha256": "c84688ef6c327cd524870f04e29e736ae5d95f6083cd64ae545098638cb57f1d"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/GardenOrdersDialog.prefab.meta",
+      "sha256": "a2dbc5511bf7f8302f14d420963f727f15a648aea87fc6d2f7bdc7ef05068145"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/CampGardenOrdersView.ts",
+      "sha256": "8cdd1b33ac85f4f6003acca84cab37422b2c571898a0fa164620b536886da41f"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/CampGardenOrdersView.ts.meta",
+      "sha256": "ff0f6e27bd78d4587ff219b161ca149a8714bb38cadafdc46916d52a6a8546e3"
+    },
+    {
+      "path": "docs/game-renewal/implementation/camp-garden-v2-2026-11-28.md",
+      "sha256": "f79c58bc0ad1ab5684c39be3a32cadbcbf4ca995fe40dd416359855a8ac4ffc2"
+    },
+    {
+      "path": "docs/game-renewal/implementation/camp-garden-v3-2026-11-28.md",
+      "sha256": "9ffd3e0d01602d5dce78bacef4ff9d9466486575a867cc8b13973ba8926481cd"
+    },
+    {
+      "path": "docs/game-renewal/inventory/promotion-versions.json",
+      "sha256": "d0422a0145f4794ed61db7bb7636743271a2e67dda5c39bc97db25543854c2a6"
+    },
+    {
+      "path": "tests/gameplay/camp-home-layout-browser.cjs",
+      "sha256": "ec4c2bb5209556bb769fe0572546f38ced3954816317e855e10bdad98b3297e0"
+    },
+    {
+      "path": "tests/gameplay/wechat-candidate-tables-browser.cjs",
+      "sha256": "d0cd836eba4b6d04be0b583f157398c69115756c49be2568c6a7b0c0bb089d82"
+    },
+    {
+      "path": "tools/author-camp-garden-v2.cjs",
+      "sha256": "95433df8c8cb67c97c0729455aa427b6703673ae3c92c5c7e1a1c14bbd6b5518"
+    },
+    {
+      "path": "tools/author-camp-garden-v3.cjs",
+      "sha256": "b5ff09ed3542e458710f4bacd3980145a4aacc703ba6ef86ecd4e52b517d4ee1"
+    },
+    {
+      "path": "tools/lib/wechat-candidate-runtime.cjs",
+      "sha256": "63c1f6f3478dc6a3a122676e6452d286d7cb680ba6ff7b15f5fdcf30210a8f9e"
+    },
+    {
+      "path": "tools/lib/wechat-startup-minify.cjs",
+      "sha256": "49da84cae1b2bba26acc82e00e2506c7fedb044b867d62e182c30f6b86f84248"
+    },
+    {
+      "path": "tools/prepare-camp-garden-v2-art.cjs",
+      "sha256": "35cb76e1f1ea6d2b013af0f042a68e92145685105b17619465fea198ed01396c"
+    },
+    {
+      "path": "tools/prepare-camp-garden-v3-art.cjs",
+      "sha256": "196ed2a10f1d1bbfa3fd61b6c305ced00ed5fba4eb210ff18b117e712d2cf0e0"
+    },
+    {
+      "path": "tools/redesign-camp-home.cjs",
+      "sha256": "3e60da4242bb7033dbd03dd6555280e099f98b462e370449e653922abca8db51"
+    },
+    {
+      "path": "tools/vendor/fflate/LICENSE",
+      "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551"
+    },
+    {
+      "path": "tools/vendor/fflate/browser.js",
+      "sha256": "b7ca4450b19559a1d50eb381adcee94b82449674be4cd17789d9beba7e6122a1"
+    },
+    {
+      "path": "tools/vendor/fflate/source.json",
+      "sha256": "59060be75e3e835e8156fe9898972ca76c10a8a1e75ddfcf0ff2c3667e888ae3"
+    }
+  ],
+  "restoredChanges": [
+    {
+      "path": ".gitignore",
+      "beforeSha256": "f467cfbb51a276f911107e88b3d4d01b24561bc51c35a3fa74a21eaf522be5e0",
+      "afterSha256": "e07f88ded78a34f9034c22886cf4d0f4eb55263a771a81c2254cfc0adf6e8e95"
+    },
+    {
+      "path": "README.md",
+      "beforeSha256": "9c05bfc9e4f22a754a346a5975bda73169b2c355846907f39002879b7b45a207",
+      "afterSha256": "1e5fd80f9a4d0834c76cc1d733672a048a21192af8b756e0d8e08f5ed3b9c101"
+    },
+    {
+      "path": "assets/bundles/gameplay-ui/fonts/title.ttf",
+      "beforeSha256": "678fafa7d421b5852c51a4ecf52b2d030de96f15ed8df46039b2c80aa9906a36",
+      "afterSha256": "fa05aabb99b96511622a6ee5d1688133aa37564dc7220de27b3cb1eef36f4923"
+    },
+    {
+      "path": "assets/bundles/growth-ui/catalog.json",
+      "beforeSha256": "41ea496f799f6c582979961029309b7e2e686af2d9c718ab835aba569cb1859a",
+      "afterSha256": "d3835625972bec685f25ad5169078c5434849148d48e49341937d830a507946e"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/CampGarden.prefab",
+      "beforeSha256": "ce39d0a31e48fa0f2858d44c56d63ec3d3364a87e70290e4bf30a586e015e8b5",
+      "afterSha256": "bff02c90d678bd08320dc5da7cfc71a51ce85fbe98a67c750c3e528e87b8de87"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/CampGardenPlot.prefab",
+      "beforeSha256": "3cc5bf3b55052e0debb1703500e1810da903f5bbaa7d89488f1d3173a525fe13",
+      "afterSha256": "05a8fdbb8c225ef56e72ec1ac5918876bed79346d8483555fe384c5bb1b7249e"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/CampHomePage.prefab",
+      "beforeSha256": "0608c0eb76b3ff1b0b4377ec62122486ea19d208cf166fa147753b03ab4b1b45",
+      "afterSha256": "7d9521484b16ab4eabe6c11fb07485adb50dc9d93273f77c796c10ed181dab9e"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/CampUI.prefab",
+      "beforeSha256": "c6990c27a533a00f5f4a38e164ebf4225e9a5fc82217fc42c54f9b23a59c2a81",
+      "afterSha256": "9aea44edaf361caba6256d3ce11fe866406aca88c5a7b1811e0e9e5700fe85ee"
+    },
+    {
+      "path": "assets/bundles/growth-ui/shop-catalog.json",
+      "beforeSha256": "23e34ac4376b5d01be2fc5ea5bbb94cfd639515e2f020da8af6a51a9fe19c302",
+      "afterSha256": "b08325166d010c7feea28d60cdb3627984ffd9bb3dbc85bf36ceabe9d88b9971"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/CampGardenPlotView.ts",
+      "beforeSha256": "245f2f5ddaafa4ca7bf0113fc941d71b3a36b62cfff9241ecb9a6b2c4e7708cc",
+      "afterSha256": "67bb2c288f4323100e7cd7e6b702160de9882ea99e435b9a85e818d2c8bb187e"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/CampGardenView.ts",
+      "beforeSha256": "8982484dc9cc1a6ad9d74b15324c887d74566889cf83f42dab9c66e9ca72c5ac",
+      "afterSha256": "ea19e1047f3fcfc03c2f05bd4a73ad9fc568fe7bc265522b49c209e9f1bf739f"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/GrowthHubController.ts",
+      "beforeSha256": "aab9bf5e89788401ac9f08ad296c72e090e5b860724fb69c1255fe975637526a",
+      "afterSha256": "22d65352d40cc74e43845436efffeecd321b475550abe00fc3f77bd2cd966443"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/GrowthHubView.ts",
+      "beforeSha256": "6b8bfd6313ece41025edd73e22df9fbb5b82555454051c3d69e65cb616e97a12",
+      "afterSha256": "1e987aefc1662a49ae63dd5201e8f481cb904dbd84ad8f39fc9de358f8c021f2"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/GrowthInventoryData.ts",
+      "beforeSha256": "3665f4f13b6d784a3fbfc0bbee0ca151ecae45b8b8ee94cadb0b489b795a21b8",
+      "afterSha256": "66dd971c276b5b1bd80cff66f530b001d748f77aea19343a82fa1f39a2745e8c"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/SceneNavigation.ts",
+      "beforeSha256": "8cc3400be683a2de8fbbff84bf9f689b8d8c056b51d202933fe211dfed942db1",
+      "afterSha256": "9744e8ca749c74283673b84217f4cfe1cbe4d077c5ce691f2f7dd2559d5e8fc7"
+    },
+    {
+      "path": "docs/game-renewal/132-微信官方加固包与导出背景编码.md",
+      "beforeSha256": "0c4ccf5cba53dd82b9aefbfaf6dd2b5d72560a784edde4d69fd59188b3cb0584",
+      "afterSha256": "8a6c53da2cf9dba89c44a047abd464523e81e4fe4fcfa7f52e08c6b65fe3531f"
+    },
+    {
+      "path": "docs/game-renewal/75-微信代码加固与分享素材.md",
+      "beforeSha256": "d4eccd6d00444b9a09b365fb840a9388dd73e8eb0b116695a5fc38e248808fca",
+      "afterSha256": "e62ce2548bf032c9830b0faa5e65a8a5bd4328b787dce2257b7e846f478f8cf6"
+    },
+    {
+      "path": "docs/game-renewal/implementation/camp-ui-2026-11-26.md",
+      "beforeSha256": "e1ee367f2d51cf4331564a622a26da3054c9a917033526591b223584692971d9",
+      "afterSha256": "0e42dc3166e199f5302aad20d96042895523ca146db85a71c3c57a02658e1985"
+    },
+    {
+      "path": "docs/game-renewal/inventory/game-font-coverage-v3.json",
+      "beforeSha256": "67f817590ef994ecf12e7bae3440bc88950aa1129060d9d8df619c5016a8abce",
+      "afterSha256": "cc361639dc2ed1c7054d7420639f5fe20104a7c8c6b63f77d2c65354fe5c16ad"
+    },
+    {
+      "path": "package.json",
+      "beforeSha256": "ccb7a31538c7fdc8a64214f0bddc33b94324286e4dbad3e43872f3f58a9457bc",
+      "afterSha256": "1c8bcbfd4eb8328bf912f81b086520693c7830defe6d415a772af543c305dc9a"
+    },
+    {
+      "path": "tests/gameplay/camp-decoration-retirement-browser.cjs",
+      "beforeSha256": "5ad29331e77a53bc1a5a5ffbe11e83a7b332beb46c45b902b613ab30b762e9f7",
+      "afterSha256": "dab89c2ddaa794b92957589411d5d507ac443c4a1f579170596fe45d2e4a7b04"
+    },
+    {
+      "path": "tests/gameplay/camp-garden-browser.cjs",
+      "beforeSha256": "a85b2e8252b9335bddc3755571e8ed9bd2e2d346074bafb8ffaf2eb1f66178e4",
+      "afterSha256": "da8baaf92cd3adec1a5fdb7622e9e42baafc57debef91d3c0f295e5c9b92a1de"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/bell-bloom.webp",
+      "beforeSha256": null,
+      "afterSha256": "e3cea7f34f61ce3b247c4de21e3e97e4579ee7ed588c84c7e44db34af5c16132"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/bell-bloom.webp.meta",
+      "beforeSha256": null,
+      "afterSha256": "87f020b2c3325c29ddef5aad9f206d2c4a603d6b8fd237bc4d167fc6d77d5500"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/daisy-bloom.webp",
+      "beforeSha256": null,
+      "afterSha256": "4f0098c2bf141841a48c48e2839530f56fd5607589dc79b352a546cfac927073"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/daisy-bloom.webp.meta",
+      "beforeSha256": null,
+      "afterSha256": "42ebf7701b279f0ff31930658d156fe804c629653a4f5c977af74099de6dd659"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/lotus-bloom.webp",
+      "beforeSha256": null,
+      "afterSha256": "f90733fbc40781daa234611840ede713925f09a160f39db23d0f4493bb26d799"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/lotus-bloom.webp.meta",
+      "beforeSha256": null,
+      "afterSha256": "812ee28d356be9870eda5e3723af8398b33de5786326f0817b67548fcc9defce"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/orchid-bloom.webp",
+      "beforeSha256": null,
+      "afterSha256": "02efc3be45cf506cd1d50cd8445165b01bcd4b0132b3c6afb977d21c2b6695d5"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/orchid-bloom.webp.meta",
+      "beforeSha256": null,
+      "afterSha256": "ce76efa5ff783830c5b14b5289a4e6c39cd47ca64dbd788b9ccd85ae32e287e2"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/peony-bloom.webp",
+      "beforeSha256": null,
+      "afterSha256": "33393606030c64b0aa38c5f66314df4cdb73fca4268158b5b9f41b3b48294925"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/peony-bloom.webp.meta",
+      "beforeSha256": null,
+      "afterSha256": "b02ce3a862318712d2c4d6ba4b09d71611191b53b7ecc8cc190e85a968386677"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/GardenOrdersDialog.prefab",
+      "beforeSha256": null,
+      "afterSha256": "c84688ef6c327cd524870f04e29e736ae5d95f6083cd64ae545098638cb57f1d"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/GardenOrdersDialog.prefab.meta",
+      "beforeSha256": null,
+      "afterSha256": "a2dbc5511bf7f8302f14d420963f727f15a648aea87fc6d2f7bdc7ef05068145"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/CampGardenOrdersView.ts",
+      "beforeSha256": null,
+      "afterSha256": "8cdd1b33ac85f4f6003acca84cab37422b2c571898a0fa164620b536886da41f"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/CampGardenOrdersView.ts.meta",
+      "beforeSha256": null,
+      "afterSha256": "ff0f6e27bd78d4587ff219b161ca149a8714bb38cadafdc46916d52a6a8546e3"
+    },
+    {
+      "path": "docs/game-renewal/implementation/camp-garden-v2-2026-11-28.md",
+      "beforeSha256": null,
+      "afterSha256": "f79c58bc0ad1ab5684c39be3a32cadbcbf4ca995fe40dd416359855a8ac4ffc2"
+    },
+    {
+      "path": "docs/game-renewal/implementation/camp-garden-v3-2026-11-28.md",
+      "beforeSha256": null,
+      "afterSha256": "9ffd3e0d01602d5dce78bacef4ff9d9466486575a867cc8b13973ba8926481cd"
+    },
+    {
+      "path": "docs/game-renewal/inventory/promotion-versions.json",
+      "beforeSha256": null,
+      "afterSha256": "d0422a0145f4794ed61db7bb7636743271a2e67dda5c39bc97db25543854c2a6"
+    },
+    {
+      "path": "tests/gameplay/camp-home-layout-browser.cjs",
+      "beforeSha256": null,
+      "afterSha256": "ec4c2bb5209556bb769fe0572546f38ced3954816317e855e10bdad98b3297e0"
+    },
+    {
+      "path": "tools/author-camp-garden-v2.cjs",
+      "beforeSha256": null,
+      "afterSha256": "95433df8c8cb67c97c0729455aa427b6703673ae3c92c5c7e1a1c14bbd6b5518"
+    },
+    {
+      "path": "tools/author-camp-garden-v3.cjs",
+      "beforeSha256": null,
+      "afterSha256": "b5ff09ed3542e458710f4bacd3980145a4aacc703ba6ef86ecd4e52b517d4ee1"
+    },
+    {
+      "path": "tools/prepare-camp-garden-v2-art.cjs",
+      "beforeSha256": null,
+      "afterSha256": "35cb76e1f1ea6d2b013af0f042a68e92145685105b17619465fea198ed01396c"
+    },
+    {
+      "path": "tools/prepare-camp-garden-v3-art.cjs",
+      "beforeSha256": null,
+      "afterSha256": "196ed2a10f1d1bbfa3fd61b6c305ced00ed5fba4eb210ff18b117e712d2cf0e0"
+    },
+    {
+      "path": "tools/redesign-camp-home.cjs",
+      "beforeSha256": null,
+      "afterSha256": "3e60da4242bb7033dbd03dd6555280e099f98b462e370449e653922abca8db51"
+    }
+  ],
+  "preservedResourceIdentities": [
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/bell-bloom.webp.meta",
+      "uuid": "c1e051d9-08e8-5b6c-a4c8-d41ffb5547e1"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/daisy-bloom.webp.meta",
+      "uuid": "7351f6f2-df9c-5a4f-aafe-3ef48455186a"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/lotus-bloom.webp.meta",
+      "uuid": "a96b598e-2c27-5060-aef3-b7a44dee532a"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/orchid-bloom.webp.meta",
+      "uuid": "7f59eb91-8b54-5edf-a3d0-64ba023edfea"
+    },
+    {
+      "path": "assets/bundles/growth-ui/camp-garden/peony-bloom.webp.meta",
+      "uuid": "d274b1ba-5973-54bb-ae10-88d2fcc4b489"
+    },
+    {
+      "path": "assets/bundles/growth-ui/prefabs/GardenOrdersDialog.prefab.meta",
+      "uuid": "d0a23e07-69a7-5576-a65e-c1495c97c8c0"
+    },
+    {
+      "path": "assets/scripts/ui/gameplay/CampGardenOrdersView.ts.meta",
+      "uuid": "99c9b06d-d6b1-52be-abd6-a6f8b1b61bab"
+    }
+  ],
+  "boundaries": {
+    "coreGameplayRulesMatchBase": true,
+    "accountEnvironmentFilesUnchanged": true,
+    "mapScenesMatchBase": true,
+    "battleAndCommonDialogsMatchBase": true,
+    "existingSaveKey": "guolianmeng.local.play.v1",
+    "runtimeUsesTrackedResources": true,
+    "originalArtRemainsOutsideAssets": true
+  },
+  "mergeGuidance": [
+    "Migrate future release fixes as focused commits instead of copying complete directories.",
+    "When integrating into the unified UI branch, preserve verified gameplay changes and bind them to the unified native prefabs.",
+    "Review camp prefab layouts, the shared font and camp view bindings when both branches edit them; preserve required UUIDs and validate behavior.",
+    "Verify cloud-rules compatibility separately before including bulk purchase changes."
+  ],
+  "validation": {
+    "cocosTypecheck": "passed",
+    "unitTests": {
+      "passed": 730,
+      "failed": 0,
+      "concurrency": 4
+    },
+    "creatorWebBuild": "passed",
+    "nativeBrowser": {
+      "status": "passed",
+      "mobileLayouts": 6,
+      "gardenFlows": 12,
+      "authoredStylesRetained": true,
+      "playerSaveUnchanged": true,
+      "errors": [],
+      "reports": "output/classic-release-migration-2026-12-01/"
+    },
+    "wechatPhysicalDevice": "not run",
+    "published": false
+  }
+}

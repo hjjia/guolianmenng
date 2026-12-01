@@ -47,7 +47,7 @@ export class GrowthHubView {
     }
     supply(root:Node):void {
         const view=(root.getComponent(ShopCatalogView)||root.getComponentInChildren(ShopCatalogView))!;
-        const profile=this.app.snapshot(),life=this.app.staminaStatus(),status=this.app.growthStatus(this.s.world);
+        const profile=this.app.snapshot(),life=this.app.staminaStatus(),status=this.app.growthStatus(this.s.world),garden=this.app.campGardenStatus();
         const category=view.data.categories.some(c=>c.id===this.s.shopCategory)?this.s.shopCategory!:view.data.categories[0].id;
         this.s.shopCategory=category;
         const world=this.s.shopWorld==='all'||GROWTH_WORLDS.includes(this.s.shopWorld as typeof this.s.world)?this.s.shopWorld!:'all';
@@ -58,9 +58,11 @@ export class GrowthHubView {
             let price=offer?{currency:'coins',amount:offer.coins,icon:'CU-01',name:'金币'}:avatar?{currency:avatar.world,amount:avatar.cost,icon:materialArtId(craftedForWorld(avatar.world)),name:MATERIALS.find(m=>m.id===craftedForWorld(avatar.world))!.name.zh}:cosmetic?{currency:'coins',amount:cosmetic.coins,icon:'CU-01',name:'金币'}:undefined;
             let summary=p.kind==='tool'?'已有 '+profile.inventory[p.id.split('.')[0] as 'hint']+' 个':offer?rewardCaption(offer.reward):p.summary;
             let button:string|undefined,disabled=false;
+            const planting=garden.products.find(row=>row.id===p.id);
+            if(planting){price={currency:'coins',amount:planting.coins,icon:'CU-01',name:'金币'};summary=planting.available?'已有 '+planting.owned:planting.hint;if(!planting.available)button='解锁条件';}
             if(p.id==='stamina.coin'){price={currency:'coins',amount:status.coinStamina.price,icon:'CU-01',name:'金币'};summary='今日可购 '+status.coinStamina.remaining+' 次';disabled=life.lives>=life.maximum||!status.coinStamina.remaining;button=life.lives>=life.maximum?'体力已满':!status.coinStamina.remaining?'今日已用完':undefined;}
             if(p.id==='stamina.video'){summary='今日剩余 '+life.adRemaining+' 次';disabled=life.lives>=life.maximum||!life.adRemaining;button=life.lives>=life.maximum?'体力已满':!life.adRemaining?'今日已用完':'看视频';}
-            return {...p,title:avatar?.name||cosmetic?.name||p.title,icon:avatar?.art||cosmetic?.art||p.icon,price,summary,button,disabled,owned,emblems:p.kind==='bundle'&&offer?Object.keys(offer.reward).map(materialArtId):[],permanent:!!(avatar||cosmetic),amount:['tool','bundle','stamina'].includes(p.kind)?p.amount:0};
+            return {...p,title:planting?.name||avatar?.name||cosmetic?.name||p.title,icon:planting?.art||avatar?.art||cosmetic?.art||p.icon,price,summary,button,disabled,owned,emblems:p.kind==='bundle'&&offer?Object.keys(offer.reward).map(materialArtId):[],permanent:!!(avatar||cosmetic),amount:planting?.amount||(['tool','bundle','stamina'].includes(p.kind)?p.amount:0)};
         });
         view.bind(this.b,category,world,rows,id=>this.host.act('shop-category',id),id=>this.host.act('shop-world',id),id=>this.host.act('shop-product',id));
         view.renderStamina(life.lives,life.maximum,life.recoveryMs);
@@ -111,8 +113,9 @@ export class GrowthHubView {
             milestones:this.act('page','milestones'), orchard:this.act('orchard'), back:this.act('back'), stamina:this.act('stamina') });
         const garden = root.getComponentInChildren(CampGardenView), placement = root.getComponentInChildren(CampHousePlacementView);
         if (!garden || !placement) throw Error('CampHomePage 缺少花田或小屋拖放绑定。');
-        garden.bind(() => this.app.campGardenStatus(), () => this.host.busy,
-            (action, plot, revision) => this.host.act('camp-garden', [action, plot, revision].join(':')));
+        garden.bind({ read: () => this.app.campGardenStatus(), busy: () => this.host.busy,
+            command: command => this.host.act('camp-garden', JSON.stringify(command)), orders: this.act('garden-orders'), shop: this.act('garden-shop'),
+            hint: message => this.host.act('garden-hint', message) });
         placement.bind(this.app.campHomeStatus(),
             (point, revision) => this.host.saveCampHouse(point, revision));
     }

@@ -8,6 +8,12 @@
       "icon": "BT-01"
     },
     {
+      "id": "planting",
+      "name": "花种",
+      "heading": "花种与花肥",
+      "icon": "GF-seeds"
+    },
+    {
       "id": "stamina",
       "name": "体力",
       "heading": "体力补给",
@@ -607,6 +613,132 @@
       "summary": "永久拥有",
       "action": "purchase",
       "permanent": true
+    },
+    {
+      "id": "garden.seed.moon",
+      "categoryId": "planting",
+      "kind": "garden",
+      "title": "月露花种",
+      "icon": "GF-bloom",
+      "amount": 3,
+      "price": {
+        "currency": "coins",
+        "amount": 90,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "每包3粒。普通成长2小时，收获返还花种。",
+      "summary": "营地种植补给",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "garden.seed.daisy",
+      "categoryId": "planting",
+      "kind": "garden",
+      "title": "晨露雏菊花种",
+      "icon": "GF-daisy-bloom",
+      "amount": 3,
+      "price": {
+        "currency": "coins",
+        "amount": 60,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "每包3粒。成长30分钟，适合短时种植。",
+      "summary": "营地种植补给",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "garden.seed.bell",
+      "categoryId": "planting",
+      "kind": "garden",
+      "title": "星铃花种",
+      "icon": "GF-bell-bloom",
+      "amount": 3,
+      "price": {
+        "currency": "coins",
+        "amount": 180,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "每包3粒。成长6小时，适合白天播种。",
+      "summary": "营地种植补给",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "garden.fertilizer",
+      "categoryId": "planting",
+      "kind": "garden",
+      "title": "花肥",
+      "icon": "GF-seeds",
+      "amount": 3,
+      "price": {
+        "currency": "coins",
+        "amount": 90,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "每包3份。每株一次，缩短三分之一成长时间，最多2小时。",
+      "summary": "营地种植补给",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "garden.seed.orchid",
+      "categoryId": "planting",
+      "kind": "garden",
+      "title": "玉露兰花种",
+      "icon": "GF-orchid-bloom",
+      "amount": 3,
+      "price": {
+        "currency": "coins",
+        "amount": 360,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "每包3粒。成长12小时，适合隔夜种植。",
+      "summary": "营地种植补给",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "garden.seed.peony",
+      "categoryId": "planting",
+      "kind": "garden",
+      "title": "云霞牡丹花种",
+      "icon": "GF-peony-bloom",
+      "amount": 3,
+      "price": {
+        "currency": "coins",
+        "amount": 600,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "每包3粒。成长20小时，适合每天回来收一轮。",
+      "summary": "营地种植补给",
+      "action": "purchase",
+      "permanent": false
+    },
+    {
+      "id": "garden.seed.lotus",
+      "categoryId": "planting",
+      "kind": "garden",
+      "title": "霜雪莲花种",
+      "icon": "GF-lotus-bloom",
+      "amount": 3,
+      "price": {
+        "currency": "coins",
+        "amount": 1080,
+        "icon": "CU-01",
+        "name": "金币"
+      },
+      "description": "每包3粒。成长36小时，用于进阶花束。",
+      "summary": "营地种植补给",
+      "action": "purchase",
+      "permanent": false
     }
   ]
 }

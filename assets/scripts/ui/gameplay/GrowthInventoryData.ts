@@ -1,10 +1,11 @@
-import { campGardenStocks } from '../../gameplay/application/CampGarden';
 import { backpackItems } from '../../gameplay/application/BackpackCatalog';
 import { COLLECTION_AVATARS, REGIONAL_MATERIALS, growthCosmetics } from '../../gameplay/application/GrowthCatalog';
 import type { GrowthWorld, GrowthCosmeticId, RegionalMaterialId } from '../../gameplay/application/GrowthCatalog';
 import type { AvatarId, MaterialId } from '../../gameplay/application/GardenWorkshop';
 import type { LocalPlayProfile } from '../../gameplay/application/LocalPlaySession';
 import type { HubState } from './GrowthHubState';
+import { campGardenStocks } from '../../gameplay/application/CampGarden';
+import { CAMP_CROPS } from '../../gameplay/application/CampGardenCatalog';
 
 export interface OwnedGrowthItem {
     id: string; name: string; art: string; quantity: number; category: 'avatars'|'tools'|'materials'|'frames'|'backgrounds'|'special';
@@ -27,11 +28,16 @@ export function ownedGrowthItems(profile: LocalPlayProfile, preferences: Invento
     });
     for(const c of growthCosmetics.filter(c=>profile.growth?.cosmetics.includes(c.id)))items.push({id:c.id,name:c.name,art:c.art,quantity:1,category:c.kind==='frame'?'frames':'backgrounds',source:c.coins?'旅途商店':'旅途纪念',description:'永久收藏，可以随时更换使用。',equipped:preferences.avatarFrame===c.id||preferences.profileBackground===c.id,permanent:true,cosmetic:c.id});
     if(profile.features?.tickets)items.push({id:'ticket.wheel',name:'花轮券',art:'CU-04',quantity:profile.features.tickets,category:'special',source:'每日任务与旅途奖励',description:'在营地幸运花轮中使用，每日可使用一张花轮券。',equipped:false,permanent:false});
-    for(const [id,name,art,quantity,description] of [
-        ['garden.seeds','月露花种','GF-seeds',campGardenStocks(profile).moon.seeds,'在营地花圃播种，浇水后成长。收获会返还花种，新主线首通也可领取。'],
-        ['garden.flowers','月露花','GF-bloom',campGardenStocks(profile).moon.flowers,'在营地交付给小狐，可换取金币。首单1朵，之后每束3朵。'],
-        ['garden.fertilizer','花肥','GF-seeds',profile.campGarden?.fertilizer||0,'交付鲜花获得。给已浇水的花施肥，可缩短三分之一的成长时间；每株限一次。'],
-    ] as const) if(quantity>0)items.push({id,name,art,quantity,description,category:'materials',source:'营地花圃',equipped:false,permanent:false,campGarden:true});
+    const gardenStocks = campGardenStocks(profile);
+    for (const crop of CAMP_CROPS) for (const kind of ['seeds','flowers'] as const) {
+        const quantity = gardenStocks[crop.id][kind]; if (!quantity) continue;
+        const id = 'garden.' + kind + (crop.id === 'moon' ? '' : '.' + crop.id);
+        items.push({ id, name: crop.name + (kind === 'seeds' ? '种' : ''), art: crop.art, quantity,
+            description: kind === 'seeds' ? '在营地选择此花种后播种，浇水开始成长，收获会返还花种。商店也可购买。' : '交付对应花束订单，换取金币、花肥与新品种花种。',
+            category:'materials',source:'营地花圃',equipped:false,permanent:false,campGarden:true });
+    }
+    if (profile.campGarden?.fertilizer) items.push({ id:'garden.fertilizer',name:'花肥',art:'GF-seeds',quantity:profile.campGarden.fertilizer,
+        description:'花束订单或商店获得。每株可施肥一次，缩短三分之一成长时间，最多2小时。',category:'materials',source:'营地花圃',equipped:false,permanent:false,campGarden:true });
     return items;
 }
 export function filterGrowthItems(items: readonly OwnedGrowthItem[], state: Pick<HubState,'bagTab'|'bagWorld'|'bagCosmetic'|'bagSort'>): OwnedGrowthItem[] {

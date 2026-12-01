@@ -36,6 +36,11 @@ id_rsa.conf
 art-handoff
 /backup/
 
+# Promotional artwork stays together; track only its catalog and usage notes.
+/推广素材/*
+!/推广素材/版本清单.json
+!/推广素材/使用说明.txt
+
 # Generated local screenshots, browser traces and review videos.
 /output/
 

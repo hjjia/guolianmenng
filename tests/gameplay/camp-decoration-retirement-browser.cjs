@@ -97,7 +97,7 @@ function fixture() {
         await page.screenshot({ path: path.join(out, 'camp-fixed.png') });
         checks.push('Re-entering camp recreates the authored layout and keeps the original battle, wallet and home progress.');
         await act('nav', 'supply');
-        assert.deepEqual(await page.evaluate(() => f.h().root.getComponentInChildren('ShopCatalogView').data.categories.map(c => c.id)), ['tools', 'stamina', 'avatars', 'frames', 'backgrounds']);
+        assert.deepEqual(await page.evaluate(() => f.h().root.getComponentInChildren('ShopCatalogView').data.categories.map(c => c.id)), ['tools', 'planting', 'stamina', 'avatars', 'frames', 'backgrounds']);
         assert.equal(await page.evaluate(() => f.h().state.shopCategory), 'tools');
         await page.screenshot({ path: path.join(out, 'shop.png') });
         checks.push('The retired shop category falls back to tools, while supplies and personal collectibles remain available.');

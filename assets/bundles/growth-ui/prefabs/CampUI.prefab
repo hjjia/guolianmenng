@@ -705,6 +705,7 @@
       null,
       null,
       null,
+      null,
       null
     ],
     "templateKeys": [
@@ -726,7 +727,8 @@
       "BagItemDialog",
       "WheelActivityDialog",
       "QuestActivityDialog",
-      "CommissionActivityDialog"
+      "CommissionActivityDialog",
+      "GardenOrdersDialog"
     ],
     "designWidth": 720,
     "previewPage": 4,
@@ -747,7 +749,7 @@
     "navigationPageKeys": [
       "camp"
     ],
-    "layoutRevision": 2,
+    "layoutRevision": 3,
     "previewTemplates": [
       {
         "__uuid__": "36c61055-629c-57f4-a55b-d999c32eab8b",
@@ -817,6 +819,10 @@
       },
       {
         "__uuid__": "24626372-5665-52aa-a44c-419723ac9743",
+        "__expectedType__": "cc.Prefab"
+      },
+      {
+        "__uuid__": "d0a23e07-69a7-5576-a65e-c1495c97c8c0",
         "__expectedType__": "cc.Prefab"
       }
     ]

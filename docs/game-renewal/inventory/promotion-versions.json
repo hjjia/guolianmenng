@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "directory": "推广素材",
+  "entry": "推广素材/index.html",
+  "catalog": "推广素材/版本清单.json",
+  "notes": "推广素材已统一到项目根目录；版本记录以catalog指定文件为准。"
+}

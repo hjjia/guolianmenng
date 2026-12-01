@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "series": "wechat-platform-promotion",
+  "seriesLabel": "果连萌微信后台推广素材",
+  "currentVersion": "platform-promotion-v4",
+  "review": "推广素材/版本对照.html",
+  "rules": [
+    "版本号在同一素材系列内递增。玩家分享海报系列与微信后台素材系列分别编号。",
+    "历史交付不覆盖。改稿新建目录并追加版本记录，字体或压缩派生版记录其来源版本。",
+    "每版保存原图、标准尺寸PNG、高清JPG、上传JPG、文案、提示词与校验清单。",
+    "登记设计和交付状态；正式投放效果另填曝光、点击与时间，不能将设计偏好记为已验证转化效果。",
+    "所有推广图片、文案、原稿、提示词和压缩包统一放在项目根目录推广素材。大文件沿用本地素材忽略规则；版本清单和使用说明可纳入Git。"
+  ],
+  "versions": [
+    {
+      "id": "platform-promotion-v1",
+      "label": "V1 初版",
+      "created": "2026-11-14",
+      "directory": "推广素材/历史版本/V1-初版",
+      "copy": "文案.txt",
+      "manifest": "manifest.json",
+      "status": "archived",
+      "themes": [
+        "fruit"
+      ],
+      "notes": "水果连线、地图探索与机关玩法三组；旧版目录原样保留。",
+      "portraitPreviews": [
+        "upload/vertical-01-fruit-link-720x1280.jpg",
+        "upload/vertical-02-worlds-720x1280.jpg",
+        "upload/vertical-03-mechanics-720x1280.jpg"
+      ],
+      "coverPreview": "upload/cover-650x250.jpg"
+    },
+    {
+      "id": "platform-promotion-v2",
+      "label": "V2 水果主视觉",
+      "created": "2026-11-14",
+      "directory": "推广素材/历史版本/V2-水果版",
+      "copy": "文案.txt",
+      "manifest": "manifest.json",
+      "status": "archived",
+      "themes": [
+        "fruit"
+      ],
+      "notes": "水果连成串、快乐一箩筐；地图图改为关关有惊喜，机关图沿用初版。",
+      "portraitPreviews": [
+        "upload/vertical-01-main-720x1280.jpg",
+        "upload/vertical-02-worlds-720x1280.jpg",
+        "upload/vertical-03-mechanics-720x1280.jpg"
+      ],
+      "coverPreview": "upload/cover-650x250.jpg"
+    },
+    {
+      "id": "platform-promotion-v2-clear",
+      "label": "V2 清晰交付",
+      "created": "2026-11-14",
+      "derivedFrom": "platform-promotion-v2",
+      "directory": "推广素材/历史版本/V2-清晰版",
+      "copy": "文案.txt",
+      "manifest": "manifest.json",
+      "status": "archived",
+      "themes": [
+        "fruit"
+      ],
+      "notes": "V2 的清晰导出归档；与用户此次截图对应的上一批平台图，不计为新创意版本。",
+      "portraitPreviews": [
+        "后台上传版/vertical-01-main-720x1280.jpg",
+        "后台上传版/vertical-02-worlds-720x1280.jpg",
+        "后台上传版/vertical-03-mechanics-720x1280.jpg"
+      ],
+      "coverPreview": "后台上传版/cover-650x250.jpg"
+    },
+    {
+      "id": "platform-promotion-v3",
+      "label": "V3 水果 森林 海洋",
+      "created": "2026-11-30",
+      "supersedes": "platform-promotion-v2-clear",
+      "directory": "推广素材/V3-三主题",
+      "copy": "文案.txt",
+      "manifest": "manifest.json",
+      "preview": "index.html",
+      "status": "archived",
+      "themes": [
+        "fruit",
+        "forest",
+        "ocean"
+      ],
+      "assetCount": 12,
+      "notes": "三个主题分别设计封面、竖图、横图和5:4分享图；简化背景与图上文案，放大角色及同类连线。未上传后台，未替换游戏内分享配置。",
+      "portraitPreviews": [
+        "upload/vertical-forest-720x1280.jpg",
+        "upload/vertical-ocean-720x1280.jpg",
+        "upload/vertical-fruit-720x1280.jpg"
+      ],
+      "coverPreview": "upload/cover-forest-650x250.jpg",
+      "recommendation": "先比较森林封面；竖图、横图顺序建议森林、海洋、水果。",
+      "performance": {
+        "launchedAt": null,
+        "impressions": null,
+        "clicks": null,
+        "notes": "尚未取得本版本投放数据。"
+      }
+    },
+    {
+      "id": "platform-promotion-v4",
+      "label": "V4 机关挑战",
+      "created": "2026-11-30",
+      "supersedes": "platform-promotion-v3",
+      "directory": "推广素材/V4-机关挑战",
+      "copy": "文案.txt",
+      "manifest": "manifest.json",
+      "preview": "index.html",
+      "archive": "推广素材/压缩包/果连萌-平台推广V4-后台上传.zip",
+      "status": "local-review",
+      "themes": [
+        "fruit",
+        "forest",
+        "ocean"
+      ],
+      "assetCount": 12,
+      "notes": "以冰层木箱、围栏岩石救援、潮门送珠构成三道待解局面；画面突出机关和目标，文案用具体问题邀请挑战。",
+      "portraitPreviews": [
+        "upload/vertical-fruit-720x1280.jpg",
+        "upload/vertical-forest-720x1280.jpg",
+        "upload/vertical-ocean-720x1280.jpg"
+      ],
+      "coverPreview": "upload/cover-fruit-650x250.jpg",
+      "recommendation": "先用水果机关封面；横竖图顺序水果、森林、海洋。",
+      "performance": {
+        "launchedAt": null,
+        "impressions": null,
+        "clicks": null,
+        "notes": "待选设计，尚无本版投放数据。"
+      }
+    }
+  ],
+  "relatedArchives": [
+    {
+      "label": "分享图片与推广视频",
+      "directory": "推广素材/分享与视频",
+      "notes": "旧版好友分享图、朋友圈备用图和实机推广视频，含原稿及录制文件。"
+    },
+    {
+      "label": "社群海报 V1",
+      "directory": "推广素材/其他推广/社群海报V1",
+      "preview": "果连萌-V2EX推广海报-1080x1440.jpg",
+      "notes": "V2EX推广海报、微信话题背景与配文。"
+    },
+    {
+      "label": "社群海报 V2",
+      "directory": "推广素材/其他推广/社群海报V2",
+      "preview": "果连萌-推广海报V2-1080x1440.jpg",
+      "notes": "含小游戏码的推广海报第二版。"
+    },
+    {
+      "label": "玩家分享 V3",
+      "directory": "推广素材/其他推广/玩家分享V3",
+      "preview": "index.html",
+      "notes": "2026-11-18的玩家口吻分享图与配文，独立系列。"
+    },
+    {
+      "label": "知乎图文 V1",
+      "directory": "推广素材/其他推广/知乎图文V1",
+      "preview": "知乎图文排版预览.html",
+      "notes": "知乎头图、玩法配图、文章正文及标题备选。"
+    }
+  ],
+  "entry": "推广素材/index.html",
+  "archives": {
+    "upload": "推广素材/压缩包/果连萌-平台推广V4-后台上传.zip",
+    "complete": "推广素材/压缩包/果连萌-推广素材-完整归档.zip"
+  }
+}

@@ -74,11 +74,11 @@ npm run gameplay:build
 npm run gameplay:preview
 ```
 
-游戏预览：[http://127.0.0.1:8767/](http://127.0.0.1:8767/)。执行 `npm run gameplay:maps:build` 后，可通过同一服务的 `/maps/` 从世界地图直接预览。
+游戏预览：[http://127.0.0.1:8767/](http://127.0.0.1:8767/)。执行 `node tools/build-park-map-preview.cjs` 后，可通过同一服务的 `/maps/` 从世界地图直接预览。
 
 构建场景统一配置在 `tools/config/gameplay-build.json`。微信正式发布使用 `npm run gameplay:build:wechat:release`，一条命令自动完成发布构建、微信官方三级混淆与水印、包体检查，最终输出 `build/local-wechatgame-official-protected/wechatgame/`。本机公钥已经绑定，保留 `local/wechat-code-fortify-credentials/` 中的专用密钥即可复用；构建需要联网调用微信官方服务，服务失败时命令以失败结束。`npm run gameplay:audit:wechat` 默认复核最终官方加固包。本轮主包 3.76 MiB、总包 27.06 MiB，共 17 个分包；实际大小随版本变化。
 
-`npm run gameplay:build:wechat` 保留调试导出，不调用官方加固；`npm run gameplay:build:wechat:local-release` 保留本地静态混淆的备用发布流程。AppID 可通过 `WECHAT_APP_ID` 指定。以上命令均不上传或发布。直接在 Cocos 构建面板导出不会经过这套自动加固流程。接入、密钥与验证范围见[微信代码加固](docs/game-renewal/75-微信代码加固与分享素材.md)。
+`npm run gameplay:build:wechat` 保留调试导出，不调用官方加固；`npm run gameplay:build:wechat -- --release` 保留本地静态混淆的备用发布流程。AppID 可通过 `WECHAT_APP_ID` 指定。以上命令均不上传或发布。直接在 Cocos 构建面板导出不会经过这套自动加固流程。接入、密钥与验证范围见[微信代码加固](docs/game-renewal/75-微信代码加固与分享素材.md)。
 
 打包启动图使用 `settings/splash.png`，独立于登录页素材配置。隔离构建同步微信启动模板，Logo 按屏幕宽度等比显示；更新启动图后需重新构建。
 
@@ -120,15 +120,15 @@ npm run test:offline-sync:browser    # 真实导出界面，检查断网游玩�
 
 每次进入世界地图定位当前花园，从关卡地图返回时定位刚离开的花园；每次进入关卡地图定位未完成对局或当前进度，商店返回也使用此规则。历史滚动位置不再覆盖定位。
 
-点击地图左上角的等级入口打开“我的旅程”，展示原有徽章、等级、经验、通关与星星统计；对战中也可从“设置 → 个人旅程”查看。头像统一在背包中更换，已有选择保持不变。`npm run test:journey-profile:browser` 验证旅程布局、统计、清除确认的取消和对战返回。
+点击地图左上角的等级入口打开“我的旅程”，展示原有徽章、等级、经验、通关与星星统计；对战中也可从“设置 → 个人旅程”查看。头像统一在背包中更换，已有选择保持不变。`node tests/gameplay/journey-profile-browser.cjs` 验证旅程布局、统计、清除确认的取消和对战返回。
 
-地图底部的“背包”进入独立 `Backpack.scene`。头像、道具、物资共用分类、物品网格和详情区；第一版展示已有男女头像及真实道具数量，物资为空状态。点击头像先查看，再点击“使用头像”装备；道具在关卡中使用。返回地图定位当前进度，查看与装备不改动中途棋盘。设计与扩展规则见[背包场景与物品扩展设计](docs/game-renewal/69-背包场景与物品扩展设计.md)，浏览器回归为 `npm run test:backpack:browser`。
+地图底部的“背包”进入独立 `Backpack.scene`。头像、道具、物资共用分类、物品网格和详情区；第一版展示已有男女头像及真实道具数量，物资为空状态。点击头像先查看，再点击“使用头像”装备；道具在关卡中使用。返回地图定位当前进度，查看与装备不改动中途棋盘。设计与扩展规则见[背包场景与物品扩展设计](docs/game-renewal/69-背包场景与物品扩展设计.md)，浏览器回归为 `node tests/gameplay/backpack-browser.cjs`。
 
-新开局使用收紧后的关卡配置：首六关为 8～12 步，后续使用 7×7／8×7 棋盘、五至六种棋子及三目标试炼，普通／小憩／试炼交替。旧对局保留原棋盘、步数和奖励，重新开局才使用新配置。`npm run gameplay:balance` 使用固定种子的目标优先策略诊断可通关性，不代表真人胜率。
+新开局使用收紧后的关卡配置：首六关为 8～12 步，后续使用 7×7／8×7 棋盘、五至六种棋子及三目标试炼，普通／小憩／试炼交替。旧对局保留原棋盘、步数和奖励，重新开局才使用新配置。`node tools/check-garden-balance.cjs` 使用固定种子的目标优先策略诊断可通关性，不代表真人胜率。
 
-原始设计稿、弃用资源、旧场景和旧代码保留在忽略的 `art-handoff/project-cleanup-2026-11-12/`。备份内容不提交；归档内 `manifest.json` 记录原路径、目标路径与 SHA-256。运行与构建只依赖仓库中的成品资源，不需要这些原图。`launch:assets`、`gardens:assets` 重建素材时会读取本地归档，也可用 `ART_SOURCE_ROOT` 指定原稿根目录。
+原始设计稿、弃用资源、旧场景和旧代码保留在忽略的 `art-handoff/project-cleanup-2026-11-12/`。备份内容不提交；归档内 `manifest.json` 记录原路径、目标路径与 SHA-256。运行与构建只依赖仓库中的成品资源，不需要这些原图。`node tools/prepare-launch-assets.cjs`、`node tools/prepare-garden-journeys-v3.cjs` 重建素材时会读取本地归档，也可用 `ART_SOURCE_ROOT` 指定原稿根目录。
 
-当前资源目录约 28.5 MiB。九园原尺寸背景使用 WebP 85；203 张 UI 图片无损转为 WebP，位图字体、粒子原始纹理和收益小的小图保留原格式。资源 UUID、透明通道、九宫格参数和布局保留。`npm run images:compress` 维护压缩成品，重复执行不会对现有 WebP 再次有损编码。格式变更前的图片和元数据备份到忽略的 `art-handoff/image-compression-2026-11-12/`；[压缩记录](docs/game-renewal/inventory/image-compression-applied.json) 包含各文件的输入／输出校验值。
+当前资源目录约 28.5 MiB。九园原尺寸背景使用 WebP 85；203 张 UI 图片无损转为 WebP，位图字体、粒子原始纹理和收益小的小图保留原格式。资源 UUID、透明通道、九宫格参数和布局保留。`node tools/compress-game-images.cjs` 维护压缩成品，重复执行不会对现有 WebP 再次有损编码。格式变更前的图片和元数据备份到忽略的 `art-handoff/image-compression-2026-11-12/`；[压缩记录](docs/game-renewal/inventory/image-compression-applied.json) 包含各文件的输入／输出校验值。
 
 [启动页编辑与账号接入](docs/game-renewal/64-启动场景与账号入口实现.md) · [清理结果与验证](docs/game-renewal/66-项目清理结果与验证.md)
 
@@ -138,11 +138,11 @@ npm run test:offline-sync:browser    # 真实导出界面，检查断网游玩�
 
 微信激励视频已接入补充体力与失败续玩，两个场景共用已配置的真实广告位，真机播放待验。五格金黄／灰色闪电、三十分钟恢复一格；步数耗尽先检查视频是否可用，可用时显示独立续玩框，不可用则直接结算失败。关闭或中断可用广告后确认放弃才扣一格，续玩后再次失败也只扣一次。前八个主线首通期间免扣；广告可恢复一格或同局加三步。满体力隐藏补充广告，体力补充与对局续玩分别展示。开局标题仅显示关卡名称，金币与果露仍按首通及提分补差额结算。平台适配与奖励事务分离，配置和验证范围见[微信广告、体力与续玩交付](docs/game-renewal/76-微信激励广告体力与续玩交付.md)。
 
-体力、果园收获、签到、花轮、藏礼、委托、奖励到账与购买确认八类功能弹框，均继承现有 [DialogShell](assets/bundles/dialog-ui/layouts/DialogShell.prefab)。标题安全区、关闭按钮、主次按钮及三园皮肤统一维护；各自的正文和业务引用保留在 `map-features/prefabs/`。`node tools/author-feature-dialog-shells.cjs` 维护版式，`npm run test:feature-dialogs:browser` 验证八类弹框、三套皮肤、三种尺寸及领取／购买流程；预览图在 `temp/gameplay-checks/feature-dialogs/`。
+体力、果园收获、签到、花轮、藏礼、委托、奖励到账与购买确认八类功能弹框，均继承现有 [DialogShell](assets/bundles/dialog-ui/layouts/DialogShell.prefab)。标题安全区、关闭按钮、主次按钮及三园皮肤统一维护；各自的正文和业务引用保留在 `map-features/prefabs/`。`node tools/author-feature-dialog-shells.cjs` 维护版式，`node tests/gameplay/feature-dialogs-browser.cjs` 验证八类弹框、三套皮肤、三种尺寸及领取／购买流程；预览图在 `temp/gameplay-checks/feature-dialogs/`。
 
-未用图片与压缩前原图已校验并备份到项目同级 `guolianmeng-art-backup/2026-11-13/`。图片由 22.12 MiB 降到 13.94 MiB，UUID、尺寸、透明通道及九宫格参数保留；小水果和数字纹理保持原样。`npm run images:optimize:preview` 查看候选，`npm run images:optimize` 先备份后应用。清理、恢复位置及微信分包配置见[清理与发布记录](docs/game-renewal/66-项目清理结果与验证.md)。
+未用图片与压缩前原图已校验并备份到项目同级 `guolianmeng-art-backup/2026-11-13/`。图片由 22.12 MiB 降到 13.94 MiB，UUID、尺寸、透明通道及九宫格参数保留；小水果和数字纹理保持原样。`node tools/optimize-game-images.cjs` 查看候选，`node tools/optimize-game-images.cjs --apply` 先备份后应用。清理、恢复位置及微信分包配置见[清理与发布记录](docs/game-renewal/66-项目清理结果与验证.md)。
 
-森林救援与海洋珍珠投递／预告潮汐已接通正式渐进配方，新开局使用 `local-v6`，旧局继续按原配方恢复。开发 Web 可用 `?gardenTest=forest` 或 `?gardenTest=ocean` 进入隔离试玩；发布包不会启用该入口。规则、关卡节奏、样例与验证范围见[森林与海洋交付](docs/game-renewal/78-森林救援与海洋投递交付.md)。`npm run gameplay:forest-ocean-balance` 做固定种子诊断，`npm run test:forest-ocean:browser` 检查实际 Cocos 界面。
+森林救援与海洋珍珠投递／预告潮汐已接通正式渐进配方，新开局使用 `local-v6`，旧局继续按原配方恢复。开发 Web 可用 `?gardenTest=forest` 或 `?gardenTest=ocean` 进入隔离试玩；发布包不会启用该入口。规则、关卡节奏、样例与验证范围见[森林与海洋交付](docs/game-renewal/78-森林救援与海洋投递交付.md)。`node tools/check-forest-ocean.cjs` 做固定种子诊断，`node tests/gameplay/forest-ocean-browser.cjs` 检查实际 Cocos 界面。
 
 森林第二版改为清理路格草丛、拆栏和选路救援，去掉前期颜色收集任务；森林与海洋新局均使用五种棋子且无定向补棋。第一关提供实际连线指引，营地、伙伴与清理前后示例统一展示。新局为 `local-v7`，旧局保留兼容；原试玩地址自动切换一次旧测试局，正式档不重置。原因、规则和诊断见[清路玩法与教学改进](docs/game-renewal/79-森林清路玩法与教学改进.md)。
 

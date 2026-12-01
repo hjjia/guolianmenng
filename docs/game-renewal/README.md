@@ -1,5 +1,8 @@
 # 当前开发文档
 
+- [旧版快速发布分支：迁移来源、文件哈希与验证范围](inventory/classic-release-migration-2026-12-01.json)
+- [六种花与隔天回访：花期、订单、赠种与存档兼容](implementation/camp-garden-v3-2026-11-28.md)
+- [营地种植第二版：可选订单、花种商店与共享事务](implementation/camp-garden-v2-2026-11-28.md)
 - [营地连续花田：18个地位、自由开垦、播种浇水施肥及独立小屋拖放](implementation/camp-ui-2026-11-26.md)
 - [花树水榭：商店、营地布局与统一图标（底图已接入，控件新稿评审）](designs/fairyland-shared-ui-v1/index.html)
 - [地图入口布局与世界快捷返回（当前评审稿，营地、开始、世界同排）](designs/map-hud-v6/index.html)
