@@ -25,6 +25,11 @@ async function wechatWebHost(directory, { port = 0 } = {}) {
                 if (folder) file = path.join(folder, relative === 'index.js' && folder === roots[1] ? 'game.js' : relative);
                 // Same filename mapping as the shipped engine-adapter; CCON bytes are unchanged.
                 file = file?.replace(/\.cconb$/, '.bin').replace(/\.ccon$/, '.json');
+            } else if (url === '/src/chunks/bundle.js') {
+                // This bundle owns cc/env and the shared script helpers. The Web
+                // debug bundle would enable browser-only development login in a
+                // release test even though the shipped WeChat environment disables it.
+                file = path.join(directory, 'src/chunks/bundle.js');
             } else file = path.join(web, url === '/' ? 'index.html' : url);
             if (!file || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
                 missing.push(url); response.writeHead(404); response.end('Missing exported file'); return;

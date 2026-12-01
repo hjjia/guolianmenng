@@ -4,7 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
-const source = fs.readFileSync(path.join(__dirname, '../../build-templates/wechatgame/first-screen.js'), 'utf8');
+const startupDirectory = process.env.WECHAT_BOOT_EXPORT || path.join(__dirname, '../../build-templates/wechatgame');
+const source = fs.readFileSync(path.join(startupDirectory, 'first-screen.js'), 'utf8');
 
 async function bootArtwork(missing = {}, stalledFrames = false) {
     const uploads = [], warnings = [];
@@ -112,7 +113,7 @@ async function runStartup({ failures = 0, stalledProject = false, stalledScene =
             calls.push('run');
         }
     }
-    const startup = fs.readFileSync(path.join(__dirname, '../../build-templates/wechatgame/boot.js'), 'utf8');
+    const startup = fs.readFileSync(path.join(startupDirectory, 'boot.js'), 'utf8');
     const sandbox = {
         module: {},
         console: { info: (...args) => output.push(args), warn: (...args) => output.push(args), error: (...args) => output.push(args) },

@@ -2,10 +2,16 @@ const test = require('node:test'), assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os'), vm = require('node:vm');
 const { transformSync } = require('@swc/core');
 const { CANDIDATE_FILES, packCandidateSource, prepareWechatCandidates } = require('../../tools/lib/wechat-candidate-packing.cjs');
+const { RUNTIME_FILE, candidateRuntimeSource } = require('../../tools/lib/wechat-candidate-runtime.cjs');
+
+const decoder = {};
+vm.runInNewContext(transformSync(candidateRuntimeSource(), { jsc: { parser: { syntax: 'typescript' }, target: 'es5' }, module: { type: 'commonjs' } }).code, { exports: decoder, module: { exports: decoder } });
 
 function execute(source, name) {
     const code = transformSync(source, { jsc: { parser: { syntax: 'typescript' }, target: 'es5' }, module: { type: 'commonjs' } }).code;
-    const exports = {}; vm.runInNewContext(code, { exports, module: { exports } }); return exports[name];
+    const exports = {}; vm.runInNewContext(code, { exports, module: { exports }, require: id => {
+        assert.ok(id.endsWith('WechatCandidateInflater')); return decoder;
+    } }); return exports[name];
 }
 test('every published candidate survives packing and ES5 compilation with identical order, optional fields and inputs', () => {
     let saved = 0, entries = 0;
@@ -24,10 +30,16 @@ test('only the build copy changes, and malformed later tables reject the entire 
     const first = fs.readFileSync(path.join(dir,CANDIDATE_FILES[0]),'utf8'),last = path.join(dir,CANDIDATE_FILES.at(-1));
     fs.writeFileSync(last,'invalid');assert.throws(()=>prepareWechatCandidates(dir),/candidate export/);
     assert.equal(fs.readFileSync(path.join(dir,CANDIDATE_FILES[0]),'utf8'),first);
+    assert.equal(fs.existsSync(path.join(dir,RUNTIME_FILE)),false);
     fs.copyFileSync(CANDIDATE_FILES.at(-1),last);
     const report = prepareWechatCandidates(dir);assert(report.lossless);assert.equal(report.files.length,5);
     assert(report.files.every(file=>file.beforeBytes>file.afterBytes&&file.beforeSha256!==file.afterSha256));
     assert.equal(fs.readFileSync(CANDIDATE_FILES[0],'utf8'),first);
+});
+test('packed candidates decode in an ES5 host without Buffer, atob or TextDecoder and retain Unicode values', () => {
+    const source='export const C: readonly Candidate[] = [{"id":"花田-1","seed":1,"values":["月露花",0,true]}];';
+    const packed=packCandidateSource(source);
+    assert.equal(JSON.stringify(execute(packed.content,'C')),JSON.stringify(packed.candidates));
 });
 test('packing rejects values that could be mistaken for dictionary references', () => {
     assert.throws(()=>packCandidateSource('export const C: readonly Candidate[] = [{"id":"a","seed":-1}];'),/Unsupported/);

@@ -3,10 +3,12 @@ const fs = require('node:fs'), path = require('node:path');
 const { BUSINESS_FILE, initCredentials, readCredentials, validateOfficialInput, fortifyWechatCode, verifyGrowthAssets } = require('./lib/wechat-official-protection.cjs');
 const { createWechatArchive } = require('./lib/wechat-delivery-archive.cjs');
 const root = path.resolve(__dirname, '..');
+const { readGameEnvironment } = require('./lib/game-environment.cjs');
+const buildEnvironment = readGameEnvironment(root, { args: process.argv.slice(2), platform: 'wechatgame', release: true }).variables;
 const input = path.join(root, 'build/local-wechatgame-official-release/wechatgame');
 const output = path.join(root, 'build/local-wechatgame-official-protected/wechatgame');
 const credentialsDirectory = path.join(root, 'local/wechat-code-fortify-credentials');
-const secretConfigPath = path.resolve(process.env.WECHAT_FORTIFY_SECRET_CONFIG || path.join(credentialsDirectory, 'id_rsa.conf'));
+const secretConfigPath = path.resolve(buildEnvironment.WECHAT_FORTIFY_SECRET_CONFIG || path.join(credentialsDirectory, 'id_rsa.conf'));
 const reportPath = path.join(root, 'temp/wechat-official-protection-report.json');
 const archivePath = path.join(path.dirname(output), '果连萌-微信小游戏-官方加固版.zip');
 function deliver(report) {
@@ -22,7 +24,7 @@ function deliver(report) {
 
 async function main() {
     if (process.argv.includes('--init-credentials')) {
-        const appid = process.env.WECHAT_APP_ID || JSON.parse(fs.readFileSync(path.join(root, 'build-templates/wechatgame/project.config.json'), 'utf8')).appid;
+        const appid = buildEnvironment.WECHAT_APP_ID || JSON.parse(fs.readFileSync(path.join(root, 'build-templates/wechatgame/project.config.json'), 'utf8')).appid;
         const { publicKeyFile } = initCredentials(credentialsDirectory, appid);
         console.log('专用 RSA 密钥已准备；已有私钥不会覆盖。公钥：' + publicKeyFile);
         console.log('请管理员在微信公众平台 → 开发支持 → 研发工具箱 → 密钥管理 添加该公钥。私钥不需要发送给任何人。');

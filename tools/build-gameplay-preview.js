@@ -237,8 +237,14 @@ if (platform === 'wechatgame') {
         ['assets/bundles/gameplay-ui/fonts/OFL-MaShanZheng.txt', 'OFL-MaShanZheng.txt'],
         ['assets/bundles/dialog-ui/profile/OFL-numerals.txt', 'OFL-numerals-profile.txt'],
         ['assets/bundles/dialog-ui/win/OFL-numerals.txt', 'OFL-numerals-win.txt'],
+        ['tools/vendor/fflate/LICENSE', 'fflate-MIT.txt'],
     ]) fs.copyFileSync(path.join(root, source), path.join(directory, 'licenses', name));
     console.log(`微信字体兼容处理通过：${fonts.length} 个，字形与度量保留`);
+    if (release) {
+        const startup = require('./lib/wechat-startup-minify.cjs').prepareWechatStartup(directory);
+        fs.writeFileSync(path.join(root, 'temp/wechat-startup-minify-report.json'), JSON.stringify(startup, null, 2) + '\n');
+        console.log(`微信启动脚本格式压缩：${startup.files.length} 个，节省 ${(startup.savedBytes / 1024).toFixed(1)} KiB`);
+    }
 }
 console.log('Cocos '+platform+' 构建通过：' + path.join(root, 'build', buildName, platform));
 if (platform === 'wechatgame' && release) {

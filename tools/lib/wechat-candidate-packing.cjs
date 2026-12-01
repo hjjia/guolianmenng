@@ -1,4 +1,6 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
+const { deflateRawSync } = require('node:zlib');
+const { RUNTIME_FILE, candidateRuntimeSource } = require('./wechat-candidate-runtime.cjs');
 
 const CANDIDATE_FILES = [
     'CompanionCandidateData.ts', 'ChallengeCandidateData.ts',
@@ -7,7 +9,7 @@ const CANDIDATE_FILES = [
 const sha256 = value => crypto.createHash('sha256').update(value).digest('hex');
 
 /** Column formats retain absent fields, property order and the original candidate sequence. */
-function packCandidateSource(source) {
+function packCandidateSource(source, file = CANDIDATE_FILES[0]) {
     const assignment = /export const (\w+)\s*:\s*readonly\s+(\w+)\s*\[\]\s*=\s*/.exec(source);
     if (!assignment) throw Error('Missing literal qualified candidate export.');
     const candidates = JSON.parse(source.slice(assignment.index + assignment[0].length).trim().replace(/;$/, ''));
@@ -47,9 +49,13 @@ function packCandidateSource(source) {
         rows.push([format, ...fields.flatMap((key,index) => constants.has(index) ? [] : [key === 'id' ? id() : encode(candidate[key])])]);
     }
     const payload = [formats, strings, rows];
+    const raw = Buffer.from(JSON.stringify(payload));
+    const compressed = deflateRawSync(raw, { level: 9 }).toString('base64');
+    const runtimeImport = path.posix.relative(path.posix.dirname(file), RUNTIME_FILE).replace(/\.ts$/, '');
     const prefix = source.slice(0, assignment.index);
     const content = prefix + '// Build-only lossless packing; edit the original candidate table.\n'
-        + 'const packed = JSON.parse(' + JSON.stringify(JSON.stringify(payload)) + ');\n'
+        + 'import { unpackWechatCandidates } from ' + JSON.stringify(runtimeImport.startsWith('.') ? runtimeImport : './' + runtimeImport) + ';\n'
+        + 'const packed = unpackWechatCandidates(' + JSON.stringify(compressed) + ', ' + raw.length + ');\n'
         + 'function candidateValue(value: any): any {\n'
         + '    return typeof value === "number" && value < 0 ? packed[1][-value-1]\n'
         + '        : Array.isArray(value) ? value.map(candidateValue) : value;\n}\n'
@@ -80,14 +86,19 @@ function unpackCandidatePayload(payload) {
 function prepareWechatCandidates(project) {
     const plans = CANDIDATE_FILES.map(file => {
         const target = path.join(project, file), source = fs.readFileSync(target, 'utf8');
-        const packed = packCandidateSource(source);
+        const packed = packCandidateSource(source, file);
         return { file, target, source, ...packed };
     });
     const files = plans.map(plan => ({ file: plan.file, entries: plan.candidates.length,
         beforeBytes: Buffer.byteLength(plan.source), afterBytes: Buffer.byteLength(plan.content),
         beforeSha256: sha256(plan.source), afterSha256: sha256(plan.content), dataSha256: plan.dataSha256 }));
+    const runtime = candidateRuntimeSource(), target = path.join(project, RUNTIME_FILE);
     for (const plan of plans) fs.writeFileSync(plan.target, plan.content);
-    return { version: 2, format: 'field layouts, shared constants, interned strings and ID field references', lossless: true, files,
+    fs.writeFileSync(target, runtime);
+    fs.writeFileSync(target + '.meta', JSON.stringify({ ver: '4.0.24', importer: 'typescript', imported: true,
+        uuid: '49732bb2-416b-4aa6-9f25-6f1c1ea250b9', files: [], subMetas: {}, userData: {} }, null, 2) + '\n');
+    return { version: 3, format: 'field layouts and interned strings, raw DEFLATE with a synchronous fflate decoder', lossless: true, files,
+        runtime: { file: RUNTIME_FILE, sha256: sha256(runtime), vendor: 'fflate@0.8.3', license: 'MIT' },
         savedSourceBytes: files.reduce((sum, item) => sum + item.beforeBytes - item.afterBytes, 0) };
 }
 
