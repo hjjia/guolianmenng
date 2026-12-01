@@ -45,7 +45,7 @@ export class GameAccountDialog extends Component {
     private nativeUnavailable = false;
     private stopObservingSync?: () => void;
     protected onLoad(): void {
-        this.frame = this.shell?.getComponentInChildren(DialogSkinFrame) || null;
+        this.frame = this.shell?.getComponent(DialogSkinFrame) || this.shell?.getComponentInChildren(DialogSkinFrame) || null;
         if (!this.frame?.titleLabel || !this.frame.closeRoot || !this.panel || !this.backdrop
             || !this.statusLabel || !this.loginButton || !this.authorizeButton
             || !this.continueButton || !this.continueLabel || !this.privacyButton || !this.contentLayout || !this.actionsLayout) throw new Error('Account dialog native bindings missing');
@@ -156,7 +156,7 @@ export class GameAccountDialog extends Component {
         this.shell!.getComponent(UITransform)!.setContentSize(frameBox.width, frameBox.height);
         const box = this.panel!.getComponent(UITransform)!;
         box.setContentSize(frameBox.width, frameBox.height);
-        const scale = Math.min(1, (visible.width - insets.left - insets.right - this.safeMargin * 2) / box.width, (visible.height - insets.top - insets.bottom - this.safeMargin * 2) / box.height);
+        const scale = Math.min(1, (visible.width - insets.left - insets.right - this.safeMargin * 2) / box.width, (visible.height - insets.top - insets.bottom - this.safeMargin * 2) / (box.height + 2 * this.frame!.topOverflow));
         this.panel!.setScale(scale, scale, 1); this.panel!.setPosition((insets.left - insets.right) / 2, (insets.bottom - insets.top) / 2);
     };
     protected onDisable(): void { this.alive = false; this.revision++; this.clearNative(); this.stopObservingSync?.(); }

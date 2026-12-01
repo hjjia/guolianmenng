@@ -14,7 +14,7 @@ test('older battle history skips first-entry help while an explicit guide prefer
 });
 test('guide and settings remain editable shared-shell resources with a native gesture demo and independent toggles',()=>{
  const fs=require('fs'),{script}=require('../../tools/lib/cocos-ui-authoring.cjs'),read=p=>JSON.parse(fs.readFileSync(p)),base='assets/bundles/dialog-ui/';
- const guide=read(base+'dialogs/DialogBattleGuide.prefab'),settings=read(base+'dialogs/DialogSettings.prefab'),shell=read(base+'layouts/DialogShell.prefab.meta').uuid;
+ const guide=read(base+'dialogs/DialogBattleGuide.prefab'),settings=read(base+'dialogs/DialogSettings.prefab'),shell=read('assets/bundles/growth-ui/prefabs/UnifiedDialogShell.prefab.meta').uuid;
  assert.ok(guide.some(o=>o.__type__==='cc.PrefabInfo'&&o.asset?.__uuid__===shell));assert.equal(guide.filter(o=>/^DemoPiece_\d$/.test(o._name||'')).length,3);
  const demo=guide.find(o=>o._name==='LinkDemo');assert.ok(demo._components.some(r=>guide[r.__id__].__type__==='cc.Animation'&&guide[r.__id__].playOnLoad));
  const clip=read(base+'animations/GuideDrag.anim');assert.equal(clip[0].wrapMode,2);assert.equal(clip[0]._tracks.length,2);

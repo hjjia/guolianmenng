@@ -107,11 +107,21 @@ export class AtlasMapView extends Component {
             const cloud = this.clouds[index];
             if (cloud) cloud.active = false;
             const plate = entry.getChildByPath('NameGroup/Nameplate');
+            const name = entry.getChildByPath('NameGroup/GardenName')?.getComponent(Label);
             const english = entry.getChildByPath('NameGroup/EnglishName')?.getComponent(Label);
-            if (plate) plate.active = this.language === 'zh';
-            if (english) {
+            const lockedPlate = entry.getChildByPath('NameGroup/LockedNameplate');
+            if (plate) plate.active = (!lockedPlate || revealed) && (!!name || this.language === 'zh');
+            if (lockedPlate) lockedPlate.active = !revealed;
+            if (name) { name.node.active = true; name.string = world.name[this.language]; }
+            else if (english) {
                 english.node.active = this.language === 'en';
                 english.string = world.name.en;
+            }
+            const lockedStatus = entry.getChildByPath('NameGroup/LockedStatus');
+            if (lockedStatus) {
+                lockedStatus.active = !revealed;
+                const status = lockedStatus.getChildByName('Caption')?.getComponent(Label);
+                if (status) status.string = this.language === 'en' ? 'Locked' : '待解锁';
             }
         });
     }

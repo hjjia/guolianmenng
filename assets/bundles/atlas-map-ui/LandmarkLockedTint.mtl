@@ -1,0 +1,40 @@
+{
+  "__type__": "cc.Material",
+  "_name": "LandmarkLockedTint",
+  "_objFlags": 0,
+  "_native": "",
+  "_effectAsset": {
+    "__uuid__": "308fd9b7-1e67-5cdc-a4f8-11345f6c1ce6",
+    "__expectedType__": "cc.EffectAsset"
+  },
+  "_techIdx": 0,
+  "_defines": [
+    {
+      "USE_TEXTURE": true,
+      "IS_GRAY": false,
+      "CC_USE_EMBEDDED_ALPHA": false
+    }
+  ],
+  "_states": [
+    {
+      "rasterizerState": {},
+      "depthStencilState": {},
+      "blendState": {
+        "targets": [
+          {}
+        ]
+      }
+    }
+  ],
+  "_props": [
+    {
+      "lockedAppearance": {
+        "__type__": "cc.Vec4",
+        "x": 0.55,
+        "y": 0.22,
+        "z": 0,
+        "w": 0
+      }
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { campMainClearCount } from './CampHome';
 import { CAMP_CROPS, CAMP_CROP_IDS, CAMP_GARDEN_CATALOG_VERSION, CAMP_GARDEN_ORDERS, CAMP_GARDEN_PRODUCTS, campCrop, isCampCropId, campFertilizerReductionMs } from './CampGardenCatalog';
 import type { CampCropId, CampGardenOrderId, CampGardenProductId } from './CampGardenCatalog';
 import { validLegacyCampGarden } from './CampGardenLegacy';
+import { MAX_SHOP_PURCHASE_QUANTITY } from './FeatureEconomy';
 
 export const CAMP_PLOT_COUNT = 18;
 const STARTER_PLOTS = [0, 1, 2], FIRST_GROW_MS = 300_000;
@@ -34,7 +35,7 @@ export type CampGardenAction = 'seeds' | 'open' | 'plant' | 'water' | 'fertilize
 export type CampGardenCommand = { revision: number } & (
     { type: 'claimSeeds' } | { type: 'open' | 'water' | 'fertilize' | 'harvest'; plot: number }
     | { type: 'plant'; plot: number; cropId: CampCropId } | { type: 'deliver'; orderId: CampGardenOrderId }
-    | { type: 'buy'; productId: CampGardenProductId; catalogVersion: number; coins: number }
+    | { type: 'buy'; productId: CampGardenProductId; catalogVersion: number; coins: number; quantity?: number }
 );
 export type CampCropStage = 'locked' | 'empty' | 'dry' | 'sprout' | 'bud' | 'bloom';
 const zeroStocks = (): Record<CampCropId, GardenStock> => Object.fromEntries(CAMP_CROP_IDS.map(id => [id, { seeds: 0, flowers: 0, planted: 0, harvested: 0 }])) as Record<CampCropId, GardenStock>;
@@ -98,11 +99,12 @@ export function isCampGardenCommand(value: unknown): value is CampGardenCommand 
     if (!count(command.revision) || !count(command.revision + 1)) return false;
     const keys: Record<string, string[]> = { claimSeeds: [], open: ['plot'], water: ['plot'], fertilize: ['plot'], harvest: ['plot'], plant: ['plot', 'cropId'], deliver: ['orderId'], buy: ['productId', 'catalogVersion', 'coins'] };
     const fields = Object.prototype.hasOwnProperty.call(keys, command.type) ? keys[command.type] : undefined;
-    if (!fields || Object.keys(command).some(key => !['type', 'revision', ...fields].includes(key))) return false;
+    if (!fields || Object.keys(command).some(key => !['type', 'revision', ...fields, ...(command.type === 'buy' ? ['quantity'] : [])].includes(key))) return false;
     if ('plot' in command && (!count(command.plot) || command.plot >= CAMP_PLOT_COUNT)) return false;
     if (command.type === 'plant' && !isCampCropId(command.cropId)) return false;
     if (command.type === 'deliver' && !CAMP_GARDEN_ORDERS.some(row => row.id === command.orderId)) return false;
     if (command.type === 'buy' && (!CAMP_GARDEN_PRODUCTS.some(row => row.id === command.productId) || !count(command.catalogVersion) || !count(command.coins))) return false;
+    if (command.type === 'buy' && command.quantity !== undefined && (!count(command.quantity) || command.quantity < 1 || command.quantity > MAX_SHOP_PURCHASE_QUANTITY)) return false;
     return fields.every(field => Object.prototype.hasOwnProperty.call(command, field));
 }
 function freshGarden(p: LocalPlayProfile, now: number): CampGardenStateV3 {
@@ -126,9 +128,10 @@ export function applyCampGarden(p: LocalPlayProfile, command: CampGardenCommand,
         s.stocks.moon.seeds += status.pendingSeeds; s.claimedClears = campMainClearCount(p);
     } else if (command.type === 'buy') {
         const offer = status.products.find(row => row.id === command.productId)!;
-        if (!offer.available || command.catalogVersion !== CAMP_GARDEN_CATALOG_VERSION || command.coins !== offer.coins || coins < offer.coins) return false;
-        coins -= offer.coins; s.purchases[offer.id]++;
-        if (offer.cropId) s.stocks[offer.cropId].seeds += offer.amount; else s.fertilizer += offer.amount;
+        const quantity = command.quantity ?? 1, cost = offer.coins * quantity;
+        if (!offer.available || command.catalogVersion !== CAMP_GARDEN_CATALOG_VERSION || command.coins !== offer.coins || !count(cost) || coins < cost) return false;
+        coins -= cost; s.purchases[offer.id] += quantity;
+        if (offer.cropId) s.stocks[offer.cropId].seeds += offer.amount * quantity; else s.fertilizer += offer.amount * quantity;
     } else if (command.type === 'deliver') {
         const offer = status.orders.find(row => row.id === command.orderId);
         if (!offer?.canDeliver) return false;

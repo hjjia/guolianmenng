@@ -1,0 +1,71 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: paper-disc-vs:vert
+      frag: paper-disc-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        paperLight: { value: [1.0, 0.957, 0.855, 1.0], editor: { type: color } }
+        paperShade: { value: [0.973, 0.867, 0.671, 1.0], editor: { type: color } }
+        rimColour: { value: [0.70, 0.51, 0.32, 1.0], editor: { type: color } }
+        discShape: { value: [0.46, 0.012, 0.20, 0.025] }
+}%
+
+CCProgram paper-disc-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 uv0;
+  out vec4 color;
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      pos = cc_matWorld * pos;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return cc_matViewProj * pos;
+  }
+}%
+
+CCProgram paper-disc-fs %{
+  precision highp float;
+  in vec2 uv0;
+  in vec4 color;
+  uniform PaperDisc {
+    vec4 paperLight;
+    vec4 paperShade;
+    vec4 rimColour;
+    // Radius, edge softness, shadow opacity and shadow drop; the native quad is square.
+    vec4 discShape;
+  };
+  vec4 frag () {
+    float radius = discShape.x;
+    float aa = max(discShape.y, 0.001);
+    float distance = length(uv0 - vec2(0.5, 0.48));
+    float face = 1.0 - smoothstep(radius - aa, radius + aa, distance);
+    float shadowDistance = length(uv0 - vec2(0.5, 0.48 + discShape.w));
+    float shadow = discShape.z * (1.0 - smoothstep(radius - aa, radius + aa * 2.0, shadowDistance));
+    float edge = smoothstep(radius - aa * 2.0, radius, distance) * 0.45;
+    vec3 paper = mix(paperLight.rgb, paperShade.rgb, smoothstep(0.12, 1.0, uv0.y));
+    paper = mix(paper, rimColour.rgb, edge);
+    float alpha = face + shadow * (1.0 - face);
+    vec3 rgb = (paper * face + rimColour.rgb * shadow * (1.0 - face)) / max(alpha, 0.001);
+    return vec4(rgb * color.rgb, alpha * color.a);
+  }
+}%

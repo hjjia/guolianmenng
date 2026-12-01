@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, Label, Node } from 'cc';
+import { _decorator, Button, Component, Label, Node, SpriteFrame } from 'cc';
 import type { GrowthBindings } from './GrowthBindings';
 import { GrowthImageSlot } from './GrowthImageSlot';
 import { GrowthButtonState } from './GrowthButtonState';
@@ -28,6 +28,8 @@ export class ShopProductItem extends Component {
     @property([GrowthImageSlot]) bundleEmblems: GrowthImageSlot[] = [];
     @property(GrowthImageSlot) currencyIcon: GrowthImageSlot | null = null;
     @property(Label) price: Label | null = null;
+    @property(Label) stateCaption: Label | null = null;
+    @property(SpriteFrame) coinCurrencyFrame: SpriteFrame | null = null;
     @property(Button) buyButton: Button | null = null;
     @property(Button) detailButton: Button | null = null;
     private buy: (() => void) | null = null;
@@ -45,9 +47,14 @@ export class ShopProductItem extends Component {
         if (this.quantity) { this.quantity.string = '×' + row.amount; this.quantity.node.active = row.amount > 0; }
         if (this.quantityBadge) this.quantityBadge.active = row.amount > 0;
         if (this.productIcon) bindings.thumbnail(this.productIcon.node, row.icon);
-        const currency = row.price && bindings.frames.get(row.price.icon);
-        if (this.currencyIcon) { this.currencyIcon.node.active = !!currency && !row.button; if (currency) this.currencyIcon.setFrame(currency); }
-        if (this.price) this.price.string = this.buyCaption ? String(row.price?.amount ?? '') : row.button || String(row.price?.amount ?? '查看');
+        const currency = row.price && (row.price.currency==='coins' ? this.coinCurrencyFrame || bindings.frames.get(row.price.icon) : bindings.frames.get(row.price.icon));
+        const state = row.owned ? '已拥有' : row.button || (!row.price ? '查看' : '');
+        if (this.stateCaption) { this.stateCaption.node.active = !!state; this.stateCaption.string = state; }
+        if (this.currencyIcon) { this.currencyIcon.node.active = !!currency && !row.button && !(this.stateCaption && state); if (currency) this.currencyIcon.setFrame(currency); }
+        if (this.price) {
+            if (this.stateCaption) this.price.node.active = !state;
+            this.price.string = this.buyCaption ? String(row.price?.amount ?? '') : row.button || String(row.price?.amount ?? '查看');
+        }
         if (this.buyButton) {
             if (this.buy) this.buyButton.node.off(Button.EventType.CLICK, this.buy);
             this.buy = open; this.buyButton.node.on(Button.EventType.CLICK, open);

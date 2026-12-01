@@ -16,9 +16,10 @@ test('every victory skin provides the live result labels, reward interaction and
   assert.ok(find(reward,'ExperienceValue'),name+': experience amount must belong to the clickable reward');
  }
 });
-test('the ocean reward binding preserves its approved icon and amount positions',()=>{
- const section=data[body.sections[body.sectionSkinMasks.indexOf(8)].__id__],rewards=find(section,'Rewards');
- const relative=(node)=>node===rewards?{x:0,y:0}:(()=>{const parent=relative(data[node._parent.__id__]);return {x:parent.x+node._lpos.x,y:parent.y+node._lpos.y};})();
- assert.deepEqual(relative(find(section,'ExperienceIcon')),{x:70,y:0});
- assert.deepEqual(relative(find(section,'ExperienceValue')),{x:177,y:0});
+test('all victory rewards use native columns with independently editable icons and amounts',()=>{
+ for(const row of body.sections){
+  const section=data[row.__id__],columns=find(section,'RewardColumns');assert.ok(component(columns,'cc.Layout'));
+  assert.deepEqual(columns._children.map(r=>data[r.__id__]._name),['CoinReward','DewReward','ExperienceReward']);
+  for(const kind of ['Coin','Dew','Experience']){const column=find(columns,kind+'Reward'),icon=find(column,kind+'Icon'),value=find(column,kind+'Value');assert.ok(icon&&value);assert.ok(icon._lpos.y>data[value._parent.__id__]._lpos.y);assert.ok(component(value,'cc.Label')._fontSize>=30);}
+ }
 });

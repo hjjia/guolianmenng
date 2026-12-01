@@ -1,3 +1,4 @@
+import { prepareMechanicHeader } from '../../EditorUI';
 import { forestDeviceCopy, forestHeaderText, renderForestDevice, renderForestDeviceHeader, renderForestDeviceExample } from './ForestDeviceView';
 import type { ForestRescueState } from '../../../../gameplay/mechanics/forest/ForestRescueTypes';
 import { rescuePath } from '../../../../gameplay/mechanics/forest/ForestRescueRules';
@@ -71,7 +72,7 @@ export const forestRescuePresentation: GardenMechanicPresentation = {
         forestBoardArt(art.forestBoardArt).campEntrance(root);
     },
     renderHeader(root, board, _theme, _art, language) {
-        for (const child of [...root.children]) { child.active = false; child.removeFromParent(); child.destroy(); }
+        prepareMechanicHeader(root);
         const s = forest(board), en = language === 'en';
         if(hasForestEnclosure(board)){renderForestEnclosureHeader(root,board,_art,en);return;}
         if (s.devices) { renderForestDeviceHeader(root, s, _art, language); return; }

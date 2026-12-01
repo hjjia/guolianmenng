@@ -959,6 +959,111 @@
       "path": "camp-garden/fallow",
       "width": 256,
       "height": 214
+    },
+    {
+      "id": "GF-daisy-bloom",
+      "bundle": "growth-ui",
+      "path": "camp-garden/daisy-bloom",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "GF-bell-bloom",
+      "bundle": "growth-ui",
+      "path": "camp-garden/bell-bloom",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "GF-orchid-bloom",
+      "bundle": "growth-ui",
+      "path": "camp-garden/orchid-bloom",
+      "width": 256,
+      "height": 264
+    },
+    {
+      "id": "GF-peony-bloom",
+      "bundle": "growth-ui",
+      "path": "camp-garden/peony-bloom",
+      "width": 256,
+      "height": 234
+    },
+    {
+      "id": "GF-lotus-bloom",
+      "bundle": "growth-ui",
+      "path": "camp-garden/lotus-bloom",
+      "width": 256,
+      "height": 234
+    },
+    {
+      "id": "UN-seed-moon",
+      "bundle": "growth-ui",
+      "path": "unified/seed-moon",
+      "width": 192,
+      "height": 214
+    },
+    {
+      "id": "UN-seed-daisy",
+      "bundle": "growth-ui",
+      "path": "unified/seed-daisy",
+      "width": 192,
+      "height": 213
+    },
+    {
+      "id": "UN-seed-bell",
+      "bundle": "growth-ui",
+      "path": "unified/seed-bell",
+      "width": 192,
+      "height": 213
+    },
+    {
+      "id": "UN-seed-orchid",
+      "bundle": "growth-ui",
+      "path": "unified/seed-orchid",
+      "width": 192,
+      "height": 212
+    },
+    {
+      "id": "UN-seed-peony",
+      "bundle": "growth-ui",
+      "path": "unified/seed-peony",
+      "width": 192,
+      "height": 213
+    },
+    {
+      "id": "UN-seed-lotus",
+      "bundle": "growth-ui",
+      "path": "unified/seed-lotus",
+      "width": 192,
+      "height": 212
+    },
+    {
+      "id": "UN-shop-hint-v3",
+      "bundle": "growth-ui",
+      "path": "unified/shop-hint-v3",
+      "width": 256,
+      "height": 286
+    },
+    {
+      "id": "UN-shop-hammer-v3",
+      "bundle": "growth-ui",
+      "path": "unified/shop-hammer-v3",
+      "width": 256,
+      "height": 301
+    },
+    {
+      "id": "UN-shop-shuffle-v3",
+      "bundle": "growth-ui",
+      "path": "unified/shop-shuffle-v3",
+      "width": 256,
+      "height": 260
+    },
+    {
+      "id": "UN-shop-supply-v3",
+      "bundle": "growth-ui",
+      "path": "unified/shop-supply-v3",
+      "width": 256,
+      "height": 268
     }
   ]
 }

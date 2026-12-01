@@ -43,6 +43,8 @@ export class LaunchScreen extends Component {
     @property(Button) phoneButton: Button | null = null;
     @property(Button) consentButton: Button | null = null;
     @property(Graphics) consentGraphic: Graphics | null = null;
+    @property useAuthoredAccountChrome = false;
+    @property(Node) consentMark: Node | null = null;
     @property(Label) accountStatus: Label | null = null;
     @property({ type: [Button] }) agreementButtons: Button[] = [];
     @property({ type: [Button] }) privacyButtons: Button[] = [];
@@ -243,11 +245,13 @@ export class LaunchScreen extends Component {
     }
     private hasPolicy(key: 'userAgreementUrl' | 'privacyPolicyUrl'): boolean { return /^https:\/\//i.test(this.config[key] || ''); }
     private drawConsent(): void {
+        if(this.useAuthoredAccountChrome){if(this.consentMark)this.consentMark.active=this.consent;return;}
         const g = this.consentGraphic; if (!g) return;
         g.clear(); g.strokeColor = new Color(244, 228, 176); g.lineWidth = 2.5; g.roundRect(-12, -12, 24, 24, 3); g.stroke();
         if (this.consent) { g.moveTo(-7, 0); g.lineTo(-1, -6); g.lineTo(8, 7); g.stroke(); }
     }
     private drawGlyphs(): void {
+        if(this.useAuthoredAccountChrome){this.drawConsent();return;}
         const close = this.closeButton?.getComponent(Graphics);
         if (close) { close.clear(); close.fillColor = new Color(12, 87, 57); close.strokeColor = new Color(242, 205, 106); close.lineWidth = 2.5; close.circle(0, 0, 26); close.fill(); close.stroke(); }
         const icon = (name: string): Graphics | null => this.accountPanel?.getChildByPath(name)?.getComponent(Graphics) || null;

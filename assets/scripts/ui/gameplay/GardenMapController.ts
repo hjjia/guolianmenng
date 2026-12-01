@@ -17,7 +17,7 @@ import { GARDEN_POINT_CLICK, GardenSegmentView } from './GardenSegmentView';
 import { GardenMapNavigationView, GARDEN_MAP_WORLD } from './GardenMapNavigationView';
 import { MapHeaderView } from './MapHeaderView';
 import { MapContinueView } from './MapContinueView';
-import { MAP_PAGE_READY, MAP_BACK, MAP_CONTINUE, MAP_PROFILE, MAP_SETTINGS } from './MapUiEvents';
+import { MAP_PAGE_READY, MAP_BACK, MAP_CONTINUE, MAP_LOCATE, MAP_PROFILE, MAP_SETTINGS } from './MapUiEvents';
 import { adventureAssets, loadAdventureScene, prepareBattle, releaseGardenReturnAssets, takeGardenMapSelection, takeHubMapReturn, selectAtlasFocus } from './SceneNavigation';
 import type { GardenMapArt } from './SceneNavigation';
 import { AdventurePreferences, loadPreferences, savePreferences } from './controllers/AdventurePreferences';
@@ -56,6 +56,7 @@ export class GardenMapController extends Component implements CommonDialogContex
     private readonly backClick=():void=>{void this.returnToMap();};
     private readonly worldClick=():void=>{void this.returnToMap(null);};
     private readonly continueClick=():void=>{void this.continueAdventure();};
+    private readonly locateClick=():void=>{if(!this.busy&&this.model&&!this.dialogs?.root.active)this.mapView?.focus(this.displayStage);};
     private readonly pointClick=(number:string):void=>{void this.enterNumber(Number(number));};
     private readonly show=():void=>{layoutMapSafeArea(this.node);this.dialogs?.layout();if(this.model&&!this.busy){try{this.reloadProgress();}catch{this.message(this.t('loadError'));}}};
     private readonly resize=():void=>{
@@ -82,6 +83,7 @@ export class GardenMapController extends Component implements CommonDialogContex
         this.header?.node.on(MAP_PROFILE,this.profileClick,this);this.header?.node.on(MAP_SETTINGS,this.settingsClick,this);
         this.navigation?.node.on(MAP_BACK,this.backClick,this);this.navigation?.node.on(GARDEN_MAP_WORLD,this.worldClick,this);
         this.footer?.node.on(MAP_CONTINUE,this.continueClick,this);
+        this.footer?.node.on(MAP_LOCATE,this.locateClick,this);
         game.on(Game.EVENT_SHOW,this.show,this);view.on('canvas-resize',this.resize,this);
         const selection = takeGardenMapSelection();
         this.gardenId=this.mapView?.continuousRoute ? this.mapView.previewGardenId
@@ -129,8 +131,8 @@ export class GardenMapController extends Component implements CommonDialogContex
         if(!this.alive){prefab.decRef();return;}
         const node=instantiate(prefab),old=this.footer?.node;
         node.parent=old?.parent||this.node;node.setPosition(old?.position||node.position);
-        this.footer?.node.off(MAP_CONTINUE,this.continueClick,this);if(old)old.active=false;
-        this.footer=node.getComponent(MapContinueView);this.footer?.node.on(MAP_CONTINUE,this.continueClick,this);this.footerLease=prefab;
+        this.footer?.node.off(MAP_CONTINUE,this.continueClick,this);this.footer?.node.off(MAP_LOCATE,this.locateClick,this);if(old)old.active=false;
+        this.footer=node.getComponent(MapContinueView);this.footer?.node.on(MAP_CONTINUE,this.continueClick,this);this.footer?.node.on(MAP_LOCATE,this.locateClick,this);this.footerLease=prefab;
         layoutMapSafeArea(this.node);
     }
     reloadProgress():void{
@@ -239,7 +241,7 @@ export class GardenMapController extends Component implements CommonDialogContex
         this.alive=false;this.modalVersion++;game.off(Game.EVENT_SHOW,this.show,this);view.off('canvas-resize',this.resize,this);
         if(this.header&&isValid(this.header,true)){this.header.node.off(MAP_PROFILE,this.profileClick,this);this.header.node.off(MAP_SETTINGS,this.settingsClick,this);}
         if(this.navigation&&isValid(this.navigation,true)){this.navigation.node.off(MAP_BACK,this.backClick,this);this.navigation.node.off(GARDEN_MAP_WORLD,this.worldClick,this);}
-        if(this.footer&&isValid(this.footer,true))this.footer.node.off(MAP_CONTINUE,this.continueClick,this);
+        if(this.footer&&isValid(this.footer,true)){this.footer.node.off(MAP_CONTINUE,this.continueClick,this);this.footer.node.off(MAP_LOCATE,this.locateClick,this);}
         if(this.mapView&&isValid(this.mapView,true)&&this.mapView.node){this.mapView.node.off(GARDEN_POINT_CLICK,this.pointClick,this);this.mapView.node.off(GARDEN_WINDOW_CHANGED,this.refreshMarker,this);}
         const lease=this.footerLease;if(lease)director.once(Director.EVENT_AFTER_DRAW,()=>lease.decRef());
     }

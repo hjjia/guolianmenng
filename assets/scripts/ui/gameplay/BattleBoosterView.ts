@@ -20,6 +20,7 @@ const ink = (hex: string, alpha = 255): Color => {
 @executeInEditMode
 @menu('UI/BattleBoosterView')
 export class BattleBoosterView extends Component {
+    @property useAuthoredLayout = false;
     @property({ type: Enum(BoosterPreviewTheme) }) previewTheme = BoosterPreviewTheme.Fruit;
     @property previewSelected = false;
     @property(Node) icon: Node | null = null;
@@ -122,6 +123,7 @@ export class BattleBoosterView extends Component {
         if (this.selectionGlow) this.selectionGlow.active = this.previewSelected;
     }
     private draw(): void {
+        if (this.useAuthoredLayout) return;
         const palette = PALETTES[EDITOR ? THEMES[this.previewTheme] || 'fruit' : this.theme];
         if (this.badgeRoot) {
             const box = this.badgeRoot.getComponent(UITransform);

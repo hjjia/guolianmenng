@@ -7,5 +7,10 @@
     "growth-ui/shop-layout-v2.json",
     "growth-ui/shop-layout-v3.json",
     "growth-ui/shop-layout-v4.json"
+  ],
+  "retiredLaunchSkin": [
+    "launch-ui/art/button-primary.webp",
+    "launch-ui/art/button-secondary.webp",
+    "launch-ui/art/account-panel.webp"
   ]
 }

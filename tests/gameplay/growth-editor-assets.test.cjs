@@ -17,7 +17,7 @@ test('commerce lists own native scroll views and the camp owns an editable respo
     assert.ok(owned.some(o=>o.__type__===script('CampSceneFit')&&o.content));
    }else assert.ok(owned.some(o=>o.__type__==='cc.ScrollView'),'list pages own native scroll viewports');
   }
-  assert.ok(ui.filter(o=>o.__type__==='cc.Label').length>=6);
+  assert.ok(components(ui,ui[0].data.__id__).filter(o=>o.__type__==='cc.Label').length>=6,'native labels may be inherited from shared prefabs');
  }
 });
 test('hub business code binds authored nodes without factories, geometry, fonts or tween timelines',()=>{
@@ -40,10 +40,13 @@ test('shop shares one product viewport and the complete product item owns its ar
  assert.equal(ui[catalog.productList.__id__].itemTemplate.__uuid__,read(folder+'/prefabs/ShopProductItem.prefab.meta').uuid);
  const binding=item.find(o=>o.__type__===script('ShopProductItem'));
  for(const field of ['productName','productIcon','currencyIcon','price','buyButton'])assert.ok(binding[field]?.__id__>0,field);
- assert.equal(item.filter(o=>o.__type__==='cc.Label').length,2,'concise product cards contain only name and price/status');
+ assert.ok(binding.stateCaption?.__id__>0,'condition text owns a separate full-width native label');
+ assert.ok(binding.quantity?.__id__>0&&binding.quantityBadge?.__id__>0,'each consumable exposes its actual pack contents');
+ assert.ok(binding.detailButton?.__id__>0,'the complete product card opens its confirmation');
+ assert.equal(item.filter(o=>o.__type__==='cc.Label').length,4,'name, price, condition text and quantity have separate native bounds');
  const panel=item.find(o=>o._name==='Panel');assert.ok(panel);const background=item[panel._children[0].__id__],slot=background._components.map(r=>item[r.__id__]).find(o=>o.__type__===script('GrowthImageSlot'));assert.ok(slot?.sliced);assert.equal(item[slot.artwork.__id__]._type,1);
  const shop=read(folder+'/prefabs/ShopUI.prefab'),backdrop=shop.find(o=>o._name==='GardenBackdrop'),cover=backdrop._components.map(r=>shop[r.__id__]).find(o=>o.__type__===script('GrowthImageSlot'));
- assert.equal(cover.cover,false);assert.equal(cover.vertical,true);
+ assert.equal(cover.cover,true);assert.equal(cover.vertical,false);
 });
 test('shop has separate native portrait, stamina and cosmetic templates with authored status controls',()=>{
  const ui=read(folder+'/prefabs/ShopCatalog.prefab'),view=ui.find(o=>o.__type__===script('ShopCatalogView'));
@@ -55,12 +58,15 @@ test('shop has separate native portrait, stamina and cosmetic templates with aut
   assert.ok(!data.some(o=>o.__type__==='cc.Label'&&/永久拥有/.test(o._string)));
  }
 });
-test('commerce dialog bodies share the approved pavilion shell while retaining their existing content',()=>{
- const uuid=read('assets/bundles/dialog-ui/layouts/PavilionDialogShell.prefab.meta').uuid;
+test('commerce dialog bodies inherit the approved native ivory shell while retaining their existing content',()=>{
+ const uuid=read(folder+'/prefabs/UnifiedDialogShell.prefab.meta').uuid;
+ const shell=read(folder+'/prefabs/UnifiedDialogShell.prefab');
+ assert.equal(shell.find(o=>o.__type__===script('DialogSkinFrame')).useAuthoredLayout,true);
  for(const name of ['PurchaseDialog','CraftDialog','CraftSuccessDialog','AvatarDialog','RedeemDialog','SourceDialog','BagItemDialog','CosmeticDialog','StaminaDialog','CoinLifeDialog']){
   const data=read(folder+'/prefabs/'+name+'.prefab');
   assert.ok(data.some(o=>o.__type__==='cc.PrefabInfo'&&o.asset?.__uuid__===uuid),name);
   assert.ok(data.some(o=>o.__type__===script('GrowthDialogShell')),name);
+  assert.ok(data.some(o=>o._name==='ModalScroll')&&data.some(o=>o._name==='ModalContent'),name+' retains its scroll and transaction body');
   assert.ok(!data.some(o=>o._name==='WholePaper'||o._name==='TitleRibbon'),name);
  }
 });
@@ -99,7 +105,7 @@ test('editing modal height in Cocos is preserved while runtime viewport clamping
  const RuntimeFit=load(false),runtime=new RuntimeFit();runtime.node=mount;runtime.panel=paper;runtime.onLoad();viewport.height=500;runtime.refresh();assert.equal(panel.height,478);viewport.height=844;runtime.refresh();assert.equal(panel.height,610);
 });
 test('camp activity dialogs inherit the public shell and are registered as editable templates',()=>{
- const uuid=read('assets/bundles/dialog-ui/layouts/PavilionDialogShell.prefab.meta').uuid,camp=read(folder+'/prefabs/CampUI.prefab'),view=camp.find(o=>o.__type__===script('GrowthEditorView'));
+ const uuid=read(folder+'/prefabs/UnifiedDialogShell.prefab.meta').uuid,camp=read(folder+'/prefabs/CampUI.prefab'),view=camp.find(o=>o.__type__===script('GrowthEditorView'));
  for(const name of ['WheelActivityDialog','QuestActivityDialog','CommissionActivityDialog']){const data=read(folder+'/prefabs/'+name+'.prefab');assert.ok(data.some(o=>o.__type__==='cc.PrefabInfo'&&o.asset?.__uuid__===uuid));assert.ok(view.templateKeys.includes(name));assert.ok(data.some(o=>o.__type__==='cc.ScrollView'));}
  const page=read('assets/bundles/camp-scenes/pages/MilestonePage.prefab.meta').uuid,journal=read('assets/bundles/camp-scenes/ui/CampMilestonesUI.prefab');assert.ok(journal.some(o=>o.__type__==='cc.PrefabInfo'&&o.asset?.__uuid__===page),'the journal scene owns its editable native page');
 });
@@ -107,8 +113,8 @@ test('leaf button end caps are protected and sliced slots use real sliced sprite
  for(const id of ['UI-R01','UI-R02']){const art=read(folder+'/art/'+id+'.webp.meta').subMetas.f9941.userData;assert.ok(art.borderRight>=art.rawWidth*.3,'right leaf cluster must not be stretched with the center');assert.ok(art.borderLeft+art.borderRight<art.rawWidth);}
  for(const file of prefabs){const data=read(file);for(const slot of data.filter(o=>o.__type__===script('GrowthImageSlot')&&o.sliced))assert.equal(data[slot.artwork.__id__]._type,1,file+' serialized nine-slice mode');}
 });
-test('gift cards use a clear dedicated frame while wheel prizes and stand retain authored proportions',()=>{
- const card=read('assets/bundles/dialog-ui/pavilion/card.webp.meta');assert.ok(card.subMetas.f9941.userData.borderTop>0);
+test('gift cards use the shared ivory paper while wheel prizes and stand retain authored proportions',()=>{
+ const card=read(folder+'/unified/panel.webp.meta');assert.ok(card.subMetas.f9941.userData.borderTop>0);
  const gifts=read(folder+'/prefabs/GiftItem.prefab');assert.ok(gifts.some(o=>o.__type__==='cc.Sprite'&&o._spriteFrame?.__uuid__===card.uuid+'@f9941'));for(const n of ['Source','Progress','GiftProgress','Claim'])assert.ok(gifts.some(o=>o._name===n));for(const name of ['RewardSlot0','RewardSlot1','RewardAmount0','RewardAmount1'])assert.ok(gifts.some(o=>o._name===name));
  const wheel=read(folder+'/prefabs/WheelActivityDialog.prefab'),stand=wheel.find(o=>o._name==='WheelStand'),slot=stand._components.map(c=>wheel[c.__id__]).find(c=>c.__type__===script('GrowthImageSlot'));assert.equal(slot.sliced,false);assert.equal(slot.vertical,undefined);
  for(const icon of wheel.filter(o=>/^PrizeIcon_\d$/.test(o._name||''))){const box=icon._components.map(c=>wheel[c.__id__]).find(c=>c.__type__==='cc.UITransform');assert.ok(box._contentSize.width<=26*720/390);}

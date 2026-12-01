@@ -1,0 +1,70 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: landmark-locked-vs:vert
+      frag: landmark-locked-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        lockedAppearance: { value: [0.55, 0.22, 0.0, 0.0] }
+        lockedTint: { value: [0.95, 0.94, 0.86, 1.0], editor: { type: color } }
+}%
+
+CCProgram landmark-locked-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 uv0;
+  out vec4 color;
+
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      pos = cc_matWorld * pos;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return cc_matViewProj * pos;
+  }
+}%
+
+CCProgram landmark-locked-fs %{
+  precision highp float;
+  #include <builtin/internal/embedded-alpha>
+  in vec2 uv0;
+  in vec4 color;
+  uniform LockedIcon {
+    // Saturation and cream veil strength remain editable in the native material.
+    vec4 lockedAppearance;
+    vec4 lockedTint;
+  };
+  #if USE_TEXTURE
+    #pragma builtin(local)
+    layout(set = 2, binding = 12) uniform sampler2D cc_spriteTexture;
+  #endif
+
+  vec4 frag () {
+    vec4 texel = vec4(1.0);
+    #if USE_TEXTURE
+      texel = CCSampleWithAlphaSeparated(cc_spriteTexture, uv0);
+    #endif
+    float lightness = dot(texel.rgb, vec3(0.2126, 0.7152, 0.0722));
+    vec3 muted = mix(vec3(lightness), texel.rgb, lockedAppearance.x);
+    vec3 veiled = mix(muted, lockedTint.rgb, lockedAppearance.y);
+    return vec4(veiled * color.rgb, texel.a * color.a);
+  }
+}%

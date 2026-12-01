@@ -6,6 +6,7 @@ import { boardGoals } from './BoardGoals';
 import type { BoardState } from '../../gameplay/model/BoardState';
 import { DialogRetryVisual } from './DialogRetryVisual';
 import { goalToken, uiNode } from './GameUI';
+import { BattleGoalListView } from './BattleGoalListView';
 
 /** Binds live values/actions to approved Prefabs without rebuilding their authored layout. */
 export class DialogRuntime {
@@ -76,6 +77,8 @@ export class DialogRuntime {
         const goals = boardGoals(board, theme, art).filter(goal => this.key !== 'Continue' || goal.remaining > 0);
         const slots = ['RedGoal', 'PurpleGoal', 'ThirdGoal'];
         const retry = this.section.getComponent(DialogRetryVisual);
+        const native=this.section.getComponentInChildren(BattleGoalListView);
+        if(native){slots.forEach(name=>this.visible(name,false));native.render(goals);goals.slice(0,2).forEach((goal,i)=>retry?.setGoal(i,goal.icon,goal.remaining));return;}
         const first = this.find(slots[0]), previous = first.parent!.getChildByName('LiveGoals');
         if (previous) { previous.active = false; previous.removeFromParent(); previous.destroy(); }
         if (goals.length > slots.length) {

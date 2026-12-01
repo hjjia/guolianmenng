@@ -1,5 +1,6 @@
 import { _decorator, Animation, AnimationClip, Button, Component, isValid, Label, Node, Sprite } from 'cc';
 import type { CampHomeStatus } from '../../gameplay/application/CampHome';
+import { SharedPageHeaderView } from './SharedPageHeaderView';
 const { ccclass, property } = _decorator;
 
 export type CampHomeAction = 'primary' | 'fox' | 'workshop' | 'collection' | 'services' | 'gifts' | 'tasks'
@@ -9,9 +10,9 @@ export interface CampHomeIndicators { orchardAvailable: boolean; dailyReady: boo
 /** Saved scene states own the art, geometry and animation. This view binds data and interactions. */
 @ccclass('CampHomeView')
 export class CampHomeView extends Component {
-    @property(Label) coins: Label | null = null;
-    @property(Label) stamina: Label | null = null;
-    @property(Label) backCaption: Label | null = null;
+    @property(Node) pageHeader: Node | null = null;
+    get header(): SharedPageHeaderView | null { return this.pageHeader?.getComponent(SharedPageHeaderView) || null; }
+    get stamina(): Label | null { return this.header?.staminaCount || null; }
     @property(Label) title: Label | null = null;
     @property(Label) note: Label | null = null;
     @property(Label) progress: Label | null = null;
@@ -20,7 +21,6 @@ export class CampHomeView extends Component {
     @property(Node) progressGroup: Node | null = null;
     @property(Node) actor: Node | null = null;
     @property(Node) invitation: Node | null = null;
-    @property(Node) houseDragHint: Node | null = null;
     @property(Node) dailyDot: Node | null = null;
     @property(Node) giftDot: Node | null = null;
     @property([Node]) dwellings: Node[] = [];
@@ -38,6 +38,10 @@ export class CampHomeView extends Component {
     private greetingIndex = 0;
 
     bind(actions: Record<CampHomeAction, () => void>): void {
+        const header = this.header;
+        if (!header?.returnButton || !header.staminaButton) throw Error('营地缺少公共头部绑定。');
+        this.bindButton(header.returnButton, actions.back);
+        this.bindButton(header.staminaButton, actions.stamina);
         if (this.controls.length !== this.controlKeys.length) throw Error('CampHomePage 缺少交互绑定。');
         this.controls.forEach((button, index) => {
             const action = actions[this.controlKeys[index]];
@@ -51,17 +55,18 @@ export class CampHomeView extends Component {
         button.node.on(Button.EventType.CLICK, action); this.handlers.set(button, action);
     }
 
-    render(status: CampHomeStatus, coins: number, lives: string, busy: boolean, indicators: CampHomeIndicators, backCaption?: string): void {
-        if (!this.coins || !this.stamina || !this.title || !this.note || !this.progress || !this.primaryCaption
-            || !this.actor || !this.invitation || !this.houseDragHint || !this.progressGroup || !this.progressFill || !this.dwellings[status.level])
+    render(status: CampHomeStatus, coins: number, lives: string, busy: boolean, indicators: CampHomeIndicators): void {
+        const header = this.header;
+        if (!header?.coins || !header.staminaCount || !header.returnButton || !header.staminaButton || !this.title || !this.note || !this.progress || !this.primaryCaption
+            || !this.actor || !this.invitation || !this.progressGroup || !this.progressFill || !this.dwellings[status.level])
             throw Error('CampHomePage 缺少场景或文字绑定。');
-        this.coins.string = String(coins); this.stamina.string = lives;
-        if (this.backCaption && backCaption) this.backCaption.string = backCaption;
+        header.coins.string = String(coins); header.staminaCount.string = lives;
+        header.returnButton.interactable = !busy; header.staminaButton.interactable = !busy;
         this.actor.active = status.invited;
         this.invitation.active = true;
         this.dwellings.forEach((node, level) => { node.active = status.invited && level === status.level; });
-        this.houseDragHint.active = status.invited && status.level > 0;
         this.progressGroup.active = status.invited && !status.completed;
+        this.note.node.active = !this.progressGroup.active;
         this.progress.string = status.progress + ' / ' + status.required;
         this.progressFill.fillRange = status.required ? status.progress / status.required : 0;
         if (!status.unlocked) {
@@ -74,13 +79,11 @@ export class CampHomeView extends Component {
             this.primaryCaption.string = '免费邀请';
         } else if (status.completed) {
             this.goalTitle = '一起种花，把这里变成家。';
-            this.note.string = '按住小屋可拖放 · 闯关收集花种';
+            this.note.string = '闯关收集花种，一起照料花圃';
             this.primaryCaption.string = '去闯关';
         } else {
-            this.goalTitle = status.ready ? '终于可以布置新家啦！' : [
-                '我想有个家，你能帮帮我吗？', '想搭个小棚，帮小窝挡挡雨。', '想和你住进暖暖的小屋。',
-            ][status.level];
-            this.note.string = status.ready ? status.next + '已可布置' : '再过' + status.remaining + '关，就能布置' + status.next;
+            this.goalTitle = status.ready ? status.next + '可以布置啦！' : '再过' + status.remaining + '关，布置' + status.next;
+            this.note.string = status.ready ? '新的小屋，等你来安放' : '和小狐一起，慢慢把这里变成家';
             this.primaryCaption.string = status.ready ? '立即布置' : '去闯关';
         }
         if (!this.responding) this.title.string = this.goalTitle;

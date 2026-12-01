@@ -87,7 +87,8 @@ export class GameDialogs {
         const insets = currentScreenInsets();
         const fitPanel = (panel: Node): void => {
             const box = panel.getComponent(UITransform)!;
-            const scale = Math.min(1, (720 - insets.left - insets.right - 20) / box.width, (height - insets.top - insets.bottom - 48) / box.height);
+            const overflow = this.current?.frame.topOverflow || 0;
+            const scale = Math.min(1, (720 - insets.left - insets.right - 20) / box.width, (height - insets.top - insets.bottom - 48) / (box.height + 2 * overflow));
             panel.setScale(scale, scale, 1);
             panel.setPosition((insets.left - insets.right) / 2, (insets.bottom - insets.top) / 2);
         };

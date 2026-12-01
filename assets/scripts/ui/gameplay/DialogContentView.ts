@@ -12,6 +12,7 @@ const color = (hex: string, alpha = 255): Color => {
 @ccclass('DialogContentView')
 @executeInEditMode
 export class DialogContentView extends Component {
+    @property({tooltip:'公共原生皮肤：更新状态、图标与进度，不重新绘制或覆盖文字样式。'}) useAuthoredStyle = false;
     @property({ type: Enum(DialogContentState), tooltip: '设置：地图/对战；兑换：充足/不足；清除：确认/失败。其他内容保持Default。' })
     state = DialogContentState.Default;
     @property([Node]) sections: Node[] = [];
@@ -98,6 +99,7 @@ export class DialogContentView extends Component {
         if (this.closeArt.length===4) frame.closeFrames = this.closeArt;
         frame.rebuild();
         this.fixedButtons.forEach(sprite => {
+            if(this.useAuthoredStyle)return;
             const image=sprite.spriteFrame, box=sprite.node.parent?.getComponent(UITransform);
             if (!image || !box) return;
             const scale=box.height/image.originalSize.height;
@@ -112,7 +114,7 @@ export class DialogContentView extends Component {
             const text=this.themeTexts[i*4+frame.skin];
             if (text!==undefined) label.string=text;
         });
-        this.warningLabels.forEach(label => { label.color = color(frame.skin === 3 ? '#A54849' : '#B45536'); });
+        if(!this.useAuthoredStyle){this.warningLabels.forEach(label => { label.color = color(frame.skin === 3 ? '#A54849' : '#B45536'); });
         this.accentLabels.forEach(label => { label.color = color(palette.ink); });
         this.progressValueLabels.forEach(label => { label.color = color(palette.accent); });
         this.lightLabels.forEach(label => {
@@ -120,6 +122,7 @@ export class DialogContentView extends Component {
             const shadow=(label.getComponent(LabelShadow)||label.addComponent(LabelShadow))!;
             shadow.color=color('#543115',160);shadow.offset=new Vec2(0,-1);shadow.blur=2;
         });
+        }
         this.artTargets.forEach((sprite, i) => {
             const image = this.themeArt[i * 4 + frame.skin], box = this.artBounds[i];
             if (!image || !box) return;
@@ -154,8 +157,8 @@ export class DialogContentView extends Component {
                 rim.node.setScale(sprite.node.scale); rim.node.setPosition(sprite.node.position);
             }
         });
-        this.symbols.forEach((node, i) => this.paintSymbol(node, this.symbolKinds[i], palette.accent));
-        this.progressRoots.forEach(node => this.paintProgress(node, palette.accent));
+        if(!this.useAuthoredStyle){this.symbols.forEach((node, i) => this.paintSymbol(node, this.symbolKinds[i], palette.accent));
+        this.progressRoots.forEach(node => this.paintProgress(node, palette.accent));}
         this.roundedMasks.forEach((node,i) => {
             const mask=node.getComponent(Mask),box=node.getComponent(UITransform);
             if (!mask || !box) return;
@@ -170,6 +173,7 @@ export class DialogContentView extends Component {
             sprite.fillStart=0;sprite.fillRange=Math.max(0,Math.min(1,this.progress));
         });
         this.previewFrames.forEach(node => {
+            if(this.useAuthoredStyle)return;
             const g=node.getComponent(Graphics)||node.addComponent(Graphics),box=node.getComponent(UITransform)!;
             g.clear();g.fillColor=color('#FFF1CE');g.roundRect(-box.width/2,-box.height/2,box.width,box.height,14);g.fill();
             g.strokeColor=color('#D3A24D');g.lineWidth=3;g.roundRect(-box.width/2,-box.height/2,box.width,box.height,14);g.stroke();

@@ -15,6 +15,8 @@ const ink=(hex:string,alpha=255):Color=>{const c=new Color().fromHEX(hex);c.a=al
 @executeInEditMode
 @menu('UI/BattleBridgeView')
 export class BattleBridgeView extends Component {
+    @property useAuthoredLayout = false;
+    @property(Sprite) progressFill: Sprite | null = null;
     @property({type:Enum(BridgePreviewTheme)}) previewTheme=BridgePreviewTheme.Fruit;
     @property previewEnergy=2;
     @property previewThreshold=6;
@@ -44,6 +46,14 @@ export class BattleBridgeView extends Component {
         return node;
     }
     private bind():void {
+        if(this.useAuthoredLayout){
+            this.artwork=this.node.getChildByName('BridgeArtwork')!;
+            this.plan=this.artwork.getChildByName('BridgePlan')!.getComponent(Sprite)!;
+            this.fill=this.artwork.getChildByName('GrowingBridge')!.getComponent(Sprite)!;
+            this.caption=this.node.getChildByName('BridgeCaption')!.getComponent(Label)!;
+            this.count=this.node.getChildByName('BridgeEnergy')!.getComponent(Label)!;
+            return;
+        }
         this.artwork=this.child('BridgeArtwork');this.artwork.setPosition(0,28);
         const plan=this.artwork.getChildByName('BridgePlan')||this.node.getChildByName('BridgePlan');
         const fill=this.artwork.getChildByName('GrowingBridge')||this.node.getChildByName('GrowingBridge');
@@ -65,6 +75,7 @@ export class BattleBridgeView extends Component {
     configure(frame:SpriteFrame,theme:ThemeId):void {
         this.bind();if(!this.plan||!this.fill)return;
         this.theme=theme;
+        if(this.useAuthoredLayout){this.plan.spriteFrame=frame;this.fill.spriteFrame=frame;this.painted=-1;this.paint();return;}
         const size=frame.originalSize,scale=Math.min(218/size.width,88/size.height);
         this.artwork.getComponent(UITransform)!.setContentSize(size.width*scale,size.height*scale);
         for(const sprite of [this.plan,this.fill]){
@@ -89,6 +100,7 @@ export class BattleBridgeView extends Component {
         this.runId=runId;this.energy=energy;this.threshold=threshold;
     }
     private paint():void {
+        if(this.useAuthoredLayout){if(this.fill){this.painted=this.motion.progress;this.fill.fillRange=this.motion.progress;if(this.progressFill)this.progressFill.fillRange=this.motion.progress;}return;}
         if(!this.fill||!this.meter)return;
         const p=this.motion.progress,g=this.meter,style=PRESENTATION_STYLES[this.theme];this.painted=p;this.fill.fillRange=p;
         g.clear();g.fillColor=ink('#5D3B26',65);g.roundRect(-105,-11,210,19,9);g.fill();

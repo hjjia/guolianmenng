@@ -1,0 +1,67 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: region-mist-vs:vert
+      frag: region-mist-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        mistColour: { value: [0.965, 0.985, 1.0, 1.0], editor: { type: color } }
+        mistShape: { value: [0.56, 1.8, 0.06, 0.90] }
+}%
+
+CCProgram region-mist-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 uv0;
+  out vec4 color;
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      pos = cc_matWorld * pos;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return cc_matViewProj * pos;
+  }
+}%
+
+CCProgram region-mist-fs %{
+  precision highp float;
+  in vec2 uv0;
+  in vec4 color;
+  uniform RegionMist {
+    vec4 mistColour;
+    // Density, falloff, broad wisp variation and vertical spread, editable in the material.
+    vec4 mistShape;
+  };
+  float cloud (vec2 p, float falloff) {
+    return exp2(-falloff * dot(p, p));
+  }
+  vec4 frag () {
+    vec2 p = (uv0 - 0.5) * 2.0;
+    p.y *= mistShape.w;
+    float haze = cloud(p, mistShape.y) * 0.60;
+    haze += cloud(p + vec2(0.38, 0.12), mistShape.y * 1.25) * 0.24;
+    haze += cloud(p - vec2(0.33, 0.16), mistShape.y * 1.15) * 0.24;
+    haze *= 1.0 + mistShape.z * sin(p.x * 4.0 + p.y * 2.0);
+    vec2 edge = 1.0 - smoothstep(vec2(0.62), vec2(1.0), abs((uv0 - 0.5) * 2.0));
+    float alpha = clamp(haze * mistShape.x, 0.0, 1.0) * edge.x * edge.y;
+    return vec4(mistColour.rgb * color.rgb, alpha * mistColour.a * color.a);
+  }
+}%

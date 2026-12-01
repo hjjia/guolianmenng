@@ -151,7 +151,7 @@ export async function prepareBattle(levelId:string, prepared?: PlayLevel, dialog
 export interface ShopReturnContext {
     backpackTab?:HubState['bagTab']; backpackKind?:HubState['bagCosmetic'];
     campCollectionAvatar?: CollectionAvatarId;
-    scene: 'AtlasMap' | 'GardenMap'; shopCategory?: 'materials'; shopLegacy?:boolean;workshopWorld?: 'world.fruit' | 'world.pet' | 'world.ocean'; returnToBackpack?: boolean;
+    scene: 'AtlasMap' | 'GardenMap'; shopCategory?: 'materials' | 'planting'; shopLegacy?:boolean;workshopWorld?: 'world.fruit' | 'world.pet' | 'world.ocean'; returnToBackpack?: boolean;
     theme: ParkTheme; gardenId: string; offset: number; offsetX?: number; mapVersion?: number;
     returnHub?: 'Shop'|'Backpack'|'Camp'; shopPage?:'supply'|'workshop'|'collection';campPage?:'camp'|'services'|'workshop'|'collection'|'wheel'|'quests'|'commissions'|'gifts'|'milestones';
     hubTrail?:{scene:'Shop'|'Backpack'|'Camp';state:HubState}[];

@@ -73,6 +73,14 @@ async function win(app) {
     }
     assert.equal(app.settlement()?.outcome, 'won');
 }
+test('a bulk purchase keeps one durable intent and a lost response recovers the same batch receipt',async()=>{
+ const f=server(),storage=disk(),initial=new LocalPlaySession(storage,LOCAL_CAMPAIGN,()=>f.now).snapshot();initial.wallet.coins=10000;storage.setItem(LOCAL_PLAY_SAVE_KEY,JSON.stringify(initial));
+ const first=await device(f,'bulk',storage);await first.cloud.connect();const app=first.app(),before=app.snapshot();f.offline=true;
+ assert.equal(await app.transact(()=>app.purchaseOffer('hint.single',before.features.purchaseSequence,{version:2,coins:90},3)),true);
+ assert.equal(first.cloud.syncStatus().pending,1);assert.equal(app.snapshot().wallet.coins,before.wallet.coins-270);assert.equal(app.snapshot().inventory.hint,before.inventory.hint+3);
+ f.offline=false;f.drop=true;await assert.rejects(first.cloud.flush(),error=>error.code==='network_unavailable');const restored=await device(f,'bulk',storage);await restored.cloud.connect();await restored.cloud.flush();
+ assert.equal(restored.cloud.syncStatus().pending,0);assert.equal(f.executions.filter(n=>n==='purchaseOffer').length,1);assert.equal(restored.app().snapshot().wallet.coins,before.wallet.coins-270);assert.equal(restored.app().snapshot().inventory.hint,before.inventory.hint+3);
+});
 test('long outboxes upload in bounded rounds and resume by receipt across restarts', async () => {
     const f=server(), storage=disk(), initial=new LocalPlaySession(storage,LOCAL_CAMPAIGN,()=>f.now,()=>.4).snapshot();
     initial.wallet.coins=100000;storage.setItem(LOCAL_PLAY_SAVE_KEY,JSON.stringify(initial));

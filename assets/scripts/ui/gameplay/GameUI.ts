@@ -143,9 +143,11 @@ export function text(name: string, parent: Node, value: string, x: number, y: nu
     const label = existing || node.addComponent(Label);
     label.string = value;
     if (!isEditorUI(node)) { label.fontSize = size; label.lineHeight = size + 8; }
-    label.color = color(ink);
-    label.horizontalAlign = align; label.verticalAlign = Label.VerticalAlign.CENTER;
-    label.overflow = Label.Overflow.SHRINK;
+    if (!isEditorUI(node)) {
+        label.color = color(ink);
+        label.horizontalAlign = align; label.verticalAlign = Label.VerticalAlign.CENTER;
+        label.overflow = Label.Overflow.SHRINK;
+    }
     return applyGameFont(label);
 }
 

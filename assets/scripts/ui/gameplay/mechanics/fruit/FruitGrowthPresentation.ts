@@ -1,3 +1,4 @@
+import { prepareMechanicHeader } from '../../EditorUI';
 import type { FruitPlantState, FruitGrowthState } from '../../../../gameplay/mechanics/fruit/FruitGrowthTypes';
 import type { BoardState } from '../../../../gameplay/model/BoardState';
 import type { GameplayUIArt } from '../../GameplayAssets';
@@ -31,7 +32,7 @@ export const fruitGrowthPresentation: GardenMechanicPresentation = {
         outlined(text('Progress', progress, `${plant.progress}/${plant.required}`, 0, 1, 21, 78, '#FFF7D7'), '#244831', 1);
     },
     renderHeader(root, board, theme, art, language) {
-        for (const child of [...root.children]) { child.active = false; child.removeFromParent(); child.destroy(); }
+        prepareMechanicHeader(root);
         const en = language === 'en', plants = growthState(board).plants;
         const withBridge = !!board.bridgeRequired;
         text('GrowthTitle', root, withBridge ? en ? 'Plants + bridge' : '培育植物 · 连桥' : en ? 'Grow plants' : '培育植物', 0, 65, 22, 218, '#694124');

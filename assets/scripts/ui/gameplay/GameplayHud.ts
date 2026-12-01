@@ -9,11 +9,13 @@ import { card, color, containedPicture, goalToken, outlined, picture, pressable,
 import { alignEditorUI, clearGeneratedUI, isEditorUI } from './EditorUI';
 import { BattleBridgeView } from './BattleBridgeView';
 import { BattleBoosterView } from './BattleBoosterView';
+import { BattleGoalListView } from './BattleGoalListView';
+import { BattleMovesView } from './BattleMovesView';
 import { BoardShape, fitBoard } from './BoardLayout';
 import { boardGoals } from './BoardGoals';
 import { mechanicPresentation } from './mechanics/GardenMechanicPresentation';
 import { hasForestEnclosure } from './mechanics/forest/ForestEnclosurePresentation';
-import { currentHudInsets, insetWidget } from './SafeAreaLayout';
+import { currentHudInsets, currentScreenInsets, insetWidget } from './SafeAreaLayout';
 
 /** The illustrated shell carries live goals/rating left, the growth device center and moves right. */
 export class GameplayHud {
@@ -59,6 +61,7 @@ export class GameplayHud {
         this.build();
     }
     private build():void{
+        if(isEditorUI(this.root)){this.bindNative();return;}
         const art=this.art,actions=this.actions;
         this.frame=containedPicture('BattleFrame',this.root,art.battleHeader,710,340).node;
         this.frame.setSiblingIndex(1);
@@ -131,8 +134,29 @@ export class GameplayHud {
         const legacyCancel = this.root.getChildByName('CancelHammer');
         if (legacyCancel) legacyCancel.active = false;
     }
+    private bindNative():void {
+        const node=(path:string):Node=>{const n=this.root.getChildByPath(path);if(!n)throw Error('BattleHUD 缺少原生节点：'+path);return n;};
+        const label=(path:string):Label=>node(path).getComponent(Label)!;
+        this.background=node('GardenBackground').getComponent(Sprite)!;
+        this.frame=node('BattleFrame');this.header=node('Header');this.objectives=node('GoalCard');
+        this.title=label('Header/LevelSign/ParkTitle');this.subtitle=label('Header/ChapterTitle');this.coins=label('Header/CoinWallet/CoinValue');
+        pressable(node('Header/PauseButton'),this.actions.pause);
+        this.objectiveIcons=node('GoalCard/GoalItems');this.scoreText=label('GoalCard/ScoreShelf/ScoreValue');this.stars=node('GoalCard/ScoreStars');
+        this.moves=label('GoalCard/MovesCard/MoveValue');this.moveTitle=label('GoalCard/MovesCard/MoveTitle');
+        this.bridgeView=node('GoalCard/BridgeDevice').getComponent(BattleBridgeView)!;
+        this.bridgeView.configure(this.art.bridge,this.art.presentation.id);this.device=this.bridgeView.fill;
+        this.boosters=node('BoosterTray');this.toast=node('TransientMessage');this.footer=label('TransientMessage/GameplayMessage');this.toast.active=false;
+        ['HintTool','HammerTool','ShuffleTool'].forEach((name,index)=>{
+            const tool=this.boosters.getChildByName(name)!,view=tool.getComponent(BattleBoosterView)!,icon=tool.getChildByName('ToolIcon')!,badge=tool.getChildByName('StockBadge')!,stock=badge.getChildByName('ToolStock')!.getComponent(Label)!,glow=tool.getChildByName('SelectionGlow')!;
+            this.toolNodes.push(tool);this.toolViews.push(view);this.toolStocks.push(stock);
+            view.configure(icon,badge,stock,glow,this.art.presentation.id);
+            icon.getComponent(Sprite)!.spriteFrame=[this.art.hint,this.art.hammer,this.art.shuffle][index];
+            pressable(tool,()=>{if(!this.toolsEnabled)return;this.toolFeedback(index);[this.actions.hint,this.actions.hammer,this.actions.shuffle][index]();});
+        });
+    }
     /** New tools join the same four-slot tray; icon size and hit areas stay fixed. */
     layoutTools():void{
+        if(isEditorUI(this.boosters))return;
         const nodes=this.boosters.children.filter(node=>node.active&&node.name.endsWith('Tool'));
         if(nodes.length>4)throw new Error('Battle tool tray supports at most four tools');
         nodes.forEach((node,index)=>node.setPosition((index-(nodes.length-1)/2)*580/nodes.length,0));
@@ -146,7 +170,7 @@ export class GameplayHud {
 
     layout(height: number): void {
         this.root.getComponent(UITransform)!.setContentSize(720, height);
-        const insets = currentHudInsets();
+        const insets = this.bridgeView.useAuthoredLayout ? currentScreenInsets() : currentHudInsets();
         const contentHeight = Math.min(height, 1280);
         if(!isEditorUI(this.header))this.header.setPosition(0, height / 2 - insets.top - 90);
         if(!isEditorUI(this.frame))this.frame.setPosition(0,height/2-insets.top-182);
@@ -200,23 +224,25 @@ export class GameplayHud {
         const mechanicCaption = this.objectives.getChildByName('MechanicGoalCaption')!;
         mechanicCaption.active = board.mechanic?.kind !== 'brook-irrigation' && (board.objectives.length === 0 || board.bridge.energyMode === 'target-pieces');
         mechanicCaption.getComponent(Label)!.string = board.mechanic?.kind === 'forest-rescue' ? language === 'en' ? 'Collection / rescue' : board.objectives.length ? '收集目标／救回伙伴' : '救回伙伴' : board.mechanic?.kind === 'ocean-delivery' ? language === 'en' ? 'Pearls to deliver' : '送出珍珠' : language === 'en' ? 'Grow the bridge' : '生长目标';
+        if(goalsCaption)goalsCaption.node.active=!mechanicCaption.active;
         this.coins.string = String(profile.wallet.coins);
         this.moveTitle.string = t('moves'); this.moves.string = String(board.steps);
-        this.moves.color = color(board.status === 'won' ? '#477E28' : board.steps <= 3 ? '#BB4027' : '#6C3414');
+        const moveView=this.moves.node.parent?.getComponent(BattleMovesView);
+        if(moveView)moveView.render(board.steps,board.status==='won');
+        else this.moves.color = color(board.status === 'won' ? '#477E28' : board.steps <= 3 ? '#BB4027' : '#6C3414');
         // Serialized children are editor layout previews; hide them before rendering real goals.
-        for (const child of this.objectiveIcons.children) child.active = false;
-        this.objectiveIcons.destroyAllChildren();
         const goals = boardGoals(board, theme, this.art).filter(goal => !(board.freezeIce && board.objectives.length
             && (goal.id === 'growth' || goal.id === 'bridge')));
-        goals.forEach((goal, index) => {
+        const goalView=this.objectiveIcons.getComponent(BattleGoalListView);
+        if(goalView)goalView.render(goals);
+        else {for (const child of this.objectiveIcons.children) child.active = false;this.objectiveIcons.destroyAllChildren();goals.forEach((goal, index) => {
             const three=goals.length>2,x=(index-(goals.length-1)/2)*(three?62:94);
             goalToken('Goal_' + goal.id,this.objectiveIcons,goal.icon,goal.remaining,x,0,three?60:78,goal.progressText);
-        });
+        });}
         this.scoreText.string = String(board.score);
-        for (const child of this.stars.children) child.active = false;
-        this.stars.destroyAllChildren();
         const earned = board.score > 0 ? 1 + Number(board.score >= run.context.starScores[0]) + Number(board.score >= run.context.starScores[1]) : 0;
-        for (let index = 0; index < 3; index++) star('ScoreStar_' + index, this.stars, (index - 1) * 43, 0, 16, index < earned);
+        if(isEditorUI(this.stars))this.stars.children.forEach((node,index)=>{node.active=true;node.getComponentInChildren(Sprite)!.spriteFrame=index<earned?this.art.star:this.art.starEmpty;});
+        else {for (const child of this.stars.children) child.active = false;this.stars.destroyAllChildren();for (let index = 0; index < 3; index++) star('ScoreStar_' + index, this.stars, (index - 1) * 43, 0, 16, index < earned);}
         this.bridgeView.render(board.bridge.energy,board.bridge.threshold,run.context.runId,!!board.bridgeRequired,language);
         const presentation = mechanicPresentation(board.mechanic?.kind);
         const forestBridge = theme.definition.id === 'pet' && board.bridge.cells.length > 0 && !hasForestEnclosure(board);
@@ -231,12 +257,13 @@ export class GameplayHud {
             mechanicGuide.children.forEach(n => n.active=false);
             text('OptionalTitle',mechanicGuide,language==='en'?'Friends are safe':'伙伴已全部救回',0,47,23,218,'#376B45');
             text('OptionalNote',mechanicGuide,language==='en'?'Keep exploring for treasure':`可继续寻宝 ${board.mechanic?.kind==='forest-rescue'?board.mechanic.deviceProgress!.treasureHits:0}/2`,0,10,19,218,'#694124');
-            const finish=uiNode('FinishExploration',mechanicGuide,194,46,0,-35);roundRect(finish,194,46,'#1F7561',17,255,'#DDAA45');
+            const finish=uiNode('FinishExploration',mechanicGuide,194,46,0,-35);if(!isEditorUI(finish))roundRect(finish,194,46,'#1F7561',17,255,'#DDAA45');
             text('FinishText',finish,language==='en'?'Finish level':'完成本关',0,0,24,188,'#FFF4CF');pressable(finish,this.actions.finish);
         }
         const collectMode = !presentation && !crateMode && board.bridge.cells.length === 0;
         const collection = device.getChildByName('CollectionGuide')!; collection.active = collectMode;
         if (collectMode) {
+            if(isEditorUI(collection))containedPicture('CollectionArtwork',collection,theme.pieces.red.normal,100,75);
             collection.getChildByName('CollectionTitle')!.getComponent(Label)!.string = language === 'en' ? 'Fruit harvest' : '水果采收';
             collection.getChildByName('CollectionRule')!.getComponent(Label)!.string = language === 'en' ? 'Connect 3 matching fruits' : '连接三个或更多同类水果';
             collection.getChildByName('CollectionNote')!.getComponent(Label)!.string = language === 'en' ? 'Complete the collection goals' : '完成左侧的收集目标';

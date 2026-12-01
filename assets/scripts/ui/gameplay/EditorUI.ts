@@ -40,6 +40,11 @@ export function clearGeneratedUI(parent: Node): void {
         else { child.active = false; child.removeFromParent(); child.destroy(); }
     }
 }
+/** A mechanic changes its data/state; authored children remain available for the next render. */
+export function prepareMechanicHeader(root: Node): void {
+    clearGeneratedUI(root);
+    root.children.forEach(child => { child.active = false; });
+}
 export function alignEditorUI(root: Node): void {
     root.getComponentsInChildren(Widget).forEach(widget => widget.updateAlignment());
 }

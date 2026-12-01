@@ -3,9 +3,11 @@ import type { ForestRescueState } from '../../../../gameplay/mechanics/forest/Fo
 import type { GameplayUIArt, GameplayTheme } from '../../GameplayAssets';
 import type { GameLanguage } from '../../GameText';
 import { color, containedPicture, text, uiNode, roundRect } from '../../GameUI';
+import { isEditorUI } from '../../EditorUI';
 
 /** Keep original device colors; brightness follows saved progress, and hit animations own motion. */
 function showCharge(node: Node, progress: number): void {
+    if(isEditorUI(node))return;
     const box = node.getComponent(UITransform)!;
     const plan = containedPicture(node.name + 'Plan', node.parent!, node.getComponent(Sprite)!.spriteFrame!,
         box.width, box.height, node.position.x, node.position.y);
@@ -18,8 +20,7 @@ function showCharge(node: Node, progress: number): void {
 /** Explicit single-line boxes keep all forest instructions above the illustrated lower rim. */
 export function forestHeaderText(root: Node, name: string, value: string, y: number, size: number, height: number) {
     const label = text(name, root, value, 0, y, size, 218, '#694124');
-    label.lineHeight = size + 4;
-    label.node.getComponent(UITransform)!.setContentSize(218, height);
+    if(!isEditorUI(label.node)){label.lineHeight = size + 4;label.node.getComponent(UITransform)!.setContentSize(218, height);}
     return label;
 }
 
@@ -100,7 +101,8 @@ export function renderForestDeviceHeader(root: Node, s: ForestRescueState, art: 
     if (s.devices?.mushroom || s.devices?.log) {
         const max=s.devices.mushroom?.required || 3, value=s.devices.mushroom?s.deviceProgress!.charge:s.deviceProgress!.supports.length;
         const meter=uiNode('DeviceMeter',root,190,12,0,2);
-        for(let i=0;i<max;i++) { const segment=uiNode('Segment_'+i,meter,176/max-5,10,(i-(max-1)/2)*180/max,0);roundRect(segment,176/max-5,10,i<value?'#F2B936':'#315E5A',5,255,'#A77B31'); }
+        if(isEditorUI(meter))meter.children.forEach((segment,i)=>{segment.active=i<max;segment.getChildByName('Fill')!.active=i<value;});
+        else for(let i=0;i<max;i++) { const segment=uiNode('Segment_'+i,meter,176/max-5,10,(i-(max-1)/2)*180/max,0);roundRect(segment,176/max-5,10,i<value?'#F2B936':'#315E5A',5,255,'#A77B31'); }
     }
     if (s.devices?.gates) containedPicture('ButtonMeaning',root,art.forestSwitch!,40,40,0,30);
     forestHeaderText(root, 'DeviceProgress', copy.progress, -18, 18, 24).color = color('#376B45');

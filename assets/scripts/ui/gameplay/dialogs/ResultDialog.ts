@@ -78,7 +78,7 @@ export class ResultDialog {
                     void growthSprite(art).then(frame=>{if(this.host.alive&&this.host.modalVersion===version)ui.image('DewIcon',frame);}).catch(e=>console.warn('[RegionalReward]',e));
                     ui.text('RewardKind',regional.welcomeBadge?'工坊见面礼 · '+MATERIALS.find(x=>x.id===badge)!.name.zh+'＋1 已存入背包':result.forestTreasure?'本局奖励 · 含宝箱'+m.name+'＋'+result.forestTreasure:'本局奖励 · '+m.name+'已存入背包');
                 }
-                const rewards = ui.find('Rewards');
+                if(!ui.body.useAuthoredStyle){const rewards = ui.find('Rewards');
                 // Ocean's authored two-reward row keeps the coin directly under Rewards.
                 let coinColumn = rewards.getChildByName('CoinReward');
                 if (!coinColumn) { coinColumn = new Node('CoinReward'); coinColumn.addComponent(UITransform); coinColumn.parent = rewards; }
@@ -104,6 +104,7 @@ export class ResultDialog {
                     value.getComponent(UITransform)!.setContentSize(148, 46); value.getComponent(Label)!.fontSize = 44; value.getComponent(Label)!.lineHeight = 46; value.getComponent(Label)!.color = color('#694124');
                 });
                 for (const child of rewards.children) child.active = columns.includes(child);
+                }
             }
             if(regional&&!showDew)ui.text('RewardKind',profile.activeRun?.context.growthRun?.unlocked?'当前档材料已领取 · 提分可补差额':'本局奖励已结算');
             ui.text('ScoreValue', result.score); ui.text('CoinValue', this.host.t('earned', { n: result.coins }));

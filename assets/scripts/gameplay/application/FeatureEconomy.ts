@@ -16,6 +16,20 @@ export const SHOP_OFFERS: readonly ShopOffer[] = [
     { id: 'shuffle.single', coins: price(2), reward: { shuffle: 1 } }, { id: 'shuffle.pack', coins: price(9), reward: { shuffle: 5 } },
     { id: 'explorer.pack', coins: price(24), reward: { hammer: 3, shuffle: 5 } },
 ];
+export const MAX_SHOP_PURCHASE_QUANTITY = 99;
+/** Quantity counts offer packs; each pack retains its original price and contents. */
+export function shopPurchase(offer: ShopOffer, quantity = 1): { coins: number; reward: Reward } | undefined {
+    if (!Number.isSafeInteger(quantity) || quantity < 1 || quantity > MAX_SHOP_PURCHASE_QUANTITY) return;
+    const coins = offer.coins * quantity;
+    if (!Number.isSafeInteger(coins)) return;
+    const reward: Reward = {};
+    for (const key of Object.keys(offer.reward) as (keyof Reward)[]) {
+        const amount = offer.reward[key]! * quantity;
+        if (!Number.isSafeInteger(amount) || amount < 0) return;
+        reward[key] = amount;
+    }
+    return { coins, reward };
+}
 export const SIGN_IN_REWARDS: readonly Reward[] = [{ coins: 40 }, { hint: 1 }, { coins: 60 }, { shuffle: 1 }, { coins: 60, hint: 2 }, { hammer: 1 }, { coins: 90 }];
 const LEGACY_SPIN_PRIZES = [
     { weight: 2500, reward: { coins: 30 } }, { weight: 2500, reward: { coins: 60 } },

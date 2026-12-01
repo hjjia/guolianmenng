@@ -1,15 +1,19 @@
 const {managedBrowser}=require('./helpers/managed-browser.cjs'),{tap,gesture}=require('./browser-helpers.cjs');
+const {useLaunchConfiguration}=require('./helpers/launch-configuration.cjs');
 const {mechanicConnection}=require('./helpers/garden-mechanics-autoplay.cjs'),{areAdjacent}=require('../../temp/gameplay-tests/gameplay/systems/BoardTopology.js');
 const fs=require('node:fs'),assert=require('node:assert/strict'),out='temp/gameplay-checks/ocean-bubble/';fs.mkdirSync(out,{recursive:true});
 (async()=>{
     const session=await managedBrowser({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--use-angle=swiftshader','--enable-webgl']}),page=await session.browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2,hasTouch:true}),errors=[];
     page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.message));
+    await useLaunchConfiguration(page,{account:{enabled:false},developmentAccount:{enabled:false},showAccountEntry:false});
+    await page.addInitScript(()=>localStorage.setItem('guolianmeng.ui.preferences.v1',JSON.stringify({sound:false,battleGuideSeen:true,worldExperienceInviteSeen:true,worldExperienceVisits:['world.pet','world.ocean']})));
     try{
         await page.goto((process.env.COCOS_GAMEPLAY_URL||'http://127.0.0.1:8879/')+'?gardenTest=ocean-bubble',{waitUntil:'networkidle'});
         await page.evaluate(async()=>{const cc=await System.import('cc');window.f={cc,scene:()=>cc.director.getScene(),b:()=>cc.director.getScene()?.getComponentInChildren('GameplayScreen')?.controller};});
         await page.waitForFunction(()=>f.scene()?.getComponentInChildren('LaunchScreen')?.ready);await page.evaluate(()=>f.scene().getComponentInChildren('LaunchScreen').begin());
+        await page.waitForFunction(()=>f.scene()?.getComponentInChildren('MapPageController')?.ready||!!f.b()?.board);if(await page.evaluate(()=>!!f.scene()?.getComponentInChildren('MapPageController')))await page.evaluate(()=>f.scene().getComponentInChildren('MapPageController').continueAdventure());
         const ready=kind=>page.waitForFunction(kind=>f.b()?.board&&!f.b().busy&&f.b().dialogs.kind===kind,kind);
-        const profile=()=>page.evaluate(()=>f.b().app.snapshot());await ready('intro');
+        const profile=()=>page.evaluate(()=>f.b().app.snapshot());await page.waitForFunction(()=>f.b()?.board&&!f.b().busy&&['intro','none'].includes(f.b().dialogs.kind));if(await page.evaluate(()=>f.b().dialogs.kind==='none'))await page.evaluate(()=>f.b().showIntro());await ready('intro');
         assert.match(await page.evaluate(()=>f.b().dialogs.content.find('District').getComponent(f.cc.Label).string),/蓄气/);
         await tap(page,'StartLevel');await ready('none');
         const inspect=()=>page.evaluate(()=>{const b=f.b(),board=b.app.snapshot().activeRun.board,lift=board.mechanic.bubbles[0],node=b.board.mechanicNodes.get(lift.id),v=node.getComponent('OceanBubbleLift');
@@ -58,7 +62,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),out='temp/gamep
             const charge=c.receive({...model,charge:1},[new f.cc.Vec3(80,120)]);source.active=false;await bounded(charge);
             const chargeDone=!c.pending&&!c.motes.length;source.destroy();
             const actor=new f.cc.Node('RideCancellationProbe');actor.addComponent(f.cc.UITransform);scene.addChild(actor);const ride=actor.addComponent(OceanBubbleRide),motion=ride.play([new f.cc.Vec3(),new f.cc.Vec3(0,200)],[1]);
-            await new Promise(r=>setTimeout(r,80));const started=ride.lifting;actor.active=false;await bounded(motion);const rideDone=!ride.release&&!ride.overlay;actor.destroy();return{chargeDone,started,rideDone};
+            for(let frame=0;frame<30&&!ride.lifting;frame++)await new Promise(resolve=>f.cc.director.once(f.cc.Director.EVENT_AFTER_UPDATE,resolve));const started=ride.lifting;actor.active=false;await bounded(motion);const rideDone=!ride.release&&!ride.overlay;actor.destroy();return{chargeDone,started,rideDone};
         });assert.deepEqual(cancellation,{chargeDone:true,started:true,rideDone:true});assert.deepEqual(await profile(),saved);
         assert.equal(await page.evaluate(()=>f.cc.sys.localStorage.getItem('guolianmeng.local.play.v1')),null);assert.deepEqual(errors,[]);
         fs.writeFileSync(out+'report.json',JSON.stringify({status:'passed',attempts,initial,states,animation,cancellation,formalArchiveUntouched:true,errors},null,2)+'\n');console.log(JSON.stringify({passed:true,attempts,animation,cancellation}));

@@ -21,7 +21,8 @@ async function inspect(page, action = 'read', argument) {
                 return null;
             };
             const node = screen.dialogs?.actionNode?.(argument) || find(screen.node); if (!node) throw new Error('Missing active UI node: ' + argument);
-            return convert(node.getComponent(cc.UITransform).convertToWorldSpaceAR(new cc.Vec3()));
+            const box=node.getComponent(cc.UITransform);
+            return convert(box.convertToWorldSpaceAR(new cc.Vec3((.5-box.anchorX)*box.width,(.5-box.anchorY)*box.height)));
         }
         if (action === 'points') return argument.map(id => {
             const cell = profile.activeRun.board.cells.find(cell => cell.id === id);

@@ -1,13 +1,13 @@
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { gameStorage } from './GameAccountRuntime';
-import { Button, Component, Node, ScrollView, Vec2, Label, Game, game, sys, view, isValid } from 'cc';
+import { Button, Component, Node, ScrollView, Label, Game, game, sys, view, isValid } from 'cc';
 import { LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
 import { activeCampaign } from '../../gameplay/levels/LocalLevelCatalog';
 import { COLLECTION_AVATARS, REGIONAL_MATERIALS, REGIONAL_CRAFT_COINS, REGIONAL_RECIPE_UNITS, GROWTH_WORLDS, craftedForWorld, growthCosmetics, growthWorldName } from '../../gameplay/application/GrowthCatalog';
 import type { GrowthWorld, RegionalMaterialId, CollectionAvatarId, GrowthCosmeticId } from '../../gameplay/application/GrowthCatalog';
 import { MATERIALS, EXCLUSIVE_AVATARS, avatarOwned } from '../../gameplay/application/GardenWorkshop';
 import type { AvatarId } from '../../gameplay/application/GardenWorkshop';
-import { FEATURE_ECONOMY_VERSION, SHOP_OFFERS, SIGN_IN_REWARDS } from '../../gameplay/application/FeatureEconomy';
+import { FEATURE_ECONOMY_VERSION, MAX_SHOP_PURCHASE_QUANTITY, SHOP_OFFERS, SIGN_IN_REWARDS, shopPurchase } from '../../gameplay/application/FeatureEconomy';
 import type { Reward } from '../../gameplay/application/FeatureEconomy';
 import { loadPreferences, savePreferences } from './controllers/AdventurePreferences';
 import { configureSceneEnvironment } from './controllers/SceneEnvironment';
@@ -17,9 +17,15 @@ import { growthPageArt, growthPrefetchArt } from './GrowthResourcePlan';
 import { GrowthBindings } from './GrowthBindings';
 import { GrowthEditorView } from './GrowthEditorView';
 import { ShopCatalogView } from './ShopCatalogView';
+import { SharedPageHeaderView } from './SharedPageHeaderView';
+import { PurchaseQuantityView } from './PurchaseQuantityView';
 import { GrowthDialogShell } from './GrowthDialogShell';
 import { GrowthHubView, HUB_TITLES, shopPage, rewardCaption } from './GrowthHubView';
 import { CampHomeView } from './CampHomeView';
+import { CampGardenOrdersView } from './CampGardenOrdersView';
+import { isCampGardenCommand } from '../../gameplay/application/CampGarden';
+import type { CampGardenCommand } from '../../gameplay/application/CampGarden';
+import { CAMP_GARDEN_CATALOG_VERSION, CAMP_GARDEN_PRODUCTS } from '../../gameplay/application/CampGardenCatalog';
 import { freshHubState } from './GrowthHubState';
 import type { HubState, HubPage } from './GrowthHubState';
 import { readShopReturn, readBackpackReturn, readCampReturn, saveHubReturn, rememberCampSourcePage, openShop, openBackpack, openCamp, returnFromShop, returnFromBackpack, returnFromCamp, returnToHubMap, openMaterialGarden, continueCampAdventure, loadAdventureScene } from './SceneNavigation';
@@ -94,7 +100,7 @@ export abstract class GrowthHubController extends Component {
             this.state.page = this.context.shopPage || 'workshop';
             this.state.world = world;
             if (this.context.shopPage === 'supply') {
-                this.state.shopCategory = undefined;
+                this.state.shopCategory = this.context.shopCategory === 'planting' ? 'planting' : undefined;
                 this.state.shopWorld = 'all';
             }
         }
@@ -184,7 +190,7 @@ export abstract class GrowthHubController extends Component {
     }
     catch { /* Navigation preferences can be retried; no gameplay asset is spent. */ } }
     private readonly resize = (): void => { if (!this.ready)
-        return; this.editorView.fit(); if (this.modal)
+        return; this.saveScroll(); this.editorView.fit(); if (this.modal)
         this.editorView.flush();
     else
         this.render(); };
@@ -207,7 +213,9 @@ export abstract class GrowthHubController extends Component {
         }
         const life = this.app.staminaStatus();
         if(this.state.page==='supply')this.root?.getComponentInChildren(ShopCatalogView)?.renderStamina(life.lives,life.maximum,life.recoveryMs);
-        const label=this.bindings.find(this.root!, 'Header').getChildByName('Stamina')?.getComponentInChildren(Label);if(label)label.string = life.lives + '/' + life.maximum;
+        const header=this.editorView.pageHeader || this.bindings.find(this.root!, 'Header');
+        const shared=header.getComponent(SharedPageHeaderView)||header.getComponentInChildren(SharedPageHeaderView);
+        const label=shared?.staminaCount||header.getChildByName('Stamina')?.getComponentInChildren(Label);if(label)label.string = life.lives + '/' + life.maximum;
         const homeStamina = this.state.page === 'camp' ? this.base?.getComponent(CampHomeView)?.stamina : null;
         if (homeStamina) homeStamina.string = life.lives + '/' + life.maximum;
     }
@@ -247,8 +255,14 @@ export abstract class GrowthHubController extends Component {
         const key = this.state.page==='supply' ? 'shop:'+this.state.shopCategory+':'+this.state.shopWorld : this.state.page + ':' + this.state.world + ':' + this.state.bagTab + ':' + (this.state.bagWorld||'all') + ':' + (this.state.bagCosmetic||'all') + ':' + this.state.collectionTab;
         this.scrollKey = key;
         const scroller = this.scroll;
-        this.scheduleOnce(() => { if (this.alive && scroller && isValid(scroller, true))
-            scroller.scrollToOffset(new Vec2(0, this.state.scrolls[key] || 0), 0); }, 0);
+        this.scheduleOnce(() => {
+            if (!this.alive || version !== this.resourceVersion || !scroller || scroller !== this.scroll || !isValid(scroller, true)) return;
+            const restored = this.editorView.restoreScroll(scroller, this.state.scrolls[key] || 0);
+            if (this.state.scrolls[key] !== restored) {
+                this.state.scrolls[key] = restored;
+                this.saveState(false);
+            }
+        }, 0);
         this.saveState(false);
         this.renderedState=JSON.parse(JSON.stringify(this.state));
         if(activity)this.openActivity(activity);
@@ -365,6 +379,7 @@ export abstract class GrowthHubController extends Component {
         const content = this.bindings.find(layer, 'ModalContent');
         content.getComponentsInChildren(Button).forEach(button => button.node.active = false);
         draw(content);
+        if (key === 'PurchaseDialog') this.modalButton(content, 'CancelPurchase', '取消', () => this.closeModal(), !this.busy);
         this.editorView.flush();
         layer.getComponentsInChildren(ScrollView).forEach(scroll=>scroll.scrollToTop(0));
     }
@@ -420,7 +435,7 @@ export abstract class GrowthHubController extends Component {
             n.destroy(); });
         this.editorView.flush();
     }
-    private async openHub(scene: HubScene, page?: HubPage, remember = false, options: {backpackKind?:HubState['bagCosmetic'];world?:GrowthWorld;collectionAvatar?:CollectionAvatarId} = {}): Promise<void> {
+    private async openHub(scene: HubScene, page?: HubPage, remember = false, options: {backpackKind?:HubState['bagCosmetic'];world?:GrowthWorld;collectionAvatar?:CollectionAvatarId;shopCategory?:'planting'} = {}): Promise<void> {
         if (this.busy)
             return;
         this.saveState();
@@ -429,6 +444,7 @@ export abstract class GrowthHubController extends Component {
         const context: ShopReturnContext = { ...this.context, hubTrail: trail, returnToBackpack: false, returnHub: remember ? this.sceneName : undefined, shopCategory: undefined, shopLegacy: undefined, shopPage: undefined, campPage: undefined,campCollectionAvatar:options.collectionAvatar };
         if (scene === 'Shop' && page && shopPage(page))
             context.shopPage = page as 'supply' | 'workshop' | 'collection';
+        if (scene === 'Shop' && options.shopCategory) context.shopCategory = options.shopCategory;
         if (scene === 'Camp')
             context.campPage = (page || 'camp') as ShopReturnContext['campPage'];
         context.workshopWorld = options.world || this.state.world;
@@ -468,14 +484,6 @@ export abstract class GrowthHubController extends Component {
             this.notice('返回失败，请重试。');
         }
     } }
-    async saveCampHouse(point: {u:number;v:number}, revision: number): Promise<boolean> {
-        if (!this.ready || !this.alive || this.busy || this.loadingPageArt || this.state.page !== 'camp') return false;
-        try {
-            const saved = await gameTransaction(this.app, () => this.app.placeCampHouse(point, revision));
-            if (!saved) this.notice('小屋位置未保存，请重试。');
-            this.render(); return saved;
-        } catch (error) { this.failure(error); return false; }
-    }
     async act(action: string, arg = ''): Promise<void> {
         if (!this.ready || !this.alive)
             return;
@@ -489,14 +497,13 @@ export abstract class GrowthHubController extends Component {
         try {
             if (action === 'camp-garden') {
                 if (this.state.page !== 'camp') return;
-                const [intent, plot, revision] = arg.split(':');
-                if (!['seeds','open','plant','water','fertilize','harvest','deliver'].includes(intent)) return;
-                this.commit(() => gameTransaction(this.app, () => this.app.campGardenAction(intent as import('../../gameplay/application/CampGarden').CampGardenAction, Number(plot), Number(revision))), () => {
-                    this.render();
-                    const message = ({ seeds:'花种收好啦，点空地把它种下吧。', open:'又开出一块新地啦，可以播种了。', plant:'种下啦！记得浇水哦。', water:'慢慢长大吧，我会陪着它。', fertilize:'施好肥啦，会更快开花哦。', harvest:'花开得真好看，花种也收好啦！', deliver:'谢谢你的花！金币和肥料已经收好啦。' } as Record<string,string>)[intent];
-                    this.base?.getComponent(CampHomeView)?.playReaction(message);
-                }); return;
+                const command: unknown = JSON.parse(arg);
+                if (isCampGardenCommand(command)) this.gardenCommand(command);
+                return;
             }
+            if (action === 'garden-orders') { if (this.state.page === 'camp') this.openGardenOrders(); return; }
+            if (action === 'garden-shop') { await this.openHub('Shop', 'supply', true, { shopCategory: 'planting' }); return; }
+            if (action === 'garden-hint') { this.notice(arg); return; }
             if (action === 'camp-primary') {
                 const status = this.app.campHomeStatus();
                 if (status.unlocked && !status.invited) {
@@ -712,8 +719,66 @@ export abstract class GrowthHubController extends Component {
         this.closeModal(); view.off('canvas-resize', this.resize, this); game.off(Game.EVENT_SHOW, this.resume, this);
     }
     // Transaction dialogs are defined below, keeping wallet mutation out of the view.
+    private gardenCommand(command: CampGardenCommand): void {
+        void this.commit(() => gameTransaction(this.app, () => this.app.campGardenCommand(command)), () => {
+            const orders = this.modal?.getComponent(CampGardenOrdersView);
+            if (orders && this.base) { this.presentation.camp(this.base); orders.refresh(); this.editorView.flush(); }
+            else this.render();
+            const message = ({ claimSeeds:'花种收好啦，选好花种再播种吧。', open:'又开出一块新地啦，可以播种了。', plant:'种下啦！记得浇水哦。', water:'慢慢长大吧，我会陪着它。', fertilize:'施好肥啦，会更快开花哦。', harvest:'花开得真好看，花种也收好啦！', deliver:'谢谢你的花！订单奖励已经收好啦。' } as Record<string,string>)[command.type];
+            const overnightGift = command.type === 'deliver' && (command.orderId === 'welcome' || command.orderId === 'overnight');
+            if (overnightGift || message) this.base?.getComponent(CampHomeView)?.playReaction(overnightGift ? '玉露兰花种收好啦！种下它，明天一起看花吧。' : message);
+        });
+    }
+    private openGardenOrders(): void {
+        this.dialog('GardenOrdersDialog', '花束订单', () => {
+            const orders = this.modal?.getComponent(CampGardenOrdersView);
+            if (!orders) throw Error('花束订单缺少原生 View。');
+            orders.bind(() => this.app.campGardenStatus(), () => this.busy, command => this.gardenCommand(command));
+        });
+    }
+    private buyGardenProduct(id: string): void {
+        const offer = this.app.campGardenStatus().products.find(row => row.id === id);
+        if (!offer) return;
+        const icon = this.root?.getComponentInChildren(ShopCatalogView)?.data.products.find(row => row.id === id)?.icon || offer.art;
+        if (!this.prepareDialogArt([icon], () => this.buyGardenProduct(id))) return;
+        const status = this.app.campGardenStatus(), revision = status.revision;
+        this.dialog('PurchaseDialog', '购买确认', content => {
+            this.bindings.image(content, 'PurchaseArt', icon);
+            this.modalText(content, 'PurchaseItems', offer.name + ' ×' + offer.amount);
+            if (!offer.available) {
+                this.purchasePrice(content, offer.coins, offer.coins);
+                this.modalText(content, 'PurchaseBalance', offer.hint);
+                this.modalButton(content, 'ConfirmPurchase', '前往营地', () => { void this.openHub('Camp', 'camp', true); });
+            } else {
+                const quantity = this.bindings.find(content, 'PurchaseQuantity').getComponent(PurchaseQuantityView);
+                if (!quantity) throw Error('花种购买缺少原生数量选择。');
+                quantity.bind(Math.max(1, Math.min(MAX_SHOP_PURCHASE_QUANTITY, Math.floor(status.coins / offer.coins))), count => {
+                    const coins = offer.coins * count;
+                    this.modalText(content, 'PurchaseItems', offer.name + ' ×' + offer.amount * count);
+                    this.purchasePrice(content, offer.coins, coins);
+                    this.modalText(content, 'PurchaseBalance', coins > status.coins ? '金币不足，还差 ' + (coins - status.coins) + ' 金币' : '已有 ' + offer.owned + ' · 余额 ' + status.coins + ' → ' + (status.coins - coins));
+                    this.modalButton(content, 'ConfirmPurchase', status.coins < coins ? '金币不足' : '确认购买', () => {
+                        void this.commit(() => gameTransaction(this.app, () => this.app.campGardenCommand({ type: 'buy', productId: offer.id, revision, catalogVersion: CAMP_GARDEN_CATALOG_VERSION, coins: offer.coins, quantity: count })), () => {
+                            this.render(); this.notice('购买成功，花种与花肥可在背包查看。');
+                        });
+                    }, status.coins >= coins);
+                });
+            }
+        });
+    }
+    private purchasePrice(content: Node, unit: number, total: number, currency = 'CU-01', name = '金币'): void {
+        this.bindings.active(content, 'PurchasePricing', true);
+        this.bindings.active(content, 'PurchaseCost', false);
+        if (currency !== 'CU-01') {
+            this.bindings.image(content, 'UnitPriceCoin', currency);
+            this.bindings.image(content, 'TotalPriceCoin', currency);
+        }
+        this.modalText(content, 'UnitPrice', unit + name);
+        this.modalText(content, 'QuotedTotal', total + name);
+    }
     private shopProduct(id:string):void {
         if(this.state.page!=='supply')return;
+        if(CAMP_GARDEN_PRODUCTS.some(row=>row.id===id)){this.buyGardenProduct(id);return;}
         if(SHOP_OFFERS.some(o=>o.id===id)){this.buy(id);return;}
         if(id==='stamina.coin'){this.stamina('',true);return;}
         if(id==='stamina.video'){void this.shopVideo();return;}
@@ -724,10 +789,11 @@ export abstract class GrowthHubController extends Component {
         const owned=avatar?avatarOwned(profile,avatar.id):profile.growth?.cosmetics.includes(cosmetic!.id);
         const cost=avatar?.cost||cosmetic!.coins,balance=avatar?status.balance:profile.wallet.coins;
         const currency=avatar?MATERIALS.find(m=>m.id===status.crafted)!.name.zh:'金币';
-        this.dialog('PurchaseDialog',avatar?.name||cosmetic!.name,n=>{
+        this.dialog('PurchaseDialog','兑换确认',n=>{
             this.bindings.image(n,'PurchaseArt',avatar?.art||cosmetic!.art);
-            this.modalText(n,'PurchaseItems',owned?'已加入旅途收藏，可在收藏或背包中装备。':avatar?'兑换后可在背包或收藏中装备':'购买后加入旅途收藏');
+            this.modalText(n,'PurchaseItems',(avatar?.name||cosmetic!.name)+' ×1');
             this.modalText(n,'PurchaseCost',owned?'已拥有':currency+' ×'+cost);
+            if(!owned)this.purchasePrice(n,cost,cost,avatar?materialArtId(status.crafted):'CU-01',currency);
             this.modalText(n,'PurchaseBalance',owned?'装备与收集管理在独立的收藏页。':currency+' '+balance+' → '+Math.max(0,balance-cost));
             const ready=!owned&&balance>=cost&&(!avatar||status.unlocked);
             this.modalButton(n,'ConfirmPurchase',owned?'已拥有':avatar&&!status.unlocked?'20关后开放':balance<cost?currency+'不足':'确认兑换',()=>this.commit(async ()=>avatar?await gameTransaction(this.app, () => this.app.redeemCollection(avatar.id,status.sequence)):await gameTransaction(this.app, () => this.app.buyGrowthCosmetic(cosmetic!.id,status.sequence)),()=>{this.render();this.notice('已加入旅途收藏，可在收藏或背包中装备。');}),ready);
@@ -756,12 +822,19 @@ export abstract class GrowthHubController extends Component {
         if (!offer)
             return;
         const profile = this.app.snapshot(), sequence = profile.features.purchaseSequence;
-        this.dialog("PurchaseDialog", '确认购买', n => {
-            this.bindings.image(n, 'PurchaseArt', materialArtId(Object.keys(offer.reward)[0]));
-            this.modalText(n, 'PurchaseItems', rewardCaption(offer.reward));
-            this.modalText(n, 'PurchaseCost', '合计 ' + offer.coins + ' 金币');
-            this.modalText(n, 'PurchaseBalance', '余额 ' + profile.wallet.coins + ' → ' + Math.max(0, profile.wallet.coins - offer.coins));
-            this.modalButton(n, 'ConfirmPurchase', profile.wallet.coins < offer.coins ? '金币不足' : '确认购买', () => this.commit(async () => await gameTransaction(this.app, () => this.app.purchaseOffer(id, sequence, { version: FEATURE_ECONOMY_VERSION, coins: offer.coins })), () => { this.render(); this.notice('购买成功，已存入背包。'); }), profile.wallet.coins >= offer.coins);
+        const icon = this.root?.getComponentInChildren(ShopCatalogView)?.data.products.find(row => row.id === id)?.icon || materialArtId(Object.keys(offer.reward)[0]);
+        if (!this.prepareDialogArt([icon], () => this.buy(id))) return;
+        this.dialog("PurchaseDialog", '购买确认', n => {
+            this.bindings.image(n, 'PurchaseArt', icon);
+            const quantity = this.bindings.find(n, 'PurchaseQuantity').getComponent(PurchaseQuantityView);
+            if (!quantity) throw Error('购买弹框缺少原生数量选择。');
+            quantity.bind(Math.max(1, Math.min(MAX_SHOP_PURCHASE_QUANTITY, Math.floor(profile.wallet.coins / offer.coins))), count => {
+                const order = shopPurchase(offer, count)!;
+                this.modalText(n, 'PurchaseItems', rewardCaption(order.reward));
+                this.purchasePrice(n, offer.coins, order.coins);
+                this.modalText(n, 'PurchaseBalance', order.coins > profile.wallet.coins ? '金币不足，还差 ' + (order.coins - profile.wallet.coins) + ' 金币' : '余额 ' + profile.wallet.coins + ' → ' + (profile.wallet.coins - order.coins));
+                this.modalButton(n, 'ConfirmPurchase', profile.wallet.coins < order.coins ? '金币不足' : '确认购买', () => this.commit(async () => await gameTransaction(this.app, () => this.app.purchaseOffer(id, sequence, { version: FEATURE_ECONOMY_VERSION, coins: offer.coins }, count)), () => { this.render(); this.notice('购买成功，已存入背包。'); }), profile.wallet.coins >= order.coins);
+            });
         });
     }
     private craft(): void {
@@ -836,12 +909,15 @@ export abstract class GrowthHubController extends Component {
             return;
         if(!this.prepareDialogArt([m.art],()=>this.source(id)))return;
         const status = this.app.growthStatus(m.world), entry = status.materials.find(a => a.id === id)!;
-        this.dialog("SourceDialog", m.name + '从哪里来', n => {
+        this.dialog("SourceDialog", '物品来源', n => {
             this.bindings.image(n, 'SourceMaterial', m.art);
-            this.modalText(n, 'SourceGarden', growthWorldName(m.world) + ' · 当前第' + status.route.number + '关');
+            this.modalText(n, 'SourceGarden', m.name);
             this.modalText(n, 'SourceNote', '本关掉落' + status.route.material.name + '；' + m.name + (entry.nextDrop===status.route.number?'本关可获得。':'将在第'+entry.nextDrop+'关出现。'));
-            this.modalText(n, 'SourceAccess', entry.accessible ? '继续当前对战，或开始这个大园的当前关卡。旧关只补更高档奖励差额。' : '达到探险等级要求后开放这个大园。');
-            this.modalButton(n, 'GoMaterialGarden', entry.accessible ? '开始'+growthWorldName(m.world)+'当前关' : '大园尚未开放', () => { this.saveState(); if (this.sceneName === 'Camp')
+            const commission = status.commissions.some(row => row.material === id && !row.claimed);
+            this.modalText(n, 'SourceAccess', entry.accessible ? '旧关只补更高档奖励差额' : '达到探险等级要求后开放这个大园');
+            this.modalText(n, 'CommissionSource', commission ? '完成采集委托获得' : '暂无对应采集委托');
+            this.modalButton(n, 'GoSourceCommission', '查看任务', () => { if(this.sceneName==='Camp')this.openActivity('commissions');else void this.openHub('Camp','commissions',true); }, commission);
+            this.modalButton(n, 'GoMaterialGarden', entry.accessible ? '去闯关' : '待开放', () => { this.saveState(); if (this.sceneName === 'Camp')
                 rememberCampSourcePage(this.state.page as ShopReturnContext['campPage']); this.busy = true; void openMaterialGarden(m.garden).catch(e => this.battleEntryFailure(e)); }, entry.accessible);
         });
     }
@@ -937,15 +1013,15 @@ export abstract class GrowthHubController extends Component {
         const token = this.modalVersion + 1;
         const quote = { day: status.day, sequence: status.sequence, price: status.coinStamina.price, lives: life.lives }, coin = () => { const balance = this.app.snapshot().wallet.coins; this.dialog("CoinLifeDialog", '确认补充体力', n => { this.modalText(n, 'CoinLifePrice', '花费 ' + quote.price + ' 金币，恢复1格体力'); this.modalText(n, 'CoinLifeBalance', '金币 ' + balance + ' → ' + Math.max(0, balance - quote.price)); this.modalButton(n, 'ConfirmCoinLife', '确认补充', () => this.commit(async () => await gameTransaction(this.app, () => this.app.buyCoinLife(quote)), () => { this.render(); if(coinOnly)this.notice('体力已恢复1格。');else this.stamina('体力已恢复1格。'); }),life.lives<life.maximum&&life.enabled&&status.coinStamina.remaining>0&&balance>=quote.price); this.modalButton(n, 'CancelCoinLife', '取消', () => {if(coinOnly)this.closeModal();else this.stamina();}, true); }); };
         if(coinOnly){coin();return;}
-        this.dialog("StaminaDialog", '体力恢复', n => {
+        this.dialog("StaminaDialog", '体力补给', n => {
             this.modalText(n, 'StaminaNow', life.lives + '/' + life.maximum);
-            this.modalText(n, 'StaminaNote', note || '胜利不扣体力，失败消耗1格');
-            const coinFirst = life.adRemaining <= 2, full = life.lives >= life.maximum;
-            this.modalText(n,'StaminaAdDetail','今日剩余 '+life.adRemaining+' 次');
-            this.modalText(n,'StaminaCoinDetail',quote.price+'金币 · 余'+status.coinStamina.remaining+'次');
+            const full = life.lives >= life.maximum;
+            this.modalText(n, 'StaminaNote', note || (full ? '体力已满' : '自然恢复中'));
+            this.modalText(n,'StaminaAdDetail','视频剩余'+life.adRemaining+'次');
+            this.modalText(n,'StaminaCoinDetail','今日金币补给剩余'+status.coinStamina.remaining+'次');
+            this.modalText(n,'StaminaCoinPrice',String(quote.price));
             this.modalButton(n, 'StaminaAd', full ? '体力已满' : earned ? '领取奖励' : !life.adRemaining ? '今日已用完' : available ? '观看广告' : this.ads === undefined ? '准备中…' : '暂不可用', () => { void this.watchLife(); }, !full && !!(earned || life.adRemaining && available));
-            this.modalButton(n, 'StaminaCoin', full ? '体力已满' : status.coinStamina.remaining ? '确认恢复' : '今日已用完', coin, !full && life.enabled && status.coinStamina.remaining > 0 && this.app.snapshot().wallet.coins >= quote.price);
-            this.bindings.find(n, 'StaminaCoinRow').setSiblingIndex(coinFirst ? 0 : 1);
+            this.modalButton(n, 'StaminaCoin', full ? '体力已满' : status.coinStamina.remaining ? '金币补给' : '今日已用完', coin, !full && life.enabled && status.coinStamina.remaining > 0 && this.app.snapshot().wallet.coins >= quote.price);
             const seconds=Math.max(0,Math.ceil(life.recoveryMs/1000));
             this.modalText(n, 'CoinLifeLimit', full?'体力已满 · 每30分钟自然恢复1格':Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')+' 后恢复1格');
             this.staminaOffer=offer;

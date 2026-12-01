@@ -2,6 +2,7 @@ export const MAP_PROFILE = 'map-profile';
 export const MAP_SETTINGS = 'map-settings';
 export const MAP_BACK = 'map-back';
 export const MAP_CONTINUE = 'map-continue';
+export const MAP_LOCATE = 'map-locate';
 export const MAP_NOTICE = 'map-notice';
 export const PARK_CONTENT_READY = 'park-content-ready';
 export const PARK_GARDEN_CLICK = 'park-garden-click';

@@ -9,17 +9,22 @@ const launchFont=JSON.parse(fs.readFileSync(path.join(root,launchFontPath+'.meta
 const {glyphLookup,missingGlyphs}=require('./lib/font-glyph-coverage.cjs');
 const lookup=glyphLookup(fs.readFileSync(path.join(root,fontPath)));
 const launchLookup=glyphLookup(fs.readFileSync(path.join(root,launchFontPath)));
+const mainFamily='GuolianmengPlayfulUI',launchFamily='Ma Shan Zheng';
 const walk=dir=>fs.readdirSync(path.join(root,dir),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
 const files=walk('assets').filter(p=>/\.(scene|prefab)$/.test(p)&&!p.startsWith('assets/bundles/gameplay-effects/'));
-const offenders=[],checked=[];let labels=0,overrides=0;
+const offenders=[],checked=[];let labels=0,overrides=0,systemIcons=0;
 for(const file of files){
  const expectedFont=file.startsWith('assets/bundles/launch-ui/')?launchFont:font;
  const expectedLookup=file.startsWith('assets/bundles/launch-ui/')?launchLookup:lookup;
+ const expectedFamily=file.startsWith('assets/bundles/launch-ui/')?launchFamily:mainFamily;
  const a=JSON.parse(fs.readFileSync(path.join(root,file)));let count=0;
  for(const o of a){
   if(o.__type__==='cc.Label'){
    labels++;count++;
-   if(o._font?.__uuid__!==expectedFont||o._fontFamily!=='Ma Shan Zheng'||o._isSystemFontUsed!==false||o._isBold!==false)
+   // Startup's close, provider and check glyphs are native platform icons, outside body typography.
+   if(file.startsWith('assets/bundles/launch-ui/')&&o._isSystemFontUsed&&!o._font
+      &&['CloseGlyph','Glyph','Checked'].includes(a[o.node.__id__]._name)&&['×','微','☎','✓'].includes(o._string)){systemIcons++;continue;}
+   if(o._font?.__uuid__!==expectedFont||o._fontFamily!==expectedFamily||o._isSystemFontUsed!==false||o._isBold!==false)
     offenders.push({file,node:a[o.node.__id__]._name,text:o._string,font:o._font?.__uuid__||null,system:o._isSystemFontUsed,bold:o._isBold});
    const missing=missingGlyphs(expectedLookup,o._string||'');if(missing.length)offenders.push({file,node:a[o.node.__id__]._name,text:o._string,missingGlyphs:missing});
   }
@@ -35,7 +40,7 @@ for(const file of files){
 }
 const shopFile='assets/bundles/growth-ui/shop-catalog.json';
 if(fs.existsSync(path.join(root,shopFile))){const data=JSON.parse(fs.readFileSync(path.join(root,shopFile)));for(const row of [...data.categories,...data.products])for(const field of ['name','title','summary','description'])if(row[field]){const missing=missingGlyphs(lookup,row[field]);if(missing.length)offenders.push({file:shopFile,id:row.id,field,missingGlyphs:missing});}}
-const report={status:offenders.length?'failed':'passed',fontAsset:fontPath,fontFamily:'Ma Shan Zheng',syntheticBold:false,labels,overrides,checked,offenders};
+const report={status:offenders.length?'failed':'passed',fontAsset:fontPath,fontFamily:mainFamily,syntheticBold:false,labels,systemIcons,overrides,checked,offenders};
 const out=path.join(root,'temp/gameplay-checks/font-audit.json');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,JSON.stringify(report,null,2)+'\n');
 console.log(JSON.stringify({status:report.status,labels,overrides,fontAsset:fontPath,offenders}));
 if(offenders.length)process.exitCode=1;

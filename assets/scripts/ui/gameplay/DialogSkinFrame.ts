@@ -1,4 +1,4 @@
-import { _decorator, Color, Component, Enum, Graphics, JsonAsset, Label, Node, Sprite, SpriteFrame, UITransform, Vec2 } from 'cc';
+import { _decorator, Color, Component, Enum, Graphics, JsonAsset, Label, Node, Sprite, SpriteFrame, UITransform, Vec2, Widget } from 'cc';
 
 const { ccclass, executeInEditMode, menu, property, requireComponent } = _decorator;
 export enum DialogSkin { Adventure, Fruit, Forest, Ocean }
@@ -33,6 +33,10 @@ export class DialogSkinFrame extends Component {
     @property({ type: Vec2, tooltip: '标题光学校正，使用面板坐标；X 向右、Y 向上，外框与正文不受影响。' })
     titleOffset = new Vec2();
     @property({ tooltip: '保留原生 Prefab 的文字样式；布局适配仍由外框管理。' }) preserveAuthoredStyle = false;
+    @property({ tooltip: '原生框架模式：外框、标题、关闭按钮及正文约束全部由 Prefab 持有。' }) useAuthoredLayout = false;
+    @property contentPaddingTop = 130;
+    @property contentPaddingBottom = 30;
+    @property minimumBodyHeight = 240;
     @property(JsonAsset) skinCatalog: JsonAsset | null = null;
     @property(Sprite) frame: Sprite | null = null;
     @property(Node) titleArea: Node | null = null;
@@ -62,6 +66,11 @@ export class DialogSkinFrame extends Component {
     private readonly toggleStates = new WeakMap<Node, boolean>();
     private signature = '';
 
+    /** The native title may extend above the panel; fitters reserve its authored inset. */
+    get topOverflow(): number {
+        return this.useAuthoredLayout ? Math.max(0, -(this.titleArea?.getComponent(Widget)?.top || 0)) : 0;
+    }
+
     protected onEnable(): void { this.rebuild(); }
     protected onValidate(): void { this.signature = ''; }
     protected update(): void {
@@ -78,6 +87,19 @@ export class DialogSkinFrame extends Component {
     }
 
     rebuild(): void {
+        if (this.useAuthoredLayout) {
+            const height = this.bodyHeight + this.contentPaddingTop + this.contentPaddingBottom;
+            this.getComponent(UITransform)!.setContentSize(this.panelWidth, this.maxPanelHeight > 0 ? Math.min(height, this.maxPanelHeight) : height);
+            if (this.closeRoot) this.closeRoot.active = this.showClose;
+            const index=Math.max(0,Math.min(this.starFrames.length-1,this.skin));
+            this.stars.forEach((sprite,star)=>{const image=(star<this.rating?this.starFrames:this.emptyStarFrames)[index];if(image)sprite.spriteFrame=image;});
+            this.toggleRoots.forEach(node=>{const enabled=this.isToggleOn(node);const on=node.getChildByName('OnState'),off=node.getChildByName('OffState');if(on)on.active=enabled;if(off)off.active=!enabled;});
+            this.node.getComponentsInChildren(Widget).forEach(widget => {
+                if (widget.enabled && widget.node.activeInHierarchy) widget.updateAlignment();
+            });
+            this.signature = this.layoutSignature();
+            return;
+        }
         const catalog = this.skinCatalog?.json as SkinCatalog | undefined;
         const index = Math.max(0, Math.min((catalog?.skins.length ?? 1) - 1, Math.floor(this.skin)));
         const data = catalog?.skins[index], frame = this.frames[index];
@@ -214,7 +236,8 @@ export class DialogSkinFrame extends Component {
 
     private layoutSignature(): string {
         const data = this.skinCatalog?.json as SkinCatalog | undefined;
-        return [this.skin, this.panelWidth, this.maxPanelHeight, this.bodyHeight, this.fixedPanelHeight, this.fixedContentOriginY, this.showClose, this.toggleOn, this.rating, this.debugTitleArea,
+        return [this.useAuthoredLayout, this.contentPaddingTop, this.contentPaddingBottom, this.minimumBodyHeight,
+            this.skin, this.panelWidth, this.maxPanelHeight, this.bodyHeight, this.fixedPanelHeight, this.fixedContentOriginY, this.showClose, this.toggleOn, this.rating, this.debugTitleArea,
             this.dividerWidth, this.dividerHeight, this.titleOffset.x, this.titleOffset.y,
             JSON.stringify(data?.skins[this.skin]), this.frames[this.skin]?.uuid, this.closeFrames[this.skin]?.uuid,
             ...[...this.primaryButtons, ...this.secondaryButtons, ...this.valueButtons, ...this.rowBackgrounds].map(x => {

@@ -3,6 +3,23 @@ const fs = require('node:fs'), os = require('node:os'), path = require('node:pat
 const { readFont, checksum, normalizeWechatFont, prepareWechatFonts, auditWechatFonts } = require('../../tools/lib/wechat-font-compatibility.cjs');
 const fontFile = path.join(__dirname, '../../assets/bundles/gameplay-ui/fonts/title.ttf');
 
+/** A deliberately incompatible fixture independent of the current game's chosen font family. */
+function fontWithSpacedFamily() {
+    const bytes = Buffer.from(fs.readFileSync(fontFile));
+    let offset;
+    for (let i = 0; i < bytes.readUInt16BE(4); i++) {
+        const at = 12 + i * 16;
+        if (bytes.toString('ascii', at, at + 4) === 'name') offset = bytes.readUInt32BE(at + 8);
+    }
+    assert.notEqual(offset, undefined);
+    const storage = offset + bytes.readUInt16BE(offset + 4);
+    for (let i = 0; i < bytes.readUInt16BE(offset + 2); i++) {
+        const at = offset + 6 + i * 12, platform = bytes.readUInt16BE(at), id = bytes.readUInt16BE(at + 6);
+        if ([1, 4, 6].includes(id)) bytes[storage + bytes.readUInt16BE(at + 10) + (platform === 1 ? 0 : 1)] = 0x20;
+    }
+    return bytes;
+}
+
 test('WeChat font metadata is space-free and consistent while preserving glyphs, metrics, license and valid sfnt checksums', () => {
     const source = fs.readFileSync(fontFile), original = readFont(source), result = normalizeWechatFont(source), converted = readFont(result.bytes);
     assert.equal(checksum(result.bytes), 0xb1b0afba);
@@ -19,7 +36,7 @@ test('WeChat font metadata is space-free and consistent while preserving glyphs,
 test('package auditing catches unadapted fonts, and an invalid second font cannot partially rewrite an export', () => {
     const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'guolianmeng-fonts-'));
     try {
-        const target = path.join(folder, 'a.ttf'), bad = path.join(folder, 'z.ttf'), source = fs.readFileSync(fontFile);
+        const target = path.join(folder, 'a.ttf'), bad = path.join(folder, 'z.ttf'), source = fontWithSpacedFamily();
         fs.writeFileSync(target, source);
         assert.throws(() => auditWechatFonts(folder), /incompatible font names/);
         fs.writeFileSync(bad, Buffer.from('not a font'));

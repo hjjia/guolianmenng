@@ -1,3 +1,4 @@
+import { prepareMechanicHeader } from '../../EditorUI';
 import type { OceanDeliveryState } from '../../../../gameplay/mechanics/ocean/OceanDeliveryTypes';
 import type { BoardState } from '../../../../gameplay/model/BoardState';
 import { oceanRouteCells, oceanTileFlow } from '../../../../gameplay/mechanics/ocean/OceanDeliveryGuide';
@@ -108,7 +109,7 @@ export const oceanDeliveryPresentation: GardenMechanicPresentation = {
         }
     },
     renderHeader(root, board, _theme, art, language) {
-        for (const child of [...root.children]) { child.active = false; child.removeFromParent(); child.destroy(); }
+        prepareMechanicHeader(root);
         const s = ocean(board), en = language === 'en';
         containedPicture('PearlGoalIcon', root, art.oceanPearl!, 31, 31, -80, 55);
         text('DeliveryTitle', root, en ? 'Pearl delivery' : '珍珠归航', 17, 55, 24, 180, '#345979');
@@ -116,6 +117,7 @@ export const oceanDeliveryPresentation: GardenMechanicPresentation = {
         const pending = s.tides.filter(t => t.turn > s.elapsed).sort((a, b) => a.turn - b.turn)[0];
         const guide = oceanBubbleGuide(board), lift = guide?.phase !== 'spent' ? guide : undefined;
         const coral = s.corals?.find(c => s.coralProgress![c.id] < c.opens.length);
+        containedPicture('OceanDevice', root, coral ? art.oceanCoralGrowing! : lift ? art.oceanBubbleConch! : pending ? art.oceanTideCounter! : art.oceanPearl!, 104, 68, 0, 1);
         const status = coral ? en ? `Coral revives ${s.coralProgress![coral.id]}/${coral.opens.length}` : `珊瑚复苏 ${s.coralProgress![coral.id]}/${coral.opens.length} 段水道`
             : lift ? lift.phase === 'charging' ? en ? `Conch charge ${lift.charge}/${lift.required}` : `海螺蓄气 ${lift.charge} / ${lift.required}`
                 : lift.phase === 'bring-pearl' ? en ? 'Charged · bring the pearl' : '气泡已满 · 先送珠入泡'

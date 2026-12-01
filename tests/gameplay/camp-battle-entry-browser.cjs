@@ -2,6 +2,7 @@
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { managedBrowser } = require('./helpers/managed-browser.cjs');
 const { wechatWebHost } = require('./helpers/wechat-web-host.cjs');
+const { useLaunchConfiguration } = require('./helpers/launch-configuration.cjs');
 const { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } = require('../../temp/gameplay-tests/gameplay/application/LocalPlaySession.js');
 const { LOCAL_CAMPAIGN } = require('../../temp/gameplay-tests/gameplay/levels/LocalLevelCatalog.js');
 const directory = process.env.COCOS_WECHAT_EXPORT || 'build/local-wechatgame-official-protected/wechatgame';
@@ -34,6 +35,7 @@ function fixture(mode) {
         for (const mode of ['locked-collection', 'resume', 'forest', 'resource-retry', 'write-retry', 'no-stamina']) {
             const context = await session.browser.newContext({ viewport: { width: 393, height: 852 }, hasTouch: true });
             page = await context.newPage(); page.setDefaultTimeout(40000);
+            await useLaunchConfiguration(page,{account:{enabled:false},developmentAccount:{enabled:false},showAccountEntry:false});
             page.on('pageerror', error => errors.push(error.message));
             page.on('console', message => {
                 const text = message.text();

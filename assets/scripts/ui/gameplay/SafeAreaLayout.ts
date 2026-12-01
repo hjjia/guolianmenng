@@ -46,7 +46,8 @@ export function insetWidget(node: Node | null, insets = currentScreenInsets()): 
 
 /** Move only fixed map controls; terrain and scroll viewports keep their full-screen coverage. */
 export function layoutMapSafeArea(canvas: Node): void {
-    const insets = currentHudInsets(), roots = new Set<Node>();
+    const header = canvas.getComponentInChildren('MapHeaderView') as { fullSafeArea?: boolean } | null;
+    const insets = header?.fullSafeArea ? currentScreenInsets() : currentHudInsets(), roots = new Set<Node>();
     for (const name of ['MapHeaderView', 'MapContinueView', 'MapSideActionsView'])
         canvas.getComponentsInChildren(name).forEach(component => roots.add(component.node));
     for (const name of ['AtlasHeading', 'LocateProgress']) { const node = canvas.getChildByName(name); if (node) roots.add(node); }

@@ -116,11 +116,14 @@ export class MapPageController extends Component implements CommonDialogContext 
         const profile = this.app.snapshot();
         const destination = this.atlas ? mapDestination(profile) : null;
         if (destination) this.atlas!.render(profile, this.preferences.language, destination.gardenId);
-        this.header?.render(profile, false, this.preferences.language);
+        this.header?.render(profile, false, this.preferences.language, this.preferences.avatar);
         this.footer?.render(this.preferences.language === 'en' ? 'Continue' : this.t('continueAdventure'), !this.busy && !this.dialogs?.root.active);
         const goal=journeyGoal(profile,this.level.worldId as GrowthWorld,this.preferences.language==='en',
             {experienceState:this.preferences,prioritizeExperience:true});
-        this.footer?.showJourney(goal.title+'\n'+goal.detail);
+        const level = this.level, language = this.preferences.language;
+        const world = GARDEN_WORLDS.find(item => item.id === level.worldId);
+        const target = level.side ? level.title[language] : language === 'en' ? 'Level ' + level.order : '第' + level.order + '关';
+        this.footer?.showJourney(destination ? (world?.name[language] || '') + ' · ' + target : goal.title+'\n'+goal.detail);
         if (this.marker) {
             if (this.atlas && destination) {
                 this.marker.showBuilding(this.atlas.entry(destination.gardenId), this.preferences.avatar, false,this.preferences.avatarFrame);

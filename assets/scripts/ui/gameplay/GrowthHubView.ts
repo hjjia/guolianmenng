@@ -13,11 +13,11 @@ import type { HubState } from './GrowthHubState';
 import { ShopCatalogView } from './ShopCatalogView';
 import { CampHomeView } from './CampHomeView';
 import { CampGardenView } from './CampGardenView';
-import { CampHousePlacementView } from './CampHousePlacementView';
+import { SharedPageHeaderView } from './SharedPageHeaderView';
 import { ownedGrowthItems, filterGrowthItems, compactItemQuantity, signDayClaimed } from './GrowthInventoryData';
 export const HUB_TITLES={supply:'旅途商店',workshop:'合成工坊',collection:'旅途收藏',backpack:'我的背包',camp:'旅人营地',services:'营地日常',wheel:'幸运花轮',quests:'每日任务',commissions:'采集委托',gifts:'旅途礼物',milestones:'旅途纪念'} as const;
 export const shopPage=(page:string):boolean=>['supply','workshop','collection'].includes(page);
-export interface GrowthViewHost {app:LocalPlaySession;state:HubState;preferences:AdventurePreferences;act(action:string,arg?:string):void;saveCampHouse(point:{u:number;v:number},revision:number):boolean|Promise<boolean>;busy:boolean;backCaption:string;sceneName:string;}
+export interface GrowthViewHost {app:LocalPlaySession;state:HubState;preferences:AdventurePreferences;act(action:string,arg?:string):void;busy:boolean;backCaption:string;sceneName:string;}
 export const rewardCaption=(r:Reward):string=>Object.entries(r).map(([id,n])=>({coins:'金币',hint:'提示',hammer:'锤子',shuffle:'重排',spinTickets:'花轮券'}[id]||id)+'×'+n).join(' · ');
 const sectorAngle = 360 / SPIN_PRIZES.length;
 
@@ -29,12 +29,14 @@ export class GrowthHubView {
     private get app(){return this.host.app;}
     inventoryRows(){return ownedGrowthItems(this.app.snapshot(),this.host.preferences);}
     chrome(root:Node):void {
-        const head=this.b.find(root,'Header'),nav=this.b.find(root,'GlobalNavigation');
+        const head=this.editor.pageHeader || this.b.find(root,'Header'),nav=this.editor.pageNavigation || this.b.find(root,'GlobalNavigation');
         head.active = this.s.page !== 'camp' && !this.editor.overlayPageKeys.includes(this.s.page);
         nav.active=true;
-        this.b.button(head,'Return',this.host.backCaption,this.act('back'));
-        this.b.button(head,'Stamina',this.app.staminaStatus().lives+'/5',this.act('stamina'));
-        this.b.text(head,'Coins',this.app.snapshot().wallet.coins);this.b.text(head,'PageTitle',HUB_TITLES[this.s.page]);
+        this.b.button(head,'Return',this.editor.showFullBackCaption ? this.host.backCaption : undefined,this.act('back'));
+        const shared=head.getComponent(SharedPageHeaderView)||head.getComponentInChildren(SharedPageHeaderView),life=this.app.staminaStatus();
+        this.b.button(head,'Stamina',shared?undefined:life.lives+'/'+life.maximum,this.act('stamina'));
+        if(shared)shared.render(HUB_TITLES[this.s.page],this.app.snapshot().wallet.coins,life.lives,life.maximum);
+        else{this.b.text(head,'Coins',this.app.snapshot().wallet.coins);this.b.text(head,'PageTitle',HUB_TITLES[this.s.page]);}
         for(const id of ['supply','camp','backpack','world']){
             const n=this.b.find(nav,'Nav_'+id),active=id===this.s.page||id==='camp'&&(this.host.sceneName==='Camp'||['workshop','collection'].includes(this.s.page));
             this.b.selected(nav,'Nav_'+id,active);this.b.button(nav,'Nav_'+id,undefined,this.act(id==='backpack'&&this.host.sceneName==='Shop'?'open-backpack':'nav',id));
@@ -47,7 +49,7 @@ export class GrowthHubView {
     }
     supply(root:Node):void {
         const view=(root.getComponent(ShopCatalogView)||root.getComponentInChildren(ShopCatalogView))!;
-        const profile=this.app.snapshot(),life=this.app.staminaStatus(),status=this.app.growthStatus(this.s.world);
+        const profile=this.app.snapshot(),life=this.app.staminaStatus(),status=this.app.growthStatus(this.s.world),garden=this.app.campGardenStatus();
         const category=view.data.categories.some(c=>c.id===this.s.shopCategory)?this.s.shopCategory!:view.data.categories[0].id;
         this.s.shopCategory=category;
         const world=this.s.shopWorld==='all'||GROWTH_WORLDS.includes(this.s.shopWorld as typeof this.s.world)?this.s.shopWorld!:'all';
@@ -58,9 +60,11 @@ export class GrowthHubView {
             let price=offer?{currency:'coins',amount:offer.coins,icon:'CU-01',name:'金币'}:avatar?{currency:avatar.world,amount:avatar.cost,icon:materialArtId(craftedForWorld(avatar.world)),name:MATERIALS.find(m=>m.id===craftedForWorld(avatar.world))!.name.zh}:cosmetic?{currency:'coins',amount:cosmetic.coins,icon:'CU-01',name:'金币'}:undefined;
             let summary=p.kind==='tool'?'已有 '+profile.inventory[p.id.split('.')[0] as 'hint']+' 个':offer?rewardCaption(offer.reward):p.summary;
             let button:string|undefined,disabled=false;
+            const planting=garden.products.find(row=>row.id===p.id);
+            if(planting){price={currency:'coins',amount:planting.coins,icon:'CU-01',name:'金币'};summary=planting.available?'已有 '+planting.owned:planting.hint;if(!planting.available)button='解锁条件';}
             if(p.id==='stamina.coin'){price={currency:'coins',amount:status.coinStamina.price,icon:'CU-01',name:'金币'};summary='今日可购 '+status.coinStamina.remaining+' 次';disabled=life.lives>=life.maximum||!status.coinStamina.remaining;button=life.lives>=life.maximum?'体力已满':!status.coinStamina.remaining?'今日已用完':undefined;}
             if(p.id==='stamina.video'){summary='今日剩余 '+life.adRemaining+' 次';disabled=life.lives>=life.maximum||!life.adRemaining;button=life.lives>=life.maximum?'体力已满':!life.adRemaining?'今日已用完':'看视频';}
-            return {...p,title:avatar?.name||cosmetic?.name||p.title,icon:avatar?.art||cosmetic?.art||p.icon,price,summary,button,disabled,owned,emblems:p.kind==='bundle'&&offer?Object.keys(offer.reward).map(materialArtId):[],permanent:!!(avatar||cosmetic),amount:['tool','bundle','stamina'].includes(p.kind)?p.amount:0};
+            return {...p,title:planting?.name||avatar?.name||cosmetic?.name||p.title,icon:avatar?.art||cosmetic?.art||p.icon,price,summary,button,disabled,owned,emblems:p.kind==='bundle'&&offer?Object.keys(offer.reward).map(materialArtId):[],permanent:!!(avatar||cosmetic),amount:planting?.amount||(['tool','bundle','stamina'].includes(p.kind)?p.amount:0)};
         });
         view.bind(this.b,category,world,rows,id=>this.host.act('shop-category',id),id=>this.host.act('shop-world',id),id=>this.host.act('shop-product',id));
         view.renderStamina(life.lives,life.maximum,life.recoveryMs);
@@ -104,17 +108,16 @@ export class GrowthHubView {
             orchardAvailable: features.orchard.dailyUnlocked || features.orchard.materialUnlocked,
             dailyReady: !features.signIn.signed && features.unlocked.signin || journey.ready,
             giftsReady: features.gifts.some(gift => gift.ready),
-        }, this.host.backCaption);
+        });
         home.bind({ primary:this.act('camp-primary'), fox:this.act('camp-fox'), workshop:this.act('page','workshop'),
             collection:this.act('page','collection'), services:this.act('page','services'), gifts:this.act('page','gifts'),
             tasks:this.act('page','quests'), wheel:this.act('page','wheel'), commissions:this.act('page','commissions'),
             milestones:this.act('page','milestones'), orchard:this.act('orchard'), back:this.act('back'), stamina:this.act('stamina') });
-        const garden = root.getComponentInChildren(CampGardenView), placement = root.getComponentInChildren(CampHousePlacementView);
-        if (!garden || !placement) throw Error('CampHomePage 缺少花田或小屋拖放绑定。');
-        garden.bind(() => this.app.campGardenStatus(), () => this.host.busy,
-            (action, plot, revision) => this.host.act('camp-garden', [action, plot, revision].join(':')));
-        placement.bind(this.app.campHomeStatus(),
-            (point, revision) => this.host.saveCampHouse(point, revision));
+        const garden = root.getComponentInChildren(CampGardenView);
+        if (!garden) throw Error('CampHomePage 缺少花田绑定。');
+        garden.bind({ read: () => this.app.campGardenStatus(), busy: () => this.host.busy,
+            command: command => this.host.act('camp-garden', JSON.stringify(command)), orders: this.act('garden-orders'), shop: this.act('garden-shop'),
+            hint: message => this.host.act('garden-hint', message) });
     }
     services(root:Node):void {
         const f=this.app.featureStatus(),status=this.app.growthStatus(this.s.world),profile=this.app.snapshot();

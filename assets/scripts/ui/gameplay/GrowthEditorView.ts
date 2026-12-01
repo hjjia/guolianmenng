@@ -1,4 +1,4 @@
-import { _decorator, Component, Enum, instantiate, Label, Layout, Node, Prefab, ScrollView, UITransform, Widget, view } from 'cc';
+import { _decorator, Component, Enum, instantiate, Label, Layout, Node, Prefab, ScrollView, UITransform, Vec2, Widget, view } from 'cc';
 import { EDITOR } from 'cc/env';
 import { currentScreenInsets } from './SafeAreaLayout';
 import { GrowthFrameFit } from './GrowthFrameFit';
@@ -24,6 +24,8 @@ export class GrowthEditorView extends Component {
     @property({ type: Node, tooltip: '覆盖页面下保留显示的原生底层页面。' }) overlayBase: Node | null = null;
     @property([String]) overlayPageKeys: string[] = [];
     @property(Node) pageNavigation: Node | null = null;
+    @property(Node) pageHeader: Node | null = null;
+    @property({ tooltip: '圆形返回按钮使用 Prefab 内的箭头；独立功能页可显示完整返回文案。' }) showFullBackCaption = true;
     @property([String]) navigationPageKeys: string[] = [];
     @property([Prefab]) templates: Prefab[] = [];
     @property({ type: [Prefab], editorOnly: true }) previewTemplates: Prefab[] = [];
@@ -82,6 +84,14 @@ export class GrowthEditorView extends Component {
         this.loadedTemplates.set(key, prefab);
     }
     get scroll(): ScrollView | null { return (this.currentPage?.getComponent(ShopCatalogView)||this.currentPage?.getComponentInChildren(ShopCatalogView))?.productScroll || this.currentPage?.getComponentInChildren(ScrollView) || null; }
+    /** Restore UI preferences within the current authored viewport and native content bounds. */
+    restoreScroll(scroll: ScrollView, offset: number): number {
+        const maximum = Math.max(0, scroll.getMaxScrollOffset().y);
+        const restored = Math.max(0, Math.min(offset, maximum));
+        scroll.stopAutoScroll();
+        scroll.scrollToOffset(new Vec2(0, restored), 0);
+        return restored;
+    }
     template(key: string): Prefab {
         const index = this.templateKeys.indexOf(key);
         const prefab = this.templates[index] || this.loadedTemplates.get(key) || (EDITOR ? this.previewTemplates[index] : null);

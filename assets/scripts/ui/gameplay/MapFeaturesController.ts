@@ -18,6 +18,7 @@ import { MAP_PAGE_READY } from './MapUiEvents';
 import { ATLAS_LAYOUT_VERSION } from './AtlasMapModel';
 import { AtlasMapView } from './AtlasMapView';
 import { StaminaMeterView } from './StaminaMeterView';
+import { SharedPageHeaderView } from './SharedPageHeaderView';
 
 const { ccclass, property } = _decorator;
 @ccclass('MapFeaturesController')
@@ -35,6 +36,9 @@ export class MapFeaturesController extends Component {
     private readonly resume = () => { try { this.refresh(false); this.redrawPanel(); this.scheduleRewardDay(); } catch { this.side?.notice('档案读取失败，请重试。'); } };
     protected onLoad(): void {
         this.side = this.commonUI?.getComponent(MapSideActionsView) || null;
+        const header = this.node.getComponentInChildren(SharedPageHeaderView);
+        if (header?.staminaButton && header.staminaCount) this.side?.bindStamina(header.staminaButton, header.staminaCount);
+        else this.side?.showLegacyStamina();
         this.side?.node.on(MAP_FEATURE_OPEN, this.enter, this);
         this.node.on(MAP_PAGE_READY, this.pageReady, this);
         game.on(Game.EVENT_SHOW, this.resume, this); view.on('canvas-resize', this.layoutPanel, this);
@@ -71,7 +75,7 @@ export class MapFeaturesController extends Component {
     private renderStamina(): void {
         const s = this.app.staminaStatus();
         if (this.side?.staminaButton) this.side.staminaButton.node.active = s.enabled;
-        if (this.side?.staminaLabel) this.side.staminaLabel.string = `体力 ${s.lives}/${s.maximum}`;
+        if (this.side?.staminaLabel) this.side.staminaLabel.string = `${this.side.showStaminaPrefix ? '体力 ' : ''}${s.lives}/${s.maximum}`;
         this.side?.staminaButton?.node.getComponent(StaminaMeterView)?.render(s.lives, s.recoveryMs);
     }
     private isPageReady(): boolean {
@@ -96,11 +100,12 @@ export class MapFeaturesController extends Component {
     }
     async open(id: string): Promise<void> {
         if (this.busy || !this.app || !this.isPageReady()) return;
+        if (id === 'world') { await this.node.getComponent(GardenMapController)?.returnToMap(); return; }
         if(id==='stamina'){const host=this.node.getComponent(GardenMapController)||this.node.getComponent(MapPageController);if(host)await host.showStaminaOptions();return;}
-        if(['camp','signin','spin','gifts','quests'].includes(id)){
+        if(['camp','signin','spin','gifts','quests','activities'].includes(id)){
             this.busy=true;this.side?.setExpanded(false);this.side?.render(this.app.featureStatus(),false);
             this.side?.notice('正在打开营地…');
-            try{await openCamp({...this.origin(),campPage:id==='camp'?(takeCampSourcePage()||'camp'):id==='spin'?'wheel':id==='gifts'?'gifts':id==='quests'?'quests':'camp'});}
+            try{await openCamp({...this.origin(),campPage:id==='camp'?(takeCampSourcePage()||'camp'):id==='spin'?'wheel':id==='gifts'?'gifts':id==='quests'?'quests':'services'});}
             catch(e){if(this.alive){this.busy=false;this.side?.notice('营地暂未打开，请重试。');this.refresh();}}return;
         }
         if (id !== 'shop' && id !== 'backpack' && id !== 'orchard') return;

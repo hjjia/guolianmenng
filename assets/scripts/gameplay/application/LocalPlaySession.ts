@@ -38,7 +38,7 @@ import { GARDEN_PLAYTEST, parseGardenLevelId } from '../levels/WorldCatalog';
 import { validWorldRoutes } from '../levels/WorldRoutes';
 import { worldUnlockStatus, purchaseWorldUnlock, rememberWorldUnlocks, validWorldUnlocks } from './WorldUnlocks';
 import type { WorldUnlockState, WorldUnlockQuote } from './WorldUnlocks';
-import { FEATURE_ECONOMY_VERSION, FEATURE_UNLOCK_CLEARS, FeatureState, InventoryId, MapFeatureId, Reward, SHOP_OFFERS, SIGN_IN_REWARDS, SPIN_PRIZES, SPIN_POOL_VERSION, ShopQuote, SpinResult, firstClears, giftOffers, grantReward, newFeatures, prepareRewardDay, updateQuestRewards, validFeatures } from './FeatureEconomy';
+import { FEATURE_ECONOMY_VERSION, FEATURE_UNLOCK_CLEARS, FeatureState, InventoryId, MapFeatureId, Reward, SHOP_OFFERS, SIGN_IN_REWARDS, SPIN_PRIZES, SPIN_POOL_VERSION, ShopQuote, SpinResult, firstClears, giftOffers, grantReward, newFeatures, prepareRewardDay, shopPurchase, updateQuestRewards, validFeatures } from './FeatureEconomy';
 
 /** The UI may use Cocos localStorage; the application and rewards do not depend on Cocos. */
 export interface LocalStoragePort {
@@ -807,15 +807,16 @@ export class LocalPlaySession {
         return this.command('purchaseBooster', Array.prototype.slice.call(arguments), () => { return this.purchaseOffer(id + '.pack');
         });
     }
-    purchaseOffer(id: string, expectedSequence?: number, quote?: ShopQuote): boolean {
+    purchaseOffer(id: string, expectedSequence?: number, quote?: ShopQuote, quantity = 1): boolean {
         return this.command('purchaseOffer', Array.prototype.slice.call(arguments), () => {
         this.refresh();
         const offer = SHOP_OFFERS.find(o => o.id === id);
-        if (!offer || this.profile.wallet.coins < offer.coins
+        const order = offer && shopPurchase(offer, quantity);
+        if (!offer || !order || this.profile.wallet.coins < order.coins
             || quote && (quote.version !== FEATURE_ECONOMY_VERSION || quote.coins !== offer.coins)
             || expectedSequence !== undefined && expectedSequence !== this.profile.features.purchaseSequence) return false;
-        const next = this.featureDraft(); next.wallet.coins -= offer.coins;
-        grantReward(next, offer.reward); next.features.purchaseSequence++;
+        const next = this.featureDraft(); next.wallet.coins -= order.coins;
+        grantReward(next, order.reward); next.features.purchaseSequence++;
         if (!count(next.features.purchaseSequence)) throw new Error('购买序号超出范围。');
         this.commit(next); return true;
 

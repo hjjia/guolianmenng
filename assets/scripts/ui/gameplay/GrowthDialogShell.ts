@@ -12,7 +12,7 @@ export class GrowthDialogShell extends Component {
     @property edgeMargin = 20;
     private close: (() => void) | null = null;
     private lastSize = '';
-    get frame(): DialogSkinFrame | null { return this.shell?.getComponentInChildren(DialogSkinFrame) || null; }
+    get frame(): DialogSkinFrame | null { return this.shell?.getComponent(DialogSkinFrame) || this.shell?.getComponentInChildren(DialogSkinFrame) || null; }
     get title(): Label | null { return this.frame?.titleLabel || null; }
     get closeNode(): Node | null { return this.frame?.closeRoot || null; }
     protected onEnable(): void { this.refresh(); }
@@ -28,16 +28,21 @@ export class GrowthDialogShell extends Component {
         const frame = this.frame, outer = this.node.getComponent(UITransform), panel = this.panel?.getComponent(UITransform);
         if (!frame || !outer || !panel) return;
         const skin = (frame.skinCatalog?.json as { skins: { top: number; bottom: number; frameWidth: number }[] } | undefined)?.skins[frame.skin];
-        if (!skin) return;
-        const signature = [outer.width, outer.height, this.bodyHeight, this.edgeMargin, frame.panelWidth, frame.maxPanelHeight, frame.skin].join(':');
+        if (!skin && !frame.useAuthoredLayout) return;
+        const titleOverflow = frame.topOverflow;
+        const signature = [outer.width, outer.height, this.bodyHeight, this.edgeMargin, frame.panelWidth, frame.maxPanelHeight, frame.skin,
+            frame.useAuthoredLayout, frame.contentPaddingTop, frame.contentPaddingBottom, frame.minimumBodyHeight, titleOverflow].join(':');
         if (signature === this.lastSize) return;
         this.lastSize = signature;
-        const decoration = (skin.top + skin.bottom) * frame.panelWidth / skin.frameWidth;
-        frame.bodyHeight = Math.max(280, frame.maxPanelHeight > 0 ? Math.min(this.bodyHeight, frame.maxPanelHeight - decoration) : this.bodyHeight);
+        const decoration = frame.useAuthoredLayout ? frame.contentPaddingTop + frame.contentPaddingBottom
+            : (skin!.top + skin!.bottom) * frame.panelWidth / skin!.frameWidth;
+        const maximum = frame.useAuthoredLayout ? Math.min(outer.height - 2 * this.edgeMargin - 2 * titleOverflow, frame.maxPanelHeight || outer.height)
+            : frame.maxPanelHeight;
+        frame.bodyHeight = Math.max(frame.useAuthoredLayout ? frame.minimumBodyHeight : 280, maximum > 0 ? Math.min(this.bodyHeight, maximum - decoration) : this.bodyHeight);
         frame.rebuild();
         const height = frame.node.getComponent(UITransform)!.height;
         panel.setContentSize(frame.panelWidth, height);
-        const scale = Math.min(1, (outer.width - 2 * this.edgeMargin) / frame.panelWidth, (outer.height - 2 * this.edgeMargin) / height);
+        const scale = Math.min(1, (outer.width - 2 * this.edgeMargin) / frame.panelWidth, (outer.height - 2 * this.edgeMargin) / (height + 2 * titleOverflow));
         this.panel!.setScale(scale, scale, 1);
         this.node.getComponentsInChildren(Widget).forEach(widget => { if (widget.enabled && widget.node.activeInHierarchy) widget.updateAlignment(); });
     }

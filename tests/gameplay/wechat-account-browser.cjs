@@ -105,7 +105,7 @@ const url = process.env.COCOS_GAMEPLAY_URL || 'http://127.0.0.1:8779/';
                 : name === 'JourneyClose' ? f.scene().getComponentsInChildren('DialogSkinFrame').find(frame => frame.node.activeInHierarchy)?.closeRoot
                     : walk(f.scene()) || f.scene().getComponentInChildren('MapPageController')?.dialogs.actionNode(name);
             if (!node) throw Error('Missing active node: ' + name);
-            const p = node.getComponent(f.cc.UITransform).convertToWorldSpaceAR(new f.cc.Vec3()), rect = document.querySelector('canvas').getBoundingClientRect(), size = f.cc.view.getVisibleSize();
+            const box=node.getComponent(f.cc.UITransform),p = box.convertToWorldSpaceAR(new f.cc.Vec3((.5-box.anchorX)*box.width,(.5-box.anchorY)*box.height)), rect = document.querySelector('canvas').getBoundingClientRect(), size = f.cc.view.getVisibleSize();
             return { x: rect.x + p.x / size.width * rect.width, y: rect.y + (1 - p.y / size.height) * rect.height };
         }, name); await page.touchscreen.tap(point.x, point.y);
     }

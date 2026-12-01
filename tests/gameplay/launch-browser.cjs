@@ -1,4 +1,5 @@
 const {managedBrowser}=require('./helpers/managed-browser.cjs');
+const {useLaunchConfiguration}=require('./helpers/launch-configuration.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const out=process.env.LAUNCH_OUTPUT||'output/login-cloud-entrance-2026-11-26/browser/',saveKey='guolianmeng.local.play.v1';
 const legacyNotice=JSON.parse(fs.readFileSync('tools/config/health-notice.json','utf8')).text;
@@ -7,6 +8,7 @@ const legacyNotice=JSON.parse(fs.readFileSync('tools/config/health-notice.json',
  const session=await managedBrowser({headless:true,executablePath:process.env.CHROME_EXECUTABLE||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--use-angle=swiftshader','--enable-webgl']}),browser=session.browser;
  const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,locale:'zh-CN'}),errors=[],failed=[],layouts=[];
  page.setDefaultTimeout(45000);page.on('pageerror',e=>errors.push(e.stack||e.message));page.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('favicon.ico'))failed.push(r.url());});
+ await useLaunchConfiguration(page,{account:{enabled:false},developmentAccount:{enabled:false},showAccountEntry:false,showPolicyLinks:false});
  await page.addInitScript(()=>localStorage.setItem('guolianmeng.prototype.board.v1','{"preserved":true}'));
  const initialize=()=>page.evaluate(async()=>{const cc=await System.import('cc');window.f={cc,scene:()=>cc.director.getScene(),launch:()=>cc.director.getScene()?.getComponentInChildren('LaunchScreen')};});
  const ready=()=>page.waitForFunction(()=>f.launch()?.ready&&!f.launch().busy);
@@ -64,7 +66,7 @@ const legacyNotice=JSON.parse(fs.readFileSync('tools/config/health-notice.json',
    assert.ok(g.account.y>g.start.y+g.start.height);assert.equal(g.footerText,legacyNotice,'health notice must exactly match the original login page, including spaces and line breaks');
    await page.screenshot({path:out+`${width}x${height}.jpg`,type:'jpeg',quality:90});
    await tap('OpenAccount');await page.waitForTimeout(200);const modal=await geometry();
-   assert.ok(Math.abs(modal.panel.width/modal.panel.height-modal.panelSourceRatio)<1e-5,'panel artwork must retain its source aspect ratio');
+   assert.equal(await page.evaluate(()=>f.launch().accountPanel.getComponent(f.cc.Sprite).type),await page.evaluate(()=>f.cc.Sprite.Type.SLICED),'the shared paper must use native nine-slice resizing');
    for(const face of modal.faces){
     assert.equal(face.sliced,true,face.name+' must preserve decorated caps');
     assert.ok(Math.abs(face.scaleX-face.scaleY)<1e-6,face.name+' caps must scale uniformly');

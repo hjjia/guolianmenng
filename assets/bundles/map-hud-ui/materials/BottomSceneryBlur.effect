@@ -1,0 +1,66 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: bottom-blur-vs:vert
+      frag: bottom-blur-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        atmosphereTone: { value: [0.58, 0.60, 0.56, 2.5] }
+        blurSpread: { value: [0.014, 0.024, 0.0, 0.0] }
+}%
+
+CCProgram bottom-blur-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #if USE_LOCAL
+    #include <builtin/uniforms/cc-local>
+  #endif
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+  out vec2 uv0;
+  out vec4 color;
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1.0);
+    #if USE_LOCAL
+      pos = cc_matWorld * pos;
+    #endif
+    uv0 = a_texCoord;
+    color = a_color;
+    return cc_matViewProj * pos;
+  }
+}%
+
+CCProgram bottom-blur-fs %{
+  precision highp float;
+  #include <builtin/internal/embedded-alpha>
+  in vec2 uv0;
+  in vec4 color;
+  uniform BottomBlur {
+    // RGB brightness and opacity gain. These affect scenery only, below every fixed control.
+    vec4 atmosphereTone;
+    // Additional blur spread in texture coordinates.
+    vec4 blurSpread;
+  };
+  #pragma builtin(local)
+  layout(set = 2, binding = 12) uniform sampler2D cc_spriteTexture;
+  vec4 frag () {
+    vec4 centre = CCSampleWithAlphaSeparated(cc_spriteTexture, uv0);
+    vec3 blurred = centre.rgb * 0.40;
+    blurred += CCSampleWithAlphaSeparated(cc_spriteTexture, uv0 + vec2(blurSpread.x, 0.0)).rgb * 0.15;
+    blurred += CCSampleWithAlphaSeparated(cc_spriteTexture, uv0 - vec2(blurSpread.x, 0.0)).rgb * 0.15;
+    blurred += CCSampleWithAlphaSeparated(cc_spriteTexture, uv0 + vec2(0.0, blurSpread.y)).rgb * 0.15;
+    blurred += CCSampleWithAlphaSeparated(cc_spriteTexture, uv0 - vec2(0.0, blurSpread.y)).rgb * 0.15;
+    return vec4(blurred * atmosphereTone.rgb * color.rgb, clamp(centre.a * atmosphereTone.w, 0.0, 1.0) * color.a);
+  }
+}%
