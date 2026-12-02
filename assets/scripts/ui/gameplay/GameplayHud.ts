@@ -73,9 +73,7 @@ export class GameplayHud {
         const wallet = card('CoinWallet', this.header, 154, 48, -245, 39, '#FFF0BA', 24);
         picture('Coin', wallet, art.coin, 42, 42, -51, 0);
         this.coins = text('CoinValue', wallet, '0', 13, 1, 26, 96, '#82420E');
-        const settings = uiNode('PauseButton', this.header, 64, 64, 291, 39);
-        containedPicture('SettingsGear', settings, art.settings, 57);
-        pressable(settings, actions.pause);
+        pressable(this.header.getChildByName('PauseButton')!, actions.pause);
 
         this.objectives = uiNode('GoalCard', this.root, 688, 184);
         text('MechanicGoalCaption', this.objectives, '', -219, 80, 16, 186, '#694124').node.active = false;
@@ -97,11 +95,6 @@ export class GameplayHud {
         text('CrateRule', crateGuide, '', 0, -28, 16, 218, '#694124');
         text('CrateHelp', crateGuide, '', 0, -51, 15, 218, '#376B24');
         crateGuide.active = false;
-        const collection = uiNode('CollectionGuide', bridgeNode, 218, 142);
-        text('CollectionTitle', collection, '', 0, 35, 25, 218, '#694124');
-        text('CollectionRule', collection, '', 0, -9, 19, 218, '#694124');
-        text('CollectionNote', collection, '', 0, -44, 18, 218, '#376B24');
-        collection.active = false;
         uiNode('MechanicGuide', bridgeNode, 218, 142).active = false;
         pressable(bridgeNode,actions.bridge);
         const moveCard=uiNode('MovesCard',this.objectives,132,142,247,0);
@@ -234,12 +227,13 @@ export class GameplayHud {
             const finish=uiNode('FinishExploration',mechanicGuide,194,46,0,-35);roundRect(finish,194,46,'#1F7561',17,255,'#DDAA45');
             text('FinishText',finish,language==='en'?'Finish level':'完成本关',0,0,24,188,'#FFF4CF');pressable(finish,this.actions.finish);
         }
-        const collectMode = !presentation && !crateMode && board.bridge.cells.length === 0;
+        const collectMode = !presentation && !crateMode && board.bridge.cells.length === 0 && board.objectives.length > 0;
         const collection = device.getChildByName('CollectionGuide')!; collection.active = collectMode;
         if (collectMode) {
-            collection.getChildByName('CollectionTitle')!.getComponent(Label)!.string = language === 'en' ? 'Fruit harvest' : '水果采收';
-            collection.getChildByName('CollectionRule')!.getComponent(Label)!.string = language === 'en' ? 'Connect 3 matching fruits' : '连接三个或更多同类水果';
-            collection.getChildByName('CollectionNote')!.getComponent(Label)!.string = language === 'en' ? 'Complete the collection goals' : '完成左侧的收集目标';
+            const target = board.objectives.find(goal => goal.remaining > 0) || board.objectives[0];
+            for (const sprite of collection.getChildByName('Pieces')!.getComponentsInChildren(Sprite))
+                sprite.spriteFrame = theme.pieces[target.kind].normal;
+            collection.getChildByName('CollectionRule')!.getComponent(Label)!.string = t('collectionLinkHint');
         }
         pressable(device, this.actions.bridge, !collectMode && !optional);
         guide.active = crateMode;

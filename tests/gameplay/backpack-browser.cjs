@@ -48,20 +48,25 @@ const out = 'temp/gameplay-checks/backpack/'; fs.mkdirSync(out, { recursive: tru
   const dock = await page.evaluate(() => {
    const side = f.features().side, owner = f.garden() || f.map(), button = owner.footer.button.node;
    const rect = n => { const b = n.getComponent(f.cc.UITransform), p = b.convertToWorldSpaceAR(new f.cc.Vec3(-b.width / 2, 0)); return { x: p.x, y: p.y, width: b.width * n.worldScale.x }; };
-   const face = button.getChildByName('Face') || button.getChildByName('ContinueFace'), compass = f.garden() ? owner.navigation.worldButton.node : owner.atlas.locateButton.node;
-   return { items: [side.shopButton.node, side.campButton.node, side.backpackButton.node, compass, button].map(rect), button: rect(button), face: rect(face), header: { title: rect(f.garden() ? owner.navigation.titleLabel.node : owner.atlas.title.node), coin: rect(owner.header.node.getChildByName('Coin')), coins: f.amountInk(owner.header.coinsLabel), gear: rect(owner.header.settingsButton.node.getChildByName('Gear')), centeredAmount: owner.header.coinsLabel.horizontalAlign === f.cc.Label.HorizontalAlign.CENTER, amount: owner.header.coinsLabel.string, pixelScale: document.querySelector('canvas').getBoundingClientRect().width / f.cc.view.getVisibleSize().width } };
+   const face = button.getChildByName('Face') || button.getChildByName('ContinueFace');
+   const left = [side.dailyButton, side.campButton, side.shopButton].map(b => rect(b.node));
+   const right = [side.eventsButton, side.backpackButton, side.worldButton].map(b => rect(b.node));
+   return { left, right, button: rect(button), face: rect(face), header: { titleVisible: owner.header.placeLabel.node.activeInHierarchy, coin: rect(owner.header.coinIcon.node), coins: f.amountInk(owner.header.coinsLabel), wallet: rect(owner.header.coinsLabel.node.parent), settings: rect(owner.header.settingsButton.node), centeredAmount: owner.header.coinsLabel.horizontalAlign === f.cc.Label.HorizontalAlign.CENTER, amount: owner.header.coinsLabel.string, pixelScale: document.querySelector('canvas').getBoundingClientRect().width / f.cc.view.getVisibleSize().width } };
   });
-  for (let i = 1; i < dock.items.length; i++) assert(dock.items[i - 1].x + dock.items[i - 1].width < dock.items[i].x, JSON.stringify(dock));
-  for (const item of dock.items) assert(Math.abs(item.y - dock.button.y) < .5, 'Dock icons must share the main button centerline: ' + JSON.stringify(dock));
+  for (const column of [dock.left, dock.right]) {
+   assert(column.every(item => Math.abs(item.x - column[0].x) < 1));
+   assert(column[0].y > column[1].y && column[1].y > column[2].y && column[2].y > dock.button.y);
+  }
+  assert(dock.left[0].x + dock.left[0].width < dock.right[0].x);
   assert(dock.face.width >= dock.button.width * .9, 'Continue artwork must fill its clickable button');
   const h = dock.header;
   assert(h.centeredAmount, 'Amount must be centered between the coin and settings');
-  assert(h.coin.x - (h.title.x + h.title.width) >= 48, 'Wallet must leave space after the title');
+  assert.equal(h.titleVisible, false, 'Map header title stays hidden');
   const amountGap = h.coins.x - (h.coin.x + h.coin.width);
   assert(amountGap >= 3 && amountGap <= 10, 'Coin must sit beside the actual numeral glyphs: ' + JSON.stringify(h));
   assert(Math.abs(h.coin.y - h.coins.y) * h.pixelScale <= 1.5, 'Coin must align with the visible numeral center: ' + JSON.stringify(h));
-  const gearGap = h.gear.x - (h.coins.x + h.coins.width);
-  assert(gearGap >= 3 && gearGap <= 48, 'Wallet must sit beside settings: ' + JSON.stringify(h));
+  const gearGap = h.settings.x - (h.wallet.x + h.wallet.width);
+  assert(gearGap >= 0 && gearGap <= h.settings.width / 2, 'Wallet and settings cloud must fit side by side: ' + JSON.stringify(h));
   return { amount: h.amount, gap: amountGap, centerOffset: h.coin.y - h.coins.y };
  };
  const checkAmounts = async () => {
@@ -124,7 +129,7 @@ const out = 'temp/gameplay-checks/backpack/'; fs.mkdirSync(out, { recursive: tru
   await page.waitForFunction(() => f.scene()?.getComponentInChildren('LaunchScreen')?.ready);
   await page.evaluate(() => new Promise((resolve, reject) => f.cc.director.loadScene('Backpack', error => error ? reject(error) : resolve()))); await bag(); assert.equal((await state()).avatar, 'girl'); assert.equal(await raw(), emptyArchive);
   await tap('Back'); await atlas(); await checkDock(); assert.equal(await raw(), emptyArchive);
-  assert.deepEqual(errors, []); assert.equal(walletCases.length, 48); const report = { status: 'passed', themes, layouts, mapHudLayouts: 12, walletCases, dockCentersAligned: true, walletBesideSettings: true, walletGlyphsAligned: true, realTouchEntry: true, inspectBeforeEquip: true, failedEquipRollsBack: true, activeRunUnchanged: true, emptyInventory: true, persistedAfterReload: true, mapProgressFocused: true, productionSceneLoad: true, languages: ['zh', 'en'], errors };
+  assert.deepEqual(errors, []); assert.equal(walletCases.length, 48); const report = { status: 'passed', themes, layouts, mapHudLayouts: 12, walletCases, sideColumnsAligned: true, walletBesideSettings: true, walletGlyphsAligned: true, realTouchEntry: true, inspectBeforeEquip: true, failedEquipRollsBack: true, activeRunUnchanged: true, emptyInventory: true, persistedAfterReload: true, mapProgressFocused: true, productionSceneLoad: true, languages: ['zh', 'en'], errors };
   fs.writeFileSync(out + 'report.json', JSON.stringify(report, null, 2) + '\n'); console.log(JSON.stringify({ ...report, walletCases: walletCases.length }));
  } catch (e) { await page.screenshot({ path: out + 'failure.png' }).catch(() => {}); console.error(errors); throw e; } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

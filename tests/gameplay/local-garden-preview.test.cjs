@@ -14,10 +14,10 @@ test('local garden access keeps the current run, wallet, levels and real locked 
     const result = openLocalGardens(storage, 'http://127.0.0.1:8879/?unlockGardens=1&previewGarden=chapter.ocean.intro&gardenTest=ocean&keep=yes');
     assert.equal(result.openGardens, 3); assert.equal(result.gardenId, 'chapter.ocean.intro');
     assert.equal(result.href, 'http://127.0.0.1:8879/?keep=yes');
-    assert.equal(storage.getItem(GARDEN_PREVIEW_BACKUP_KEY), raw);
+    assert.equal(storage.getItem(GARDEN_PREVIEW_BACKUP_KEY), null);
     const restored = new LocalPlaySession(storage, LOCAL_CAMPAIGN), after = restored.snapshot();
     assert.deepEqual({ ...after, character: before.character, worldUnlocks: before.worldUnlocks }, { ...before, worldUnlocks: before.worldUnlocks });
-    assert.deepEqual(after.worldUnlocks.opened, ['world.pet', 'world.ocean']);
+    assert.equal(after.worldUnlocks, before.worldUnlocks);
     for (const garden of GARDEN_WORLDS.map(w => w.districts[0])) {
         assert.equal(restored.canEnter(garden.levelIds[0]), true);
         const model = gardenMapModel(garden.id, after, id => restored.canEnter(id));
@@ -25,7 +25,7 @@ test('local garden access keeps the current run, wallet, levels and real locked 
     }
     openLocalGardens(storage, 'http://localhost:8879/?unlockGardens=1');
     assert.deepEqual(new LocalPlaySession(storage, LOCAL_CAMPAIGN).snapshot(), after);
-    assert.equal(storage.getItem(GARDEN_PREVIEW_BACKUP_KEY), raw);
+    assert.equal(storage.getItem(GARDEN_PREVIEW_BACKUP_KEY), null);
 });
 
 test('normal URLs and remote pages cannot change a profile; receipts stay local', () => {
@@ -49,7 +49,7 @@ test('collection fixture opens three main gardens and all material gates without
     assert.equal(storage.getItem(GARDEN_MATERIAL_PREVIEW_BACKUP_KEY), raw);
     const restored = new LocalPlaySession(storage, LOCAL_CAMPAIGN), after = restored.snapshot();
     assert.deepEqual({ ...after, character: before.character, levels: before.levels, worldUnlocks: before.worldUnlocks }, { ...before, worldUnlocks: before.worldUnlocks });
-    assert.deepEqual(after.worldUnlocks.opened, ['world.pet', 'world.ocean']);
+    assert.equal(after.worldUnlocks, before.worldUnlocks);
     for (const [id, record] of Object.entries(before.levels)) assert.deepEqual(after.levels[id], record);
     assert.equal(after.levels['fruit.intro.001'], undefined);
     for (const world of GARDEN_WORLDS) assert.equal(restored.growthStatus(world.id).unlocked, true);

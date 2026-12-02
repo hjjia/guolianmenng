@@ -26,11 +26,11 @@ function finish(app,mechanic=false){
     return app.snapshot().activeRun.board.status;
 }
 
-test('free visits appear after three orchard first clears without granting permanent access',()=>{
+test('free visits stay retired when crossing the old three-clear threshold',()=>{
     const {app}=fixture(2);let p=app.snapshot();
     assert.equal(worldExperienceStatus(p,'world.pet').available,false);
     p.levels[id(3)]={clears:1,bestScore:3000,bestStars:2};
-    for(const world of ['world.pet','world.ocean'])assert.equal(worldExperienceStatus(p,world).available,true);
+    for(const world of ['world.pet','world.ocean'])assert.equal(worldExperienceStatus(p,world).available,false);
     assert.equal(worldExperienceStatus(p,'world.fruit').available,false);
     p.worldUnlocks={version:1,opened:['world.pet'],nextSequence:2};
     assert.equal(worldExperienceStatus(p,'world.pet').available,false);
@@ -51,7 +51,7 @@ for(const world of ['world.pet','world.ocean'])test(world+' visits play, restart
     reloaded.start(source.opening[0].id);assert.deepEqual(reloaded.snapshot().activeRun.board,opening);
     assert.equal(storage.getItem(LOCAL_PLAY_SAVE_KEY),raw);
     assert.deepEqual(new LocalPlaySession(storage,LOCAL_CAMPAIGN,()=>now).snapshot(),main);
-    assert.equal(app.canEnter(world.slice(6)+'.intro.001'),false);
+    assert.equal(app.canEnter(world.slice(6)+'.intro.001'),true);
 });
 
 test('daily challenge unlocks at five first clears and freezes only already learned mechanics',()=>{
@@ -150,35 +150,97 @@ test('late milestones share the existing ledger without resetting early stamps o
     assert.deepEqual({wallet:p.wallet,materials:p.materials,inventory:p.inventory},before);
 });
 
-test('map/result journey goals are read-only, expose early visits and preserve a selected collection target',()=>{
-    const {app}=fixture(3),p=app.snapshot(),before=structuredClone(p);
-    assert.equal(journeyGoal(p,'world.fruit').kind,'experience');assert.deepEqual(p,before);
-    for(let n=4;n<=20;n++)p.levels[id(n)]={clears:1,bestScore:3000,bestStars:2};
-    ensureGrowth(p);p.growth.milestones=['world.fruit:10','world.fruit:20'];p.growth.target='portrait.pastry';
-    p.materials={fruitDew:0,gardenFruitDew:8,flowerHoney:8,harvestBadge:2};
-    const frozen=structuredClone(p),goal=journeyGoal(p,'world.fruit');
-    assert.equal(goal.kind,'collection');assert.match(goal.title,/莓莓甜点师.*2\/10/);assert.match(goal.detail,/花蜜8\/10/);
-    assert.deepEqual(p,frozen);
+test('the next collection goal reports group clears and best stars for this garden',()=>{
+    const p=fixture(3).app.snapshot();ensureGrowth(p);p.growth.target='portrait.pastry';
+    const before=structuredClone(p),goal=journeyGoal(p,'world.fruit');
+    assert.match(goal.title,/0\/2/);assert.match(goal.detail,/3\/5.*6\/12/);
+    assert.match(journeyGoal(p,'world.fruit',true).detail,/Lv 1–5/);
+    assert.deepEqual(p,before);
+    for(let n=1;n<=25;n++)p.levels[id(n)]={clears:1,bestScore:3000,bestStars:3};
+    assert.equal(journeyGoal(p,'world.fruit').kind,'collection');
+    assert.equal(journeyGoal(p,'world.ocean').kind,'collection');
 });
 
-test('world map experience copy shares individual visit and permanent-access rules at any eligible progress',()=>{
-    const {app}=fixture(20),p=app.snapshot(),state={},options={experienceState:state,prioritizeExperience:true};
-    const before=structuredClone(p);
-    assert.match(journeyGoal(p,'world.fruit',false,options).title,/森林与海洋/);
-    state.worldExperienceVisits=['world.pet'];assert.match(journeyGoal(p,'world.fruit',false,options).title,/珊瑚幻海/);
-    state.worldExperienceVisits=['world.ocean'];assert.match(journeyGoal(p,'world.fruit',false,options).title,/绒绒森境/);
-    state.worldExperienceVisits=['world.pet','world.ocean'];assert.notEqual(journeyGoal(p,'world.fruit',false,options).kind,'experience');
-    assert.deepEqual(p,before);
-    state.worldExperienceVisits=[];p.worldUnlocks={version:1,opened:['world.pet'],nextSequence:2};
-    assert.match(journeyGoal(p,'world.fruit',false,options).title,/珊瑚幻海/);
-    p.worldUnlocks.opened.push('world.ocean');assert.notEqual(journeyGoal(p,'world.fruit',false,options).kind,'experience');
+test('group settlement pays on clearing the group and again on reaching twelve historical stars',()=>{
+    const {evaluate}=require(root+'gameplay/application/CloudEconomyRules');
+    const {gardenAlbum}=require(root+'gameplay/application/GardenDiscoveries');
+    const {durableProfile}=require(root+'gameplay/application/GameTransactions');
+    const p=fixture(4).app.snapshot();
+    let state=evaluate({mode:'initialize',profile:durableProfile(p),now,random:0.25});
+    function play(stage,stars) {
+        const step=command=>evaluate({mode:'command',profile:state.profile,runs:state.runs,currentRun:state.currentRun,command,now,random:0.25});
+        state=step({name:'start',args:[id(stage)]});
+        const run=state.runs[state.currentRun], score=stars>1?run.context.starScores[stars-2]:0;
+        state=step({name:stars?'submit':'finalizeLoss',args:[],summary:{...run.summary,
+            turn:1,validConnections:1,boardRevision:1,score,status:stars?'won':'lost',...(!stars?{lossFinalized:true}:{})}});
+        return state.runs[state.currentRun].settlement;
+    }
+    assert.equal(play(5,0).discoveryReward,undefined);
+    assert.deepEqual(play(5,3).discoveryReward,{pieces:1,slots:[2],bonusStarsNeeded:1});
+    assert.match(journeyGoal(state.profile,'world.fruit').detail,/再补 1 星/);
+    assert.equal(gardenAlbum(state.profile,'world.fruit')[2].art,'AT-GIFT-CLOSED');
+    const replay=play(3,3);assert.equal(replay.firstClear,false);
+    assert.deepEqual(replay.discoveryReward,{pieces:1,slots:[2]});
+    assert.equal(gardenAlbum(state.profile,'world.fruit')[2].name,'蓝莓');
+    assert.equal(play(3,3).discoveryReward,undefined);
+    assert.equal(play(5,1).discoveryReward,undefined);
+    assert.equal(state.profile.levels[id(5)].bestStars,3);
+    assert.equal(gardenAlbum(state.profile,'world.pet')[2].held,0);
+    assert.equal(journeyGoal(state.profile,'world.fruit').detail.startsWith('第6–10关'),true);
 });
-test('world map copy provides an action on the current map and leaves unqualified progress unchanged',()=>{
-    const options={experienceState:{},prioritizeExperience:true},p=fixture(2).app.snapshot();
-    assert.notEqual(journeyGoal(p,'world.fruit',false,options).kind,'experience');
-    p.levels[id(3)]={clears:1,bestScore:3000,bestStars:2};
-    const goal=journeyGoal(p,'world.fruit',false,options),before=structuredClone(p);
-    assert.equal(goal.detail,'点击未开放的园区入口，免费体验一关');
-    assert.match(journeyGoal(p,'world.fruit',true,options).detail,/Tap a locked world entrance/);
-    assert.deepEqual(p,before);assert.deepEqual(options,{experienceState:{},prioritizeExperience:true});
+
+test('both group awards may arrive together and split across two discoveries',()=>{
+    const {gardenAlbum,settledDiscovery}=require(root+'gameplay/application/GardenDiscoveries');
+    const p=fixture(4).app.snapshot();
+    p.levels[id(1)].bestStars=3;
+    p.levels[id(5)]={clears:1,bestScore:3000,bestStars:3};
+    assert.deepEqual(settledDiscovery(p,'world.fruit',5),{pieces:2,slots:[2]});
+    for(let n=6;n<=10;n++)p.levels[id(n)]={clears:1,bestScore:3000,bestStars:3};
+    for(let n=11;n<=15;n++)p.levels[id(n)]={clears:1,bestScore:3000,bestStars:3};
+    const after=gardenAlbum(p,'world.fruit');
+    assert.deepEqual(settledDiscovery(p,'world.fruit',15),{pieces:2,slots:[3,4]});
+    assert.equal(after[3].owned,true);assert.equal(after[4].held,1);assert.equal(after[4].art,'AT-GIFT-CLOSED');
+    for(let n=1;n<=4;n++)p.levels['ocean.intro.'+String(n).padStart(3,'0')]={clears:1,bestScore:3000,bestStars:3};
+    assert.equal(gardenAlbum(p,'world.ocean')[2].held,0,'twelve stars require all five victories');
+});
+
+test('upgrading preserves each old discovery and partial piece exactly once across archive reload',()=>{
+    const {gardenAlbum}=require(root+'gameplay/application/GardenDiscoveries');
+    const {app,storage}=fixture(5),p=app.snapshot();delete p.albumLegacy;
+    p.levels[id(6)]={clears:1,bestScore:3000,bestStars:2};
+    storage.setItem(LOCAL_PLAY_SAVE_KEY,JSON.stringify(p));
+    const upgraded=new LocalPlaySession(storage,LOCAL_CAMPAIGN,()=>now);
+    const held=profile=>gardenAlbum(profile,'world.fruit').slice(0,5).map(row=>row.held);
+    assert.deepEqual(held(upgraded.snapshot()),[1,1,2,1,0]);
+    upgraded.start(id(7));
+    const reload=new LocalPlaySession(storage,LOCAL_CAMPAIGN,()=>now);
+    const ready=reload.snapshot();assert.deepEqual(held(ready),[1,1,2,1,0]);
+    ready.levels[id(1)].bestStars=3;ready.levels[id(2)].bestStars=3;
+    assert.deepEqual(held(ready),[1,1,2,2,0]);
+});
+
+
+const albums = [
+    { theme: 'fruit', species: require(root+'themes/FruitAppearances').FRUIT_APPEARANCES, opening: ['apple','strawberry','blueberry','watermelon','starfruit'] },
+    { theme: 'pet', species: require(root+'themes/PetAppearances').PET_APPEARANCES, opening: ['rabbit','squirrel','fox','hedgehog','raccoon'] },
+    { theme: 'ocean', species: require(root+'themes/OceanAppearances').OCEAN_APPEARANCES, opening: ['clownfish','seahorse','sea_turtle','manta_ray','dolphin'] },
+];
+for (const {theme,species,opening} of albums) test(theme+' album preserves its first five discoveries and unlocks all 32 independently',()=>{
+    const fs=require('node:fs'), path=require('node:path');
+    const {gardenAlbum,settledDiscovery,validDiscoveryReward}=require(root+'gameplay/application/GardenDiscoveries');
+    const p=fixture(0).app.snapshot(), world='world.'+theme, album=()=>gardenAlbum(p,world);
+    const level=n=>theme+'.intro.'+String(n).padStart(3,'0');
+    assert.equal(album().length,32);assert.ok(album().every(row=>!row.owned && row.art==='AT-GIFT-CLOSED'));
+    for(let n=1;n<=360;n++)p.levels[level(n)]={clears:1,bestScore:3000,bestStars:3};
+    assert.equal(album()[31].held,4);assert.equal(album()[31].art,'AT-GIFT-CLOSED');
+    for(let n=361;n<=365;n++)p.levels[level(n)]={clears:1,bestScore:3000,bestStars:2};
+    const finalReward=settledDiscovery(p,world,365);
+    assert.deepEqual(finalReward.slots,[31]);assert.ok(validDiscoveryReward(finalReward,world));
+    assert.equal(validDiscoveryReward({...finalReward,slots:[32]},world),false);
+    for(const other of albums.filter(a=>a.theme!==theme))assert.ok(gardenAlbum(p,'world.'+other.theme).every(row=>row.held===0));
+    assert.equal(journeyGoal(p,world).kind,'complete');
+    const art=album().map(row=>row.art), prefix='species:'+theme+'/';
+    assert.deepEqual(art.slice(0,5),opening.map(id=>prefix+id));
+    assert.deepEqual(new Set(art),new Set(species.map(f=>prefix+f.id)));
+    for(const row of species)assert.ok(['.webp','.png'].some(ext=>fs.existsSync(path.join(__dirname,'../../assets/bundles/theme-'+theme,'pieces',row.id+ext))));
 });

@@ -16,9 +16,9 @@ export async function gameTransaction<T>(session: LocalPlaySession, action: () =
 }
 
 const durableKeys: readonly (keyof LocalPlayProfile)[] = ['schemaVersion', 'wallet', 'character', 'tutorial', 'inventory', 'features', 'levels',
-    'worldRoutes', 'worldUnlocks', 'fruitCampaign', 'otherGardens', 'materials', 'growth', 'campHome', 'campGarden', 'forestRewards', 'oceanRewards',
+    'worldRoutes', 'albumLegacy', 'worldUnlocks', 'fruitCampaign', 'otherGardens', 'materials', 'growth', 'campHome', 'campGarden', 'forestRewards', 'oceanRewards',
     'workshop', 'orchardRewards', 'stamina', 'adRewards', 'discoveries', 'nextRunSequence', 'equipment'];
-export type DurableProfile = Omit<LocalPlayProfile, 'activeRun' | 'initialBoard' | 'suspendedRuns' | 'pendingBattle' | 'pendingMainBattle'>;
+export type DurableProfile = Omit<LocalPlayProfile, 'activeRun' | 'initialBoard' | 'suspendedRuns' | 'pendingBattle' | 'pendingMainBattle' | 'pendingGardenBattles'>;
 export function durableProfile(profile: LocalPlayProfile): DurableProfile {
     const result: Record<string, unknown> = {};
     for (const key of durableKeys) if (profile[key] !== undefined) result[key] = profile[key];

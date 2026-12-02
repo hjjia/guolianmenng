@@ -1,11 +1,12 @@
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { gameStorage } from './GameAccountRuntime';
+import { worldReadyBattle } from '../../gameplay/levels/WorldRoutes';
 import { currentRunInfo } from '../../gameplay/application/DeferredBattle';
 import { clearAtlasVisit } from './AtlasMapModel';
-import { _decorator, Component, Director, director, Game, game, instantiate, Label, Node, Prefab, ScrollView, sys, view, isValid, Widget } from 'cc';
+import { _decorator, Component, Game, game, Label, Node, ScrollView, sys, view, isValid, Widget } from 'cc';
 import { LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
 import { activeCampaign, localLevel, LOCAL_LEVELS, LocalLevel } from '../../gameplay/levels/LocalLevelCatalog';
-import { gardenDistrict, gardenWorld, currentGarden } from '../../gameplay/levels/WorldCatalog';
+import { gardenDistrict, gardenWorld } from '../../gameplay/levels/WorldCatalog';
 import { GameDialogs, DialogKind, DialogVariant } from './GameDialogs';
 import { GameplayUIArt } from './GameplayAssets';
 import { GameLanguage, GameTextKey, gameText } from './GameText';
@@ -14,11 +15,10 @@ import { GardenMapThemeView, GARDEN_WINDOW_CHANGED } from './GardenMapThemeView'
 import { GardenMapModel, gardenLevels, gardenMapModel, gardenMapItem, readGardenVisit, saveGardenVisit, GARDEN_LAYOUT_VERSION,
     GARDEN_ROUTE_LAYOUT_VERSION, gardenRouteModel, gardenRouteNumber } from './GardenMapModel';
 import { GARDEN_POINT_CLICK, GardenSegmentView } from './GardenSegmentView';
-import { GardenMapNavigationView, GARDEN_MAP_WORLD } from './GardenMapNavigationView';
 import { MapHeaderView } from './MapHeaderView';
 import { MapContinueView } from './MapContinueView';
 import { MAP_PAGE_READY, MAP_BACK, MAP_CONTINUE, MAP_PROFILE, MAP_SETTINGS } from './MapUiEvents';
-import { adventureAssets, loadAdventureScene, prepareBattle, releaseGardenReturnAssets, takeGardenMapSelection, takeHubMapReturn, selectAtlasFocus } from './SceneNavigation';
+import { adventureAssets, loadAdventureScene, prepareBattle, releaseGardenReturnAssets, takeGardenMapSelection, takeHubMapReturn, selectGardenMap, selectAtlasFocus, atlasPreviewMode } from './SceneNavigation';
 import type { GardenMapArt } from './SceneNavigation';
 import { AdventurePreferences, loadPreferences, savePreferences } from './controllers/AdventurePreferences';
 import { configureSceneEnvironment } from './controllers/SceneEnvironment';
@@ -39,22 +39,19 @@ export class GardenMapController extends Component implements CommonDialogContex
     @property(GardenMapThemeView) mapView:GardenMapThemeView|null=null;
     @property(Label) statusLabel:Label|null=null;
     app!:LocalPlaySession;art!:GameplayUIArt;dialogs!:GameDialogs;
-    preferences:AdventurePreferences=loadPreferences(sys.localStorage);
+    preferences!:AdventurePreferences;
     readonly location='map' as const;readonly battle=null;
     alive=true;busy=true;modalVersion=0;gardenId='';model:GardenMapModel|null=null;
     private header:MapHeaderView|null=null;
-    private navigation:GardenMapNavigationView|null=null;
     private footer:MapContinueView|null=null;
     private segment:GardenSegmentView|null=null;
     private marker:MapProgressMarkerView|null=null;
-    private footerLease:Prefab|null=null;
     private readonly settings=new SettingsDialog(this);
     private readonly locked=new LockedGardenDialog(this);
     private readonly journey=new JourneyDialog(this);
     private readonly profileClick=():void=>{void this.information('profile');};
     private readonly settingsClick=():void=>{void this.information('settings');};
     private readonly backClick=():void=>{void this.returnToMap();};
-    private readonly worldClick=():void=>{void this.returnToMap(null);};
     private readonly continueClick=():void=>{void this.continueAdventure();};
     private readonly pointClick=(number:string):void=>{void this.enterNumber(Number(number));};
     private readonly show=():void=>{layoutMapSafeArea(this.node);this.dialogs?.layout();if(this.model&&!this.busy){try{this.reloadProgress();}catch{this.message(this.t('loadError'));}}};
@@ -74,13 +71,14 @@ export class GardenMapController extends Component implements CommonDialogContex
     }
 
     protected onLoad():void {
+        // Scene decoding can precede the garden choice being saved during activation.
+        this.preferences = loadPreferences(sys.localStorage);
         configureSceneEnvironment();
         layoutMapSafeArea(this.node);
         this.mapView ||= this.getComponentInChildren(GardenMapThemeView);
-        this.header=this.getComponentInChildren(MapHeaderView);this.navigation=this.getComponentInChildren(GardenMapNavigationView);this.footer=this.getComponentInChildren(MapContinueView);
+        this.header=this.getComponentInChildren(MapHeaderView);this.footer=this.getComponentInChildren(MapContinueView);
         this.marker=this.getComponent(MapProgressMarkerView)||this.getComponentInChildren(MapProgressMarkerView);
-        this.header?.node.on(MAP_PROFILE,this.profileClick,this);this.header?.node.on(MAP_SETTINGS,this.settingsClick,this);
-        this.navigation?.node.on(MAP_BACK,this.backClick,this);this.navigation?.node.on(GARDEN_MAP_WORLD,this.worldClick,this);
+        this.header?.node.on(MAP_PROFILE,this.profileClick,this);this.header?.node.on(MAP_SETTINGS,this.settingsClick,this);this.header?.node.on(MAP_BACK,this.backClick,this);
         this.footer?.node.on(MAP_CONTINUE,this.continueClick,this);
         game.on(Game.EVENT_SHOW,this.show,this);view.on('canvas-resize',this.resize,this);
         const selection = takeGardenMapSelection();
@@ -99,10 +97,9 @@ export class GardenMapController extends Component implements CommonDialogContex
             const initial = returned?.gardenId===this.gardenId&&returned.mapVersion===this.layoutVersion
                 ? { offset: returned.offset } : { stage: this.displayStage };
             const art = this.mapView.showGarden(this.gardenId, prepared);
-            const footer = this.installFooter(prepared?.footer);
             // A decoded map can be positioned before the engine draws its first frame.
             if (prepared) this.mapView.render(this.model, initial);
-            const [shown]=await Promise.all([art, footer]);
+            const shown = await art;
             if(!shown)throw new Error(this.mapView?.lastError||'地图组件未绑定。');
             if(!this.alive)return;
             this.segment=this.mapView.segment!;this.mapView.node.on(GARDEN_POINT_CLICK,this.pointClick,this);this.mapView.node.on(GARDEN_WINDOW_CHANGED,this.refreshMarker,this);
@@ -121,35 +118,23 @@ export class GardenMapController extends Component implements CommonDialogContex
         }catch(error){if(!this.alive)return;this.busy=false;this.model=null;this.footer?.render(this.t('loadError'),false);this.message(error instanceof Error?error.message:this.t('loadError'));console.warn('[GardenMapController]',error);}
         finally { if (this.alive) releaseGardenReturnAssets(); }
     }
-    private async installFooter(prepared?: Prefab):Promise<void>{
-        const theme=gardenWorld(gardenDistrict(this.gardenId).worldId).themeId;
-        if(theme==='fruit')return;
-        const prefab=prepared || await adventureAssets.acquirePrefab('garden-map-ui','layouts/GardenStart'+(theme==='pet'?'Forest':'Ocean'));
-        if (prepared) prefab.addRef();
-        if(!this.alive){prefab.decRef();return;}
-        const node=instantiate(prefab),old=this.footer?.node;
-        node.parent=old?.parent||this.node;node.setPosition(old?.position||node.position);
-        this.footer?.node.off(MAP_CONTINUE,this.continueClick,this);if(old)old.active=false;
-        this.footer=node.getComponent(MapContinueView);this.footer?.node.on(MAP_CONTINUE,this.continueClick,this);this.footerLease=prefab;
-        layoutMapSafeArea(this.node);
-    }
     reloadProgress():void{
         this.app=LocalPlaySession.browse(gameStorage(),activeCampaign());
         this.model=this.buildModel();this.refreshView();
     }
     refreshView(initial?: { offset: number } | { stage: number }):void{
         if(!this.app)return;
-        this.header?.render(this.app.snapshot(),false,this.preferences.language);
-        const garden=gardenDistrict(this.gardenId);
-        if(garden)this.navigation?.renderTitle((this.mapView?.continuousRoute ? gardenWorld(garden.worldId).name : garden.name)[this.preferences.language]);
+        const garden = gardenDistrict(this.gardenId);
+        const name = garden && (this.mapView?.continuousRoute ? gardenWorld(garden.worldId).name : garden.name)[this.preferences.language];
+        this.header?.render(this.app.snapshot(), atlasPreviewMode() !== null, this.preferences.language, this.preferences, name);
         if(!this.model)return;
         this.mapView?.render(this.model, initial);
         if (!initial) this.refreshMarker();
         const level=this.level;
-        const active=currentRunInfo(this.app.snapshot());
+        const active=worldReadyBattle(this.gardenId,this.app.snapshot());
         const resume=active?.board.status==='ready'&&active.context.levelId===level.id;
-        const caption=this.preferences.language==='en'?`${resume?'Continue':'Start'} level ${this.displayStage}`:`${resume?'继续':'开始'}第${this.displayStage}关`;
-        this.footer?.render(caption,!this.busy&&!this.dialogs?.root.active&&this.app.canEnter(level.id));
+        this.footer?.renderRoute(gardenWorld(level.worldId).name[this.preferences.language], this.displayStage, resume,
+            this.preferences.language === 'en', !this.busy && !this.dialogs?.root.active && this.app.canEnter(level.id));
     }
     private readonly refreshMarker=():void=>{
         if(!this.model)return;
@@ -169,7 +154,7 @@ export class GardenMapController extends Component implements CommonDialogContex
     }
     private async enterLevel(levelId:string,directPlay:boolean):Promise<void>{
         const active=currentRunInfo(this.app.snapshot());
-        if(active?.board.status==='ready'&&active.context.levelId!==levelId){
+        if(active?.board.status==='ready'&&active.context.worldId===this.level.worldId&&!active.context.side&&active.context.levelId!==levelId){
             this.busy=true;this.refreshView();
             try{await this.prepareInformation();if(!this.alive)return;this.busy=false;
                 const panel=this.openDialog('restart',440,'switch');this.dialogs.title(panel,'ChangeLevelTitle',this.t('switchLevel'));
@@ -202,8 +187,53 @@ export class GardenMapController extends Component implements CommonDialogContex
         catch{ /* A failed UI preference write must not replace the gameplay archive. */ }
     }
     async returnToMap(worldId?:string|null):Promise<void>{
-        if(this.busy)return;this.busy=true;this.refreshView();this.remember();
-        try{selectAtlasFocus(this.gardenId);await loadAdventureScene('AtlasMap');}catch(error){if(this.alive){this.busy=false;this.message(error instanceof Error && error.message.startsWith('体力不足') ? '体力不足，请点击体力补充' : this.t('loadError'));this.refreshView();}console.warn('[GardenMapController]',error);}
+        if (this.busy) return;
+        if (atlasPreviewMode()) {
+            this.remember();selectAtlasFocus(this.gardenId);await loadAdventureScene('AtlasMap');return;
+        }
+        if (worldId) { await this.enterGarden(worldId); return; }
+        await this.information('home');
+    }
+    private showGardenChoices(): void {
+        const language=this.preferences.language, en=language==='en';
+        const current=gardenWorld(gardenDistrict(this.gardenId).worldId);
+        const panel=this.openDialog('experience-invite',620), ui=this.dialogs.content;
+        this.dialogs.title(panel,'ExperienceInviteTitle',en?'Choose a garden':'选择乐园');
+        ui.text('InviteIntro',(en?'Current garden · ':'当前所在 · ')+current.name[language]);
+        ui.text('ExperienceNote',en?'Each garden saves your progress.':'每个园的进度都会保留');
+        ui.visible('ContinueAdventure',false);
+        for(const [card,id,note] of [
+            ['Orchard','world.fruit',en?'Link fruit and water trees':'连起水果，浇灌果树'],
+            ['Forest','world.pet',en?'Rescue woodland friends':'连线清路，救回伙伴'],
+            ['Ocean','world.ocean',en?'Deliver pearls':'打通水路，送出珍珠'],
+        ] as const){
+            ui.visible(card+'Card',id!==current.id);
+            if(id===current.id)continue;
+            ui.text(card+'Name',gardenWorld(id).name[language]);
+            ui.text(card+'Note',note);
+            ui.button('Visit'+card,en?'Enter garden':'进入游玩',()=>{void this.enterGarden(id);});
+        }
+        this.dialogs.dismiss(panel,()=>this.closeDialog());
+    }
+    private async enterGarden(id:string): Promise<void> {
+        if(this.busy)return;
+        const target=gardenWorld(id);
+        if(!target)return;
+        const save=():void=>{
+            const prefs=loadPreferences(sys.localStorage);
+            prefs.mapWorldId=target.id;
+            prefs.mapDistrictId=target.districts[0].id;
+            delete prefs.homeWorldId;
+            if(!savePreferences(sys.localStorage,prefs))throw Error(this.t('preferenceSaveFailed'));
+            this.preferences=prefs;
+        };
+        this.remember();this.busy=true;
+        try{
+            if(gardenDistrict(this.gardenId).worldId===id){save();this.closeDialog();return;}
+            selectGardenMap(target.districts[0].id,save);
+            await loadAdventureScene('GardenMap');
+        } catch(error){if(this.alive)this.message(error instanceof Error?error.message:this.t('loadError'));}
+        finally{if(this.alive){this.busy=false;this.refreshView();}}
     }
     private async prepareInformation(requested?:readonly string[]):Promise<void>{
         const theme=gardenWorld(gardenDistrict(this.gardenId).worldId).themeId;
@@ -213,12 +243,13 @@ export class GardenMapController extends Component implements CommonDialogContex
     }
     showStaminaRecovered():Promise<void>{return this.information('stamina-restored');}
     showStaminaOptions():Promise<void>{return this.information('stamina-options');}
-    private async information(kind:'profile'|'settings'|'locked'|'stamina'|'stamina-restored'|'stamina-options',target='',continueGame?:()=>void):Promise<void>{
+    private async information(kind:'home'|'profile'|'settings'|'locked'|'stamina'|'stamina-restored'|'stamina-options',target='',continueGame?:()=>void):Promise<void>{
         if(this.busy||this.dialogs?.root.active)return;this.busy=true;this.refreshView();const version=++this.modalVersion;
         try{
-            await this.prepareInformation(kind==='stamina'||kind==='stamina-options'?['Switch','Restore']:kind==='stamina-restored'?['Restore']:undefined);
+            await this.prepareInformation(kind==='home'?['WorldExperience']:kind==='stamina'||kind==='stamina-options'?['Switch','Restore']:kind==='stamina-restored'?['Restore']:undefined);
             if(!this.alive||version!==this.modalVersion)return;this.busy=false;
-            if(kind==='stamina')await showStaminaEmpty(this,{continueGame});
+            if(kind==='home')this.showGardenChoices();
+            else if(kind==='stamina')await showStaminaEmpty(this,{continueGame});
             else if(kind==='stamina-options')await showStaminaOptions(this);
             else if(kind==='stamina-restored')await showStaminaRecovered(this,{continueGame:()=>{void this.continueAdventure();}});
             else if(kind==='profile')this.showProfile();else if(kind==='locked')this.locked.show(target);else this.openPause();
@@ -237,10 +268,8 @@ export class GardenMapController extends Component implements CommonDialogContex
     async resetLocalProgress():Promise<void>{await this.app.clearLocalCache(); clearAtlasVisit(sys.localStorage);this.preferences=loadPreferences(sys.localStorage);this.savePreferences();this.closeDialog();void this.returnToMap(null);}
     protected onDestroy():void{
         this.alive=false;this.modalVersion++;game.off(Game.EVENT_SHOW,this.show,this);view.off('canvas-resize',this.resize,this);
-        if(this.header&&isValid(this.header,true)){this.header.node.off(MAP_PROFILE,this.profileClick,this);this.header.node.off(MAP_SETTINGS,this.settingsClick,this);}
-        if(this.navigation&&isValid(this.navigation,true)){this.navigation.node.off(MAP_BACK,this.backClick,this);this.navigation.node.off(GARDEN_MAP_WORLD,this.worldClick,this);}
+        if(this.header&&isValid(this.header,true)){this.header.node.off(MAP_PROFILE,this.profileClick,this);this.header.node.off(MAP_SETTINGS,this.settingsClick,this);this.header.node.off(MAP_BACK,this.backClick,this);}
         if(this.footer&&isValid(this.footer,true))this.footer.node.off(MAP_CONTINUE,this.continueClick,this);
         if(this.mapView&&isValid(this.mapView,true)&&this.mapView.node){this.mapView.node.off(GARDEN_POINT_CLICK,this.pointClick,this);this.mapView.node.off(GARDEN_WINDOW_CHANGED,this.refreshMarker,this);}
-        const lease=this.footerLease;if(lease)director.once(Director.EVENT_AFTER_DRAW,()=>lease.decRef());
     }
 }

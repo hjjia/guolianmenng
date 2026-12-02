@@ -1,8 +1,11 @@
 import type { LocalPlayProfile, PlayLevel } from './LocalPlaySession';
+import { shopPrice } from './ShopPricing';
+import type { CoinPrice } from './ShopPricing';
+export { MAX_SHOP_PURCHASE_QUANTITY } from './ShopPricing';
 
 export type InventoryId = 'hint' | 'hammer' | 'shuffle';
 export type Reward = Partial<Record<InventoryId | 'coins' | 'spinTickets', number>>;
-export interface ShopOffer { title?: string; id: string; coins: number; reward: Reward; }
+export interface ShopOffer extends CoinPrice { title?: string; id: string; reward: Reward; }
 export const FEATURE_ECONOMY_VERSION = 2;
 export interface ShopQuote { version: number; coins: number; }
 // 106 ordinary first clears on the formal three-garden route: mean 180.566, rounded to tens.
@@ -16,6 +19,18 @@ export const SHOP_OFFERS: readonly ShopOffer[] = [
     { id: 'shuffle.single', coins: price(2), reward: { shuffle: 1 } }, { id: 'shuffle.pack', coins: price(9), reward: { shuffle: 5 } },
     { id: 'explorer.pack', coins: price(24), reward: { hammer: 3, shuffle: 5 } },
 ];
+/** Quantity counts offer packs; discounts change the coin charge, never the pack contents. */
+export function shopPurchase(offer: ShopOffer, quantity = 1, now = Date.now()): { unitCoins: number; coins: number; reward: Reward } | undefined {
+    const price = shopPrice(offer, quantity, now);
+    if (!price) return;
+    const reward: Reward = {};
+    for (const key of Object.keys(offer.reward) as (keyof Reward)[]) {
+        const amount = offer.reward[key]! * quantity;
+        if (!Number.isSafeInteger(amount) || amount < 0) return;
+        reward[key] = amount;
+    }
+    return { unitCoins: price.unitCoins, coins: price.totalCoins, reward };
+}
 export const SIGN_IN_REWARDS: readonly Reward[] = [{ coins: 40 }, { hint: 1 }, { coins: 60 }, { shuffle: 1 }, { coins: 60, hint: 2 }, { hammer: 1 }, { coins: 90 }];
 const LEGACY_SPIN_PRIZES = [
     { weight: 2500, reward: { coins: 30 } }, { weight: 2500, reward: { coins: 60 } },

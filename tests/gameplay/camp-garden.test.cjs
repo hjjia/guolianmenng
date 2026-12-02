@@ -46,7 +46,7 @@ test('harvest and delivery have durable revisions and flower purpose; later bouq
  assert.equal(f.app.campGardenStatus().flowers,2);assert.equal(f.app.campGardenStatus().orderSize,3);
  f.act('plant',0);f.act('water',0);f.advance(7_200_000);f.act('harvest',0);assert.equal(f.act('deliver'),true);
  assert.equal(f.app.snapshot().wallet.coins,coins+330);assert.equal(validCampGarden(f.app.snapshot()),true);
- const items=ownedGrowthItems(f.app.snapshot(),{avatar:'girl'});assert.equal(items.find(i=>i.id==='garden.seeds').quantity,3);
+ const items=ownedGrowthItems(f.app.snapshot(),{avatar:'girl'});assert.equal(items.some(i=>i.id.startsWith('garden.')),false);
 });
 test('failed writes and stale sessions preserve all resources and an active battle',()=>{
  const f=fixture();f.open();f.act('seeds');f.app.start('fruit.intro.002');

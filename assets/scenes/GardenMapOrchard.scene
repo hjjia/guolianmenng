@@ -1248,10 +1248,10 @@
       "__id__": 32
     },
     "asset": {
-      "__uuid__": "b45b3da8-6401-5118-a09c-43dd677916ee",
+      "__uuid__": "27f2efff-4f94-5151-aa2a-b920fd529801",
       "__expectedType__": "cc.Prefab"
     },
-    "fileId": "290c18f69d6b6690434340",
+    "fileId": "f1dab0b2e61949cdc4d647",
     "instance": {
       "__id__": 34
     },
@@ -1288,12 +1288,12 @@
     "propertyPath": [
       "_name"
     ],
-    "value": "GardenMapHeader"
+    "value": "AtlasHeader"
   },
   {
     "__type__": "cc.TargetInfo",
     "localID": [
-      "290c18f69d6b6690434340"
+      "f1dab0b2e61949cdc4d647"
     ]
   },
   {
@@ -1359,10 +1359,10 @@
       "__id__": 40
     },
     "asset": {
-      "__uuid__": "8404cca3-166b-5a13-a891-c32d2810d743",
+      "__uuid__": "34d1d6ed-f989-5385-a2af-b534834ce7c8",
       "__expectedType__": "cc.Prefab"
     },
-    "fileId": "b19c40d29d5490b22ab3d6",
+    "fileId": "23e2876380a2939b8080f5",
     "instance": {
       "__id__": 42
     },
@@ -1399,12 +1399,12 @@
     "propertyPath": [
       "_name"
     ],
-    "value": "GardenStartFruit"
+    "value": "AtlasDock"
   },
   {
     "__type__": "cc.TargetInfo",
     "localID": [
-      "b19c40d29d5490b22ab3d6"
+      "23e2876380a2939b8080f5"
     ]
   },
   {
@@ -1418,7 +1418,7 @@
     "value": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -548,
+      "y": -640,
       "z": 0
     }
   },
@@ -1606,7 +1606,7 @@
     "_left": 0,
     "_right": 0,
     "_top": 0,
-    "_bottom": 166,
+    "_bottom": 272,
     "_horizontalCenter": 0,
     "_verticalCenter": 0,
     "_isAbsLeft": true,

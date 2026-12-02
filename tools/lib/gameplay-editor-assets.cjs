@@ -4,9 +4,10 @@ const groups = require('../config/gameplay-editor-assets.json');
 
 // Keep editor inputs in the source project. Remove them before Creator imports
 // the isolated build project so it can generate manifests from the kept files.
-function excludeEditorAssets(project) {
+function excludeEditorAssets(project, release = false) {
     const assets = path.join(project, 'assets');
-    const files = new Set(Object.values(groups).flat().map(relative => path.join(assets, 'bundles', relative)));
+    const excluded = Object.entries(groups).filter(([group]) => group !== 'previewOnly' || release);
+    const files = new Set(excluded.flatMap(([, paths]) => paths.map(relative => path.join(assets, 'bundles', relative))));
     const ids = new Map();
     let bytes = 0;
 

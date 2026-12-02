@@ -13,11 +13,10 @@ import { MapPageController } from './MapPageController';
 import { GardenMapController } from './GardenMapController';
 import { mapDestination } from './MapPageModel';
 import { saveGardenVisit } from './GardenMapModel';
-import { openShop, openBackpack, openCamp, ShopReturnContext, takeShopActivity, takeCampSourcePage } from './SceneNavigation';
+import { openShop, openBackpack, openCamp, ShopReturnContext, takeShopActivity } from './SceneNavigation';
 import { MAP_PAGE_READY } from './MapUiEvents';
 import { ATLAS_LAYOUT_VERSION } from './AtlasMapModel';
 import { AtlasMapView } from './AtlasMapView';
-import { StaminaMeterView } from './StaminaMeterView';
 
 const { ccclass, property } = _decorator;
 @ccclass('MapFeaturesController')
@@ -27,10 +26,11 @@ export class MapFeaturesController extends Component {
     side: MapSideActionsView | null = null;
     panel: FeaturePanelView | null = null;
     private version = 0;
+    private orchardFromEvents = false;
     private alive = true;
     private busy = false;
     private readonly layoutPanel = (): void => { this.panel?.layoutDialog(); };
-    private readonly enter = (id: string) => { void this.open(id); };
+    private readonly enter = (id: string, fromEvents = false) => { void this.open(id, fromEvents); };
     private readonly pageReady = () => { this.refresh(false); this.openReturnActivity(); };
     private readonly resume = () => { try { this.refresh(false); this.redrawPanel(); this.scheduleRewardDay(); } catch { this.side?.notice('档案读取失败，请重试。'); } };
     protected onLoad(): void {
@@ -71,8 +71,7 @@ export class MapFeaturesController extends Component {
     private renderStamina(): void {
         const s = this.app.staminaStatus();
         if (this.side?.staminaButton) this.side.staminaButton.node.active = s.enabled;
-        if (this.side?.staminaLabel) this.side.staminaLabel.string = `体力 ${s.lives}/${s.maximum}`;
-        this.side?.staminaButton?.node.getComponent(StaminaMeterView)?.render(s.lives, s.recoveryMs);
+        if (this.side?.staminaLabel) this.side.staminaLabel.string = `${s.lives}/${s.maximum}`;
     }
     private isPageReady(): boolean {
         const map = this.node.getComponent(MapPageController), garden = this.node.getComponent(GardenMapController);
@@ -87,25 +86,45 @@ export class MapFeaturesController extends Component {
         const garden = this.node.getComponent(GardenMapController);
         const destination = mapDestination(this.app.snapshot());
         const gardenId = garden?.gardenId || destination.gardenId;
-        const scroll = this.node.getComponentInChildren(ScrollView); scroll?.stopAutoScroll();
+        const atlas = this.getComponentInChildren(AtlasMapView);
+        const scroll = garden ? garden.mapView?.getComponent(ScrollView) : atlas?.scroll;
+        scroll?.stopAutoScroll();
         const offset = Math.max(0, scroll?.getScrollOffset().y || 0);
         const offsetX = Math.max(0, -(scroll?.getScrollOffset().x || 0));
         if (garden?.model) saveGardenVisit(sys.localStorage, garden.gardenId, { currentNumber: garden.model.currentNumber, offset, layoutVersion: garden.layoutVersion });
-        const mapVersion = garden ? garden.layoutVersion : this.getComponentInChildren(AtlasMapView)?.visitVersion ?? ATLAS_LAYOUT_VERSION;
+        const mapVersion = garden ? garden.layoutVersion : atlas?.visitVersion ?? ATLAS_LAYOUT_VERSION;
         return { scene: garden ? 'GardenMap' : 'AtlasMap', theme: garden ? ({ fruit: 'fruit', pet: 'forest', ocean: 'ocean' } as const)[gardenWorld(gardenDistrict(garden.gardenId).worldId).themeId] : destination.theme, gardenId, offset, offsetX, mapVersion };
     }
-    async open(id: string): Promise<void> {
+    async open(id: string, fromEvents = false): Promise<void> {
         if (this.busy || !this.app || !this.isPageReady()) return;
-        if(id==='stamina'){const host=this.node.getComponent(GardenMapController)||this.node.getComponent(MapPageController);if(host)await host.showStaminaOptions();return;}
-        if(['camp','signin','spin','gifts','quests'].includes(id)){
-            this.busy=true;this.side?.setExpanded(false);this.side?.render(this.app.featureStatus(),false);
-            this.side?.notice('正在打开营地…');
-            try{await openCamp({...this.origin(),campPage:id==='camp'?(takeCampSourcePage()||'camp'):id==='spin'?'wheel':id==='gifts'?'gifts':id==='quests'?'quests':'camp'});}
-            catch(e){if(this.alive){this.busy=false;this.side?.notice('营地暂未打开，请重试。');this.refresh();}}return;
+        if (id === 'events') { this.side?.showActivities(this.app.featureStatus()); return; }
+        if (id === 'world') {
+            const garden = this.node.getComponent(GardenMapController);
+            if (garden) await garden.returnToMap();
+            else this.getComponentInChildren(AtlasMapView)?.locateProgress();
+            return;
+        }
+        if (id === 'stamina') {
+            const host = this.node.getComponent(GardenMapController) || this.node.getComponent(MapPageController);
+            if (host) await host.showStaminaOptions();
+            return;
+        }
+        const destinations = { camp: 'camp', signin: 'services', spin: 'wheel', gifts: 'gifts', quests: 'quests' } as const;
+        if (Object.prototype.hasOwnProperty.call(destinations, id)) {
+            const page = id === 'camp' ? 'collection' : destinations[id as keyof typeof destinations];
+            this.busy = true;
+            this.side?.render(this.app.featureStatus(), false);
+            this.side?.notice(id === 'camp' ? '正在打开图鉴…' : id === 'signin' ? '正在打开日常…' : '正在打开活动…');
+            try { await openCamp({ ...this.origin(), campPage: page, mapShortcut: fromEvents ? 'events' : id === 'signin' ? 'daily' : undefined }, () => this.alive); }
+            catch (error) {
+                if (this.alive) { this.busy = false; this.side?.notice('页面暂未打开，请重试。'); this.refresh(); }
+                console.warn('[MapFeatures] open', id, error);
+            }
+            return;
         }
         if (id !== 'shop' && id !== 'backpack' && id !== 'orchard') return;
         if (id === 'orchard' && !this.app.orchardStatus().dailyUnlocked && !this.app.orchardStatus().materialUnlocked) return;
-        this.side?.setExpanded(false);
+
         const token = ++this.version; this.busy = true; this.side?.render(this.app.featureStatus(), false);
         try {
             if (id === 'shop') {
@@ -122,6 +141,7 @@ export class MapFeaturesController extends Component {
             const root = instantiate(prefab); root.active = false; root.parent = this.side!.overlay!;
             this.panel = root.getComponent(FeaturePanelView);
             if (!this.panel) throw new Error('功能面板组件未绑定。');
+            this.orchardFromEvents = fromEvents;
             this.panel.bind(action => { void this.action(action); });
             this.panel.configureDialog(this.origin().theme);
             await this.renderPanel(); this.layoutPanel();
@@ -162,7 +182,10 @@ export class MapFeaturesController extends Component {
     private async action(id: string): Promise<void> {
         if (this.busy) return;
         if (id === 'Close' || id === 'Continue') {
+            const reopen = this.orchardFromEvents;
+            this.orchardFromEvents = false;
             this.close();
+            if (reopen) this.side?.showActivities(this.app.featureStatus());
             return;
         }
         this.busy = true;

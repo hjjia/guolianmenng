@@ -3,6 +3,8 @@ const { DevelopmentAccount, BrowserTransport } = require('../../temp/gameplay-te
 const { AccountError } = require('../../temp/gameplay-tests/gameplay/platform/gameapi/types.js');
 const { CloudPlayTransactions } = require('../../temp/gameplay-tests/gameplay/application/CloudPlayTransactions.js');
 const { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } = require('../../temp/gameplay-tests/gameplay/application/LocalPlaySession.js');
+const { quoteShopItem, purchaseShopItem } = require('../../temp/gameplay-tests/gameplay/application/ShopPurchase.js');
+const { SHOP_OFFERS } = require('../../temp/gameplay-tests/gameplay/application/FeatureEconomy.js');
 const { LOCAL_CAMPAIGN } = require('../../temp/gameplay-tests/gameplay/levels/LocalLevelCatalog.js');
 const { planFruitConnection } = require('../../tools/lib/fruit-planning-player.cjs');
 const api = process.env.LOCAL_API_URL;
@@ -44,6 +46,8 @@ async function win(app) {
     let remote = await a.account.client.request('GET', '/state');
     assert.equal(remote.profile.levels['fruit.intro.001'].clears, 1); assert.equal(remote.profile.inventory.hint, 1);
     assert.equal(remote.profile.wallet.coins, offline.wallet.coins); assert.equal(JSON.stringify(appA.snapshot().activeRun.board), board);
+    assert.ok(offline.character.experience > 0);
+    assert.deepEqual(remote.profile.character, offline.character);
 
     const beforeLost = remote.version;
     await appA.transact(() => appA.useHint()); a.control.drop = true; await assert.rejects(a.cloud.flush());
@@ -52,7 +56,8 @@ async function win(app) {
     remote = await a.account.client.request('GET', '/state');
     assert.equal(remote.profile.inventory.hint, 0); assert.equal(remote.version, beforeLost + 1); assert.equal(restarted.syncStatus().pending, 0);
     const purchase = appA.snapshot();
-    assert.ok(await appA.transact(() => appA.purchaseOffer('hint.single', purchase.features.purchaseSequence, { version: 2, coins: 90 })));
+    const quote = quoteShopItem(SHOP_OFFERS.find(offer => offer.id === 'hint.single'), 1, purchase.features.purchaseSequence);
+    assert.ok(await purchaseShopItem(appA, quote));
     await restarted.flush(); assert.equal((await a.account.client.request('GET', '/state')).profile.inventory.hint, 1);
 
     const b = await device(); await b.account.signIn(); b.cloud.attachAccount(b.account.client); await b.cloud.connect(); const appB = play(b.cloud);
@@ -70,6 +75,7 @@ async function win(app) {
     const c = await device(); await c.account.signIn(); c.cloud.attachAccount(c.account.client); await c.cloud.connect();
     const restored = play(c.cloud).snapshot();
     assert.equal(restored.inventory.hint, 0); assert.equal(restored.wallet.coins, remote.profile.wallet.coins);
+    assert.deepEqual(restored.character, offline.character);
     assert.equal(restored.levels['fruit.intro.001'].clears, 1); assert.equal(restored.activeRun, null);
     assert.ok(c.storage.getItem(LOCAL_PLAY_SAVE_KEY));
     console.log('真实 Go/SQLite 离线同步通过：登录前通关、完整队列补交、响应丢失恢复、跨设备同局号、资源不足冲突、清空本地后恢复。');

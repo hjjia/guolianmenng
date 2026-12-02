@@ -2,7 +2,7 @@ import { installGameAdAnalytics, stopGameAdAnalytics } from './GameAdAnalyticsRu
 import { game, Game, settings, sys } from 'cc';
 import { DEBUG } from 'cc/env';
 import { installLaunchAccountProvider, LaunchAccountIdentity, LaunchLoginMethod } from '../../gameplay/application/LaunchAccount';
-import { WechatAccount, WechatAPI } from '../../gameplay/platform/gameapi/wechat';
+import { WechatAccount, WechatAPI, wechatEdition } from '../../gameplay/platform/gameapi/wechat';
 import { AccountConfig, AccountError, configured } from '../../gameplay/platform/gameapi/types';
 import { loadAssetBundle } from './AssetBundleLoader';
 import { DevelopmentAccount, DevelopmentSettings } from '../../gameplay/platform/gameapi/browser-preview';
@@ -25,6 +25,7 @@ let transactions: CloudPlayTransactions | undefined;
 let ensureFlight: Promise<GameAccount> | undefined;
 let authenticationFlight: Promise<GameAccount> | undefined;
 let authenticatedThisRun = false;
+let connectionFailure: string | undefined;
 let refreshRequested = true;
 let restoreBeforePlay = true;
 let retryTimer: ReturnType<typeof setTimeout> | undefined;
@@ -42,7 +43,10 @@ function connectivityRestored(): void { refreshRequested = true; requestGameSync
 function networkChanged(value: { isConnected: boolean }): void { if (value.isConnected) connectivityRestored(); }
 
 export function gameStorage(): LocalStoragePort { return transactions?.storage || sys.localStorage; }
-export function gameSyncStatus(): PlaySyncStatus { return transactions?.syncStatus() || { state: 'local', pending: 0, conflicts: 0 }; }
+export function gameSyncStatus(): PlaySyncStatus {
+    const status: PlaySyncStatus = transactions?.syncStatus() || { state: 'local', pending: 0, conflicts: 0 };
+    return connectionFailure ? { ...status, state: 'offline', code: connectionFailure } : status;
+}
 export function observeGameSync(observer: (status: PlaySyncStatus) => void): () => void {
     observers.add(observer); observer(gameSyncStatus()); return () => observers.delete(observer);
 }
@@ -65,6 +69,13 @@ function prepareTransactions(config?: AccountConfig, development?: DevelopmentSe
     }, { scope, canReconcile: () => restoreBeforePlay, canUpload: () => !hidden, onQueued: () => requestGameSync(), onStatus: publish });
 }
 export function holdGameSyncRestore(): void { restoreBeforePlay = false; }
+/** The atlas calls this only while idle. An unacknowledged in-flight spend must not be replayed on its own receipt. */
+export function reconcileIdleMapProgress(): boolean {
+    const status = transactions?.syncStatus();
+    if (!transactions || !status || (status.state !== 'ready' && status.state !== 'conflict')) return false;
+    if (status.code && status.code !== 'rules_version_conflict') return false;
+    return transactions.reconcile(true);
+}
 /** SceneNavigation calls this before constructing the destination's views. */
 export function reconcileGameAccount(scene: string): void {
     recordGameplayScene(scene);
@@ -117,11 +128,17 @@ export async function authenticateGameAccount(): Promise<GameAccount> {
         }
         installGameActivity(value.client, !hidden); installGameAdAnalytics(value.client, !hidden);
         transactions!.attachAccount(value.client);
+        connectionFailure = undefined;
         if (refreshRequested) { refreshRequested = false; await transactions!.connect(); }
         else await transactions!.flush();
         return value;
     })().catch(error => {
         if (error instanceof AccountError && ['reauth_required', 'account_changed', 'invalid_refresh_response'].includes(error.code)) authenticatedThisRun = false;
+        const code = error instanceof AccountError ? error.code : 'account_connection_failed';
+        if (!gameAccountAuthenticated() || transactions?.syncStatus().code !== code) {
+            connectionFailure = code;
+            publish(gameSyncStatus());
+        }
         throw error;
     }).finally(() => { authenticationFlight = undefined; });
     return authenticationFlight;
@@ -129,6 +146,15 @@ export async function authenticateGameAccount(): Promise<GameAccount> {
 export function gameAccount(): GameAccount | null { return account; }
 /** A cached session must be checked this run before it can authorize a native profile prompt. */
 export function gameAccountAuthenticated(): boolean { return authenticatedThisRun && !!account?.client.hasCredentials(); }
+export function usesWechatCloud(config?: AccountConfig): boolean {
+    return !!config?.enabled && (sys.platform === sys.Platform.WECHAT_GAME || account?.mode === 'wechat');
+}
+export function showAccountDiagnostics(): boolean {
+    const wx = (globalThis as unknown as { wx?: WechatAPI }).wx;
+    if (sys.platform !== sys.Platform.WECHAT_GAME && !wx?.login) return true;
+    const edition = wechatEdition(wx);
+    return edition === 'develop' || edition === 'trial';
+}
 export function developmentLoginAvailable(): boolean {
     const host = globalThis as unknown as { wx?: WechatAPI; tt?: unknown; location?: { hostname: string } };
     return DEBUG && sys.isBrowser && !!developmentSettings?.enabled && developmentSettings.environment === 'development' && !host.wx?.login && !host.tt
@@ -170,17 +196,23 @@ export async function ensureGameAccount(): Promise<GameAccount> {
     return ensureFlight;
 }
 export function accountMessage(error: unknown): string {
-    const code = error instanceof AccountError ? error.code : '';
+    const code = typeof error === 'string' ? error : error instanceof AccountError ? error.code : '';
     if (code === 'development_server_mismatch') return '开发登录配置不匹配，请核对后端环境和游戏编码';
     if (code === 'development_configuration_invalid') return '开发登录配置无效，请核对地址和开发者账号';
     if (code === 'login_limited') return '连接过于频繁，请稍后重试';
-    if (code === 'account_not_configured') return '账号服务暂未开放，游戏进度已保存在本机';
+    if (code === 'account_not_configured') return '账号服务未就绪，请重新打开游戏';
     if (code === 'account_cache_invalid') return '账号缓存读取失败，游戏存档已保留';
-    if (code === 'rules_version_conflict') return '游戏数据等待更新，本机进度已保留';
+    if (code === 'rules_version_conflict') return '可以继续游戏，待兼容版本就绪后会自动同步';
+    if (code === 'wechat_login_failed') return '微信登录未完成，请检查网络后重试';
+    if (code === 'wechat_request_domain') return '微信未放行账号服务域名，可先开始冒险';
+    if (code === 'wechat_request_tls') return '账号服务安全连接失败，可先开始冒险';
+    if (code === 'wechat_request_dns') return '账号服务域名解析失败，正在重试';
+    if (code === 'wechat_request_timeout') return '账号连接超时，正在重试，可先开始冒险';
+    if (code === 'network_unavailable') return '暂时无法连接账号服务，请检查网络后重试';
     if (code === 'state_cache_invalid') return '同步记录读取失败，原始数据已保留';
     if (code === 'account_changed') return '微信账号已变化，请重新打开游戏以切换存档';
     if (code === 'privacy_not_authorized') return '头像昵称未授权，继续使用默认资料';
     if (code === 'privacy_unavailable') return '当前微信版本暂不支持资料授权';
     if (code === 'version_conflict') return '头像昵称已更新，请重试';
-    return '暂未连接，游戏进度已保存在本机并会自动同步';
+    return '账号或云存档暂未就绪，请稍后重试';
 }

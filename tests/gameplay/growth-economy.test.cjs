@@ -31,13 +31,13 @@ test('permanent avatar redemption preserves old ownership while legacy recipes a
  const before=JSON.stringify(p);assert.equal(E.redeemCollection(p,'portrait.healer',p.growth.sequence),false);assert.equal(JSON.stringify(p),before);
  assert.equal(W.purchaseGardenOffer,undefined);assert.equal(p.materials.fruitDew,90);assert.equal(p.wallet.coins,10000);
 });
-test('all portraits use the new badge tiers in the shop and redeem only with enough of their own world badges',()=>{
+test('old avatar receipts use their original badge tiers and the shop offers no avatars',()=>{
  const {products}=require('../../assets/bundles/growth-ui/shop-catalog.json');
  const entryTier=new Set(['portrait.herbalist','portrait.healer','portrait.druid','portrait.diver']);
  for(const avatar of C.COLLECTION_AVATARS){
   const cost=entryTier.has(avatar.id)?4:10;
   assert.equal(avatar.cost,cost,avatar.id);
-  assert.equal(products.find(p=>p.id===avatar.id).price.amount,cost,avatar.id);
+  assert.equal(products.some(p=>p.id===avatar.id),false,avatar.id);
   const p=profile(),badge=C.craftedForWorld(avatar.world);
   for(const world of C.GROWTH_WORLDS)p.materials[C.craftedForWorld(world)]=50;
   p.materials[badge]=cost-1;

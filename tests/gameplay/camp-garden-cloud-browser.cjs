@@ -1,5 +1,6 @@
 /** Real Cocos controls and real local API; never substitute a client success for a committed transaction. */
 const assert=require('node:assert/strict'),fs=require('node:fs');
+const {useLaunchConfiguration}=require('./helpers/launch-configuration.cjs');
 const {managedBrowser}=require('./helpers/managed-browser.cjs');
 const {LocalPlaySession,LOCAL_PLAY_SAVE_KEY}=require('../../temp/gameplay-tests/gameplay/application/LocalPlaySession.js');
 const {LOCAL_CAMPAIGN}=require('../../temp/gameplay-tests/gameplay/levels/LocalLevelCatalog.js');
@@ -22,29 +23,31 @@ function fixture(){
   const inspect=v=>{if(v&&typeof v==='object')for(const[k,value]of Object.entries(v)){assert.ok(!['board','cells','activeRun','initialBoard','suspendedRuns'].includes(k),'board uploaded: '+k);inspect(value);}};
   inspect(body);calls.push({method:r.method(),path:new URL(r.url()).pathname,command:body?.command?.name});
  });
+ await useLaunchConfiguration(page,{account:{enabled:false},developmentAccount:{enabled:true,environment:'development',baseUrl:api,gameCode:'guolianmeng',identity:'developer'},showAccountEntry:false});
  async function init(profile){
-  await page.goto(url,{waitUntil:'networkidle'});
+  if(profile)await page.addInitScript(raw=>{if(location.hash==='#legacy')localStorage.setItem('guolianmeng.local.play.v1',raw);},JSON.stringify(profile));
+  await page.goto(url+(profile?'#legacy':''),{waitUntil:'networkidle'});
   await page.evaluate(async()=>{const cc=await System.import('cc');window.f={cc,r:System.get('chunks:///_virtual/GameAccountRuntime.ts'),nodes:n=>[n,...n.children.flatMap(c=>f.nodes(c))]};f.scene=()=>cc.director.getScene();f.get=name=>f.scene()?.getComponentInChildren(name);f.h=()=>f.get('CampController')||f.get('ShopController');f.find=name=>f.nodes(f.scene()).find(n=>n.name===name&&n.activeInHierarchy);});
   await page.waitForFunction(()=>f.get('LaunchScreen')?.ready);
-  await page.evaluate(({api,profile})=>{const dev=f.get('LaunchScreen').configuration.json.developmentAccount;Object.assign(dev,{enabled:true,baseUrl:api,identity:'developer'});f.r.installGameAccount(undefined,dev);if(profile)localStorage.setItem('guolianmeng.local.play.v1',JSON.stringify(profile));},{api,profile});
+  await page.evaluate(()=>f.r.authenticateGameAccount());
  }
  async function ready(){await page.waitForFunction(()=>f.h()?.ready&&!f.h().busy&&!f.h().loadingPageArt);await page.waitForTimeout(160);}
- async function tap(name){const p=await page.evaluate(name=>{const n=f.find(name);if(!n)throw Error('missing '+name);const t=n.getComponent(f.cc.UITransform),v=t.convertToWorldSpaceAR(new f.cc.Vec3((.5-t.anchorX)*t.width,(.5-t.anchorY)*t.height)),s=f.cc.view.getVisibleSize(),r=document.querySelector('canvas').getBoundingClientRect();return{x:r.x+v.x/s.width*r.width,y:r.y+(1-v.y/s.height)*r.height};},name);await page.touchscreen.tap(p.x,p.y);}
- async function enterCamp(){await tap('StartAdventure');await page.waitForFunction(()=>f.get('MapFeaturesController')?.side&&!f.get('MapFeaturesController').busy);await page.evaluate(()=>f.get('MapFeaturesController').open('camp'));await ready();}
+ async function tap(name){const p=await page.evaluate(name=>{const [root,child]=name.split('/');const n=child?f.find(root)?.getChildByName(child):f.find(root);if(!n)throw Error('missing '+name);const t=n.getComponent(f.cc.UITransform),v=t.convertToWorldSpaceAR(new f.cc.Vec3((.5-t.anchorX)*t.width,(.5-t.anchorY)*t.height)),s=f.cc.view.getVisibleSize(),r=document.querySelector('canvas').getBoundingClientRect();return{x:r.x+v.x/s.width*r.width,y:r.y+(1-v.y/s.height)*r.height};},name);await page.touchscreen.tap(p.x,p.y);await page.evaluate(()=>new Promise(resolve=>f.cc.director.once(f.cc.Director.EVENT_AFTER_DRAW,()=>f.cc.director.once(f.cc.Director.EVENT_AFTER_DRAW,resolve))));}
+ async function enterCamp(){await tap('StartAdventure');await page.waitForFunction(()=>f.get('MapFeaturesController')?.isPageReady()&&!f.get('MapFeaturesController').busy);await page.evaluate(()=>f.get('MapFeaturesController').open('camp'));await ready();}
  const saved=()=>page.evaluate(()=>JSON.parse(f.cc.sys.localStorage.getItem('guolianmeng.local.play.v1')));
  try{
   const legacy=fixture();await init(legacy);await enterCamp();let before=await saved();
   assert.equal(before.campGarden.version,1,'use a fresh isolated development database for this test');assert.deepEqual(before.activeRun,legacy.activeRun);
-  await tap('GardenOrders');await page.waitForFunction(()=>f.get('CampGardenOrdersView')?.read);await tap('DeliverOrder_welcome');await ready();
+  await tap('CampPrimary');await page.waitForFunction(()=>!!f.find('WishPrimary'));await tap('WishPrimary');await ready();
   let after=await saved();assert.equal(after.wallet.coins,1060);assert.equal(after.campGarden.stocks.daisy.seeds,3);assert.equal(after.campGarden.stocks.orchid.seeds,1);assert.equal(after.campGarden.version,3);assert.equal(after.campGarden.plots[0].readyAt,legacy.campGarden.plots[0].readyAt);assert.deepEqual(after.activeRun,legacy.activeRun);
-  await page.evaluate(()=>f.h().closeModal());await ready();await tap('GardenShop');await ready();
-  await tap('Buy_garden.seed.daisy');await page.waitForFunction(()=>!!f.find('ConfirmPurchase'));await tap('ConfirmPurchase');await ready();after=await saved();assert.equal(after.wallet.coins,1000);assert.equal(after.campGarden.stocks.daisy.seeds,6);
-  await page.evaluate(()=>f.h().scroll.scrollToBottom(0));await page.waitForTimeout(180);await tap('Buy_garden.seed.orchid');await page.waitForFunction(()=>!!f.find('ConfirmPurchase'));await tap('ConfirmPurchase');await ready();after=await saved();assert.equal(after.wallet.coins,640);assert.equal(after.campGarden.stocks.orchid.seeds,4);
-  await page.evaluate(()=>f.h().scroll.scrollToTop(0));await page.waitForTimeout(180);
+  await tap('Plot_1/PlotAction');await ready();await tap('GardenShop');await page.waitForFunction(()=>f.get('CampGardenView').pickerTitle.string==='花种铺');
+  await tap('Crop_daisy');await page.waitForFunction(()=>!!f.find('ConfirmPurchase'));await tap('ConfirmPurchase');await ready();after=await saved();assert.equal(after.wallet.coins,1000);assert.equal(after.campGarden.stocks.daisy.seeds,6);
+  await tap('GardenShop');await tap('Crop_orchid');await page.waitForFunction(()=>!!f.find('ConfirmPurchase'));await tap('ConfirmPurchase');await ready();after=await saved();assert.equal(after.wallet.coins,640);assert.equal(after.campGarden.stocks.orchid.seeds,4);
+  await tap('GardenShop');
   // The server commits a fertilizer purchase; the response alone disappears.
   let dropped=false;await page.route(api+'/**/state/commands',async route=>{if(!dropped){dropped=true;await route.fetch();await route.abort();}else await route.continue();});
-  before=await saved();await tap('Buy_garden.fertilizer');await page.waitForFunction(()=>!!f.find('ConfirmPurchase'));await tap('ConfirmPurchase');await ready();assert.ok(dropped);assert.deepEqual(await saved(),before);
-  await page.unrouteAll();await init();await enterCamp();after=await saved();assert.equal(after.wallet.coins,before.wallet.coins-90);assert.equal(after.campGarden.fertilizer,before.campGarden.fertilizer+3);assert.deepEqual(after.activeRun,legacy.activeRun);
+  before=await saved();await tap('BuyFlowerFertilizer');await page.waitForFunction(()=>!!f.find('ConfirmPurchase'));await tap('ConfirmPurchase');await ready();assert.ok(dropped);const localPurchase=await saved();assert.equal(localPurchase.wallet.coins,before.wallet.coins-90);assert.equal(localPurchase.campGarden.fertilizer,before.campGarden.fertilizer+3);
+  await page.unroute(api+'/**/state/commands');await init();await enterCamp();after=await saved();assert.equal(after.wallet.coins,before.wallet.coins-90);assert.equal(after.campGarden.fertilizer,before.campGarden.fertilizer+3);assert.deepEqual(after.activeRun,legacy.activeRun);
   await page.screenshot({path:output+'confirmed-after-retry.png'});
   const confirmed=after;await page.evaluate(()=>{localStorage.clear();sessionStorage.clear();});await init();await enterCamp();after=await saved();
   assert.deepEqual(after.campGarden,confirmed.campGarden);assert.deepEqual(after.wallet,confirmed.wallet);assert.equal(after.activeRun,null);

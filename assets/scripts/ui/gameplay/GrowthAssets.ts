@@ -5,11 +5,12 @@ const pending=new Map<string,Promise<unknown>>();
 const frames=new Map<string,SpriteFrame>();
 export function growthBundle(name:string):Promise<AssetManager.Bundle>{return loadAssetBundle(name);}
 export function growthSprite(id:string):Promise<SpriteFrame>{const gift=id==='IC-07'||id==='IC-07-green',mapIcon=id.startsWith('map-icon:')||gift;
-    const sharedNavigation:Record<string,{bundle:string;path:string}>={'PAV-camp':{bundle:'map-hud-ui',path:'art/camp'},'PAV-shop':{bundle:'map-hud-ui',path:'art/shop'},'PAV-backpack':{bundle:'map-features',path:'icons/backpack'},'PAV-world':{bundle:'world-map-ui',path:'ui/nav_world_v2'}};
-    const navigation=sharedNavigation[id];
+    const sharedNavigation:Record<string,{bundle:string;path:string}>={'PAV-camp':{bundle:'map-hud-ui',path:'art/map-album'},'PAV-shop':{bundle:'map-hud-ui',path:'art/shop'},'PAV-backpack':{bundle:'map-features',path:'icons/backpack'},'PAV-world':{bundle:'world-map-ui',path:'ui/nav_world_v2'}};
+    const species=/^species:(fruit|pet|ocean)\/([a-z_]+)$/.exec(id);
+    const navigation=species?{bundle:'growth-portraits',path:`album/${species[1]}/${species[2]}`}:sharedNavigation[id];
     const currencyPath=id==='CU-01'?'art/coin':id==='CU-02'?'art/stamina':undefined;
     const name=navigation?navigation.bundle:id.startsWith('VS-')?'dialog-ui':currencyPath?'map-hud-ui':mapIcon?'map-features':id.startsWith('avatar:')?'map-marker-fx':/^(AV|XF)-/.test(id)?'growth-portraits':'growth-ui',key=name+':'+id;
-    const path=navigation?.path|| (id.startsWith('GF-')?'camp-garden/'+id.slice(3):id.startsWith('VS-')?'pavilion-corrections/'+id.slice(3):currencyPath|| (gift?'icons/gifts':mapIcon?'icons/'+id.slice(9):id.startsWith('avatar:')?'avatars/'+id.slice(7):'art/'+id));let ready=pending.get(key);
+    const path=navigation?.path|| (id.startsWith('VS-')?'pavilion-corrections/'+id.slice(3):currencyPath|| (gift?'icons/gifts':mapIcon?'icons/'+id.slice(9):id.startsWith('avatar:')?'avatars/'+id.slice(7):'art/'+id));let ready=pending.get(key);
     if(!ready){ready=growthBundle(name).then(b=>new Promise<SpriteFrame>((resolve,reject)=>b.load(path+'/spriteFrame',SpriteFrame,(e,a)=>{
         if(e||!a){reject(e||Error(id));return;}
         frames.set(id,a.addRef() as SpriteFrame);resolve(a);

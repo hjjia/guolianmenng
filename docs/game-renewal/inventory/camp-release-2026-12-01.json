@@ -1,0 +1,96 @@
+{
+  "branch": "release/classic-entry-2026-12-01",
+  "status": "implemented_and_verified",
+  "scope": "Camp main page and its former house-unlock progression and result shortcut. Daily check-in, activities and tasks remain in camp.",
+  "changes": [
+    "Clear flower-free jade mountains and waterfall background",
+    "Remove house stage nodes, construction/upgrade action and touch placement from the camp screen",
+    "Fox remains visible in unlocked camp and keeps dialogue and expressions",
+    "Inventory icons with quantities; crop names, planting instructions, state, timer, action and facility captions remain",
+    "Remove the persistent crop strip; tapping empty soil opens the native six-crop picker",
+    "Restore the original complete ContinuousField image and original eighteen plot positions/scales; no cropped or isolated soil tiles",
+    "Replace the three house milestones with daisy seeds, fertilizer and bellflower seeds at 1, 3 and 7 new main-stage first clears since camp opened. Existing order unlocks are alternative routes."
+  ],
+  "preserved": [
+    "Existing footer entrances: 合成工坊、每日任务、营地日常",
+    "Existing global bottom tabs",
+    "World map and level map scenes and entries",
+    "Global shop, backpack, battle layout and camp subpage layouts",
+    "Planting, order rewards, existing fertilizer purchases and cloud transaction format"
+  ],
+  "saveCompatibility": "Legacy house level/position fields and validators remain compatible; the camp screen no longer constructs or moves houses. Browsing and resizing do not rewrite saves.",
+  "nativeEditing": {
+    "CampUI.prefab": "CampLivingBackdrop artwork frame; existing footer unchanged",
+    "CampHomePage.prefab": "Fox, goal, inventory, on-demand crop picker and field viewport; original continuous field and facility entrances retained",
+    "CampGarden.prefab": "Same on-demand picker and original continuous field layout",
+    "CampGardenPlot.prefab": "Original native prefab preserved without new soil layers"
+  },
+  "art": {
+    "tool": "built-in imagegen",
+    "source": "art-handoff/camp-release-2026-12-01/masters/camp-garden-realm.png",
+    "prompt": "art-handoff/camp-release-2026-12-01/masters/background.prompt.txt",
+    "sourceSha256": "2e9775ba189560416efd408025316123a83e61342c975c136c514cd21097ec20",
+    "sourceBytes": 3379857,
+    "target": "assets/bundles/growth-ui/camp-home/camp-garden-realm.webp",
+    "targetSha256": "7f71013ed3dc6f5f95cdca8ae2daf290b21287e077b00f9f2759adf89eb1c434",
+    "bytes": 626966,
+    "width": 853,
+    "height": 1844,
+    "encoding": "WebP",
+    "quality": 88,
+    "previous": "art-handoff/camp-release-2026-12-01/before/background.webp",
+    "previousSha256": "f1bd94e58d9d2f2ae40047ea541e56c767a8dc78a1dcc8e6a3a5cd511c3bcf36",
+    "previousAsset": {
+      "backup": "art-handoff/camp-release-2026-12-01/before/background.webp",
+      "metadataBackup": "art-handoff/camp-release-2026-12-01/before/background.webp.meta",
+      "bytes": 226962,
+      "width": 720,
+      "height": 1097,
+      "sha256": "f1bd94e58d9d2f2ae40047ea541e56c767a8dc78a1dcc8e6a3a5cd511c3bcf36",
+      "metadataSha256": "5c6c65f35a0e194892e341aa79447f96bc20cabe0d8f44a859930d647c730903"
+    },
+    "metadata": {
+      "file": "assets/bundles/growth-ui/camp-home/camp-garden-realm.webp.meta",
+      "uuid": "fe8b7cef-f206-59ac-affe-eeacc87b500d"
+    },
+    "savedPercent": 81.45
+  },
+  "validation": {
+    "typecheck": "passed",
+    "unitTests": {
+      "passed": 732,
+      "failed": 0
+    },
+    "creatorWebBuild": "passed",
+    "mobileLayout": {
+      "passed": true,
+      "sizes": 3,
+      "wechatCapsuleVariants": 2,
+      "authoredStylesRetained": true,
+      "saveUnchanged": true
+    },
+    "gardenTouchFlows": 13,
+    "legacySaveAndNavigationFlows": 8,
+    "runtimeErrors": [],
+    "reports": "output/camp-release-2026-12-01",
+    "physicalWechatDevice": "not run",
+    "cropPicker": "Opening and cancelling do not write or spend; six crops can be selected and planted through native touch controls",
+    "originalFieldRestoredExactly": true,
+    "resultToCamp": "Passed native-touch victory to garden unlock, next milestone, reload and save preservation (unlocks/report.json)"
+  },
+  "preview": "http://127.0.0.1:63604/latest/",
+  "game": "http://127.0.0.1:18843/",
+  "published": false,
+  "field": {
+    "image": "assets/bundles/growth-ui/camp-garden/field.webp",
+    "rendering": "Original whole sprite, no crops or split pieces",
+    "layout": "Original 3 columns and 6 rows; eighteen positions and scales restored from the preserved prefab"
+  },
+  "rules": {
+    "backendBranch": "feat/unified-ui-2026-11-30",
+    "backendWorktree": "../gameapi",
+    "version": "5d92f7fc288d66eb1dcab518207c32f689b07e8850ce163bcf09ee3dd7d6ab3c",
+    "serverEngineTests": "passed",
+    "deployed": false
+  }
+}

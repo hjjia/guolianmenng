@@ -2,13 +2,14 @@
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { managedBrowser } = require('./helpers/managed-browser.cjs');
 const { wechatWebHost } = require('./helpers/wechat-web-host.cjs');
+const { useLaunchConfiguration } = require('./helpers/launch-configuration.cjs');
 const { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } = require('../../temp/gameplay-tests/gameplay/application/LocalPlaySession.js');
 const { LOCAL_CAMPAIGN } = require('../../temp/gameplay-tests/gameplay/levels/LocalLevelCatalog.js');
 const { freshHubState } = require('../../temp/gameplay-tests/ui/gameplay/GrowthHubState.js');
 const out = process.env.CAMP_RETIREMENT_OUTPUT || 'output/camp-decoration-retirement-2026-11-27/browser';
 fs.mkdirSync(out, { recursive: true });
 const native = JSON.parse(fs.readFileSync('assets/bundles/growth-ui/prefabs/CampHomePage.prefab'));
-const authoredPose = Object.fromEntries(['CampFox', 'CampDwelling'].map(name => {
+const authoredPose = Object.fromEntries(['CampFox'].map(name => {
     const node = native.find(o => o.__type__ === 'cc.Node' && o._name === name);
     return [name, { x: node._lpos.x, y: node._lpos.y, scale: node._lscale.x }];
 }));
@@ -17,7 +18,7 @@ function fixture() {
     let app = new LocalPlaySession(disk, LOCAL_CAMPAIGN), p = app.snapshot();
     p.wallet.coins = 50000; p.character.experience = 200000;
     for (let n = 1; n <= 10; n++) p.levels['fruit.intro.' + String(n).padStart(3, '0')] = { clears: 1, bestScore: 1000, bestStars: 2 };
-    p.campHome = { version: 1, revision: 5, baselineClears: 1, invited: true, houseLevel: 3,
+    p.campHome = { version: 1, revision: 5, baselineClears: 1, invited: true, houseLevel: 1, housePlacement: { u: .32, v: .64 },
         placement: { u: .05, v: .95, space: 'courtyard' }, foxPlacement: { u: .9, v: .1, space: 'courtyard', frame: 'open-camp' } };
     p.campInventory = { version: 1, revision: 3, nextId: 2, firstHomeGift: true,
         owned: { 'camp.leaf-ball': 1, 'camp.little-bell': 1, 'camp.flower-lantern': 1, 'camp.little-flowerpot': 1 },
@@ -30,13 +31,14 @@ function fixture() {
     const session = await managedBrowser({ headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
         args: ['--use-angle=swiftshader', '--enable-webgl'] });
     const page = await session.browser.newPage({ viewport: { width: 393, height: 852 }, hasTouch: true });
+    await useLaunchConfiguration(page, { account: { enabled: false }, developmentAccount: { enabled: false }, showAccountEntry: false });
     page.setDefaultTimeout(45000);
     const errors = [], checks = [], raw = fixture();
     page.on('pageerror', error => errors.push(error.message));
     page.on('console', message => { if (message.type() === 'error' && /TypeError|ReferenceError|SyntaxError/.test(message.text())) errors.push(message.text()); });
     const ready = async () => { await page.waitForFunction(() => f.h()?.ready && !f.h().busy && !f.h().loadingPageArt); await page.waitForTimeout(120); };
     const act = async (action, arg) => { await page.evaluate(({ action, arg }) => f.h().act(action, arg), { action, arg }); await ready(); };
-    const pose = () => page.evaluate(() => Object.fromEntries(['CampFox', 'CampDwelling'].map(name => {
+    const pose = () => page.evaluate(() => Object.fromEntries(['CampFox'].map(name => {
         const n = f.find(name); return [name, { x: n.position.x, y: n.position.y, scale: n.scale.x }];
     })));
     const archive = () => page.evaluate(() => f.cc.sys.localStorage.getItem(f.key));
@@ -65,6 +67,7 @@ function fixture() {
         await page.waitForFunction(() => f.get('MapFeaturesController')?.side && !f.get('MapFeaturesController').busy);
         await page.evaluate(() => f.get('MapFeaturesController').open('camp')); await ready();
         assert.deepEqual(await pose(), authoredPose); assert.equal(await archive(), raw);
+        assert.equal(await page.evaluate(() => !!f.get('CampHousePlacementView') || !!f.find('CampDwelling')), false);
         assert.equal(await page.evaluate(() => f.nodes(f.cc.director.getScene()).some(n => /^(CampDecorate|CampDecorationControls|CampStockFooter|CampFurnishings)$/.test(n.name))), false);
         checks.push('Old development placements are ignored; the fixed scene uses native positions without rewriting the archive.');
         const p = await point('CampFox'); await page.touchscreen.tap(p.x, p.y); await page.waitForTimeout(100);
@@ -80,7 +83,8 @@ function fixture() {
         }
         await cdp.detach(); await page.waitForTimeout(300);
         assert.deepEqual(await pose(), authoredPose); assert.equal(await archive(), raw);
-        checks.push('Real touch drags cannot move the fox or dwelling or save decoration data.');
+        assert.equal(await page.evaluate(() => !!f.get('CampHousePlacementView') || !!f.find('CampDwelling')), false);
+        checks.push('Real touch drags cannot move the fox or save decoration data.');
         await page.evaluate(() => {
             const n = f.find('CampFox'); n.setPosition(n.position.x + 17, n.position.y + 9); n.setScale(1.4, 1.4, 1);
             const label = f.get('CampHomeView').title; label.fontSize += 1; f.editedFont = label.fontSize;

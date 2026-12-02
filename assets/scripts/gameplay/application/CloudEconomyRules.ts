@@ -1,6 +1,7 @@
 import { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } from './LocalPlaySession';
 import type { LocalPlayProfile } from './LocalPlaySession';
 import { LOCAL_CAMPAIGN } from '../levels/LocalLevelCatalog';
+import { validDiscoveryReward } from './GardenDiscoveries';
 import { durableProfile, runSummary } from './GameTransactions';
 import type { DurableProfile, GameCommand, CloudRun, RunSummary } from './GameTransactions';
 import { prepareRewardDay } from './FeatureEconomy';
@@ -18,7 +19,7 @@ const ordinary = new Set(['acknowledgeDiscoveries','purchaseWorldUnlock','claimF
     'craftRegional','redeemCollection','setCollectionTarget','buyGrowthCosmetic','claimCommission','claimGrowthMilestone','claimFirstJourney','buyCoinLife',
     'purchaseBooster','purchaseOffer','claimSignIn','spin','claimGifts','prepareAdReward','cancelAdReward','redeemAdReward','setEquipment']);
 const boardCommands = new Set(['submit','useBooster','useHint','finishExploration','finalizeLoss']);
-const forbidden = new Set(['activeRun','initialBoard','suspendedRuns','pendingBattle','pendingMainBattle','cells','board']);
+const forbidden = new Set(['activeRun','initialBoard','suspendedRuns','pendingBattle','pendingMainBattle','pendingGardenBattles','cells','board']);
 function validateProjection(value: unknown): void {
     let count = 0;
     const visit = (node: unknown, depth: number): void => {
@@ -93,7 +94,10 @@ export function evaluate(input: EconomyInput): EconomyOutput {
                 ||!only(candidate.context,['runId','sequence','levelId','worldId','chapterId','rulesVersion','seed','themeId','rewards','starScores','side','fruitDew','fruitDewScore','forestReward','oceanReward','coinScore','life','growthRun','syncId'])
                 ||!only(candidate.summary,['runId','status','score','turn','steps','validConnections','boardRevision','hintSequence','boostersUsed','adSteps','lossFinalized'])
                 ||!only(candidate.summary.boostersUsed,['hammer','shuffle'])
-                ||candidate.settlement!==null&&!only(candidate.settlement,['runId','levelId','outcome','firstClear','score','stars','coins','experience','fruitDew','fruitDewJournal','fruitDewWelcome','forestEmblem','forestTreasure','tidalCrystal','growthReward']))throw Error('历史对局包含未支持字段。');
+                ||candidate.settlement!==null&&!only(candidate.settlement,['runId','levelId','outcome','firstClear','score','stars','coins','experience','fruitDew','fruitDewJournal','fruitDewWelcome','forestEmblem','forestTreasure','tidalCrystal','growthReward','discoveryReward']))throw Error('历史对局包含未支持字段。');
+            const reward = candidate.settlement?.discoveryReward;
+            if (reward !== undefined && (!validDiscoveryReward(reward, candidate.context.worldId) || candidate.settlement?.outcome !== 'won' || candidate.context.side))
+                throw Error('历史图鉴结算无效。');
             const c=candidate.context, level=c&&LOCAL_CAMPAIGN.resolve(c.levelId,p), s=candidate.summary;
             if(!level||id!==c.runId||id!=='local.'+c.sequence||!Number.isSafeInteger(c.sequence)||c.sequence<1||c.sequence>=p.nextRunSequence
                 ||c.worldId!==level.worldId||c.chapterId!==level.chapterId||c.themeId!==level.defaultThemeId||!c.rewards||!Array.isArray(c.starScores)||c.starScores.length!==2
@@ -148,7 +152,7 @@ export function evaluate(input: EconomyInput): EconomyOutput {
             }
             const target = command.name === 'start' ? active.app.level(command.args[0] as string) : undefined;
             const targetSide = command.name === 'startOrchardChallenge' || !!target?.side;
-            if (current && !current.settlement && !current.summary.lossFinalized && (current.summary.status === 'lost' || !current.context.side && !targetSide || current.context.levelId === command.args[0])) {
+            if (current && !current.settlement && !current.summary.lossFinalized && (current.summary.status === 'lost' || !current.context.side && !targetSide && current.context.worldId === target?.worldId || current.context.levelId === command.args[0])) {
                 const before = command.before?.runId === current.context.runId ? command.before : current.summary;
                 if (!before.boardRevision) current.lifeDebit = 0;
                 runs[currentRun] = active.app.applyRunSummary(current, { ...before, status: 'lost', lossFinalized: true }).run;
@@ -160,8 +164,12 @@ export function evaluate(input: EconomyInput): EconomyOutput {
             currentRun = run.context.runId;
             runs[currentRun] = { context: run.context, summary: runSummary(profile)!, settlement: run.settlement };
         } else if (command.name === 'leaveOrchardChallenge') {
-            if (current && command.before && !current.settlement && command.before.status === 'lost') runs[currentRun] = active.app.applyRunSummary(current, { ...command.before, lossFinalized: true }).run;
-            currentRun = Object.keys(runs).find(id => !runs[id].context.side && !runs[id].settlement && !runs[id].summary.lossFinalized) || '';
+            const side = previous?.context.side ? previous : current?.context.side ? current : undefined;
+            if (side && command.before && !side.settlement && command.before.status === 'lost') {
+                runs[side.context.runId] = active.app.applyRunSummary(side, { ...command.before, lossFinalized: true }).run;
+            }
+            currentRun = targetRun && !targetRun.context.side ? targetRun.context.runId
+                : command.beforeAttemptId ? '' : Object.keys(runs).find(id => !runs[id].context.side && !runs[id].settlement && !runs[id].summary.lossFinalized) || '';
         } else if (command.name === 'switchTheme') {
             if (!current || command.args[0] !== current.context.themeId) throw new Error('主题随所属乐园开放。');
         } else if (ordinary.has(command.name)) {

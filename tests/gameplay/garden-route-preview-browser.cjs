@@ -68,7 +68,7 @@ const worlds = [
             await page.waitForTimeout(150); await tap('world', world.theme); await mapReady(world.scene);
             const initial = await page.evaluate(() => {
                 const m = q.map(), v = q.view();
-                return { title: m.navigation.titleLabel.string, garden: m.gardenId, maxPreview: m.model.maxPreview,
+                return { title: m.header.placeLabel.string, garden: m.gardenId, maxPreview: m.model.maxPreview,
                     current: m.model.currentNumber, unlocked: m.model.unlockAll, levels: m.model.levels.map(item => [item.number, item.id]),
                     sections: v.landmarks.getComponentsInChildren(q.cc.Label).map(label => label.string) };
             });

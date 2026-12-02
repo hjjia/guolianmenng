@@ -24,6 +24,7 @@ export function mapDestination(profile: LocalPlayProfile, worldId?: string): Map
 export function gardenGateHint(gardenId: string, profile: LocalPlayProfile, language: GameLanguage): string {
     const world = GARDEN_WORLDS.find(item => item.districts.some(garden => garden.id === gardenId));
     if (!world) throw new Error('未知小园。');
+    if(worldIsOpen(world,profile)) return language==='en'?'Open':'已开放';
     const level = world.unlockLevel;
     if (!world.unlockCoins) return language === 'en' ? `Explorer level ${level}: unlock for free` : `探险等级达到 ${level} 级免费开放`;
     return language === 'en' ? `Unlock for ${world.unlockCoins} coins, or free at explorer level ${level}`

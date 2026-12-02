@@ -1,8 +1,9 @@
 import type { LocalPlayProfile } from './LocalPlaySession';
 import { campMainClearCount } from './CampHome';
-import { CAMP_CROPS, CAMP_CROP_IDS, CAMP_GARDEN_CATALOG_VERSION, CAMP_GARDEN_ORDERS, CAMP_GARDEN_PRODUCTS, campCrop, isCampCropId, campFertilizerReductionMs } from './CampGardenCatalog';
+import { CAMP_CROPS, CAMP_CROP_IDS, CAMP_GARDEN_CATALOG_VERSION, CAMP_GARDEN_MILESTONES, CAMP_GARDEN_ORDERS, CAMP_GARDEN_PRODUCTS, campCrop, isCampCropId, campFertilizerReductionMs } from './CampGardenCatalog';
 import type { CampCropId, CampGardenOrderId, CampGardenProductId } from './CampGardenCatalog';
 import { validLegacyCampGarden } from './CampGardenLegacy';
+import { shopPrice, validPurchaseQuantity } from './ShopPricing';
 
 export const CAMP_PLOT_COUNT = 18;
 const STARTER_PLOTS = [0, 1, 2], FIRST_GROW_MS = 300_000;
@@ -34,7 +35,7 @@ export type CampGardenAction = 'seeds' | 'open' | 'plant' | 'water' | 'fertilize
 export type CampGardenCommand = { revision: number } & (
     { type: 'claimSeeds' } | { type: 'open' | 'water' | 'fertilize' | 'harvest'; plot: number }
     | { type: 'plant'; plot: number; cropId: CampCropId } | { type: 'deliver'; orderId: CampGardenOrderId }
-    | { type: 'buy'; productId: CampGardenProductId; catalogVersion: number; coins: number }
+    | { type: 'buy'; productId: CampGardenProductId; catalogVersion: number; coins: number; quantity?: number }
 );
 export type CampCropStage = 'locked' | 'empty' | 'dry' | 'sprout' | 'bud' | 'bloom';
 const zeroStocks = (): Record<CampCropId, GardenStock> => Object.fromEntries(CAMP_CROP_IDS.map(id => [id, { seeds: 0, flowers: 0, planted: 0, harvested: 0 }])) as Record<CampCropId, GardenStock>;
@@ -53,8 +54,24 @@ export function projectCampGarden(value: CampGardenState): CampGardenStateV3 {
         plots: value.plots.map(crop => crop ? { ...crop, cropId: 'moon', growMs: crop.sequence === 1 ? FIRST_GROW_MS : 1_800_000 } : null) };
 }
 export function campGardenStocks(p: LocalPlayProfile): Record<CampCropId, GardenStock> { return p.campGarden ? projectCampGarden(p.campGarden).stocks : zeroStocks(); }
-const cropUnlocked = (s: CampGardenStateV3 | undefined, id: CampCropId): boolean => {
-    const required = campCrop(id).prerequisite; return !required || !!s?.completedOrders[required];
+function gardenMilestones(p: LocalPlayProfile, s: CampGardenStateV3 | undefined) {
+    const home = p.campHome;
+    const earned = home ? Math.max(0, campMainClearCount(p) - home.baselineClears) : 0;
+    return CAMP_GARDEN_MILESTONES.map(row => {
+        const crop = row.id === 'fertilizer' ? undefined : campCrop(row.id);
+        const productId = crop ? 'garden.seed.' + crop.id : 'garden.fertilizer';
+        const name = CAMP_GARDEN_PRODUCTS.find(product => product.id === productId)!.name;
+        const byGarden = crop ? !!(crop.prerequisite && s?.completedOrders[crop.prerequisite])
+            : !!(s?.completedOrders.welcome || s?.legacyOrdersCompleted || s?.purchases['garden.fertilizer']);
+        return { ...row, name, progress: Math.min(earned, row.clears), remaining: Math.max(0, row.clears - earned),
+            unlocked: !!home?.invited && (earned >= row.clears || byGarden),
+            reachedThisClear: !!home?.invited && earned === row.clears && !byGarden };
+    });
+}
+type GardenMilestones = ReturnType<typeof gardenMilestones>;
+const cropUnlocked = (s: CampGardenStateV3 | undefined, id: CampCropId, milestones: GardenMilestones): boolean => {
+    const required = campCrop(id).prerequisite;
+    return !required || !!s?.completedOrders[required] || milestones.some(row => row.id === id && row.unlocked);
 };
 const orderUnlocked = (s: CampGardenStateV3 | undefined, id: CampGardenOrderId): boolean => {
     const order = CAMP_GARDEN_ORDERS.find(row => row.id === id)!;
@@ -63,6 +80,12 @@ const orderUnlocked = (s: CampGardenStateV3 | undefined, id: CampGardenOrderId):
 
 export function campGardenStatus(p: LocalPlayProfile, now: number) {
     const s = p.campGarden && projectCampGarden(p.campGarden), stocks = s?.stocks || zeroStocks(), time = Math.max(now, s?.lastActionAt || 0);
+    const milestones = gardenMilestones(p, s);
+    const crops = CAMP_CROPS.map(row => {
+        const milestone = milestones.find(item => item.id === row.id);
+        return { ...row, ...stocks[row.id], unlocked: cropUnlocked(s, row.id, milestones),
+            unlockHint: milestone?.remaining ? '再首通' + milestone.remaining + '关，或' + row.unlockHint : row.unlockHint };
+    });
     const plots = Array.from({ length: CAMP_PLOT_COUNT }, (_, index) => {
         const crop = s?.plots[index], remainingMs = crop?.readyAt === undefined ? 0 : Math.max(0, crop.readyAt - time);
         const stage: CampCropStage = !(s?.opened || STARTER_PLOTS).includes(index) ? 'locked' : !crop ? 'empty' : crop.wateredAt === undefined ? 'dry'
@@ -81,12 +104,18 @@ export function campGardenStatus(p: LocalPlayProfile, now: number) {
         const prerequisiteName = row.prerequisite && CAMP_GARDEN_ORDERS.find(order => order.id === row.prerequisite)!.name;
         return { ...row, required, giftSeeds, prerequisiteName, unlocked, canDeliver: unlocked && required.every(item => item.have >= item.need) };
     });
-    const products = CAMP_GARDEN_PRODUCTS.map(row => ({ ...row, available: !!p.campHome?.invited && !!s && (!row.cropId || cropUnlocked(s, row.cropId)),
-        hint: !p.campHome?.invited ? '先邀请小狐入住营地' : !s ? '先领取小狐送的花种' : row.cropId && !cropUnlocked(s, row.cropId) ? campCrop(row.cropId).unlockHint : row.description,
-        owned: row.cropId ? stocks[row.cropId].seeds : s?.fertilizer || 0 }));
+    const fertilizerMilestone = milestones.find(row => row.id === 'fertilizer')!;
+    const products = CAMP_GARDEN_PRODUCTS.map(row => {
+        const crop = crops.find(item => item.id === row.cropId);
+        const unlocked = crop ? crop.unlocked : fertilizerMilestone.unlocked;
+        const unlockHint = crop ? crop.unlockHint : '再首通' + fertilizerMilestone.remaining + '关，或完成「第一束花」';
+        return { ...row, available: !!p.campHome?.invited && !!s && unlocked,
+            hint: !p.campHome?.invited ? '先邀请小狐照料花圃' : !s ? '先领取小狐送的花种' : unlocked ? row.description : unlockHint,
+            owned: crop ? crop.seeds : s?.fertilizer || 0 };
+    });
     const pendingSeeds = s ? Math.max(0, campMainClearCount(p) - s.claimedClears) : 3, first = orders[0];
     return { unlocked: !!p.campHome?.invited, started: !!s, revision: s?.revision || 0, seeds: s?.seeds || 0, flowers: s?.flowers || 0,
-        pendingSeeds, plots, orders, products, crops: CAMP_CROPS.map(row => ({ ...row, ...stocks[row.id], unlocked: cropUnlocked(s, row.id) })),
+        pendingSeeds, plots, orders, products, crops, milestones,
         orderSize: first.required.reduce((n, item) => n + item.need, 0), orderCoins: first.coins, canDeliver: orders.some(order => order.canDeliver),
         harvested: s?.harvestedCount || 0, opened: s?.opened.length || 3, openCost: 100 + 50 * ((s?.opened.length || 3) - 3), coins: p.wallet.coins, fertilizer: s?.fertilizer || 0 };
 }
@@ -98,11 +127,12 @@ export function isCampGardenCommand(value: unknown): value is CampGardenCommand 
     if (!count(command.revision) || !count(command.revision + 1)) return false;
     const keys: Record<string, string[]> = { claimSeeds: [], open: ['plot'], water: ['plot'], fertilize: ['plot'], harvest: ['plot'], plant: ['plot', 'cropId'], deliver: ['orderId'], buy: ['productId', 'catalogVersion', 'coins'] };
     const fields = Object.prototype.hasOwnProperty.call(keys, command.type) ? keys[command.type] : undefined;
-    if (!fields || Object.keys(command).some(key => !['type', 'revision', ...fields].includes(key))) return false;
+    if (!fields || Object.keys(command).some(key => !['type', 'revision', ...fields, ...(command.type === 'buy' ? ['quantity'] : [])].includes(key))) return false;
     if ('plot' in command && (!count(command.plot) || command.plot >= CAMP_PLOT_COUNT)) return false;
     if (command.type === 'plant' && !isCampCropId(command.cropId)) return false;
     if (command.type === 'deliver' && !CAMP_GARDEN_ORDERS.some(row => row.id === command.orderId)) return false;
     if (command.type === 'buy' && (!CAMP_GARDEN_PRODUCTS.some(row => row.id === command.productId) || !count(command.catalogVersion) || !count(command.coins))) return false;
+    if (command.type === 'buy' && command.quantity !== undefined && !validPurchaseQuantity(command.quantity)) return false;
     return fields.every(field => Object.prototype.hasOwnProperty.call(command, field));
 }
 function freshGarden(p: LocalPlayProfile, now: number): CampGardenStateV3 {
@@ -126,9 +156,10 @@ export function applyCampGarden(p: LocalPlayProfile, command: CampGardenCommand,
         s.stocks.moon.seeds += status.pendingSeeds; s.claimedClears = campMainClearCount(p);
     } else if (command.type === 'buy') {
         const offer = status.products.find(row => row.id === command.productId)!;
-        if (!offer.available || command.catalogVersion !== CAMP_GARDEN_CATALOG_VERSION || command.coins !== offer.coins || coins < offer.coins) return false;
-        coins -= offer.coins; s.purchases[offer.id]++;
-        if (offer.cropId) s.stocks[offer.cropId].seeds += offer.amount; else s.fertilizer += offer.amount;
+        const quantity = command.quantity ?? 1, price = shopPrice(offer, quantity, now);
+        if (!offer.available || !price || command.catalogVersion !== CAMP_GARDEN_CATALOG_VERSION || command.coins !== price.unitCoins || coins < price.totalCoins) return false;
+        coins -= price.totalCoins; s.purchases[offer.id] += quantity;
+        if (offer.cropId) s.stocks[offer.cropId].seeds += offer.amount * quantity; else s.fertilizer += offer.amount * quantity;
     } else if (command.type === 'deliver') {
         const offer = status.orders.find(row => row.id === command.orderId);
         if (!offer?.canDeliver) return false;
@@ -148,7 +179,7 @@ export function applyCampGarden(p: LocalPlayProfile, command: CampGardenCommand,
         } else if (!s.opened.includes(plot)) return false;
         else if (command.type === 'plant') {
             const stock = s.stocks[command.cropId];
-            if (crop || !cropUnlocked(s, command.cropId) || stock.seeds < 1) return false;
+            if (crop || !status.crops.find(row => row.id === command.cropId)?.unlocked || stock.seeds < 1) return false;
             stock.seeds--; stock.planted++; s.plantedCount++;
             s.plots[plot] = { sequence: s.plantedCount, cropId: command.cropId, growMs: s.plantedCount === 1 ? FIRST_GROW_MS : campCrop(command.cropId).growMs, plantedAt: time };
         } else if (command.type === 'water') {
@@ -204,6 +235,7 @@ export function validCampGarden(p: LocalPlayProfile): boolean {
     for (const order of CAMP_GARDEN_ORDERS) {
         if (order.once && s.completedOrders[order.id] > 1 || s.completedOrders[order.id] && order.prerequisite && !s.completedOrders[order.prerequisite]) return false;
     }
+    const milestones = gardenMilestones(p, s);
     const legacyDelivered = s.legacyOrdersCompleted ? 1 + 3 * (s.legacyOrdersCompleted - 1) : 0;
     for (const id of CAMP_CROP_IDS) {
         const stock = s.stocks[id], initial = id === 'moon' ? 3 + s.claimedClears - s.baselineClears : 0;
@@ -212,7 +244,7 @@ export function validCampGarden(p: LocalPlayProfile): boolean {
         const delivered = (id === 'moon' ? legacyDelivered : 0) + CAMP_GARDEN_ORDERS.reduce((n, row) => n + (row.required[id] || 0) * s.completedOrders[row.id], 0);
         if (stock.seeds !== initial + bought + rewarded + stock.harvested - stock.planted || stock.flowers !== stock.harvested - delivered
             || stock.harvested > stock.planted || s.plots.filter(crop => crop?.cropId === id).length !== stock.planted - stock.harvested
-            || !cropUnlocked(s, id) && (stock.seeds || stock.flowers || stock.planted || stock.harvested)) return false;
+            || !cropUnlocked(s, id, milestones) && (stock.seeds || stock.flowers || stock.planted || stock.harvested)) return false;
     }
     const total = (key: keyof GardenStock): number => CAMP_CROP_IDS.reduce((n, id) => n + s.stocks[id][key], 0);
     const orderFertilizer = CAMP_GARDEN_ORDERS.reduce((n, row) => n + row.fertilizer * s.completedOrders[row.id], 0);
@@ -224,10 +256,10 @@ export function validCampGarden(p: LocalPlayProfile): boolean {
     return s.plots.every((crop, index) => {
         if (crop === null) return true;
         if (!crop || !s.opened.includes(index) || !isCampCropId(crop.cropId) || !count(crop.sequence) || crop.sequence < 1 || crop.sequence > s.plantedCount
-            || sequences.has(crop.sequence) || !count(crop.plantedAt) || crop.plantedAt > s.lastActionAt || !cropUnlocked(s, crop.cropId)) return false;
+            || sequences.has(crop.sequence) || !count(crop.plantedAt) || crop.plantedAt > s.lastActionAt || !cropUnlocked(s, crop.cropId, milestones)) return false;
         sequences.add(crop.sequence);
         const expected = crop.sequence === 1 ? FIRST_GROW_MS : crop.sequence <= s.legacyPlantCount ? 1_800_000 : campCrop(crop.cropId).growMs;
-        if (crop.growMs !== expected || crop.sequence <= Math.max(1, s.legacyPlantCount) && crop.cropId !== 'moon') return false;
+        if (crop.growMs !== expected || crop.sequence <= s.legacyPlantCount && crop.cropId !== 'moon') return false;
         if (crop.wateredAt === undefined) return crop.readyAt === undefined && crop.fertilizedAt === undefined;
         if (!count(crop.wateredAt) || crop.wateredAt < crop.plantedAt || crop.wateredAt > s.lastActionAt || !count(crop.readyAt)
             || crop.readyAt !== crop.wateredAt + crop.growMs - (crop.fertilizedAt === undefined ? 0 : campFertilizerReductionMs(crop.growMs))) return false;

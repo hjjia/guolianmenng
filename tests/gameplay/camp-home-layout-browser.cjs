@@ -12,7 +12,10 @@ function fixture() {
     profile.wallet.coins = 580;
     profile.levels['fruit.intro.001'] = { clears: 1, bestScore: 1000, bestStars: 2 };
     profile.campHome = { version: 1, revision: 1, baselineClears: 1, invited: true, houseLevel: 0 };
-    return JSON.stringify(profile);
+    storage.setItem(LOCAL_PLAY_SAVE_KEY, JSON.stringify(profile));
+    const app = new LocalPlaySession(storage, LOCAL_CAMPAIGN);
+    assert.equal(app.campGardenCommand({ type: 'claimSeeds', revision: 0 }), true);
+    return JSON.stringify(app.snapshot());
 }
 (async () => {
     fs.mkdirSync(output, { recursive: true });
@@ -34,7 +37,10 @@ function fixture() {
         await page.waitForFunction(() => f.get('MapFeaturesController')?.side && !f.get('MapFeaturesController').busy);
         await page.evaluate(() => f.get('MapFeaturesController').open('camp'));
         await page.waitForFunction(() => f.h()?.ready && !f.h().busy && !f.h().loadingPageArt);
-        await page.evaluate(() => { f.get('CampHomeView').title.fontSize += 1; f.get('CampGardenView').stock.fontSize += 1; });
+        const original = await page.evaluate(() => {
+            const home=f.get('CampHomeView'), old={title:home.title.fontSize,level:home.level.fontSize};
+            home.title.fontSize++; home.level.fontSize++; return old;
+        });
         for (const capsule of [false, true]) for (const size of [{ width: 360, height: 640 }, { width: 390, height: 844 }, { width: 430, height: 932 }]) {
             await page.setViewportSize(size);
             await page.evaluate(capsule => {
@@ -43,26 +49,32 @@ function fixture() {
             }, capsule);
             await page.waitForTimeout(250);
             const result = await page.evaluate(() => {
-                const rect = name => { const b = f.find(name).getComponent(f.cc.UITransform).getBoundingBoxToWorld(); return { xMin: b.xMin, xMax: b.xMax, yMin: b.yMin, yMax: b.yMax, width: b.width, height: b.height }; };
-                return { title: rect('CampGoalTitle'), note: rect('CampGoalNote'), progress: rect('CampGoalProgress'), goal: rect('CampGoal'), primary: rect('CampPrimary'), hero: rect('CampWorldViewport'), garden: rect('CampGarden'), field: rect('FieldViewport'), firstPlot: rect('Plot_0'), footer: rect('HomeFooter'), titleFont: f.get('CampHomeView').title.fontSize, stockFont: f.get('CampGardenView').stock.fontSize };
+                const rect = name => {
+                    const transform = f.find(name).getComponent(f.cc.UITransform);
+                    const box = transform.getBoundingBox(), parent = transform.node.parent.getComponent(f.cc.UITransform);
+                    const min = parent.convertToWorldSpaceAR(new f.cc.Vec3(box.xMin,box.yMin));
+                    const max = parent.convertToWorldSpaceAR(new f.cc.Vec3(box.xMax,box.yMax));
+                    return { xMin:min.x, xMax:max.x, yMin:min.y, yMax:max.y };
+                };
+                return { title: rect('CampGoalTitle'), note: rect('CampGoalNote'), progress: rect('CampGoalProgress'), goal: rect('CampGoal'), primary: rect('CampPrimary'), hero: rect('CampFox'), level: rect('CampLevel'), field: rect('FieldViewport'), firstPlot: rect('Plot_0'), footer: rect('GlobalNavigation'), titleFont: f.get('CampHomeView').title.fontSize, levelFont: f.get('CampHomeView').level.fontSize };
             });
             assert.ok(result.title.yMin >= result.note.yMax - 1, 'goal title must not overlap its note');
             assert.ok(result.note.yMin >= result.progress.yMax - 1, 'goal note must not overlap the progress');
-            assert.ok(result.primary.xMin >= result.title.xMax, 'primary action must remain outside the goal text');
-            assert.ok(result.garden.yMax + 1 <= result.hero.yMin, 'garden must remain separate from the courtyard');
-            assert.ok(result.garden.yMin >= result.footer.yMax + 1, 'garden actions must remain above facilities');
+            assert.ok(result.primary.yMax <= result.title.yMin + 1, 'wish action below dialogue');
+            assert.ok(result.hero.xMax <= result.goal.xMin + 1 && result.field.yMax <= result.goal.yMin + 1, 'fox beside the card, field below');
+            assert.ok(result.field.yMin >= result.footer.yMax - 1, 'field above navigation');
             assert.ok(result.firstPlot.yMin >= result.field.yMin - 1 && result.firstPlot.yMax <= result.field.yMax + 1, 'the first playable plot must be fully visible');
-            assert.equal(result.titleFont, 32); assert.equal(result.stockFont, 27);
+            assert.equal(result.titleFont, original.title+1); assert.equal(result.levelFont, original.level+1);
             assert.equal(await page.evaluate(key => f.cc.sys.localStorage.getItem(key), LOCAL_PLAY_SAVE_KEY), raw, 'viewing and resizing must not write player progress');
             layouts.push({ ...size, capsule, ...result });
             await page.screenshot({ path: `${output}/camp-${size.width}x${size.height}${capsule ? '-wechat' : ''}.png` });
         }
         assert.deepEqual(errors, []);
         await page.setViewportSize({ width: 390, height: 844 });
-        await page.evaluate(() => {
-            globalThis.wx = undefined; f.get('CampHomeView').title.fontSize = 31; f.get('CampGardenView').stock.fontSize = 26;
+        await page.evaluate(original => {
+            globalThis.wx = undefined; f.get('CampHomeView').title.fontSize = original.title; f.get('CampHomeView').level.fontSize = original.level;
             f.h().editorView.fit(); f.h().editorView.flush();
-        });
+        }, original);
         await page.waitForTimeout(200); await page.screenshot({ path: `${output}/preview.png` });
         fs.writeFileSync(`${output}/report.json`, JSON.stringify({ status: 'passed', export: process.env.COCOS_WECHAT_EXPORT, realWechatDeviceVerified: false, layouts, authoredStylesRetained: true, playerSaveUnchanged: true, errors }, null, 2) + '\n');
         console.log('营地布局验收通过：三种手机尺寸、微信胶囊安全区、任务与进度无重叠、首块花田完整可见、作者字体与存档保留。');

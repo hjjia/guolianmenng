@@ -1,3 +1,5 @@
+import type { CoinPrice } from './ShopPricing';
+
 /** Shared local/server rules; native assets own presentation. */
 export const CAMP_GARDEN_CATALOG_VERSION = 2;
 export const CAMP_CROP_IDS = ['moon', 'daisy', 'bell', 'orchid', 'peony', 'lotus'] as const;
@@ -31,7 +33,7 @@ export const CAMP_GARDEN_ORDERS: readonly CampGardenOrderDefinition[] = [
     { id: 'frost', name: '霜雪来信', required: { peony: 1, orchid: 1 }, coins: 1000, fertilizer: 2, prerequisite: 'daylight', once: true, rewardSeeds: { lotus: 1 }, unlocks: 'lotus' },
     { id: 'lotus', name: '霜雪花束', required: { lotus: 1 }, coins: 1200, fertilizer: 1, prerequisite: 'frost' },
 ];
-export interface CampGardenProduct { id: CampGardenProductId; name: string; cropId?: CampCropId; amount: number; coins: number; art: string; description: string; }
+export interface CampGardenProduct extends CoinPrice { id: CampGardenProductId; name: string; cropId?: CampCropId; amount: number; art: string; description: string; }
 export const CAMP_GARDEN_PRODUCTS: readonly CampGardenProduct[] = [
     { id: 'garden.seed.moon', name: '月露花种', cropId: 'moon', amount: 3, coins: 90, art: 'GF-bloom', description: '每包3粒。普通成长2小时，收获返还花种。' },
     { id: 'garden.seed.daisy', name: '晨露雏菊花种', cropId: 'daisy', amount: 3, coins: 60, art: 'GF-daisy-bloom', description: '每包3粒。成长30分钟，适合短时种植。' },
@@ -42,5 +44,11 @@ export const CAMP_GARDEN_PRODUCTS: readonly CampGardenProduct[] = [
     { id: 'garden.fertilizer', name: '花肥', amount: 3, coins: 90, art: 'GF-seeds', description: '每包3份。每株一次，缩短三分之一成长时间，最多2小时。' },
 ];
 export const campCrop = (id: CampCropId): CampCropDefinition => CAMP_CROPS.find(row => row.id === id)!;
+/** New main-stage clears since camp opened, using the original three milestone thresholds. */
+export const CAMP_GARDEN_MILESTONES = [
+    { id: 'daisy', clears: 1, en: 'Daisy seeds' },
+    { id: 'fertilizer', clears: 3, en: 'Fertilizer' },
+    { id: 'bell', clears: 7, en: 'Bellflower seeds' },
+] as const;
 export const isCampCropId = (id: unknown): id is CampCropId => typeof id === 'string' && CAMP_CROP_IDS.includes(id as CampCropId);
 export const campFertilizerReductionMs = (growMs: number): number => Math.min(growMs / 3, 2 * 3600_000);

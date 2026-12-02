@@ -3,7 +3,7 @@ import { AccountError } from './types';
 
 export interface StateSnapshot<Profile, Run> {
     exists: boolean; game_id: string; player_id: string; profile: Profile | null;
-    runs: Record<string, Run>; current_run: string; version: number; rules_version: string;
+    runs: Record<string, Run>; current_run: string; version: number; rules_version: string; command_contract?: string;
     write_generation: number; device_id: string; result?: unknown; updated_at: string | null;
 }
 export interface StateOperation {

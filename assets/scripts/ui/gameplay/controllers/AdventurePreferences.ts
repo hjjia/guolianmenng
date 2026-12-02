@@ -22,6 +22,7 @@ export interface AdventurePreferences extends WorldExperienceReminderState {
     battleGuideSeen: boolean;
     seenBattleLessons: string[];
     location: 'game' | 'map';
+    homeWorldId?: string;
     mapWorldId: string;
     mapDistrictId: string;
 }
@@ -64,6 +65,7 @@ export function loadPreferences(storage: LocalStoragePort): AdventurePreferences
             value.guideSeen = saved.guideSeen;
         if (saved.location === 'game' || saved.location === 'map')
             value.location = saved.location;
+        if (GARDEN_WORLDS.some(world => world.id === saved.homeWorldId)) value.homeWorldId = saved.homeWorldId;
         if (typeof saved.mapWorldId === 'string' && GARDEN_WORLDS.some(world => world.id === saved.mapWorldId))
             value.mapWorldId = saved.mapWorldId;
         if (typeof saved.mapDistrictId === 'string' && GARDEN_WORLDS.some(world => world.districts.some(d => d.id === saved.mapDistrictId)))

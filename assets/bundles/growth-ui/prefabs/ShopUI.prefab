@@ -4070,6 +4070,9 @@
     },
     "_children": [
       {
+        "__id__": 322
+      },
+      {
         "__id__": 125
       }
     ],
@@ -4087,8 +4090,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 44,
-      "y": -13,
+      "x": 37,
+      "y": -34,
       "z": 0
     },
     "_lrot": {
@@ -4128,8 +4131,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 80,
-      "height": 80
+      "width": 94,
+      "height": 94
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -4239,7 +4242,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "31bf8744-6f76-5b81-a46f-4138c1b93f24@f9941",
+      "__uuid__": "c7f60fa3-97d7-446b-afc4-58d019862d17@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -4317,7 +4320,7 @@
       "__id__": 118
     },
     "_children": [],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 131
@@ -4405,13 +4408,13 @@
       "b": 52,
       "a": 255
     },
-    "_string": "营地",
+    "_string": "图鉴",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 34,
     "_fontSize": 34,
     "_fontFamily": "Ma Shan Zheng",
-    "_lineHeight": 40.8,
+    "_lineHeight": 39,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
@@ -5719,7 +5722,7 @@
       "b": 52,
       "a": 255
     },
-    "_string": "世界",
+    "_string": "关卡",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 34,
@@ -7153,5 +7156,142 @@
   {
     "__type__": "cc.CompPrefabInfo",
     "fileId": "c6000d83642aba6c44f2f6"
+  },
+  {
+    "__type__": "cc.Node",
+    "_name": "FlowerSaucer",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_parent": {
+      "__id__": 123
+    },
+    "_children": [],
+    "_active": false,
+    "_components": [
+      {
+        "__id__": 323
+      },
+      {
+        "__id__": 324
+      }
+    ],
+    "_prefab": {
+      "__id__": 325
+    },
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": 10.4,
+      "y": -64,
+      "z": 0
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_mobility": 0,
+    "_layer": 33554432,
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_id": ""
+  },
+  {
+    "__type__": "cc.UITransform",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 322
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 326
+    },
+    "_contentSize": {
+      "__type__": "cc.Size",
+      "width": 59.2,
+      "height": 16
+    },
+    "_anchorPoint": {
+      "__type__": "cc.Vec2",
+      "x": 0,
+      "y": 1
+    },
+    "_id": ""
+  },
+  {
+    "__type__": "cc.Sprite",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 322
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 327
+    },
+    "_visFlags": 0,
+    "_customMaterial": null,
+    "_srcBlendFactor": 2,
+    "_dstBlendFactor": 4,
+    "_color": {
+      "__type__": "cc.Color",
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "_spriteFrame": {
+      "__uuid__": "5494f3c7-f620-5143-a476-f01e0146acc6@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "_type": 0,
+    "_fillType": 0,
+    "_sizeMode": 0,
+    "_fillCenter": {
+      "__type__": "cc.Vec2",
+      "x": 0,
+      "y": 0
+    },
+    "_fillStart": 0,
+    "_fillRange": 1,
+    "_isTrimmedMode": false,
+    "_useGrayscale": false,
+    "_atlas": null,
+    "_id": ""
+  },
+  {
+    "__type__": "cc.PrefabInfo",
+    "root": {
+      "__id__": 1
+    },
+    "asset": {
+      "__id__": 0
+    },
+    "fileId": "e369374195b4b2ec4f2316",
+    "instance": null,
+    "targetOverrides": null,
+    "nestedPrefabInstanceRoots": null
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "a02570253d878e4b593e26"
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "a574c6f815f33aa59723fb"
   }
 ]

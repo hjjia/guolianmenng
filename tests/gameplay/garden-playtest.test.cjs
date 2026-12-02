@@ -16,16 +16,16 @@ test('normal progression is the default across entry, world and garden maps with
     assert.equal(GARDEN_PLAYTEST.unlockAll, false);
     const { storage, app } = fixture(), profile = app.snapshot(), raw = storage.getItem(LOCAL_PLAY_SAVE_KEY);
     assert.equal(app.canEnter('fruit.intro.001'), true);
-    for (const id of ['fruit.intro.002', 'pet.intro.001', 'ocean.intro.050']) {
+    for (const id of ['fruit.intro.002', 'pet.intro.002', 'ocean.intro.050']) {
         assert.equal(app.canEnter(id), false);
         assert.throws(() => app.start(id), /尚未开放/);
     }
-    assert.deepEqual(atlasRegions(profile).map(r => r.revealed), [true, false, false]);
+    assert.deepEqual(atlasRegions(profile).map(r => r.revealed), [true, true, true]);
     assert.deepEqual(parkAvailability('fruit', profile).gardens, [true, true, true]);
-    assert.equal(parkAvailability('forest', profile).open, false);
-    assert.equal(parkAvailability('ocean', profile).open, false);
-    assert.throws(() => mapDestination(profile, 'world.pet'), /尚未开放/);
-    assert.throws(() => gardenMapModel('chapter.pet.advanced', profile, id => app.canEnter(id)), /尚未开放/);
+    assert.equal(parkAvailability('forest', profile).open, true);
+    assert.equal(parkAvailability('ocean', profile).open, true);
+    assert.equal(mapDestination(profile, 'world.pet').worldId, 'world.pet');
+    assert.equal(app.canEnter('pet.advanced.001'), false);
     const model = gardenMapModel('chapter.fruit.intro', profile, id => app.canEnter(id));
     assert.equal(model.maxPreview, 21);
     assert.equal(gardenMapItem(model, 1).state, 'current');
@@ -86,10 +86,10 @@ test('a skipped test level starts and resumes exactly, and disabling the bypass 
         assert.equal(restored.canEnter('ocean.intro.050'), false);
         assert.equal(restored.canEnter('fruit.intro.002'), false);
         assert.equal(restored.canEnter('fruit.intro.001'), true);
-        assert.throws(() => gardenMapModel('chapter.ocean.master', restored.snapshot(), id => restored.canEnter(id)), /尚未开放/);
+        assert.equal(restored.canEnter('ocean.master.001'), false);
         const normal = gardenMapModel('chapter.fruit.intro', restored.snapshot(), id => restored.canEnter(id));
         assert.equal(normal.maxPreview, 21); assert.equal(gardenMapItem(normal, 2).state, 'locked');
-        assert.deepEqual(atlasRegions(restored.snapshot()).map(r => r.revealed), [true, false, false]);
+        assert.deepEqual(atlasRegions(restored.snapshot()).map(r => r.revealed), [true, true, true]);
         assert.equal(storage.getItem(LOCAL_PLAY_SAVE_KEY), raw);
     } finally { GARDEN_PLAYTEST.unlockAll = true; }
 });

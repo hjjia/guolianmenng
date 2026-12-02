@@ -1,13 +1,11 @@
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
-import { gameStorage } from './GameAccountRuntime';
+import { gameAccount, gameStorage, observeGameSync, reconcileIdleMapProgress, showAccountDiagnostics } from './GameAccountRuntime';
 import { currentRunInfo } from '../../gameplay/application/DeferredBattle';
 import { _decorator, Component, Game, Node, game, isValid, sys, view } from 'cc';
-import { LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
-import { journeyGoal } from '../../gameplay/application/JourneyGoals';
+import { LOCAL_PLAY_SAVE_KEY, LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
 import { worldExperienceInvitationDue } from '../../gameplay/application/WorldExperience';
-import type { GrowthWorld } from '../../gameplay/application/GrowthCatalog';
 import { activeCampaign, LocalLevel, recommendedLevel } from '../../gameplay/levels/LocalLevelCatalog';
-import { GARDEN_WORLDS, GARDEN_PLAYTEST, gardenDistrict, gardenIsOpen, worldIsOpen } from '../../gameplay/levels/WorldCatalog';
+import { GARDEN_WORLDS, GARDEN_PLAYTEST, gardenWorld, gardenDistrict, gardenIsOpen, worldIsOpen } from '../../gameplay/levels/WorldCatalog';
 import { GameDialogs, DialogKind, DialogVariant } from './GameDialogs';
 import { GameplayUIArt } from './GameplayAssets';
 import { GameTextKey, gameText } from './GameText';
@@ -51,6 +49,7 @@ export class MapPageController extends Component implements CommonDialogContext 
     private footer: MapContinueView | null = null;
     private marker: MapProgressMarkerView | null = null;
     private atlas: AtlasMapView | null = null;
+    private stopObservingSync?: () => void;
     private readonly settings = new SettingsDialog(this);
     private readonly journey = new JourneyDialog(this);
     private readonly locked = new LockedGardenDialog(this);
@@ -86,12 +85,19 @@ export class MapPageController extends Component implements CommonDialogContext 
         this.node.on(MAP_PAGE_READY,this.scheduleExperienceReminder,this);
         game.on(Game.EVENT_SHOW, this.show, this);
         view.on('canvas-resize', this.resize, this);
-        try { this.reloadProgress(); }
+        try {
+            this.reloadProgress();
+            if (gameAccount()?.mode === 'wechat' && showAccountDiagnostics() && !activeCampaign().saveKey && !gameStorage().getItem(LOCAL_PLAY_SAVE_KEY)) {
+                this.message(this.preferences.language === 'en' ? 'You can play while your cloud save loads.' : '云存档尚未取回，可以先玩');
+            }
+        }
         catch (error) { this.busy = true; this.footer?.render(this.t('continueAdventure'), false); this.message(error instanceof Error && error.message.startsWith('体力不足') ? '体力不足，请点击体力补充' : this.t('loadError')); console.warn('[MapPageController]', error); }
+        this.stopObservingSync = observeGameSync(() => { if (this.applyCloudProgress()) this.refreshView(); });
         this.scheduleExperienceReminder();
     }
     protected onDestroy(): void {
         this.alive = false; this.modalVersion++;
+        this.stopObservingSync?.();
         this.node.off(MAP_PAGE_READY,this.scheduleExperienceReminder,this);
         if (this.atlas && isValid(this.atlas, true) && this.atlas.node) {
             this.atlas.rememberVisit(); this.atlas.node.off(PARK_GARDEN_CLICK, this.gardenClick, this);
@@ -111,16 +117,22 @@ export class MapPageController extends Component implements CommonDialogContext 
 
     reloadProgress(): void { this.app = LocalPlaySession.browse(gameStorage(), activeCampaign()); this.refreshView(); }
 
+    private applyCloudProgress(): boolean {
+        if (!this.alive || !this.app || this.busy || this.dialogs?.root.active || !reconcileIdleMapProgress()) return false;
+        this.preferences = loadPreferences(sys.localStorage);
+        return true;
+    }
+
     refreshView(): void {
         if (!this.app) return;
+        this.applyCloudProgress();
         const profile = this.app.snapshot();
         const destination = this.atlas ? mapDestination(profile) : null;
         if (destination) this.atlas!.render(profile, this.preferences.language, destination.gardenId);
-        this.header?.render(profile, false, this.preferences.language);
-        this.footer?.render(this.preferences.language === 'en' ? 'Continue' : this.t('continueAdventure'), !this.busy && !this.dialogs?.root.active);
-        const goal=journeyGoal(profile,this.level.worldId as GrowthWorld,this.preferences.language==='en',
-            {experienceState:this.preferences,prioritizeExperience:true});
-        this.footer?.showJourney(goal.title+'\n'+goal.detail);
+        this.header?.render(profile, false, this.preferences.language, this.preferences);
+        const level = this.level, run = currentRunInfo(profile);
+        this.footer?.renderRoute(gardenWorld(level.worldId).name[this.preferences.language], level.order,
+            run?.context.levelId === level.id && run.board.status === 'ready', this.preferences.language === 'en', !this.busy && !this.dialogs?.root.active);
         if (this.marker) {
             if (this.atlas && destination) {
                 this.marker.showBuilding(this.atlas.entry(destination.gardenId), this.preferences.avatar, false,this.preferences.avatarFrame);

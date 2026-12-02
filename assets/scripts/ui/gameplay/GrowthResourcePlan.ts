@@ -1,3 +1,4 @@
+import { gardenAlbum } from '../../gameplay/application/GardenDiscoveries';
 import { COLLECTION_AVATARS, GROWTH_WORLDS, JOURNEY_STAMPS, REGIONAL_MATERIALS, growthCosmetics } from '../../gameplay/application/GrowthCatalog';
 import type { LocalPlayProfile } from '../../gameplay/application/LocalPlaySession';
 import type { AvatarId } from '../../gameplay/application/GardenWorkshop';
@@ -30,11 +31,10 @@ export function growthPageArt(state:HubState, profile:LocalPlayProfile, preferen
         }
         case 'workshop':
             add(badge(state.world));REGIONAL_MATERIALS.filter(m=>m.world===state.world).forEach(m=>add(m.art));
-            { const target=COLLECTION_AVATARS.find(a=>a.id===profile.growth?.target);if(target)add(target.art); }
             break;
         case 'collection':
             if(!includeThumbnails)break;
-            if(state.collectionTab==='avatars')COLLECTION_AVATARS.filter(a=>a.world===state.world).forEach(a=>add(a.art));
+            if(state.collectionTab==='avatars')gardenAlbum(profile,state.world).forEach(row=>add(row.art));
             else growthCosmetics.filter(c=>state.collectionTab==='frames'?c.kind==='frame':c.kind==='background'&&(c.coins>0||c.id==='background.'+suffix(state.world))).forEach(c=>add(c.art));
             break;
         case 'backpack':
@@ -52,8 +52,8 @@ export function growthPrefetchArt(scene:string, state:HubState, profile:LocalPla
     const art = (page:HubPage, options:Partial<HubState> = {}):string[] =>
         growthPageArt({ ...state, ...options }, profile, preferences, catalog, page);
     if(scene==='Shop' && catalog) {
-        const categories = catalog.categories.filter(category => category.id !== 'avatars').map(category => category.id);
-        return [...categories, 'avatars'].flatMap(shopCategory => art('supply', { shopCategory, shopWorld: 'all' }));
+        const categories = catalog.categories.map(category => category.id);
+        return categories.flatMap(shopCategory => art('supply', { shopCategory, shopWorld: 'all' }));
     }
     if(scene==='Backpack')return art('backpack', { bagTab: 'all', bagWorld: 'all', bagCosmetic: 'all' });
     if(scene==='Camp') {

@@ -9,8 +9,8 @@ function storage(){return {values:new Map(),writes:0,fail:false,getItem(k){retur
 function fixture(records){const disk=storage(),app=new LocalPlaySession(disk, LOCAL_CAMPAIGN),value=app.snapshot();value.levels=records;disk.setItem(LOCAL_PLAY_SAVE_KEY,JSON.stringify(value));return {disk,app:new LocalPlaySession(disk, LOCAL_CAMPAIGN)};}
 const completed=ids=>Object.fromEntries(ids.map(id=>[id,{clears:1,bestStars:1,bestScore:100}]));
 
-test('three world routes open for free at XP levels one, ten and eighteen without inner garden gates',()=>{
- assert.deepEqual(GARDEN_WORLDS.map(w=>w.unlockLevel),[1,10,18]);
+test('three world routes open for free at XP level one without inner garden gates',()=>{
+ assert.deepEqual(GARDEN_WORLDS.map(w=>w.unlockLevel),[1,1,1]);
  for(const world of GARDEN_WORLDS)for(const garden of world.districts){
   const {disk,app}=fixture({}),p=app.snapshot(),xp=30*world.unlockLevel*(world.unlockLevel-1);
   if(xp){p.character.experience=xp-1;disk.setItem(LOCAL_PLAY_SAVE_KEY,JSON.stringify(p));assert.equal(app.canEnter(garden.levelIds[0]),false,garden.id);}
@@ -20,9 +20,9 @@ test('three world routes open for free at XP levels one, ten and eighteen withou
  }
  const {app}=fixture(completed(Array.from({length:12},(_,i)=>`fruit.intro.${String(i+1).padStart(3,'0')}`)));
  assert.equal(app.canEnter('fruit.advanced.001'),false,'retired orchard IDs are history only');
- assert.equal(app.canEnter('pet.intro.001'),false);
+ assert.equal(app.canEnter('pet.intro.001'),true);
 });
-test('old clear milestones and saved unlock lists never bypass XP gates in entry or map projections',()=>{
+test('old clear milestones and saved unlock lists preserve within-garden stage gates in entry or map projections',()=>{
  const {atlasRegions}=require('../../temp/gameplay-tests/ui/gameplay/AtlasMapModel.js');
  const {readParkProgress,parkAvailability}=require('../../temp/gameplay-tests/ui/gameplay/ParkMapThemes.js');
  const {mapDestination}=require('../../temp/gameplay-tests/ui/gameplay/MapPageModel.js');
@@ -33,16 +33,16 @@ test('old clear milestones and saved unlock lists never bypass XP gates in entry
   p.unlockedGardenIds=GARDEN_WORLDS.flatMap(w=>w.districts.map(d=>d.id));p.wallet.coins=321;
   disk.setItem(LOCAL_PLAY_SAVE_KEY,JSON.stringify(p));const raw=disk.getItem(LOCAL_PLAY_SAVE_KEY),writes=disk.writes;
   const restored=new LocalPlaySession(disk,LOCAL_CAMPAIGN);assert.deepEqual(restored.snapshot(),p);
-  assert.equal(restored.canEnter('fruit.advanced.001'),false);assert.equal(restored.canEnter('pet.intro.001'),false);
-  assert.deepEqual(atlasRegions(restored.snapshot()).map(r=>r.revealed),[true,false,false]);
+  assert.equal(restored.canEnter('fruit.advanced.001'),false);assert.equal(restored.canEnter('pet.intro.001'),true);
+  assert.deepEqual(atlasRegions(restored.snapshot()).map(r=>r.revealed),[true,true,true]);
   assert.deepEqual(parkAvailability('fruit',readParkProgress(disk)).gardens,[true,true,true]);
-  assert.throws(()=>mapDestination(restored.snapshot(),'world.pet'),/尚未开放/);
-  assert.throws(()=>gardenMapModel('chapter.pet.advanced',restored.snapshot(),id=>restored.canEnter(id)),/尚未开放/);
-  assert.throws(()=>restored.start('pet.intro.001'),/尚未开放/);
+  assert.equal(mapDestination(restored.snapshot(),'world.pet').worldId,'world.pet');
+  assert.equal(restored.canEnter('pet.advanced.001'),false);
+  assert.throws(()=>restored.start('pet.intro.002'),/尚未开放/);
   assert.equal(disk.getItem(LOCAL_PLAY_SAVE_KEY),raw);assert.equal(disk.writes,writes);
   restored.start('fruit.intro.013');assert.equal(new LocalPlaySession(disk,LOCAL_CAMPAIGN).canEnter('pet.advanced.001'),false);
   const q=restored.snapshot();q.character.experience=900;disk.setItem(LOCAL_PLAY_SAVE_KEY,JSON.stringify(q));
-  assert.equal(restored.canEnter('fruit.advanced.001'),false);assert.equal(restored.canEnter('pet.intro.001'),false);
+  assert.equal(restored.canEnter('fruit.advanced.001'),false);assert.equal(restored.canEnter('pet.intro.001'),true);
  }
 });
 test('recommendation stays in the chosen garden and next never ends after six',()=>{
@@ -59,7 +59,7 @@ test('legacy free-preview skins normalize to the owning garden atomically, prese
  disk.fail=false;const normalized=new LocalPlaySession(disk, LOCAL_CAMPAIGN).snapshot();
  assert.equal(normalized.activeRun.context.themeId,'fruit');assert.deepEqual(normalized.activeRun.board,value.activeRun.board);
  for(const key of ['wallet','character','levels','inventory','nextRunSequence'])assert.deepEqual(normalized[key],value[key]);
- assert.equal(earnedWorldAccess(GARDEN_WORLDS[2],normalized),false);
+ assert.equal(earnedWorldAccess(GARDEN_WORLDS[2],normalized),true);
 });
 
 test('reset API clears new-game assets and tutorial state in one write, keeps other archives and never reuses a run ID',()=>{

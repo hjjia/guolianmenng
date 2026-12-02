@@ -88,8 +88,8 @@ const hubs = ['Shop', 'Camp', 'Backpack'];
                         [c.header.profileButton.node, c.header.settingsButton.node, c.header.coinsLabel.node, c.footer.button.node, side.shopButton.node, side.campButton.node, side.staminaButton.node].forEach(add);
                         [c.header.settingsButton.node.getChildByName('Gear'), c.header.coinIcon.node, c.header.coinsLabel.node].forEach(avoidCapsule);
                         for (const button of [side.shopButton, side.campButton, side.backpackButton]) for (const child of button.node.children) if (child.name.endsWith('Caption')) add(child);
-                        if (scene === 'AtlasMap') { add(c.atlas.title.node); add(c.atlas.locateButton.node); background = f.bounds(c.atlas.scroll.node); }
-                        else { add(c.navigation.titleLabel.node); add(c.navigation.worldButton.node); background = f.bounds(c.mapView.currentContent.parent); }
+                        add(c.header.placeLabel.node); add(side.worldButton.node); add(side.dailyButton.node); add(side.eventsButton.node);
+                        background = scene === 'AtlasMap' ? f.bounds(c.atlas.scroll.node) : f.bounds(c.mapView.currentContent.parent);
                     } else if (hub) {
                         const c = f.component(scene + 'Controller'), header = c.bindings.find(c.root, 'Header');
                         for (const name of ['Return', 'Stamina', 'WalletFace', 'BackpackShortcut', 'TitlePlaque']) {

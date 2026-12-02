@@ -5,21 +5,13 @@ const assert = require('node:assert/strict');
 const { readParkProgress, parkAvailability } = require('../../temp/gameplay-tests/ui/gameplay/ParkMapThemes.js');
 const { LOCAL_PLAY_SAVE_KEY } = require('../../temp/gameplay-tests/gameplay/application/LocalPlaySession.js');
 
-test('park visibility and hints follow explorer XP independently of clear counts', () => {
-    assert.deepEqual(readParkProgress({ getItem: () => '' }), { levels: {} });
-    const progress = readParkProgress({ getItem: () => null });
-    assert.deepEqual(parkAvailability('fruit', progress).gardens, [true, true, true]);
-    assert.equal(parkAvailability('forest', progress).open, false);
-    assert.equal(parkAvailability('forest', progress).hint, '8888金币解锁，或探险10级免费开放');
-    assert.equal(parkAvailability('ocean', progress).hint, '18888金币解锁，或探险18级免费开放');
-    for(const [level, fruit, forest, ocean] of [[6,[true,true,true],[false,false,false],[false,false,false]],
-        [10,[true,true,true],[true,true,true],[false,false,false]], [17,[true,true,true],[true,true,true],[false,false,false]],
-        [18,[true,true,true],[true,true,true],[true,true,true]],
-        [56,[true,true,true],[true,true,true],[true,true,true]], [76,[true,true,true],[true,true,true],[true,true,true]]]){
-        progress.character={experience:30*level*(level-1)};
-        assert.deepEqual(parkAvailability('fruit',progress).gardens,fruit);
-        assert.deepEqual(parkAvailability('forest',progress).gardens,forest);
-        assert.deepEqual(parkAvailability('ocean',progress).gardens,ocean);
+test('all parks are open from zero XP and show an open entrance', () => {
+    for (const experience of [0, 540, 9180]) {
+        for (const theme of ['fruit', 'forest', 'ocean']) {
+            const park = parkAvailability(theme, { levels:{}, character:{experience} });
+            assert.equal(park.open,true);assert.equal(park.hint,'已开放');
+            assert.deepEqual(park.gardens,[true,true,true]);
+        }
     }
 });
 

@@ -32,12 +32,12 @@ const out='output/camp-fox-interactions-2026-11-26';fs.mkdirSync(out+'/frames',{
    assert.ok(moves++<50);await page.evaluate(()=>{const c=f.b(),board=c.app.snapshot().activeRun.board;c.submit(f.best(board,f.adjacent)||c.app.hint());});await page.waitForFunction(()=>!f.b().busy);
   }
   await page.waitForFunction(()=>f.b().dialogs.kind==='result'&&Math.abs(f.b().dialogs.panel.scale.x-1)<.002);await page.waitForTimeout(800);
-  const reminder=await page.evaluate(()=>{const c=f.b(),n=c.dialogs.content.find('JourneyGoal'),l=n.getComponent(f.cc.Label),t=n.getComponent(f.cc.UITransform);return{text:l.string,font:l.fontSize,actualFont:l.actualFontSize,width:t.width,height:t.height,action:!!c.dialogs.actionNode('BuildCamp')};});
-  assert.equal(reminder.text,'软草小窝 · 去布置 ›');assert.ok(reminder.font>=30&&reminder.actualFont>=28&&reminder.height>=44&&reminder.action,JSON.stringify(reminder));
+  const reminder=await page.evaluate(()=>{const c=f.b(),n=c.dialogs.content.find('JourneyGoal'),l=n.getComponent(f.cc.Label),t=n.getComponent(f.cc.UITransform);return{text:l.string,font:l.fontSize,actualFont:l.actualFontSize,width:t.width,height:t.height,action:!!c.dialogs.actionNode('CampGardenUnlock')};});
+  assert.equal(reminder.text,'晨露雏菊花种已解锁 · 去营地 ›');assert.ok(reminder.font>=30&&reminder.actualFont>=28&&reminder.height>=44&&reminder.action,JSON.stringify(reminder));
   await page.screenshot({path:out+'/victory-readable-camp.png'});
-  const point=await page.evaluate(()=>{const c=f.b(),n=c.dialogs.actionNode('BuildCamp'),t=n.getComponent(f.cc.UITransform),world=t.convertToWorldSpaceAR(new f.cc.Vec3()),v=f.cc.view.getVisibleSize();return{x:world.x/v.width*innerWidth,y:(1-world.y/v.height)*innerHeight};});
+  const point=await page.evaluate(()=>{const c=f.b(),n=c.dialogs.actionNode('CampGardenUnlock'),t=n.getComponent(f.cc.UITransform),world=t.convertToWorldSpaceAR(new f.cc.Vec3()),v=f.cc.view.getVisibleSize();return{x:world.x/v.width*innerWidth,y:(1-world.y/v.height)*innerHeight};});
   await page.touchscreen.tap(point.x,point.y);await page.waitForFunction(()=>f.h()?.ready&&!f.h().busy&&!f.h().loadingPageArt);
-  assert.equal(await page.evaluate(()=>f.h().app.campHomeStatus().ready),true);await page.screenshot({path:out+'/victory-returned-camp.png'});
+  assert.equal(await page.evaluate(()=>f.h().app.campGardenStatus().milestones.find(row=>row.id==='daisy').unlocked),true);await page.screenshot({path:out+'/victory-returned-camp.png'});
   assert.deepEqual(errors,[]);fs.writeFileSync(out+'/victory-camp-report.json',JSON.stringify({status:'passed',moves,reminder,realWinAndCampShortcut:true,animationFrames:frames,animationSeconds:seconds,errors},null,2)+'\n');console.log(JSON.stringify({status:'passed',moves,reminder,errors}));
  }catch(error){await page.screenshot({path:out+'/victory-failure.png'}).catch(()=>{});throw error;}finally{await session.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

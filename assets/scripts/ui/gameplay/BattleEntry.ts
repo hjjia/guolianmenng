@@ -1,4 +1,6 @@
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
+import { parseGardenLevelId } from '../../gameplay/levels/WorldCatalog';
+import { worldReadyBattle } from '../../gameplay/levels/WorldRoutes';
 import { currentRunInfo } from '../../gameplay/application/DeferredBattle';
 import { sys } from 'cc';
 import type { LocalPlaySession, LocalPlayProfile, PlayLevel } from '../../gameplay/application/LocalPlaySession';
@@ -16,7 +18,8 @@ export function needsBattleIntro(level: PlayLevel, profile: LocalPlayProfile, pr
 export async function enterBattle(app: LocalPlaySession, preferences: AdventurePreferences, levelId: string,
     directPlay: boolean, isCurrent: () => boolean): Promise<void> {
     if (!app.canEnter(levelId)) throw new Error('关卡尚未开放。');
-    const before = app.snapshot(), current = currentRunInfo(before);
+    const before = app.snapshot(), garden = parseGardenLevelId(levelId);
+    const current = garden ? worldReadyBattle(garden.gardenId,before) : currentRunInfo(before);
     const resuming = current?.board.status === 'ready' && current.context.levelId === levelId;
     const preview = resuming ? app.level(levelId) : app.previewLevel(levelId);
     const dialogs: string[] = [];

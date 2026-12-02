@@ -1,16 +1,14 @@
-import { instantiate, Label, Node, Sprite, UITransform } from 'cc';
+import { Animation, instantiate, Label, Node, Sprite, UITransform } from 'cc';
 import { color } from '../GameUI';
-import { localLevel, nextChapterLevel } from '../../../gameplay/levels/LocalLevelCatalog';
-import { gardenRouteLevelId, gardenRouteNumber } from '../GardenMapModel';
-import { gardenRoutePreview } from '../SceneNavigation';
-import { GARDEN_WORLDS, earnedGardenAccess } from '../../../gameplay/levels/WorldCatalog';
+import { nextChapterLevel } from '../../../gameplay/levels/LocalLevelCatalog';
 import type { BattleDialogContext } from './DialogContext';
 import { REGIONAL_MATERIALS,craftedForWorld } from '../../../gameplay/application/GrowthCatalog';
 import { MATERIALS } from '../../../gameplay/application/GardenWorkshop';
 import { growthSprite,materialArtId } from '../GrowthAssets';
 import { journeyGoal } from '../../../gameplay/application/JourneyGoals';
 import type { GrowthWorld } from '../../../gameplay/application/GrowthCatalog';
-import { CAMP_UNLOCK_LEVEL } from '../../../gameplay/application/CampHome';
+import { DiscoveryCelebrationView } from '../DiscoveryCelebrationView';
+import { gardenAlbum } from '../../../gameplay/application/GardenDiscoveries';
 export class ResultDialog {
     constructor(private readonly host: BattleDialogContext) { }
     show(): void {
@@ -18,7 +16,7 @@ export class ResultDialog {
         const won = result.outcome === 'won', panel = this.host.openDialog('result', won ? 760 : 700, won ? 'win' : 'loss'), ui = this.host.dialogs.content;
         ui.prepare({ rating: won ? result.stars : 0 });
         this.host.dialogs.title(panel, 'ResultTitle', this.host.level.experience&&won?'体验完成':this.host.t(won ? 'win' : 'lose'));
-        if(won)ui.visible('ExperienceScenery',!!this.host.level.experience);
+        if(won){ui.visible('ExperienceScenery',!!this.host.level.experience);ui.visible('CollectionIcon',false);}
         if(this.host.level.experience){
             const en=this.host.preferences.language==='en';
             if(won){
@@ -42,22 +40,36 @@ export class ResultDialog {
         if (won) {
             const profile=this.host.app.snapshot();
             const goal=journeyGoal(profile,this.host.level.worldId as GrowthWorld,this.host.preferences.language==='en',
-                {experienceState:this.host.preferences});
+                {experienceState:this.host.preferences,stage:this.host.level.side?undefined:this.host.level.order});
             ui.visible('JourneyGoal',goal.kind!=='experience');
-            ui.text('JourneyGoal',goal.kind==='experience'?'':goal.title);
-            const camp = this.host.app.campHomeStatus();
-            const campInvite = this.host.level.id === CAMP_UNLOCK_LEVEL && !camp.invited;
-            if (campInvite || !this.host.level.side && camp.ready) {
-                ui.visible('JourneyGoal', true);
-                ui.text('JourneyGoal', this.host.preferences.language === 'en'
-                    ? campInvite ? 'Camp open · Invite your first friend ›' : 'Your camp is ready to decorate ›'
-                    : campInvite ? '营地已开放 · 邀请小灵狐 ›' : camp.next + ' · 去布置 ›');
-                ui.on('JourneyGoal', () => { void this.host.openCampFromResult(); }, campInvite ? 'FirstCamp' : 'BuildCamp');
+            ui.text('JourneyGoal',goal.kind==='collection'?goal.detail:goal.title);
+            const level=this.host.level;
+            const receipt = result.discoveryReward;
+            ui.visible('CollectionIcon', !!receipt);
+            if (receipt) {
+                const album = gardenAlbum(profile, level.worldId as GrowthWorld);
+                const changed = receipt.slots.map(slot => album[slot]), revealed = changed.filter(row => row.owned);
+                const discovery = revealed[0] || changed[0];
+                const en = this.host.preferences.language === 'en', version = this.host.modalVersion;
+                if (revealed.length && this.host.preferences.resultRunId !== result.runId) {
+                    const celebration = ui.root.getComponentInChildren(DiscoveryCelebrationView)!;
+                    celebration.show(revealed, album.filter(row => row.owned).length, album.length, en);
+                }
+                const gain = (en ? 'Pieces +' : '碎片 +') + receipt.pieces;
+                const label = revealed.length
+                    ? (en ? 'Discovered · ' : '图鉴点亮 · ') + revealed.map(row => en ? row.en : row.name).join('、')
+                    : (en ? 'Mystery ' : '神秘收藏 ') + discovery.held + '/' + discovery.total;
+                const bonusHint = !revealed.length && receipt.bonusStarsNeeded
+                    ? (en ? ' · +' + receipt.bonusStarsNeeded + '★ for 1 more' : ' · 再补' + receipt.bonusStarsNeeded + '星得1片') : '';
+                ui.text('JourneyGoal', discovery.starter && receipt.pieces === 1 ? label : gain + ' · ' + label + bonusHint);
+                const icon=ui.find('CollectionIcon').getComponent(Sprite)!;
+                void growthSprite(discovery.art).then(frame=>{
+                    if(this.host.alive&&this.host.modalVersion===version){
+                        icon.spriteFrame=frame;icon.getComponent(Animation)?.play();
+                    }
+                }).catch(error=>console.warn('[CollectionReward]',error));
             }
-            const before={...profile,character:{experience:profile.character.experience-result.experience}};
-            const opened=result.experience>0?GARDEN_WORLDS.flatMap(world=>world.districts).filter(d=>earnedGardenAccess(d,profile)&&!earnedGardenAccess(d,before)):[];
-            ui.text('RewardKind',(this.host.preferences.language==='en'?'Victory rewards':'本局奖励')+(opened.length?(this.host.preferences.language==='en'?' · New garden open':' · 新园已开放'):''));
-            if(opened.length)this.host.message(this.host.preferences.language==='en'?`${opened.map(d=>d.name.en).join(', ')} unlocked. Visit from the map.`:`已开放${opened.map(d=>d.name.zh).join('、')}，可返回地图前往`);
+            ui.text('RewardKind',this.host.preferences.language==='en'?'Victory rewards':'本局奖励');
             const side = this.host.level.side, dew = result.fruitDew || 0, en = this.host.preferences.language === 'en';
             if (result.fruitDewJournal) ui.text('RewardKind', en ? `Includes journal bonus +${result.fruitDewJournal} dew` : `已含丰收手册奖励 · 果露${result.fruitDewJournal}`);
             const forest = this.host.level.worldId === 'world.pet' && !!profile.activeRun?.context.forestReward;
@@ -125,7 +137,7 @@ export class ResultDialog {
             ui.text('LossNote', this.host.preferences.language === 'en' ? 'Try a different connection order.' : '换个连接顺序，再试一次。');
             ui.text('RemainingHeading', this.host.preferences.language === 'en' ? 'Remaining goals' : '剩余目标');
             ui.button('Retry', this.host.t('retry'), () => { void this.host.startLevel(this.host.level.id); }, 'RetryLevel');
-            ui.button('Settings', this.host.t('settings'), () => this.host.openPause(), 'LossSettings');
+            ui.on('Settings', () => this.host.openPause(), 'LossSettings');
             ui.button('ReturnMap', this.host.t('returnMap'), () => { void this.host.returnToMap(); }, 'LossMap');
         }
     }

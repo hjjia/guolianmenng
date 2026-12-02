@@ -41,7 +41,7 @@ export interface GameplayUIArt {
     plantSeedling: SpriteFrame; plantGrowing: SpriteFrame; plantMature: SpriteFrame;
     cell: SpriteFrame; battleHeader:SpriteFrame; battleTray:SpriteFrame; victory: SpriteFrame; coin: SpriteFrame; hammer: SpriteFrame; shuffle: SpriteFrame;
     hint: SpriteFrame; panel: SpriteFrame; plaque: SpriteFrame; primary: SpriteFrame; secondary: SpriteFrame; starEmpty:SpriteFrame;
-    presentation:PresentationStyle; energy:SpriteFrame; emblem:SpriteFrame; node:SpriteFrame; experience: SpriteFrame; badge: SpriteFrame; frost: SpriteFrame; star: SpriteFrame; settings: SpriteFrame; bridge: SpriteFrame; modal: SpriteFrame;
+    presentation:PresentationStyle; energy:SpriteFrame; emblem:SpriteFrame; node:SpriteFrame; experience: SpriteFrame; badge: SpriteFrame; frost: SpriteFrame; star: SpriteFrame; bridge: SpriteFrame; modal: SpriteFrame;
     mapLeaf:SpriteFrame;mapPrimary:SpriteFrame;profileCrest:SpriteFrame;experienceBand:SpriteFrame;rewardShelf:SpriteFrame;rankRibbon:SpriteFrame;
 }
 
@@ -127,7 +127,7 @@ export class GameplayAssets {
         let result=this.skins.get(id);if(result)return result;
         result=(async()=>{
             const [common,bundle]=await Promise.all([this.bundle('gameplay-ui'),this.bundle(THEME_CATALOG[id].bundleName)]);
-            const keys=['panel','modal','plaque','primary','secondary','cell','star','star_empty','device','hint','hammer','shuffle','badge','settings','energy','emblem','node','battle_header'];
+            const keys=['panel','modal','plaque','primary','secondary','cell','star','star_empty','device','hint','hammer','shuffle','badge','energy','emblem','node','battle_header'];
             const [frames,globals,battleTray,iceCover,routeGuidance,boardLayers,autoReshuffleNotice]=await Promise.all([
                 Promise.all(keys.map(key=>this.frame(bundle,'ui/'+key))),
                 Promise.all(['coin','experience','frost_one','map_leaf','map_primary','profile_crest','experience_band','reward_shelf','rank_ribbon','crate','crate_reinforced','plant_seedling','plant_growing','plant_mature','fruit_dew','frost_two'].map(key=>this.frame(common,'global/'+key))),

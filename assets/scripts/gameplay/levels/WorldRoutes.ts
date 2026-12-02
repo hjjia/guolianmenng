@@ -32,12 +32,14 @@ export function worldRouteFrontier(id: string, profile: LocalPlayProfile): numbe
     while (profile.levels[gardenLevelId(root, number)]?.clears) number++;
     return number;
 }
-export function worldContinueId(id: string, profile: LocalPlayProfile): string {
+export function worldReadyBattle(id: string, profile: LocalPlayProfile) {
     const root = worldRouteGarden(id), current = profile.pendingBattle || profile.activeRun;
-    const run = current?.context.side ? profile.pendingMainBattle || profile.suspendedRuns?.main : current;
-    if (run?.board.status === 'ready' && !run.context.side && isWorldRouteLevel(run.context.levelId)
-        && run.context.chapterId === root) return run.context.levelId;
-    return worldRouteLevelId(root, worldRouteFrontier(root, profile));
+    return [current, profile.pendingMainBattle, ...(profile.pendingGardenBattles || []), ...Object.values(profile.suspendedRuns || {})]
+        .find(candidate => candidate?.board.status === 'ready' && !candidate.context.side &&
+            candidate.context.chapterId === root && isWorldRouteLevel(candidate.context.levelId));
+}
+export function worldContinueId(id: string, profile: LocalPlayProfile): string {
+    return worldReadyBattle(id,profile)?.context.levelId || worldRouteLevelId(id, worldRouteFrontier(id,profile));
 }
 export function prepareWorldRoutes(profile: LocalPlayProfile): void {
     profile.worldRoutes = { version: 2 };

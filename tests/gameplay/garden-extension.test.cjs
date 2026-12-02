@@ -27,9 +27,9 @@ test('legacy scenery districts share their world gate despite old individual unl
  assert.equal(gardenJourney(world,progress).filter(e=>!e.open).length,0);
  assert.equal(currentGarden(world,progress).id,world.districts.at(-1).id);
 });
-test('an unopened park hides all stage-bearing gardens and exposes at most two real closed entrances',()=>{
+test('a new forest is already open and its configured route entries stay stable',()=>{
  const world=GARDEN_WORLDS[1],before=JSON.stringify(world),entries=gardenJourney(world,{levels:{}});
- assert.equal(entries.length,2);assert.ok(entries.every(e=>!e.open));
+ assert.equal(entries.length,3);assert.ok(entries.every(e=>e.open));
  assert.equal(JSON.stringify(world),before);
  const records={};
  const progress={levels:records,character:{experience:30*26*25}};

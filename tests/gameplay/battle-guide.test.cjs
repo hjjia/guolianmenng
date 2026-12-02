@@ -17,7 +17,9 @@ test('guide and settings remain editable shared-shell resources with a native ge
  const guide=read(base+'dialogs/DialogBattleGuide.prefab'),settings=read(base+'dialogs/DialogSettings.prefab'),shell=read(base+'layouts/DialogShell.prefab.meta').uuid;
  assert.ok(guide.some(o=>o.__type__==='cc.PrefabInfo'&&o.asset?.__uuid__===shell));assert.equal(guide.filter(o=>/^DemoPiece_\d$/.test(o._name||'')).length,3);
  const demo=guide.find(o=>o._name==='LinkDemo');assert.ok(demo._components.some(r=>guide[r.__id__].__type__==='cc.Animation'&&guide[r.__id__].playOnLoad));
- const clip=read(base+'animations/GuideDrag.anim');assert.equal(clip[0].wrapMode,2);assert.equal(clip[0]._tracks.length,2);
+ const clip=read(base+'animations/GuideDrag.anim');assert.equal(clip[0].wrapMode,2);
+ const bindings=clip[0]._tracks.map(r=>clip[clip[r.__id__]._binding.path.__id__]._paths.map(p=>typeof p==='string'?p:clip[p.__id__].path||clip[p.__id__].component).join(':'));
+ for(const path of ['DragHand:position','Match/ConnectionStroke:scale','Match:cc.UIOpacity:opacity'])assert.ok(bindings.includes(path),path);
  const body=settings.find(o=>o.__type__===script('DialogContentView'));assert.deepEqual(body.offToggleRoots,[]);
  assert.equal(body.toggleRoots.filter(r=>settings[r.__id__]._name==='VibrationToggle').length,2);
  for(const {__id__: section} of body.sections){

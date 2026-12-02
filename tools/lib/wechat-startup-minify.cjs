@@ -3,7 +3,8 @@ const { minifySync } = require('@swc/core');
 
 /** Remove formatting from the exported startup helpers; keep names, strings and behavior. */
 function prepareWechatStartup(directory) {
-    const changes = ['boot.js', 'first-screen.js', 'application.js', 'game.js'].map(name => {
+    const startupScripts = ['boot.js', 'first-screen.js', 'application.js', 'game.js', 'web-adapter.js', 'engine-adapter.js'];
+    const changes = startupScripts.map(name => {
         const file = path.join(directory, name), source = fs.readFileSync(file, 'utf8');
         const { code } = minifySync(source, { compress: false, mangle: false, format: { comments: 'some' } });
         new vm.Script(code, { filename: name });

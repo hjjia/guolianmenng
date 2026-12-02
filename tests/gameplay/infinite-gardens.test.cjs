@@ -44,10 +44,10 @@ test('the seventh stage persists and resumes exactly, fails atomically, and cann
  storage.fail=false;app.submit(app.hint());saved=app.snapshot();assert.deepEqual(new LocalPlaySession(storage,LOCAL_CAMPAIGN).snapshot(),saved);
  assert.equal(mapDestination(saved).gardenId,'chapter.fruit.intro');
 });
-test('clearing six or twelve stages alone cannot open another world, and map reads never write saves',()=>{
+test('all gardens remain open after six and twelve orchard clears, and map reads never write saves',()=>{
  for(const count of [6,12]){
   const {storage,app}=fixture('chapter.fruit.intro',count),raw=storage.raw,writes=storage.writes;
-  assert.equal(app.canEnter('fruit.advanced.001'),false);assert.equal(app.canEnter('pet.intro.001'),false);
+  assert.equal(app.canEnter('fruit.advanced.001'),false);assert.equal(app.canEnter('pet.intro.001'),true);
   assert.equal(app.canEnter('fruit.intro.'+String(count+1).padStart(3,'0')),true);
   assert.deepEqual(parkAvailability('fruit',readParkProgress(storage)).gardens,[true,true,true]);
   assert.equal(storage.raw,raw);assert.equal(storage.writes,writes);

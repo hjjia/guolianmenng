@@ -10,6 +10,7 @@ export class MapContinueView extends Component {
     @property(Label) caption: Label | null = null;
     @property(Label) hint: Label | null = null;
     @property(Label) journey: Label | null = null;
+    @property(Label) routeHeading: Label | null = null;
     private readonly click = (): void => { if (this.button?.interactable) this.node.emit(MAP_CONTINUE); };
     protected onEnable(): void { this.button?.node.on(Button.EventType.CLICK, this.click, this); }
     protected onDisable(): void { if (this.button && isValid(this.button, true)) this.button.node.off(Button.EventType.CLICK, this.click, this); }
@@ -17,6 +18,10 @@ export class MapContinueView extends Component {
         if (this.caption) this.caption.string = caption;
         if (this.button) this.button.interactable = enabled;
     }
-    showJourney(value:string):void {if(this.journey){this.journey.string=value;this.journey.node.active=!!value&&!this.hint?.string;}}
-    message(value: string): void { if (this.hint) this.hint.string = value; if(this.journey)this.journey.node.active=!value&&!!this.journey.string; }
+    renderRoute(world: string, stage: number, resume: boolean, english: boolean, enabled: boolean): void {
+        if (this.routeHeading) this.routeHeading.string = english ? (resume ? 'Last played' : 'Current journey') : (resume ? '上次停在' : '当前旅程');
+        if (this.journey) this.journey.string = world;
+        this.render(english ? (resume ? 'Resume' : 'Start level ' + stage) : (resume ? '继续本局' : '开始第' + stage + '关'), enabled);
+    }
+    message(value: string): void { if (this.hint) this.hint.string = value; }
 }

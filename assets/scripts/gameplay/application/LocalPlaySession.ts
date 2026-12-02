@@ -35,10 +35,12 @@ import type { ProfileIssue } from './ProfileRepository';
 import type { GameCommand, GameDraft, GameTransactionPort, CloudRun, RunSummary } from './GameTransactions';
 import { durableProfile } from './GameTransactions';
 import { GARDEN_PLAYTEST, parseGardenLevelId } from '../levels/WorldCatalog';
-import { validWorldRoutes } from '../levels/WorldRoutes';
+import { settledDiscovery, prepareAlbumLegacy, validAlbumLegacy, validDiscoveryReward } from './GardenDiscoveries';
+import type { AlbumLegacy, DiscoveryReward } from './GardenDiscoveries';
+import { validWorldRoutes, worldRouteNumber, isWorldRouteLevel } from '../levels/WorldRoutes';
 import { worldUnlockStatus, purchaseWorldUnlock, rememberWorldUnlocks, validWorldUnlocks } from './WorldUnlocks';
 import type { WorldUnlockState, WorldUnlockQuote } from './WorldUnlocks';
-import { FEATURE_ECONOMY_VERSION, FEATURE_UNLOCK_CLEARS, FeatureState, InventoryId, MapFeatureId, Reward, SHOP_OFFERS, SIGN_IN_REWARDS, SPIN_PRIZES, SPIN_POOL_VERSION, ShopQuote, SpinResult, firstClears, giftOffers, grantReward, newFeatures, prepareRewardDay, updateQuestRewards, validFeatures } from './FeatureEconomy';
+import { FEATURE_ECONOMY_VERSION, FEATURE_UNLOCK_CLEARS, FeatureState, InventoryId, MapFeatureId, Reward, SHOP_OFFERS, SIGN_IN_REWARDS, SPIN_PRIZES, SPIN_POOL_VERSION, ShopQuote, SpinResult, firstClears, giftOffers, grantReward, newFeatures, prepareRewardDay, shopPurchase, updateQuestRewards, validFeatures } from './FeatureEconomy';
 
 /** The UI may use Cocos localStorage; the application and rewards do not depend on Cocos. */
 export interface LocalStoragePort {
@@ -145,6 +147,7 @@ export interface RunSettlement {
     forestEmblem?: number; forestTreasure?: number;
     tidalCrystal?: number;
     growthReward?: GrowthReward;
+    discoveryReward?: DiscoveryReward;
 }
 
 export interface ActiveRun { context: RunContext; board: BoardState; settlement: RunSettlement | null;
@@ -160,6 +163,7 @@ export interface LocalPlayProfile {
     inventory: Record<InventoryId, number>;
     features: FeatureState;
     levels: Record<string, LevelRecord>;
+    albumLegacy?: AlbumLegacy;
     worldRoutes?: import('../levels/WorldRoutes').WorldRouteState;
     worldUnlocks?: WorldUnlockState;
     fruitCampaign?: FruitCampaignState;
@@ -183,6 +187,7 @@ export interface LocalPlayProfile {
     /** Read-only navigation projection; never persisted. */
     pendingBattle?: BattleResumeInfo;
     pendingMainBattle?: BattleResumeInfo;
+    pendingGardenBattles?: BattleResumeInfo[];
 }
 
 export const LOCAL_PLAY_SAVE_KEY = 'guolianmeng.local.play.v1';
@@ -291,6 +296,8 @@ export class LocalPlaySession {
         if (summary) profile.pendingBattle = summary;
         const main = this.deferred?.mainRun();
         if (main) profile.pendingMainBattle = main;
+        const gardens = this.deferred?.gardenRuns();
+        if (gardens?.length) profile.pendingGardenBattles = gardens;
         return profile;
     }
 
@@ -388,12 +395,17 @@ export class LocalPlaySession {
         return this.command('start', [levelId], () => {
         return this.activateBattle(() => {
             const run = this.profile.activeRun;
-            const stored = this.profile.suspendedRuns?.main;
-            if (run?.context.side && stored?.board.status === 'ready' && stored.context.levelId === levelId) {
-                const next = copy(this.profile);
-                if (run.board.status === 'ready') next.suspendedRuns![run.context.levelId] = next.activeRun!;
-                next.activeRun = next.suspendedRuns!.main; delete next.suspendedRuns!.main;
-                this.commit(next); return copy(next.activeRun.context);
+            const parked = Object.entries(this.profile.suspendedRuns || {}).find(([, battle]) =>
+                !battle.context.side && battle.context.levelId === levelId && battle.board.status === 'ready');
+            if (parked) {
+                const next = copy(this.profile), slots = next.suspendedRuns!;
+                const restored = slots[parked[0]];
+                delete slots[parked[0]];
+                if (run?.board.status === 'ready' && (run.context.side || run.context.worldId !== restored.context.worldId)) {
+                    slots[run.context.side ? run.context.levelId : run.context.worldId] = next.activeRun!;
+                }
+                next.activeRun = restored;
+                this.commit(next); return copy(restored.context);
             }
             return run?.board.status === 'ready' && run.context.levelId === levelId ? copy(run.context)
                 : this.startPrepared(levelId, copy(this.profile));
@@ -551,7 +563,7 @@ export class LocalPlaySession {
         const theme = themeId ?? level.defaultThemeId;
         if (!isThemeId(theme) || theme !== level.defaultThemeId) throw new Error('主题随所属乐园开放。');
         const current = next.activeRun;
-        const ending = current && (current.board.status === 'lost' || current.context.levelId === levelId || !current.context.side && !level.side);
+        const ending = current && (current.board.status === 'lost' || current.context.levelId === levelId || !current.context.side && !level.side && current.context.worldId === level.worldId);
         const finished = ending ? this.finishLossDraft(next, true) : false;
         const protectedRun = firstClears(next) < STAMINA.protectedClears;
         if (this.source?.stamina && !this.source.playtest) {
@@ -562,11 +574,16 @@ export class LocalPlaySession {
             }
         }
         this.source?.prepare?.(next, level); level = this.resolveLevel(levelId, next)!;
-        if (current?.board.status === 'ready' && current.context.levelId !== levelId && (level.side || current.context.side)) {
+        if (current?.board.status === 'ready' && current.context.levelId !== levelId && (level.side || current.context.side || current.context.worldId !== level.worldId)) {
             next.suspendedRuns ||= {};
-            next.suspendedRuns[current.context.side ? current.context.levelId : 'main'] = current;
+            next.suspendedRuns[current.context.side ? current.context.levelId : level.side ? 'main' : current.context.worldId] = current;
         }
-        if (!level.side && next.suspendedRuns) delete next.suspendedRuns.main;
+        if (!level.side && next.suspendedRuns) {
+            const previousMain = next.suspendedRuns.main;
+            if (previousMain && previousMain.context.worldId !== level.worldId) next.suspendedRuns[previousMain.context.worldId] = previousMain;
+            delete next.suspendedRuns.main;
+            delete next.suspendedRuns[level.worldId];
+        }
         if (next.suspendedRuns) delete next.suspendedRuns[levelId];
         const sequence = next.nextRunSequence;
         if (!count(sequence + 1)) throw new Error('本地尝试序号超出有效范围。');
@@ -807,15 +824,16 @@ export class LocalPlaySession {
         return this.command('purchaseBooster', Array.prototype.slice.call(arguments), () => { return this.purchaseOffer(id + '.pack');
         });
     }
-    purchaseOffer(id: string, expectedSequence?: number, quote?: ShopQuote): boolean {
+    purchaseOffer(id: string, expectedSequence?: number, quote?: ShopQuote, quantity = 1): boolean {
         return this.command('purchaseOffer', Array.prototype.slice.call(arguments), () => {
         this.refresh();
         const offer = SHOP_OFFERS.find(o => o.id === id);
-        if (!offer || this.profile.wallet.coins < offer.coins
-            || quote && (quote.version !== FEATURE_ECONOMY_VERSION || quote.coins !== offer.coins)
+        const order = offer && shopPurchase(offer, quantity, this.clock());
+        if (!offer || !order || this.profile.wallet.coins < order.coins
+            || quote && (quote.version !== FEATURE_ECONOMY_VERSION || quote.coins !== order.unitCoins)
             || expectedSequence !== undefined && expectedSequence !== this.profile.features.purchaseSequence) return false;
-        const next = this.featureDraft(); next.wallet.coins -= offer.coins;
-        grantReward(next, offer.reward); next.features.purchaseSequence++;
+        const next = this.featureDraft(); next.wallet.coins -= order.coins;
+        grantReward(next, order.reward); next.features.purchaseSequence++;
         if (!count(next.features.purchaseSequence)) throw new Error('购买序号超出范围。');
         this.commit(next); return true;
 
@@ -1035,6 +1053,11 @@ export class LocalPlaySession {
         if (won && !run.context.side) profile.levels[level.id] = { clears: (previous?.clears ?? 0) + 1,
             bestScore: Math.max(previous?.bestScore ?? 0, run.board.score), bestStars: Math.max(previous?.bestStars ?? 0, stars),
             ...(coinRule ? { coinReward: { ...copy(coinRule), paid: Math.max(coinRule.paid, coinEntitlement(coinRule, run.board.score)) } } : {}) };
+        const stage = won && !run.context.side && !level.experience && this.source?.destinations && !this.source.playtest && worldRouteNumber(level.id);
+        if (stage) {
+            const reward = settledDiscovery(profile, level.worldId as GrowthWorld, stage, previous);
+            if (reward) run.settlement.discoveryReward = reward;
+        }
         if (won) {
             const pages = profile.orchardRewards?.journalPages || 0, welcome = !profile.orchardRewards?.introduced;
             const amount = run.context.side ? awardOrchardChallenge(profile, level.id, run.board.score, stars)
@@ -1059,7 +1082,10 @@ export class LocalPlaySession {
     private prepareDiscoveries(profile: LocalPlayProfile): LocalPlayProfile {
         prepareCampHome(profile);
         if (this.source?.destinations && !this.source.playtest) rememberWorldUnlocks(profile, profile.discoveries?.known);
-        if(this.source?.destinations&&!this.source.playtest)ensureGrowth(profile);
+        if (this.source?.destinations && !this.source.playtest) {
+            ensureGrowth(profile);
+            prepareAlbumLegacy(profile);
+        }
         // Existing archives start with their earned destinations acknowledged, avoiding a backlog on upgrade.
         if (this.source?.destinations && !profile.discoveries)
             profile.discoveries = { known: this.source.destinations(profile), pending: [] };
@@ -1079,7 +1105,7 @@ export class LocalPlaySession {
         catch (error) { throw new ProfileReadError({ code: 'S02', section: 'json' }, error); }
         if (value && value.schemaVersion === 1) {
             delete value.pendingBattle;
-            delete value.pendingMainBattle;
+            delete value.pendingMainBattle; delete value.pendingGardenBattles;
             migrateForestAppearanceIds(value.otherGardens);
             const legacy = !Object.prototype.hasOwnProperty.call(value, 'features');
             if (legacy && !Object.prototype.hasOwnProperty.call(value, 'inventory')) value.inventory = starterInventory();
@@ -1133,7 +1159,7 @@ export class LocalPlaySession {
         // One synchronous write owns all gameplay, purchase and reward changes. Never publish before saving.
         this.prepareDiscoveries(next);
         delete next.pendingBattle;
-        delete next.pendingMainBattle;
+        delete next.pendingMainBattle; delete next.pendingGardenBattles;
         let issue: ProfileIssue = { code: 'S03', section: 'base' };
         if (!this.isProfile(next, value => { issue = value; }))
             throw new Error(`事务产生了无效档案，未保存。 [${issue.code}:${issue.section}]`);
@@ -1158,6 +1184,7 @@ export class LocalPlaySession {
         if (!validOrchardEconomy(profile)) return reject('S05', 'orchard-economy');
         if (!validFruitCampaign(profile.fruitCampaign)) return reject('S07', 'fruit-recipes');
         if (!validOtherGardens(profile.otherGardens)) return reject('S08', 'other-recipes');
+        if (!validAlbumLegacy(profile.albumLegacy)) return reject('S08', 'garden-album');
         if (!validWorldRoutes(profile.worldRoutes)) return reject('S08', 'world-routes');
         if (!validWorldUnlocks(profile.worldUnlocks)) return reject('S08', 'world-unlocks');
         if (profile.schemaVersion !== 1) return reject('S03', 'schema');
@@ -1193,7 +1220,7 @@ export class LocalPlaySession {
             const runs = Object.entries(profile.suspendedRuns);
             if (new Set(runs.map(([, run]) => run?.context?.runId)).size !== runs.length) return reject('S12', 'suspended-runs');
             for (const [id, run] of runs) {
-                if (!run || run.board.status !== 'ready' || (id === 'main' ? !!run.context.side : id !== run.context.levelId || !run.context.side)
+                if (!run || run.board.status !== 'ready' || (run.context.side ? id !== run.context.levelId : id !== 'main' && id !== run.context.worldId)
                     || run.context.runId === profile.activeRun?.context.runId
                     || !this.isProfile({ ...profile, suspendedRuns: undefined, activeRun: run }, onIssue)) return reject('S12', 'suspended-runs', run?.context?.levelId);
             }
@@ -1252,6 +1279,7 @@ export class LocalPlaySession {
         if (!result || result.runId !== context.runId || result.levelId !== level.id
             || result.outcome !== run.board.status || result.score !== run.board.score || typeof result.firstClear !== 'boolean'
             || !count(result.stars) || !count(result.coins) || !count(result.experience)
+            || (result.discoveryReward !== undefined && (result.outcome !== 'won' || !!context.side || !isWorldRouteLevel(level.id) || !validDiscoveryReward(result.discoveryReward, context.worldId)))
             || (result.fruitDewWelcome !== undefined && result.fruitDewWelcome !== true)
             || (result.fruitDewJournal !== undefined && (result.fruitDewJournal !== (context.fruitDewScore?.rule.version === 3 ? FRUIT_JOURNAL : 15) || context.side?.mode !== 'daily'))
             || (result.fruitDew !== undefined && (!count(result.fruitDew) || result.fruitDew > 29))) return false;

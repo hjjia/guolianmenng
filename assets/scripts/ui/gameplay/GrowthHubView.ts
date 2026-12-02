@@ -1,3 +1,4 @@
+import { gardenAlbum, discoveryHint, discoveryGroupRule } from '../../gameplay/application/GardenDiscoveries';
 import { Node } from 'cc';
 import { LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
 import { COLLECTION_AVATARS, REGIONAL_MATERIALS, REGIONAL_CRAFT_COINS, REGIONAL_RECIPE_UNITS, GROWTH_WORLDS, craftedForWorld, growthWorldName } from '../../gameplay/application/GrowthCatalog';
@@ -5,19 +6,17 @@ import type { GrowthWorld } from '../../gameplay/application/GrowthCatalog';
 import { MATERIALS, materialBalance, avatarOwned } from '../../gameplay/application/GardenWorkshop';
 import { SHOP_OFFERS, SIGN_IN_REWARDS, SPIN_PRIZES, SPIN_POOL_VERSION, DAILY_QUESTS } from '../../gameplay/application/FeatureEconomy';
 import type { Reward } from '../../gameplay/application/FeatureEconomy';
+import { shopPrice } from '../../gameplay/application/ShopPricing';
 import type { AdventurePreferences } from './controllers/AdventurePreferences';
 import { GrowthBindings } from './GrowthBindings';
 import { GrowthEditorView } from './GrowthEditorView';
 import { materialArtId, avatarArtId } from './GrowthAssets';
 import type { HubState } from './GrowthHubState';
 import { ShopCatalogView } from './ShopCatalogView';
-import { CampHomeView } from './CampHomeView';
-import { CampGardenView } from './CampGardenView';
-import { CampHousePlacementView } from './CampHousePlacementView';
 import { ownedGrowthItems, filterGrowthItems, compactItemQuantity, signDayClaimed } from './GrowthInventoryData';
-export const HUB_TITLES={supply:'旅途商店',workshop:'合成工坊',collection:'旅途收藏',backpack:'我的背包',camp:'旅人营地',services:'营地日常',wheel:'幸运花轮',quests:'每日任务',commissions:'采集委托',gifts:'旅途礼物',milestones:'旅途纪念'} as const;
+export const HUB_TITLES={supply:'旅途商店',workshop:'合成工坊',collection:'三园图鉴',backpack:'我的背包',camp:'旅人营地',services:'营地日常',wheel:'幸运花轮',quests:'每日任务',commissions:'采集委托',gifts:'旅途礼物',milestones:'旅途纪念'} as const;
 export const shopPage=(page:string):boolean=>['supply','workshop','collection'].includes(page);
-export interface GrowthViewHost {app:LocalPlaySession;state:HubState;preferences:AdventurePreferences;act(action:string,arg?:string):void;saveCampHouse(point:{u:number;v:number},revision:number):boolean|Promise<boolean>;busy:boolean;backCaption:string;sceneName:string;}
+export interface GrowthViewHost {app:LocalPlaySession;state:HubState;preferences:AdventurePreferences;act(action:string,arg?:string):void;busy:boolean;backCaption:string;sceneName:string;}
 export const rewardCaption=(r:Reward):string=>Object.entries(r).map(([id,n])=>({coins:'金币',hint:'提示',hammer:'锤子',shuffle:'重排',spinTickets:'花轮券'}[id]||id)+'×'+n).join(' · ');
 const sectorAngle = 360 / SPIN_PRIZES.length;
 
@@ -42,27 +41,27 @@ export class GrowthHubView {
     }
     private worlds(root:Node):void {for(const world of GROWTH_WORLDS){const node=this.b.find(root,'World_'+world);this.b.selected(root,'World_'+world,world===this.s.world);this.b.button(root,'World_'+world,growthWorldName(world),this.act('world',world));}}
     private target(root:Node):void {
-        const p=this.app.snapshot(),a=COLLECTION_AVATARS.find(a=>a.id===p.growth?.target);this.b.active(root,'CollectionTarget',!!a);if(!a)return;
-        this.b.image(root,'CollectionTargetAvatar',a.art);this.b.text(root,'CollectionTargetName','收藏目标 · '+a.name);this.b.text(root,'CollectionTargetProgress',materialBalance(p,craftedForWorld(a.world))+'/'+a.cost);this.b.progress(root,'CollectionTargetBar',materialBalance(p,craftedForWorld(a.world))/a.cost);this.b.button(root,'OpenTarget',undefined,this.act('target'));
+        this.b.active(root,'CollectionTarget',false);
     }
     supply(root:Node):void {
         const view=(root.getComponent(ShopCatalogView)||root.getComponentInChildren(ShopCatalogView))!;
-        const profile=this.app.snapshot(),life=this.app.staminaStatus(),status=this.app.growthStatus(this.s.world),garden=this.app.campGardenStatus();
+        const profile=this.app.snapshot(),life=this.app.staminaStatus(),status=this.app.growthStatus(this.s.world);
         const category=view.data.categories.some(c=>c.id===this.s.shopCategory)?this.s.shopCategory!:view.data.categories[0].id;
         this.s.shopCategory=category;
         const world=this.s.shopWorld==='all'||GROWTH_WORLDS.includes(this.s.shopWorld as typeof this.s.world)?this.s.shopWorld!:'all';
         this.s.shopWorld=world;
+        const now = Date.now();
         const rows=view.data.products.filter(p=>p.categoryId===category&&(category!=='avatars'||world==='all'||p.world===world)).map(p=>{
             const offer=SHOP_OFFERS.find(o=>o.id===p.id),avatar=COLLECTION_AVATARS.find(a=>a.id===p.id),cosmetic=status.cosmetics.find(c=>c.id===p.id);
             const owned=avatar?avatarOwned(profile,avatar.id):!!cosmetic?.owned;
-            let price=offer?{currency:'coins',amount:offer.coins,icon:'CU-01',name:'金币'}:avatar?{currency:avatar.world,amount:avatar.cost,icon:materialArtId(craftedForWorld(avatar.world)),name:MATERIALS.find(m=>m.id===craftedForWorld(avatar.world))!.name.zh}:cosmetic?{currency:'coins',amount:cosmetic.coins,icon:'CU-01',name:'金币'}:undefined;
+            const product = offer;
+            const packPrice = product && shopPrice(product, 1, now);
+            let price=packPrice?{currency:'coins',amount:packPrice.totalCoins,icon:'CU-01',name:'金币'}:avatar?{currency:avatar.world,amount:avatar.cost,icon:materialArtId(craftedForWorld(avatar.world)),name:MATERIALS.find(m=>m.id===craftedForWorld(avatar.world))!.name.zh}:cosmetic?{currency:'coins',amount:cosmetic.coins,icon:'CU-01',name:'金币'}:undefined;
             let summary=p.kind==='tool'?'已有 '+profile.inventory[p.id.split('.')[0] as 'hint']+' 个':offer?rewardCaption(offer.reward):p.summary;
-            let button:string|undefined,disabled=false;
-            const planting=garden.products.find(row=>row.id===p.id);
-            if(planting){price={currency:'coins',amount:planting.coins,icon:'CU-01',name:'金币'};summary=planting.available?'已有 '+planting.owned:planting.hint;if(!planting.available)button='解锁条件';}
+            let button:string|undefined,disabled=!!product && !packPrice;
             if(p.id==='stamina.coin'){price={currency:'coins',amount:status.coinStamina.price,icon:'CU-01',name:'金币'};summary='今日可购 '+status.coinStamina.remaining+' 次';disabled=life.lives>=life.maximum||!status.coinStamina.remaining;button=life.lives>=life.maximum?'体力已满':!status.coinStamina.remaining?'今日已用完':undefined;}
             if(p.id==='stamina.video'){summary='今日剩余 '+life.adRemaining+' 次';disabled=life.lives>=life.maximum||!life.adRemaining;button=life.lives>=life.maximum?'体力已满':!life.adRemaining?'今日已用完':'看视频';}
-            return {...p,title:planting?.name||avatar?.name||cosmetic?.name||p.title,icon:planting?.art||avatar?.art||cosmetic?.art||p.icon,price,summary,button,disabled,owned,emblems:p.kind==='bundle'&&offer?Object.keys(offer.reward).map(materialArtId):[],permanent:!!(avatar||cosmetic),amount:planting?.amount||(['tool','bundle','stamina'].includes(p.kind)?p.amount:0)};
+            return {...p,title:avatar?.name||cosmetic?.name||p.title,icon:avatar?.art||cosmetic?.art||p.icon,price,summary,button,disabled,owned,emblems:p.kind==='bundle'&&offer?Object.keys(offer.reward).map(materialArtId):[],permanent:!!(avatar||cosmetic),amount:(['tool','bundle','stamina'].includes(p.kind)?p.amount:0)};
         });
         view.bind(this.b,category,world,rows,id=>this.host.act('shop-category',id),id=>this.host.act('shop-world',id),id=>this.host.act('shop-product',id));
         view.renderStamina(life.lives,life.maximum,life.recoveryMs);
@@ -71,7 +70,7 @@ export class GrowthHubView {
         this.worlds(root);this.target(root);
         const status=this.app.growthStatus(this.s.world),unit=REGIONAL_RECIPE_UNITS[this.s.recipe],product=MATERIALS.find(m=>m.id===status.crafted)!.name.zh;
         this.b.image(root,'CraftOutput',materialArtId(status.crafted));this.b.text(root,'CraftOutputName',product);this.b.text(root,'CraftOutputOwned','已拥有 '+status.balance+' 枚');this.b.text(root,'CraftOutputCount','×'+this.s.quantity);
-        this.b.text(root,'CraftOverline',growthWorldName(this.s.world)+'手作 · 永久收藏的起点');
+        this.b.text(root,'CraftOverline',growthWorldName(this.s.world)+'手作');
         this.b.list(root,'Ingredients',status.materials,(n,m)=>{if(!m)return;const selected=this.s.inputs.includes(m.id);this.b.image(n,'Icon',m.art);this.b.active(n,'Selected',selected);this.b.text(n,'Name',m.name);this.b.text(n,'Count',m.balance+' / '+(selected?unit*this.s.quantity:0));this.b.text(n,'SourceCaption',selected?'去收集 ›':'选择原料');this.b.button(n,n.name,undefined,this.act('ingredient',m.id),true,'Ingredient_'+m.id);});
         for(const number of [1,2,3]){this.b.selected(root,'Recipe_'+number,this.s.recipe===number);this.b.button(root,'Recipe_'+number,['','单园配方','双园配方','三园配方'][number],this.act('recipe',String(number)));}
         this.b.text(root,'RecipeDescription',['','一种原料','两种原料各','三种原料各'][this.s.recipe]+unit+'份 → 1枚'+product);
@@ -81,11 +80,41 @@ export class GrowthHubView {
     }
     collection(root:Node):void {
         const avatars=this.s.collectionTab==='avatars';this.b.active(root,'WorldTabs',avatars||this.s.collectionTab==='backgrounds');this.worlds(root);
-        for(const [id,name]of [['avatars','头像'],['frames','头像框'],['backgrounds','背景']]){this.b.selected(root,'CollectionTab_'+id,this.s.collectionTab===id);this.b.button(root,'CollectionTab_'+id,name,this.act('collection-tab',id));}
+        for(const [id,name]of [['avatars','图鉴'],['frames','头像框'],['backgrounds','背景']]){this.b.selected(root,'CollectionTab_'+id,this.s.collectionTab===id);this.b.button(root,'CollectionTab_'+id,name,this.act('collection-tab',id));}
         const profile=this.app.snapshot(),status=this.app.growthStatus(this.s.world),suffix=this.s.world==='world.pet'?'pet':this.s.world==='world.ocean'?'ocean':'fruit';
-        const rows:{id:string;name:string;art:string;owned:boolean;equipped:boolean;cost:number;kind:string;world:GrowthWorld}[]=avatars?COLLECTION_AVATARS.filter(a=>a.world===this.s.world).map(a=>({id:a.id,name:a.name,art:a.art,owned:avatarOwned(profile,a.id),equipped:this.host.preferences.avatar===a.id,cost:a.cost,kind:'avatar',world:a.world})):status.cosmetics.filter(c=>this.s.collectionTab==='frames'?c.kind==='frame':c.kind==='background'&&(c.coins>0||c.id==='background.'+suffix)).map(c=>({id:c.id,name:c.name,art:c.art,owned:c.owned,equipped:this.host.preferences.avatarFrame===c.id||this.host.preferences.profileBackground===c.id,cost:c.coins,kind:c.kind,world:this.s.world}));
+        if(avatars){
+            const rows=gardenAlbum(profile,this.s.world);
+            const current = rows.find(row => !row.owned);
+            const hint = current ? discoveryHint(profile, this.s.world, current.starter) + (current.starter ? '' : '。' + discoveryGroupRule()) : '';
+            this.b.text(root,'CollectionSummary','已点亮 '+rows.filter(row=>row.owned).length+' / '+rows.length);
+            this.b.active(root,'OwnedCollection',false);
+            this.b.list(root,'Collections',rows,(node,row)=>{
+                if(!row)return;
+                const showProgress = !row.owned && (row === current || row.held > 0);
+                const sealed = !row.owned && !showProgress;
+                this.b.active(node,'SealedGift',sealed);
+                this.b.active(node,'Icon',!sealed);
+                if (!sealed) this.b.thumbnail(this.b.find(node,'Icon'),row.art);
+                this.b.active(node,'Name',row.owned);
+                if (row.owned) this.b.text(node,'Name',row.name);
+                this.b.active(node,'FragmentProgress',showProgress);
+                if (showProgress) this.b.text(node,'FragmentProgress','碎片 '+row.held+'/'+row.total);
+                this.b.button(node,'Open',undefined,()=>this.host.act('discovery-info',row.owned?row.name+' · 已收录':row===current?hint:'点亮前面的收藏后开始收集'));
+            });
+            return;
+        }
+        this.b.active(root,'OwnedCollection',true);
+        const rows=status.cosmetics.filter(c=>this.s.collectionTab==='frames'?c.kind==='frame':c.kind==='background'&&(c.coins>0||c.id==='background.'+suffix)).map(c=>({id:c.id,name:c.name,art:c.art,owned:c.owned,equipped:this.host.preferences.avatarFrame===c.id||this.host.preferences.profileBackground===c.id,cost:c.coins,kind:c.kind,world:this.s.world}));
         this.b.text(root,'CollectionSummary','已收藏 '+rows.filter(r=>r.owned).length+' / '+rows.length);this.b.button(root,'OwnedCollection',undefined,this.act('owned-collection'));
-        this.b.list(root,'Collections',rows,(n,row)=>{if(!row)return;this.b.thumbnail(this.b.find(n,'Icon'),row.art);this.b.text(n,'Name',row.name);this.b.text(n,'Kind',avatars?'永久头像':row.kind==='frame'?'永久头像框':'永久风景');const statusIcon=this.b.optional(n,'StatusIcon');if(statusIcon){statusIcon.active=!row.owned&&avatars;if(statusIcon.active)this.b.thumbnail(statusIcon,materialArtId(craftedForWorld(row.world)));}this.b.active(n,'Target',profile.growth?.target===row.id);this.b.text(n,'Status',row.owned?row.equipped?'正在使用':'已收藏':avatars?MATERIALS.find(m=>m.id===craftedForWorld(row.world))!.name.zh+' ×'+row.cost:row.cost?'商店获取':'旅途纪念');this.b.button(n,'Open',undefined,this.act(avatars?'avatar':'cosmetic',row.id),true,avatars?'ChooseAvatar_'+row.id:'Cosmetic_'+row.id);});
+        this.b.list(root,'Collections',rows,(node,row)=>{
+            if(!row)return;
+            this.b.thumbnail(this.b.find(node,'Icon'),row.art);this.b.text(node,'Name',row.name);
+            this.b.active(node,'Name',true);
+            this.b.active(node,'FragmentProgress',false);
+            this.b.active(node,'CosmeticBadge',true);
+            this.b.text(node,'CosmeticBadge',row.owned?(row.equipped?'使用中':'已收藏'):(row.cost?'商店获取':'旅途纪念'));
+            this.b.button(node,'Open',undefined,this.act('cosmetic',row.id),true,'Cosmetic_'+row.id);
+        });
     }
     backpack(root:Node):void {
         const rows=filterGrowthItems(this.inventoryRows(),this.s),cosmetics=this.s.bagTab==='cosmetics'||this.s.bagTab==='avatars';
@@ -98,33 +127,8 @@ export class GrowthHubView {
         this.b.list(root,'BagItems',rows,(n,row)=>{if(!row)return;this.b.thumbnail(this.b.find(n,'Icon'),row.art);this.b.text(n,'Name',row.name);this.b.text(n,'Amount',row.permanent?'':compactItemQuantity(row.quantity));this.b.active(n,'QuantityBadge',!row.permanent);this.b.active(n,'Equipped',row.equipped);this.b.active(n,'Selected',row.id===this.s.selected);this.b.button(n,n.name,undefined,this.act('bag-select',row.id),true,'BagItem_'+row.id);},row=>row?.category==='avatars'?this.editor.template('BagAvatarItem'):null);
         this.b.active(root,'BagEmpty',!rows.length);
     }
-    camp(root:Node):void {
-        const home = root.getComponent(CampHomeView);
-        if (!home) throw Error('CampHomePage 缺少 CampHomeView。');
-        const features = this.app.featureStatus(), journey = this.app.growthStatus(this.s.world).firstJourney;
-        home.render(this.app.campHomeStatus(), this.app.snapshot().wallet.coins, this.app.staminaStatus().lives + '/5', this.host.busy, {
-            orchardAvailable: features.orchard.dailyUnlocked || features.orchard.materialUnlocked,
-            dailyReady: !features.signIn.signed && features.unlocked.signin || journey.ready,
-            giftsReady: features.gifts.some(gift => gift.ready),
-        }, this.host.backCaption);
-        home.bind({ primary:this.act('camp-primary'), fox:this.act('camp-fox'), workshop:this.act('page','workshop'),
-            collection:this.act('page','collection'), services:this.act('page','services'), gifts:this.act('page','gifts'),
-            tasks:this.act('page','quests'), wheel:this.act('page','wheel'), commissions:this.act('page','commissions'),
-            milestones:this.act('page','milestones'), orchard:this.act('orchard'), back:this.act('back'), stamina:this.act('stamina') });
-        const garden = root.getComponentInChildren(CampGardenView), placement = root.getComponentInChildren(CampHousePlacementView);
-        if (!garden || !placement) throw Error('CampHomePage 缺少花田或小屋拖放绑定。');
-        garden.bind({ read: () => this.app.campGardenStatus(), busy: () => this.host.busy,
-            command: command => this.host.act('camp-garden', JSON.stringify(command)), orders: this.act('garden-orders'), shop: this.act('garden-shop'),
-            hint: message => this.host.act('garden-hint', message) });
-        placement.bind(this.app.campHomeStatus(),
-            (point, revision) => this.host.saveCampHouse(point, revision));
-    }
     services(root:Node):void {
         const f=this.app.featureStatus(),status=this.app.growthStatus(this.s.world),profile=this.app.snapshot();
-        if (this.editor.overlayBase && this.editor.overlayPageKeys.includes('services')) {
-            this.camp(this.editor.overlayBase);
-            this.b.button(root,'Return',undefined,this.act('back'),!this.host.busy);
-        }
         SIGN_IN_REWARDS.forEach((r,i)=>{const n=this.b.find(root,'SignDay_'+i),claimed=signDayClaimed(i,f.signIn.index,f.signIn.signed),entries=Object.entries(r);this.b.active(n,'ClaimedRewards',true);this.b.active(n,'Claimed',claimed);this.b.active(n,'Today',f.signIn.index===i);this.b.text(n,'Day','第'+(i+1)+'天');this.b.text(n,'DayState',claimed?'已领':'');
             for(let j=0;j<2;j++){this.b.active(n,'RewardSlot'+j,!!entries[j]);if(entries[j]){this.b.image(n,'Reward'+j,materialArtId(entries[j][0]));this.b.text(n,'Amount'+j,entries[j][0]==='coins'?entries[j][1]:'×'+entries[j][1]);}}
             this.b.button(n,n.name,undefined,this.act('sign-day',String(i)),true,'SignDay_'+i);
@@ -224,5 +228,5 @@ export class GrowthHubView {
                 this.act('milestone', String(m.step)), m.ready && !m.claimed);
         }
     }
-    body(root:Node):void {this[this.s.page](root);}
+    body(root:Node):void {this[this.s.page === 'camp' ? 'collection' : this.s.page](root);}
 }

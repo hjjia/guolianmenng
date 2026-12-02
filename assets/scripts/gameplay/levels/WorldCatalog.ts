@@ -47,9 +47,9 @@ const GARDEN_ROUTES: Record<ThemeId, number[][][]> = {
 const names = [
     {theme:'fruit' as const, unlockLevel:1, unlockCoins:0, name:['晴风果乡','Sunbreeze Orchard'], description:['循着果香，走进晴风与丰收之间','Follow the breeze through sunlit orchards'], color:'#8DBB53',
         position:{x:.31,y:.57}, travel:'', districts:[['晨露果园','Dewdrop Orchard'],['花溪庄园','Blossom Brook Estate'],['金叶秘园','Goldenleaf Sanctuary']]},
-    {theme:'pet' as const,unlockLevel:10,unlockCoins:8888,name:['绒绒森境','Fluffwood Haven'],description:['沿着林间足迹，探访温暖的树屋聚落','Follow woodland trails into a cozy treehouse village'],color:'#609986',
+    {theme:'pet' as const,unlockLevel:1,unlockCoins:0,name:['绒绒森境','Fluffwood Haven'],description:['沿着林间足迹，探访温暖的树屋聚落','Follow woodland trails into a cozy treehouse village'],color:'#609986',
         position:{x:.74,y:.37},travel:'travel/forest_gate',districts:[['松果营地','Pinecone Camp'],['树屋聚落','Treehouse Village'],['月光秘林','Moonlight Woods']]},
-    {theme:'ocean' as const,unlockLevel:18,unlockCoins:18888,name:['珊瑚幻海','Coral Dreamsea'],description:['穿过珍珠之门，追寻海底的星潮','Beyond the pearl gate, follow the star tides'],color:'#4AA9C2',
+    {theme:'ocean' as const,unlockLevel:1,unlockCoins:0,name:['珊瑚幻海','Coral Dreamsea'],description:['穿过珍珠之门，追寻海底的星潮','Beyond the pearl gate, follow the star tides'],color:'#4AA9C2',
         position:{x:.27,y:.25},travel:'travel/ocean_gate',districts:[['珍珠花园','Pearl Gardens'],['珊瑚回廊','Coral Cloister'],['星潮海渊','Star-Tide Depths']]},
 ];
 const ids=(theme:ThemeId,tier:string,count=6):string[]=>Array.from({length:count},(_,index)=>`${theme}.${tier}.${String(index+1).padStart(3,'0')}`);

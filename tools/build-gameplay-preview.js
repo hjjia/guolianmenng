@@ -64,7 +64,7 @@ if (splitWechatScenes) {
     fs.writeFileSync(path.join(project, adventureSceneDirectory + '.meta'), JSON.stringify(metadata, null, 2));
 }
 const { excludeEditorAssets, prepareHubPortraits } = require('./lib/gameplay-editor-assets.cjs');
-const excluded = excludeEditorAssets(project);
+const excluded = excludeEditorAssets(project, release);
 prepareHubPortraits(project);
 console.log(`构建排除 ${excluded.files} 个旧版和编辑器资源（源文件 ${(excluded.bytes / 1048576).toFixed(2)} MiB）`);
 fs.mkdirSync(path.join(project, 'settings/v2/packages'), { recursive: true });
@@ -197,7 +197,7 @@ if (platform === 'wechatgame') {
         const game = JSON.parse(fs.readFileSync(gameFile, 'utf8'));
         game.subpackages = (game.subpackages ?? game.subPackages).filter(bundle => bundle.name !== 'main');
         delete game.subPackages;
-        fs.writeFileSync(gameFile, JSON.stringify(game, null, 2));
+        fs.writeFileSync(gameFile, JSON.stringify(game));
         const settingsFile = path.join(directory, 'src/settings.json');
         const settings = JSON.parse(fs.readFileSync(settingsFile, 'utf8'));
         settings.assets.subpackages = settings.assets.subpackages.filter(name => name !== 'main');
@@ -224,7 +224,7 @@ if (platform === 'wechatgame') {
     const images = require('./lib/wechat-image-compatibility.cjs').prepareWechatImages(directory,
         fs.existsSync(bundledEncoder) ? bundledEncoder : 'cwebp');
     console.log(`微信图片兼容处理通过：${images.adaptedImages} 张；无损压缩 ${images.compressedImages} 张 PNG，节省 ${(images.savedBytes / 1024).toFixed(1)} KiB`);
-    const backgrounds = require('./lib/wechat-background-compression.cjs').prepareWechatBackgrounds(directory, root, {
+    const backgrounds = require('./lib/wechat-background-compression.cjs').prepareWechatBackgrounds(directory, project, {
         encoder: fs.existsSync(bundledEncoder) ? bundledEncoder : 'cwebp',
         decoder: fs.existsSync(path.join(path.dirname(bundledEncoder), 'dwebp')) ? path.join(path.dirname(bundledEncoder), 'dwebp') : 'dwebp',
     });
@@ -232,13 +232,16 @@ if (platform === 'wechatgame') {
     fs.writeFileSync(path.join(root, 'temp/wechat-background-compression-report.json'), JSON.stringify(backgrounds, null, 2) + '\n');
     console.log(`微信背景编码优化：${backgrounds.images} 张，节省 ${(backgrounds.savedBytes / 1048576).toFixed(2)} MiB；原尺寸及透明通道保留`);
     const fonts = require('./lib/wechat-font-compatibility.cjs').prepareWechatFonts(directory);
-    fs.mkdirSync(path.join(directory, 'licenses'), { recursive: true });
-    for (const [source, name] of [
-        ['assets/bundles/gameplay-ui/fonts/OFL-MaShanZheng.txt', 'OFL-MaShanZheng.txt'],
-        ['assets/bundles/dialog-ui/profile/OFL-numerals.txt', 'OFL-numerals-profile.txt'],
-        ['assets/bundles/dialog-ui/win/OFL-numerals.txt', 'OFL-numerals-win.txt'],
-        ['tools/vendor/fflate/LICENSE', 'fflate-MIT.txt'],
-    ]) fs.copyFileSync(path.join(root, source), path.join(directory, 'licenses', name));
+    const dialogLicenses = splitWechatScenes ? 'subpackages/dialog-ui/licenses' : 'licenses';
+    for (const [source, folder, name] of [
+        ['assets/bundles/gameplay-ui/fonts/OFL-MaShanZheng.txt', 'licenses', 'OFL-MaShanZheng.txt'],
+        ['assets/bundles/dialog-ui/profile/OFL-numerals.txt', dialogLicenses, 'OFL-numerals-profile.txt'],
+        ['assets/bundles/dialog-ui/win/OFL-numerals.txt', dialogLicenses, 'OFL-numerals-win.txt'],
+        ['tools/vendor/fflate/LICENSE', 'licenses', 'fflate-MIT.txt'],
+    ]) {
+        fs.mkdirSync(path.join(directory, folder), { recursive: true });
+        fs.copyFileSync(path.join(root, source), path.join(directory, folder, name));
+    }
     console.log(`微信字体兼容处理通过：${fonts.length} 个，字形与度量保留`);
     if (release) {
         const startup = require('./lib/wechat-startup-minify.cjs').prepareWechatStartup(directory);

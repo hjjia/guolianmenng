@@ -38,7 +38,7 @@ export class AtlasMapView extends Component {
         this.pendingEntry = -1;
         if (index >= 0) this.node.emit(PARK_GARDEN_CLICK, this.worldIds[index] || ATLAS_GARDENS[index].id);
     };
-    private readonly locate = (): void => { this.focus(this.progressGarden, .35); };
+    readonly locateProgress = (): void => { this.focus(this.progressGarden, .35); };
     private readonly scrollEnded = (): void => { this.rememberVisit(); this.refreshHeading(); };
     private readonly scrolling = (): void => { this.refreshHeading(); };
     private readonly resize = (): void => { this.scheduleOnce(() => { this.ensureCoverage(); this.refreshHeading(); }, 0); };
@@ -57,7 +57,7 @@ export class AtlasMapView extends Component {
             this.callbacks[index] = click;
             entry.getComponentInChildren(Button)?.node.on(Button.EventType.CLICK, click, this);
         });
-        this.locateButton?.node.on(Button.EventType.CLICK, this.locate, this);
+        this.locateButton?.node.on(Button.EventType.CLICK, this.locateProgress, this);
         this.scroll?.node.on(ScrollView.EventType.SCROLL_ENDED, this.scrollEnded, this);
         this.scroll?.node.on(ScrollView.EventType.SCROLLING, this.scrolling, this);
         view.on('canvas-resize', this.resize, this);
@@ -75,7 +75,7 @@ export class AtlasMapView extends Component {
         this.entries.forEach((entry, index) => {
             if (isValid(entry, true)) entry.getComponentInChildren(Button)?.node.off(Button.EventType.CLICK, this.callbacks[index], this);
         });
-        this.locateButton?.node?.off(Button.EventType.CLICK, this.locate, this);
+        this.locateButton?.node?.off(Button.EventType.CLICK, this.locateProgress, this);
         this.scroll?.node?.off(ScrollView.EventType.SCROLL_ENDED, this.scrollEnded, this);
         this.scroll?.node?.off(ScrollView.EventType.SCROLLING, this.scrolling, this);
         view.off('canvas-resize', this.resize, this);
@@ -108,6 +108,8 @@ export class AtlasMapView extends Component {
             if (cloud) cloud.active = false;
             const plate = entry.getChildByPath('NameGroup/Nameplate');
             const english = entry.getChildByPath('NameGroup/EnglishName')?.getComponent(Label);
+            const arrow = entry.getChildByPath('NameGroup/EnterArrow');
+            if (arrow) arrow.active = revealed;
             if (plate) plate.active = this.language === 'zh';
             if (english) {
                 english.node.active = this.language === 'en';
@@ -148,16 +150,7 @@ export class AtlasMapView extends Component {
         const center = box.convertToNodeSpaceAR(root.parent.worldPosition);
         const y = center.y + box.height * box.anchorY;
         if (this.worldIds.length) {
-            const viewportHeight = root.parent.getComponent(UITransform)!.height;
-            const range = Math.max(1, box.height - viewportHeight);
-            const progress = Math.max(0, Math.min(1, (y - viewportHeight / 2) / range));
-            const at = progress * box.height;
-            let index = 0;
-            for (const [i, start] of this.worldStarts.entries()) {
-                if (start.position.y <= at) index = i;
-            }
-            const world = GARDEN_WORLDS.find(item => item.id === this.worldIds[index]);
-            if (world) this.applyHeading(world.name[this.language]);
+            this.applyHeading(this.language === 'en' ? 'World Map' : '世界地图');
             return;
         }
         const transition = ATLAS_TRANSITIONS.find(t => y >= t.bottom && y < t.bottom + t.height);

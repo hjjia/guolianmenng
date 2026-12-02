@@ -8,7 +8,9 @@ import { GameStateClient, operationID } from '../platform/gameapi/state';
 import type { StateOpen, StateOperation } from '../platform/gameapi/state';
 import { AccountClient } from '../platform/gameapi/client';
 import { AccountError } from '../platform/gameapi/types';
-import { CLOUD_RULES_VERSION } from './CloudRulesVersion';
+import { CLOUD_COMMAND_CONTRACT, CLOUD_RULES_VERSION } from './CloudRulesVersion';
+import { projectCampGarden } from './CampGarden';
+import { CAMP_GARDEN_PRODUCTS, campCrop } from './CampGardenCatalog';
 import { evaluate } from './CloudEconomyRules';
 import { GameSyncJournal } from './GameSyncJournal';
 import type { PlaySnapshot, SyncEntry } from './GameSyncJournal';
@@ -19,8 +21,40 @@ interface SyncOptions {
     canReconcile?: () => boolean; canUpload?: () => boolean; onQueued?: () => void; onStatus?: (status: PlaySyncStatus) => void;
 }
 const operationsPerRound = 20;
+// Older bundles differ in two independent rules: crop unlocks and purchase quantities.
+const orderBasedSinglePurchase = 'd066fac898ef8d549309a78e79eae51deffe475a6cf0a65035250af7caa1da25';
+const orderBasedBulkPurchase = '129122c93fa81dac045116aaaa1a395468462aadb9dfbb9d6bbaf9b37866bca5';
+const milestoneSinglePurchase = 'd1aa7420b0959f911333a1db44d19fb3fcab712eb46a9dd13ef8e64c228b39d9';
+const orderBasedGardenRules = new Set([orderBasedSinglePurchase, orderBasedBulkPurchase]);
+function supportsCommands(snapshot: PlaySnapshot): boolean {
+    if (snapshot.exists && snapshot.profile?.schemaVersion !== 1) return false;
+    if (snapshot.command_contract !== undefined) return snapshot.command_contract === CLOUD_COMMAND_CONTRACT;
+    return snapshot.rules_version === CLOUD_RULES_VERSION
+        || (CLOUD_COMMAND_CONTRACT === 'guolianmeng.commands.v1' && orderBasedGardenRules.has(snapshot.rules_version));
+}
+function requiresNewerRules(command: GameCommand, snapshot: PlaySnapshot): boolean {
+    const singlePurchaseOnly = snapshot.rules_version === orderBasedSinglePurchase || snapshot.rules_version === milestoneSinglePurchase;
+    if (command.name === 'purchaseOffer') {
+        const quantity = command.args[3];
+        return singlePurchaseOnly && typeof quantity === 'number' && quantity > 1;
+    }
+    if (command.name !== 'campGardenCommand') return false;
+    const action = command.args[0] as { type: string; cropId?: string; productId?: string; quantity?: number };
+    if (singlePurchaseOnly && action.type === 'buy' && (action.quantity ?? 1) > 1) return true;
+    if (!orderBasedGardenRules.has(snapshot.rules_version)) return false;
+    const crop = action.type === 'buy' ? CAMP_GARDEN_PRODUCTS.find(product => product.id === action.productId)?.cropId
+        : action.type === 'plant' ? action.cropId : undefined;
+    if (crop !== 'daisy' && crop !== 'bell') return false;
+    const garden = snapshot.profile?.campGarden;
+    return !garden || !projectCampGarden(garden).completedOrders[campCrop(crop).prerequisite!];
+}
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 const parse = (raw: string | null): LocalPlayProfile | undefined => raw ? JSON.parse(raw) : undefined;
+function validatedProfile(profile: LocalPlayProfile): string {
+    let raw = JSON.stringify(profile);
+    LocalPlaySession.browse({ getItem: () => raw, setItem: (_key, value) => { raw = value; } }, LOCAL_CAMPAIGN);
+    return raw;
+}
 const boardCommands = new Set(['submit', 'useBooster', 'useHint', 'finishExploration', 'finalizeLoss', 'switchTheme', 'leaveOrchardChallenge']);
 function critical(profile: LocalPlayProfile): string {
     const value = durableProfile(profile); value.features.daily.connections = 0;
@@ -125,7 +159,7 @@ export class CloudPlayTransactions implements GameTransactionPort {
         if (draft.commands.length !== 1 || command.name === 'resetProgress') throw new AccountError('invalid_game_transaction');
         const id = operationID(), starting = command.name === 'start' || command.name === 'startOrchardChallenge';
         const run = next.activeRun;
-        if (starting && run && (!before?.activeRun || run.context.runId !== before.activeRun.context.runId)) run.context.syncId = id;
+        if (starting && run && !run.context.syncId && (!before?.activeRun || run.context.runId !== before.activeRun.context.runId)) run.context.syncId = id;
         const intent: GameCommand = { name: command.name, args: ['submit', 'finishExploration'].includes(command.name) ? [] : command.name === 'useBooster' ? [command.args[0]] : clone(command.args) };
         const summary = runSummary(next), previous = before && runSummary(before);
         if (summary) intent.summary = summary;
@@ -160,7 +194,15 @@ export class CloudPlayTransactions implements GameTransactionPort {
     private async open(): Promise<void> {
         if (!this.client) throw new AccountError('reauth_required');
         const remote = await this.client.read();
-        if (remote.rules_version !== CLOUD_RULES_VERSION) throw new AccountError('rules_version_conflict');
+        if (!supportsCommands(remote)) {
+            // A readable save can still be restored without claiming the writer or replaying an uncertain spend.
+            if (remote.profile?.schemaVersion === 1 && remote.exists && !this.journal.value.entries.length) {
+                validatedProfile(mergeCloudProfile(remote.profile));
+                this.journal.update(next => { next.confirmed = remote; next.needsReconcile = true; });
+                this.reconcile();
+            }
+            throw new AccountError('rules_version_conflict');
+        }
         const state = this.journal.value;
         let migration: StateOpen['migration'] = { operation_id: operationID(), source_version: 'guolianmeng.local.play.v1', checksum: '' };
         const prior = this.base.getItem(state.owner + ':open');
@@ -188,6 +230,7 @@ export class CloudPlayTransactions implements GameTransactionPort {
         let device = this.base.getItem('gameapi.device.v1');
         if (!device) { device = operationID(); this.base.setItem('gameapi.device.v1', device); }
         const opened = await this.client.open({ device_id: device, expected_generation: remote.write_generation, take_over: true, migration });
+        if (!supportsCommands(opened)) throw new AccountError('rules_version_conflict');
         this.journal.update(next => { next.confirmed = opened; next.needsReconcile = true; });
         this.base.setItem(state.owner + ':open', ''); this.connected = true;
     }
@@ -204,7 +247,9 @@ export class CloudPlayTransactions implements GameTransactionPort {
                 const expected = Object.prototype.hasOwnProperty.call(aliases, alias) ? aliases[alias] : entry.garden.before;
                 if (JSON.stringify(snapshot.profile?.campGarden?.plots[entry.garden.plot] ?? null) !== JSON.stringify(expected)) throw new AccountError('garden_plot_conflict', 422);
             }
-            (command.args[0] as { revision: number }).revision = snapshot.profile?.campGarden?.revision || 0;
+            const action = command.args[0] as { type: string; revision: number; quantity?: number };
+            if (action.type === 'buy' && action.quantity === 1) delete action.quantity;
+            action.revision = snapshot.profile?.campGarden?.revision || 0;
         }
         return command;
     }
@@ -234,23 +279,20 @@ export class CloudPlayTransactions implements GameTransactionPort {
                     catch (error) { if (!(error instanceof AccountError) || error.status !== 404) throw error; }
                 }
                 const snapshot = this.journal.value.confirmed!;
-                if (!entry.request || entry.request.expected_version !== snapshot.version || entry.request.write_generation !== snapshot.write_generation) {
+                if (!supportsCommands(snapshot) || requiresNewerRules(entry.command, snapshot)) throw new AccountError('rules_version_conflict');
+                if (!entry.request || entry.request.expected_version !== snapshot.version || entry.request.write_generation !== snapshot.write_generation
+                    || entry.request.rules_version !== snapshot.rules_version) {
                     let command: GameCommand;
                     try { command = this.command(entry, snapshot); }
                     catch (error) { if (error instanceof AccountError && error.status === 422) { this.reject(entry, error.code); continue; } throw error; }
                     const request: StateOperation = { operation_id: entry.id, expected_version: snapshot.version, write_generation: snapshot.write_generation,
-                        rules_version: CLOUD_RULES_VERSION, command };
+                        rules_version: snapshot.rules_version, command };
                     this.journal.update(next => { next.entries[0].request = request; });
                 }
                 const request = this.journal.value.entries[0].request!;
                 try { this.acknowledge(entry, await this.client.execute(request)); conflicts = 0; }
                 catch (error) {
-                    if (error instanceof AccountError && error.code === 'rules_version_conflict' && request.rules_version !== CLOUD_RULES_VERSION) {
-                        this.journal.archive('before-rules-upgrade:' + entry.id, request);
-                        this.journal.update(next => { delete next.entries[0].request; });
-                        continue;
-                    }
-                    if (error instanceof AccountError && ['state_version_conflict', 'write_session_changed'].includes(error.code) && ++conflicts <= 3) {
+                    if (error instanceof AccountError && ['state_version_conflict', 'write_session_changed', 'rules_version_conflict'].includes(error.code) && ++conflicts <= 3) {
                         this.connected = false; await this.open(); continue;
                     }
                     if (error instanceof AccountError && [400, 422].includes(error.status)) { this.reject(entry, error.code); continue; }
@@ -270,6 +312,7 @@ export class CloudPlayTransactions implements GameTransactionPort {
     reconcile(force = false): boolean {
         const state = this.journal.value;
         if (!state.confirmed?.profile || !state.needsReconcile || !force && this.options.canReconcile && !this.options.canReconcile()) return false;
+        if (state.entries.some(entry => !!entry.request)) return false; // The fetched snapshot might already include this operation.
         let snapshot = clone(state.confirmed);
         try {
             for (const entry of state.entries) {
@@ -285,8 +328,7 @@ export class CloudPlayTransactions implements GameTransactionPort {
                 for (const [key, value] of Object.entries(local.suspendedRuns || {})) if (invalidAttempts.has(value.context.syncId)) delete local.suspendedRuns![key];
             }
             const profile = mergeCloudProfile(snapshot.profile!, local, run, snapshot.runs);
-            let raw = JSON.stringify(profile);
-            LocalPlaySession.browse({ getItem: () => raw, setItem: (_key, value) => { raw = value; } }, LOCAL_CAMPAIGN);
+            const raw = validatedProfile(profile);
             this.journal.update(next => { next.profile = raw; next.needsReconcile = false; });
             this.base.setItem(state.owner + ':snapshot', JSON.stringify(state.confirmed));
             this.restoredEquipment?.(profile.equipment);

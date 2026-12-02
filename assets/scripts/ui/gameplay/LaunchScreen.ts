@@ -1,6 +1,5 @@
-import { gameStorage } from './GameAccountRuntime';
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
-import { _decorator, Animation, Button, Color, Component, Graphics, JsonAsset, Label, Node, Sprite, UIOpacity, isValid, sys } from 'cc';
+import { _decorator, Animation, Button, Color, Component, Director, director, Graphics, JsonAsset, Label, Node, Sprite, UIOpacity, isValid, sys } from 'cc';
 import { EDITOR } from 'cc/env';
 import { launchAccountProvider, LaunchLoginMethod, validLaunchIdentity } from '../../gameplay/application/LaunchAccount';
 import { LaunchViewport } from './LaunchViewport';
@@ -13,7 +12,8 @@ import { currentRunInfo } from '../../gameplay/application/DeferredBattle';
 import { BROOK_CHAPTER } from '../../gameplay/levels/fruit/BrookCampaign';
 import { GARDEN_PLAYTEST, gardenFrontier, gardenLevelId } from '../../gameplay/levels/WorldCatalog';
 import type { AdventureScene } from './SceneNavigation';
-import { gameAccount, gameAccountConfiguration, installGameAccount, startGameAccountSync, observeGameSync, holdGameSyncRestore } from './GameAccountRuntime';
+import { accountMessage, gameAccount, gameAccountConfiguration, gameStorage,
+    installGameAccount, startGameAccountSync, observeGameSync, holdGameSyncRestore, showAccountDiagnostics, usesWechatCloud } from './GameAccountRuntime';
 import { openGameAccount } from './GameAccountDialog';
 import type { DevelopmentSettings } from '../../gameplay/platform/gameapi/browser-preview';
 import type { AccountConfig } from '../../gameplay/platform/gameapi/types';
@@ -83,13 +83,19 @@ export class LaunchScreen extends Component {
                 this.unschedule(this.clearSyncNotice);
                 if (status.state === 'syncing' && status.pending) this.status.string = '正在同步游戏数据…';
                 else if (status.state === 'ready') { this.status.string = '数据已同步'; this.scheduleOnce(this.clearSyncNotice, this.syncNoticeDuration); }
+                else if (status.code && usesWechatCloud(this.config.account) && showAccountDiagnostics()) this.status.string = accountMessage(status.code);
                 else this.status.string = '';
             });
-            startGameAccountSync();
         }
         this.ready = true;
     }
-    protected start(): void { if (!EDITOR && (GARDEN_PLAYTEST.brook || GARDEN_PLAYTEST.atlas)) void this.begin(); }
+    protected start(): void {
+        if (!EDITOR) director.once(Director.EVENT_AFTER_DRAW, this.onLaunchDrawn, this);
+    }
+    private onLaunchDrawn(): void {
+        startGameAccountSync();
+        if (GARDEN_PLAYTEST.brook || GARDEN_PLAYTEST.atlas) void this.begin();
+    }
     protected update(): void {
         if (!EDITOR) return;
         const signature = `${this.previewAccountPanel}:${JSON.stringify(this.config)}`;
@@ -101,6 +107,7 @@ export class LaunchScreen extends Component {
     }
     protected onDestroy(): void {
         this.alive = false; this.revision++;
+        director.off(Director.EVENT_AFTER_DRAW, this.onLaunchDrawn, this);
         this.stopObservingSync?.(); this.unschedule(this.clearSyncNotice);
         const statusNode = this.status && isValid(this.status, true) ? this.status.node : null;
         if (statusNode && isValid(statusNode, true)) statusNode.off(Node.EventType.TOUCH_END, this.copyArchiveDiagnostic, this);
@@ -116,7 +123,6 @@ export class LaunchScreen extends Component {
     }
     async begin(): Promise<void> {
         if (this.busy || this.accountLayer?.active) return;
-        holdGameSyncRestore();
         this.busy = true; this.startCaption!.string = '正在启程…'; this.refreshAccounts();
         this.archiveDiagnostic = null;
         if (this.status) this.status.string = '';
@@ -132,6 +138,7 @@ export class LaunchScreen extends Component {
         try {
             await preloadAdventureScene(destination);
             if (!this.alive) return;
+            holdGameSyncRestore();
             if (GARDEN_PLAYTEST.brook) {
                 const app = LocalPlaySession.browse(gameStorage(), activeCampaign());
                 const profile = app.snapshot(), current = currentRunInfo(profile);
@@ -235,7 +242,8 @@ export class LaunchScreen extends Component {
             if (this.status) this.status.string = '登录成功';
         } catch {
             if (!this.alive || revision !== this.revision) return;
-            this.busy = false; this.refreshAccounts(); this.accountStatus!.string = '登录未完成，请重试或返回';
+            this.busy = false; this.refreshAccounts();
+            if (showAccountDiagnostics()) this.accountStatus!.string = '登录未完成，请重试或返回';
         }
     }
     private openPolicy(key: 'userAgreementUrl' | 'privacyPolicyUrl'): void {

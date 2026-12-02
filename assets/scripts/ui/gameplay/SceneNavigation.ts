@@ -14,8 +14,7 @@ import type { HubState } from './GrowthHubState';
 import type { GardenMapController } from './GardenMapController';
 import { worldContinueId } from '../../gameplay/levels/WorldRoutes';
 import { LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
-import { activeCampaign, recommendedLevel } from '../../gameplay/levels/LocalLevelCatalog';
-import { currentRunInfo } from '../../gameplay/application/DeferredBattle';
+import { activeCampaign } from '../../gameplay/levels/LocalLevelCatalog';
 import { loadPreferences } from './controllers/AdventurePreferences';
 import { enterBattle } from './BattleEntry';
 import { campPageForScene, campSceneForPage, CAMP_SCENE_BUNDLE } from './CampSceneRoutes';
@@ -24,8 +23,8 @@ import type { CollectionAvatarId } from '../../gameplay/application/GrowthCatalo
 import { COLLECTION_AVATARS } from '../../gameplay/application/GrowthCatalog';
 import { loadAssetBundle } from './AssetBundleLoader';
 
-export type AdventureScene = 'Launch' | 'AtlasMap' | 'GardenMap' | 'Battle' | 'Shop' | 'Backpack' | CampScene;
-type AdventureSceneAsset = Exclude<AdventureScene, 'AtlasMap' | 'GardenMap'> | 'AtlasMapV4' | 'GardenMapOrchard' | 'GardenMapForest' | 'GardenMapOcean';
+export type AdventureScene = 'Launch' | 'AtlasMap' | 'GardenMap' | 'Battle' | 'Shop' | 'Backpack' | 'Camp' | CampScene;
+type AdventureSceneAsset = Exclude<AdventureScene, 'AtlasMap' | 'GardenMap' | 'Camp'> | 'AtlasMapV4' | 'GardenMapOrchard' | 'GardenMapForest' | 'GardenMapOcean';
 
 export function atlasPreviewMode(): 'progress' | 'all' | null {
     if (!DEBUG) return null;
@@ -38,9 +37,14 @@ export function atlasPreviewMode(): 'progress' | 'all' | null {
     return null;
 }
 
+function preferredGarden(): string {
+    const preferences = loadPreferences(sys.localStorage);
+    return gardenRouteRoot(preferences.homeWorldId || preferences.mapWorldId || 'world.fruit');
+}
 function sceneAsset(scene: AdventureScene): AdventureSceneAsset {
-    if (scene === 'GardenMap') {
-        const theme = gardenWorld(gardenDistrict(selectedGarden?.gardenId || 'chapter.fruit.intro').worldId).themeId;
+    if (scene === 'Camp') return 'CampCollection';
+    if (scene === 'GardenMap' || scene === 'AtlasMap' && !atlasPreviewMode()) {
+        const theme = gardenWorld(gardenDistrict(selectedGarden?.gardenId || preferredGarden()).worldId).themeId;
         return theme === 'fruit' ? 'GardenMapOrchard' : theme === 'pet' ? 'GardenMapForest' : 'GardenMapOcean';
     }
     return scene === 'AtlasMap' ? 'AtlasMapV4' : scene;
@@ -51,7 +55,7 @@ export function gardenRoutePreview(gardenId?: string): boolean {
 let atlasFocus: string | null = null;
 export function selectAtlasFocus(gardenId: string): void { atlasFocus = gardenId; }
 export function takeAtlasFocus(): string | null { const value = atlasFocus; atlasFocus = null; return value; }
-export interface GardenMapArt { loop: Prefab; frontier: Prefab; footer?: Prefab; }
+export interface GardenMapArt { loop: Prefab; frontier: Prefab; }
 export interface GardenMapSelection { gardenId: string; art?: GardenMapArt; beforeSwitch?: () => void; }
 let selectedGarden: GardenMapSelection | null = null;
 export function selectGardenMap(gardenId: string, beforeSwitch?: () => void): void { selectedGarden = { gardenId, beforeSwitch }; }
@@ -66,7 +70,7 @@ async function getAdventureSceneBundle(scene: AdventureSceneAsset): Promise<Asse
     if (loaded) return loadAssetBundle(loaded.name);
     if (scene === 'Launch') throw new Error('Scene unavailable: ' + scene);
 
-    const name = campPageForScene(scene) && scene !== 'Camp' ? CAMP_SCENE_BUNDLE : 'adventure-scenes';
+    const name = campPageForScene(scene) ? CAMP_SCENE_BUNDLE : 'adventure-scenes';
     const bundle = await loadAssetBundle(name);
     if (!bundle.getSceneInfo(scene)) throw new Error('Scene unavailable: ' + scene);
     return bundle;
@@ -92,7 +96,6 @@ export function preloadAdventureScene(name: AdventureScene): Promise<void> {
 }
 /** Keep the outgoing page visible while the destination's map prefabs are decoded. */
 async function prepareGarden(gardenId: string): Promise<GardenMapArt> {
-    const theme = gardenWorld(gardenDistrict(gardenId).worldId).themeId;
     const artGarden = gardenRoutePreview(gardenId) ? gardenRouteRoot(gardenId) : gardenId;
     const held: Prefab[] = [];
     let cancelled = false;
@@ -104,17 +107,16 @@ async function prepareGarden(gardenId: string): Promise<GardenMapArt> {
         return prefab;
     };
     try {
-        const [loop, frontier, footer] = await Promise.race([
+        const [loop, frontier] = await Promise.race([
             Promise.all([
                 acquire('garden-map-art', 'layouts/' + gardenArtKey(artGarden) + '/LoopA'),
                 acquire('garden-map-ui', 'layouts/GardenFrontier'),
-                theme === 'fruit' ? undefined : acquire('garden-map-ui', 'layouts/GardenStart' + (theme === 'pet' ? 'Forest' : 'Ocean')),
             ]),
             new Promise<never>((_, reject) => {
                 timeout = setTimeout(() => reject(new Error('Garden artwork load timed out: ' + gardenId)), 20000);
             }),
         ]);
-        return { loop, frontier, footer };
+        return { loop, frontier };
     } catch (error) {
         cancelled = true;
         held.forEach(prefab => prefab.decRef());
@@ -126,7 +128,6 @@ async function prepareGarden(gardenId: string): Promise<GardenMapArt> {
 export function releaseGardenArt(art: GardenMapArt | undefined): void {
     art?.loop.decRef();
     art?.frontier.decRef();
-    art?.footer?.decRef();
 }
 let gardenReturnAssets: { gardenId: string; ready: Promise<GardenMapArt | undefined> } | null = null;
 /** Carry only the current garden's decoded prefabs along a trip through the hubs. */
@@ -150,6 +151,7 @@ export async function prepareBattle(levelId:string, prepared?: PlayLevel, dialog
 
 export interface ShopReturnContext {
     backpackTab?:HubState['bagTab']; backpackKind?:HubState['bagCosmetic'];
+    mapShortcut?: 'daily' | 'events';
     campCollectionAvatar?: CollectionAvatarId;
     scene: 'AtlasMap' | 'GardenMap'; shopCategory?: 'materials' | 'planting'; shopLegacy?:boolean;workshopWorld?: 'world.fruit' | 'world.pet' | 'world.ocean'; returnToBackpack?: boolean;
     theme: ParkTheme; gardenId: string; offset: number; offsetX?: number; mapVersion?: number;
@@ -166,8 +168,9 @@ export function saveHubReturn(scene:'Shop'|'Backpack'|'Camp',context:ShopReturnC
 let pendingBackpackCategory: 'materials' | null = null;
 export function takeBackpackCategory(): 'materials' | null { const category = pendingBackpackCategory; pendingBackpackCategory = null; return category; }
 let pendingShopReturn: ShopReturnContext | null = null;
-let pendingShopActivity: { scene: string; id: 'signin' | 'gifts' | 'orchard' } | null = null;
-export function takeShopActivity(scene: string): 'signin' | 'gifts' | 'orchard' | null {
+type MapReturnActivity = 'signin' | 'gifts' | 'orchard' | 'events';
+let pendingShopActivity: { scene: string; id: MapReturnActivity } | null = null;
+export function takeShopActivity(scene: string): MapReturnActivity | null {
     if (pendingShopActivity?.scene !== scene) return null;
     const id = pendingShopActivity.id; pendingShopActivity = null; return id;
 }
@@ -176,6 +179,7 @@ function readMapReturn(key: string): ShopReturnContext {
         const v = JSON.parse(sys.localStorage.getItem(key) || 'null');
         if (v && ['WorldMapNew', 'ParkMapNew', 'AtlasMap', 'GardenMap'].includes(v.scene) && ['fruit', 'forest', 'ocean'].includes(v.theme)
             && (v.workshopWorld === undefined || ['world.fruit', 'world.pet','world.ocean'].includes(v.workshopWorld))
+            && (v.mapShortcut === undefined || v.mapShortcut === 'daily' || v.mapShortcut === 'events')
             && (v.shopLegacy===undefined||typeof v.shopLegacy==='boolean')
             && (v.backpackTab===undefined||['all','avatars','tools','materials','cosmetics','special'].includes(v.backpackTab))
             && (v.campCollectionAvatar===undefined||COLLECTION_AVATARS.some(a=>a.id===v.campCollectionAvatar))
@@ -215,6 +219,7 @@ export async function openBackpack(context: ShopReturnContext): Promise<void> {
     await loadAdventureScene('Backpack');
 }
 export async function openCamp(context: ShopReturnContext, isCurrent: () => boolean = () => true): Promise<void> {
+    if (!context.campPage || context.campPage === 'camp') context = { ...context, campPage: 'collection' };
     const scene = campSceneForPage(context.campPage);
     await Promise.all([preloadAdventureScene(scene), loadGrowthArt(HUB_REWARD_ART)]);
     if (!isCurrent()) return;
@@ -224,13 +229,6 @@ export async function openCamp(context: ShopReturnContext, isCurrent: () => bool
 export async function openMaterialGarden(gardenId:string):Promise<void>{
     const app=LocalPlaySession.browse(gameStorage(),activeCampaign()),profile=app.snapshot();
     await enterBattle(app,loadPreferences(sys.localStorage),worldContinueId(gardenId,profile),true,()=>true);
-}
-/** The fox continues playable progress, independently of the camp's browsed collection world. */
-export async function continueCampAdventure(isCurrent: () => boolean): Promise<void> {
-    const app = LocalPlaySession.browse(gameStorage(), activeCampaign()), profile = app.snapshot();
-    const run = currentRunInfo(profile);
-    const level = recommendedLevel(profile.levels, id => app.canEnter(id), run?.context.levelId, run?.board.status === 'ready', profile);
-    await enterBattle(app, loadPreferences(sys.localStorage), level.id, true, isCurrent);
 }
 function returnToHub(context:ShopReturnContext):Promise<void>|null {
     const trail=context.hubTrail;if(!trail?.length)return null;const parent=trail[trail.length-1],remaining=trail.slice(0,-1);
@@ -254,8 +252,11 @@ export function returnFromShop(activity?: 'signin' | 'gifts' | 'orchard'): Promi
 }
 export function returnFromBackpack(): Promise<void> {const c=readBackpackReturn();return returnToHub(c)||(c.returnHub==='Shop'||c.returnHub==='Camp'?loadAdventureScene(c.returnHub):returnToMap(c));}
 export function returnFromCamp(activity?:'orchard'):Promise<void>{const c=readCampReturn();return activity?returnToMap(c,activity):returnToHub(c)||(c.returnHub==='Shop'||c.returnHub==='Backpack'?loadAdventureScene(c.returnHub):returnToMap(c));}
-export function returnToHubMap(context:ShopReturnContext):Promise<void>{return returnToMap(context);}
-async function returnToMap(context: ShopReturnContext, activity?: 'signin' | 'gifts' | 'orchard'): Promise<void> {
+export function returnToHubMap(context: ShopReturnContext, activity?: 'events'): Promise<void> { return returnToMap(context, activity); }
+async function returnToMap(context: ShopReturnContext, activity?: MapReturnActivity): Promise<void> {
+    if (context.scene === 'AtlasMap' && !atlasPreviewMode()) {
+        context = { ...context, scene: 'GardenMap', gardenId: preferredGarden(), offset: 0, mapVersion: undefined };
+    }
     pendingShopReturn = context;
     pendingShopActivity = activity ? { scene: context.scene, id: activity } : null;
     if (context.scene === 'GardenMap') selectGardenMap(context.gardenId);
@@ -269,6 +270,13 @@ export function takeHubMapReturn(scene:string):ShopReturnContext|null {if(pendin
 export function consumeShopMapReturn(scene: string): boolean {return !!takeHubMapReturn(scene);}
 
 export async function loadAdventureScene(scene: AdventureScene, beforeSwitch?:()=>void): Promise<void> {
+    if (scene === 'AtlasMap' && !atlasPreviewMode()) {
+        selectGardenMap(takeAtlasFocus() || preferredGarden());
+        scene = 'GardenMap';
+    } else if (scene === 'GardenMap' && !selectedGarden) {
+        selectGardenMap(preferredGarden());
+    }
+    if (scene === 'Camp') scene = 'CampCollection';
     const selection = scene === 'GardenMap' ? selectedGarden : null;
     if (!selection) return switchAdventureScene(scene,beforeSwitch);
     if (selection.art) throw new Error('Garden navigation already in progress');

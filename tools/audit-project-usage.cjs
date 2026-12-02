@@ -36,7 +36,7 @@ for(const p of require('./config/gameplay-editor-assets.json').authoringMetadata
  protect('assets/bundles/'+p,'Authoring catalog or migration guard; prevents overwriting native editor changes');
 // Runtime constructs these paths from themes, dialog IDs, feature IDs and garden IDs.
 for(const t of ['fruit','pet','ocean']){
- for(const key of ['panel','modal','plaque','primary','secondary','cell','star','star_empty','device','hint','hammer','shuffle','badge','settings','energy','emblem','node','battle_header','battle'])group('assets/bundles/theme-'+t+'/ui/'+key+'.','GameplayAssets.skin / theme');
+ for(const key of ['panel','modal','plaque','primary','secondary','cell','star','star_empty','device','hint','hammer','shuffle','badge','energy','emblem','node','battle_header','battle'])group('assets/bundles/theme-'+t+'/ui/'+key+'.','GameplayAssets.skin / theme');
  group('assets/bundles/theme-'+t+'/pieces/','ThemeCatalog normal and selected pieces');
  // WorldCatalog.mapPath is legacy route metadata, not a runtime image load. Current
  // GardenMapThemeView uses garden-map-art/layouts/<garden>/LoopA exclusively.

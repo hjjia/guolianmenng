@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict'), fs = require('node:fs');
+const { useLaunchConfiguration } = require('./helpers/launch-configuration.cjs');
 const { managedBrowser } = require('./helpers/managed-browser.cjs');
+const { wechatWebHost } = require('./helpers/wechat-web-host.cjs');
 const { gesture, inspect, tap: battleTap, ready: battleReady } = require('./browser-helpers.cjs');
 const { mechanicConnection } = require('./helpers/garden-mechanics-autoplay.cjs');
 const { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } = require('../../temp/gameplay-tests/gameplay/application/LocalPlaySession.js');
@@ -24,24 +26,20 @@ function win(app, id) {
 function firstVictory() {
     const app = new LocalPlaySession(storage(), LOCAL_CAMPAIGN); win(app, 'fruit.intro.001'); return app.snapshot();
 }
-// Later dwelling visuals use an explicit archive fixture. Actual victory/unlock/build
-// integration is exercised above; construction accounting is covered by camp-home.test.
-function laterHomeFixture(profile) {
-    const fixture = structuredClone(profile);
-    for (let n = 3; n <= 8; n++) fixture.levels['fruit.intro.' + String(n).padStart(3, '0')] = {
-        clears: 1, bestScore: 1000, bestStars: 1,
-    };
-    return new LocalPlaySession(storage(fixture), LOCAL_CAMPAIGN).snapshot();
-}
-
 (async () => {
+    const host = process.env.COCOS_WECHAT_EXPORT ? await wechatWebHost(process.env.COCOS_WECHAT_EXPORT) : null;
     const session = await managedBrowser({ headless: true,
         executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
         args: ['--use-angle=swiftshader', '--enable-webgl'] });
     const page = await session.browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
-    page.setDefaultTimeout(60000); const errors = [], checks = [];
+    await useLaunchConfiguration(page, { account: { enabled: false }, developmentAccount: { enabled: false }, showAccountEntry: false });
+    page.setDefaultTimeout(45000); const errors = [], checks = [];
     page.on('pageerror', error => errors.push(error.message));
-    page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+    page.on('console', message => {
+        // The WeChat host deliberately offers only WebGL1, matching the exported shaders.
+        if (host && message.text() === 'This device does not support WebGL2.') return;
+        if (message.type() === 'error') errors.push(message.text());
+    });
     await page.addInitScript(profile => {
         if (sessionStorage.getItem('campHomeFixture')) return;
         localStorage.setItem('guolianmeng.local.play.v1', JSON.stringify(profile));
@@ -80,12 +78,12 @@ function laterHomeFixture(profile) {
         return page.evaluate(() => {
             const h = c.h(), home = h.editorView.pages[h.editorView.pageKeys.indexOf('camp')].getComponent('CampHomeView');
             return { profile: h.app.snapshot(), status: h.app.campHomeStatus(), title: home.title.string, note: home.note.string,
-                actor: home.actor.active, dwellings: home.dwellings.map(node => node.active), scene: c.cc.director.getScene().name,
+                actor: home.actor.active, milestones: h.app.campGardenStatus().milestones, scene: c.cc.director.getScene().name,
                 page: h.state.page, message: home.primaryCaption.string };
         });
     }
     async function open(showResult = true) {
-        await page.goto(process.env.CAMP_HOME_URL || 'http://127.0.0.1:18770/', { waitUntil: 'domcontentloaded' });
+        await page.goto(host?.url || process.env.CAMP_HOME_URL || 'http://127.0.0.1:18770/', { waitUntil: 'domcontentloaded' });
         await page.waitForFunction(() => window.System);
         await page.evaluate(async () => {
             const cc = await System.import('cc'); window.c = { cc, get: name => cc.director.getScene()?.getComponentInChildren(name) };
@@ -103,24 +101,21 @@ function laterHomeFixture(profile) {
         await open();
         assert.equal(await page.evaluate(() => !!c.b().dialogs.actionNode('FirstCamp')), true);
         await battleTap(page, 'FirstCamp'); await readyCamp();
-        const empty = await campState(); assert.equal(empty.actor, false); assert.equal(empty.status.invited, false);
-        await page.screenshot({ path: output + '/01-empty.png' });
+        const empty = await campState(); assert.equal(empty.actor, true); assert.equal(empty.status.invited, false);
         await tap('CampPrimary'); await readyCamp();
         const invited = await campState(); assert.equal(invited.actor, true); assert.equal(invited.status.invited, true);
         assert.deepEqual(invited.profile.wallet, empty.profile.wallet); assert.deepEqual(invited.profile.inventory, empty.profile.inventory);
-        await page.screenshot({ path: output + '/02-invited.png' });
-        checks.push('Real first-level victory links to camp; free invitation reveals the clean-forehead spirit fox and preserves assets.');
-        await tap('Camp_services');
-        await page.waitForFunction(() => c.h().state.page === 'services' && !c.h().busy);
-        await tap('SignIn'); await page.waitForFunction(() => !c.h().busy);
-        assert.equal(await page.evaluate(() => c.h().app.featureStatus().signIn.signed), true);
-        await tap('Return'); await readyCamp();
-        await tap('CampWorkshop'); await page.waitForFunction(() => c.h().state.page === 'workshop' && !c.h().busy);
-        await tap('Return'); await readyCamp();
-        await tap('CampCollection'); await page.waitForFunction(() => c.h().state.page === 'collection' && !c.h().busy);
-        await tap('Return'); await readyCamp();
-        checks.push('Existing sign-in, workshop and collection remain reachable and return to the living camp.');
-        await tap('CampPrimary'); await page.waitForFunction(() => c.b()?.board && !c.b().busy);
+        checks.push('Real first-level victory links to camp; free invitation preserves assets.');
+        await tap('CampPrimary'); await readyCamp();
+        await page.waitForFunction(() => c.get('CampHomeView').primaryCaption.string === '看花笺');
+        await tap('Nav_world');
+        await page.waitForFunction(() => {
+            const map=c.get('GardenMapController');
+            return map?.model && !map.busy && map.footer?.button?.interactable;
+        });
+        const go = await page.evaluate(() => c.get('GardenMapController').footer.button.node.name);
+        await tap(go);
+        await page.waitForFunction(() => c.b()?.board && !c.b().busy);
         if (await page.evaluate(() => c.b().dialogs.kind === 'intro')) { await battleReady(page, 'intro'); await battleTap(page, 'StartLevel'); }
         await battleReady(page, 'none');
         assert.equal((await inspect(page)).profile.activeRun.context.levelId, 'fruit.intro.002');
@@ -130,25 +125,16 @@ function laterHomeFixture(profile) {
             await gesture(page, path); await battleReady(page); assert.ok(++moves < 25);
         }
         assert.equal((await inspect(page)).profile.activeRun.settlement.outcome, 'won');
-        await battleTap(page, 'BuildCamp'); await readyCamp();
-        assert.equal((await campState()).status.ready, true);
-        await tap('CampPrimary'); await readyCamp();
-        const nest = await campState(); assert.equal(nest.status.level, 1); assert.equal(nest.dwellings[1], true);
-        await page.screenshot({ path: output + '/03-grass-nest.png' });
-        checks.push('Native go-play action resumes stage two; a real touch victory enables the first home upgrade.');
-        const advanced = laterHomeFixture(nest.profile);
-        await page.evaluate(profile => {
-            localStorage.setItem('guolianmeng.local.play.v1', JSON.stringify(profile)); c.h().app.refresh(); c.h().render();
-        }, advanced); await readyCamp();
-        await tap('CampPrimary'); await readyCamp();
-        assert.equal((await campState()).status.level, 2);
-        await page.screenshot({ path: output + '/04-leaf-shelter.png' });
-        await tap('CampPrimary'); await readyCamp();
-        const home = await campState(); assert.equal(home.status.level, 3); assert.equal(home.status.completed, true);
-        await page.screenshot({ path: output + '/05-wood-home.png' });
-        checks.push('A validated later-progress archive fixture displays and builds the leaf shelter and wooden home.');
+        const notification = await page.evaluate(() => c.b().dialogs.content.find('JourneyGoal').getComponent(c.cc.Label).string);
+        assert.equal(notification, '晨露雏菊花种已解锁 · 去营地 ›');
+        await battleTap(page, 'CampGardenUnlock'); await readyCamp();
+        const home = await campState();
+        assert.equal(home.status.level, 0);
+        assert.equal(home.milestones[0].unlocked, true);
+        assert.equal(home.message, '看花笺');
+        checks.push('Winning stage two unlocks daisy seeds. Its result shortcut opens camp with the current wish and the new planting milestone.');
         const editor = await page.evaluate(() => {
-            const h = c.h(), v = h.editorView.pages[0].getComponent('CampHomeView');
+            const h = c.h(), v = c.get('CampHomeView');
             v.title.fontSize = 35; v.title.color = new c.cc.Color(90, 70, 45, 255);
             v.actor.setPosition(v.actor.position.x + 17, v.actor.position.y + 9, 0);
             const original = { x: v.actor.position.x, y: v.actor.position.y };
@@ -161,12 +147,11 @@ function laterHomeFixture(profile) {
         for (const size of [{ width: 360, height: 640 }, { width: 430, height: 932 }]) {
             await page.setViewportSize(size); await frames();
             const bounds = await page.evaluate(() => {
-                const v = c.h().editorView.pages[0].getComponent('CampHomeView'), box = v.controls[v.controlKeys.indexOf('primary')].node.getComponent(c.cc.UITransform);
+                const v = c.get('CampHomeView'), box = v.controls[v.controlKeys.indexOf('primary')].node.getComponent(c.cc.UITransform);
                 const center = box.convertToWorldSpaceAR(new c.cc.Vec3((.5 - box.anchorX) * box.width, (.5 - box.anchorY) * box.height)), visible = c.cc.view.getVisibleSize();
                 return { x: center.x, y: center.y, w: visible.width, h: visible.height };
             });
             assert.ok(bounds.x > 0 && bounds.x < bounds.w && bounds.y > 0 && bounds.y < bounds.h);
-            await page.screenshot({ path: output + '/home-' + size.width + '.png' });
         }
         checks.push('Authored font, color and actor position survive repeated binding; primary action remains visible at short and tall phone sizes.');
         const saved = await page.evaluate(() => c.h().app.snapshot());
@@ -175,14 +160,17 @@ function laterHomeFixture(profile) {
             const navigation = System.get('chunks:///_virtual/SceneNavigation.ts');
             await navigation.openCamp({ scene: 'GardenMap', theme: 'fruit', gardenId: 'chapter.fruit.intro', offset: 0 });
         }); await readyCamp();
-        assert.deepEqual((await campState()).profile.campHome, saved.campHome);
-        checks.push('Reload restores the invited companion and completed dwelling without additional charges or construction.');
+        const restored = (await campState()).profile;
+        for (const key of ['campHome', 'campGarden', 'wallet']) assert.deepEqual(restored[key], saved[key]);
+        checks.push('Reload preserves the invited companion, garden progression and wallet.');
         assert.deepEqual(errors, []);
-        fs.writeFileSync(output + '/report.json', JSON.stringify({ status: 'passed', checks, errors, editor, moves }, null, 2));
+        const businessSha256 = host?.served.get('/assets/main/index.js')?.sha256;
+        if (host) assert.ok(businessSha256, 'The exported WeChat business script must be used');
+        fs.writeFileSync(output + '/report.json', JSON.stringify({ status: 'passed', checks, errors, editor, moves, businessSha256 }, null, 2));
         console.log(JSON.stringify({ status: 'passed', checks, errors }));
     } catch (error) {
         await page.screenshot({ path: output + '/failure.png' }).catch(() => {});
         console.error(await page.evaluate(() => ({ scene: c.cc.director.getScene()?.name, camp: c.h()?.state,
             battle: c.b()?.dialogs.kind, errors: [] })).catch(() => null)); throw error;
-    } finally { await session.close(); }
+    } finally { await session.close(); if (host) await host.close(); }
 })().catch(error => { console.error(error); process.exit(1); });

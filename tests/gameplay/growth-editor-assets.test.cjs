@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,'../..'),folder='assets/bundles/growth-ui',rea
 const {script}=require('../../tools/lib/cocos-ui-authoring.cjs');
 test('commerce lists own native scroll views and the camp owns an editable responsive scene',()=>{
  const build=require('../../tools/config/gameplay-build.json');
- for(const name of ['Shop','Backpack','Camp',...Object.keys(build.sceneSources)]){
+ for(const name of ['Shop','Backpack',...Object.keys(build.sceneSources)]){
   const scene=read(build.sceneSources[name]||'assets/scenes/'+name+'.scene'),file=(build.sceneSources[name]?'assets/bundles/camp-scenes/ui/':folder+'/prefabs/')+name+'UI.prefab',ui=read(file),uuid=read(file+'.meta').uuid;
   assert.ok(scene.some(o=>o.__type__==='cc.PrefabInfo'&&o.asset?.__uuid__===uuid));
   const view=ui.find(o=>o.__type__===script('GrowthEditorView'));assert.ok(view?.pages.length);assert.equal(view.pageKeys.length,view.pages.length);
@@ -12,10 +12,7 @@ test('commerce lists own native scroll views and the camp owns an editable respo
    for(const child of node._children||[])result.push(...components(data,child.__id__));return result;};
   for(const [index,page]of view.pages.entries()){
    assert.equal(ui[page.__id__].__type__,'cc.Node');const owned=components(ui,page.__id__);
-   if(name==='Camp'&&view.pageKeys[index]==='camp'){
-    assert.ok(owned.some(o=>o.__type__===script('CampHomeView')));
-    assert.ok(owned.some(o=>o.__type__===script('CampSceneFit')&&o.content));
-   }else assert.ok(owned.some(o=>o.__type__==='cc.ScrollView'),'list pages own native scroll viewports');
+   assert.ok(owned.some(o=>o.__type__==='cc.ScrollView'),'list pages own native scroll viewports');
   }
   assert.ok(ui.filter(o=>o.__type__==='cc.Label').length>=6);
  }
@@ -99,7 +96,7 @@ test('editing modal height in Cocos is preserved while runtime viewport clamping
  const RuntimeFit=load(false),runtime=new RuntimeFit();runtime.node=mount;runtime.panel=paper;runtime.onLoad();viewport.height=500;runtime.refresh();assert.equal(panel.height,478);viewport.height=844;runtime.refresh();assert.equal(panel.height,610);
 });
 test('camp activity dialogs inherit the public shell and are registered as editable templates',()=>{
- const uuid=read('assets/bundles/dialog-ui/layouts/PavilionDialogShell.prefab.meta').uuid,camp=read(folder+'/prefabs/CampUI.prefab'),view=camp.find(o=>o.__type__===script('GrowthEditorView'));
+ const uuid=read('assets/bundles/dialog-ui/layouts/PavilionDialogShell.prefab.meta').uuid,camp=read('assets/bundles/camp-scenes/ui/CampServicesUI.prefab'),view=camp.find(o=>o.__type__===script('GrowthEditorView'));
  for(const name of ['WheelActivityDialog','QuestActivityDialog','CommissionActivityDialog']){const data=read(folder+'/prefabs/'+name+'.prefab');assert.ok(data.some(o=>o.__type__==='cc.PrefabInfo'&&o.asset?.__uuid__===uuid));assert.ok(view.templateKeys.includes(name));assert.ok(data.some(o=>o.__type__==='cc.ScrollView'));}
  const page=read('assets/bundles/camp-scenes/pages/MilestonePage.prefab.meta').uuid,journal=read('assets/bundles/camp-scenes/ui/CampMilestonesUI.prefab');assert.ok(journal.some(o=>o.__type__==='cc.PrefabInfo'&&o.asset?.__uuid__===page),'the journal scene owns its editable native page');
 });
@@ -117,4 +114,13 @@ test('gift cards use a clear dedicated frame while wheel prizes and stand retain
 test('retired workshop pages, entry buttons and dialog templates are absent from editable UI',()=>{
  for(const file of prefabs){const data=read(file);assert.ok(!data.some(o=>/^Page_legacy$|^Legacy|^BagLegacy|^NewRecipes/.test(o._name||'')),file);const view=data.find(o=>o.__type__===script('GrowthEditorView'));if(view){assert.ok(!view.pageKeys.includes('legacy'));assert.ok(!view.templateKeys.includes('LegacyDialog'));}}
  for(const name of ['LegacyDialog','LegacyOfferItem'])assert.equal(fs.existsSync(path.join(root,folder,'prefabs/'+name+'.prefab')),false);
+});
+
+test('the retired flower garden has no shipping scene, page, crop art or order dialogs',()=>{
+ const build=require('../../tools/config/gameplay-build.json');
+ assert.ok(![...build.scenes,...build.previewScenes].includes('Camp'));
+ for(const file of ['CampGarden','CampGardenPlot','CampHomePage','CampUI','GardenOrdersDialog','GardenWishDialog'])
+  assert.equal(fs.existsSync(path.join(root,folder,'prefabs',file+'.prefab')),false,file);
+ assert.equal(fs.existsSync(path.join(root,folder,'camp-garden')),false);
+ assert.ok(!read(folder+'/catalog.json').assets.some(a=>a.path.startsWith('camp-garden/')));
 });

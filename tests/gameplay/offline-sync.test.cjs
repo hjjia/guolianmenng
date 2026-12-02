@@ -5,6 +5,8 @@ const { CloudPlayTransactions } = require('../../temp/gameplay-tests/gameplay/ap
 const { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } = require('../../temp/gameplay-tests/gameplay/application/LocalPlaySession.js');
 const { LOCAL_CAMPAIGN } = require('../../temp/gameplay-tests/gameplay/levels/LocalLevelCatalog.js');
 const { evaluate } = require('../../temp/gameplay-tests/gameplay/application/CloudEconomyRules.js');
+const { SHOP_OFFERS } = require('../../temp/gameplay-tests/gameplay/application/FeatureEconomy.js');
+const { quoteShopItem, purchaseShopItem } = require('../../temp/gameplay-tests/gameplay/application/ShopPurchase.js');
 const { CLOUD_RULES_VERSION } = require('../../temp/gameplay-tests/gameplay/application/CloudRulesVersion.js');
 const { planFruitConnection } = require('../../tools/lib/fruit-planning-player.cjs');
 const copy = value => JSON.parse(JSON.stringify(value));
@@ -45,7 +47,7 @@ function server() {
             }
             if (f.writer !== session || input.write_generation !== f.state.write_generation) throw new AccountError('write_session_changed', 409);
             if (input.expected_version !== f.state.version) throw new AccountError('state_version_conflict', 409);
-            if (input.rules_version !== CLOUD_RULES_VERSION) throw new AccountError('rules_version_conflict', 409);
+            if (input.rules_version !== f.state.rules_version) throw new AccountError('rules_version_conflict', 409);
             let result;
             try { result = evaluate({ mode: 'command', profile: f.state.profile, runs: f.state.runs, currentRun: f.state.current_run, command: input.command, now: f.now, random: .4 }); }
             catch (error) { throw new AccountError('game_rule_rejected', 422); }
@@ -73,6 +75,151 @@ async function win(app) {
     }
     assert.equal(app.settlement()?.outcome, 'won');
 }
+test('progress queued under mismatched server rules uploads after the update and restores on a clean device', async () => {
+    const f = server(), original = await device(f);
+    f.state.rules_version = '0'.repeat(64);
+    await assert.rejects(original.cloud.connect(), { code: 'rules_version_conflict' });
+    const app = original.app();
+    await app.transact(() => app.start('fruit.intro.001'));
+    await win(app);
+    const earned = app.snapshot();
+    assert.ok(earned.wallet.coins > 0 && earned.character.experience > 0);
+    await assert.rejects(original.cloud.flush(), { code: 'rules_version_conflict' });
+    assert.equal(f.state.exists, false);
+    assert.deepEqual(f.executions, []);
+    f.state.rules_version = CLOUD_RULES_VERSION;
+    const restarted = await device(f, 'one', original.storage);
+    await restarted.cloud.connect();
+    assert.equal(restarted.cloud.syncStatus().pending, 0);
+    const clean = await device(f, 'reinstalled');
+    await clean.cloud.connect();
+    const recovered = clean.app().snapshot();
+    assert.deepEqual(recovered.wallet, earned.wallet);
+    assert.deepEqual(recovered.character, earned.character);
+    assert.deepEqual(recovered.levels, earned.levels);
+});
+for (const legacyVersion of [
+    'd066fac898ef8d549309a78e79eae51deffe475a6cf0a65035250af7caa1da25',
+    '129122c93fa81dac045116aaaa1a395468462aadb9dfbb9d6bbaf9b37866bca5',
+]) test('older order-based server confirms clears before an early flower purchase: ' + legacyVersion.slice(0, 7), async () => {
+    const f = server(), a = await device(f);
+    f.state.rules_version = legacyVersion;
+    await a.cloud.connect();
+    const app = a.app();
+    const act = command => app.transact(() => app.campGardenCommand({ revision: app.campGardenStatus().revision, ...command }));
+    await app.transact(() => app.start('fruit.intro.001')); await win(app); await a.cloud.flush();
+    await app.transact(() => app.inviteCampFox(app.campHomeStatus().revision));
+    assert.equal(await act({ type: 'claimSeeds' }), true);
+    await app.transact(() => app.start('fruit.intro.002')); await win(app);
+    await a.cloud.flush();
+    const before = app.snapshot();
+    assert.deepEqual(f.state.profile.character, before.character);
+    assert.ok(before.character.experience > 0);
+    assert.equal(await act({ type: 'buy', productId: 'garden.seed.daisy', catalogVersion: 2, coins: 60 }), true);
+    await assert.rejects(a.cloud.flush(), { code: 'rules_version_conflict' });
+    assert.equal(a.cloud.syncStatus().pending, 1);
+    assert.equal(f.state.profile.wallet.coins, before.wallet.coins);
+    f.state.command_contract = 'guolianmeng.commands.v1'; f.state.rules_version = 'b'.repeat(64);
+    const restarted = await device(f, 'one', a.storage); await restarted.cloud.connect();
+    assert.equal(restarted.cloud.syncStatus().pending, 0);
+    assert.equal(f.state.profile.wallet.coins, before.wallet.coins - 60);
+    assert.equal(f.state.profile.campGarden.stocks.daisy.seeds, 3);
+});
+test('a queued bulk order stays whole on a single-purchase server and is charged once after upgrade', async () => {
+    const f = server(), storage = disk();
+    const baseline = new LocalPlaySession(storage, LOCAL_CAMPAIGN, () => f.now).snapshot();
+    baseline.wallet.coins = 1000;
+    storage.setItem(LOCAL_PLAY_SAVE_KEY, JSON.stringify(baseline));
+    f.state.rules_version = 'd066fac898ef8d549309a78e79eae51deffe475a6cf0a65035250af7caa1da25';
+    const a = await device(f, 'one', storage);
+    await a.cloud.connect();
+    const app = a.app(), quote = { version: 2, coins: 90 };
+    assert.equal(await app.transact(() => app.purchaseOffer('hint.single', app.snapshot().features.purchaseSequence, quote, 3)), true);
+    await assert.rejects(a.cloud.flush(), { code: 'rules_version_conflict' });
+    assert.equal(a.cloud.syncStatus().pending, 1);
+    assert.equal(f.state.profile.wallet.coins, 1000);
+    f.state.rules_version = '129122c93fa81dac045116aaaa1a395468462aadb9dfbb9d6bbaf9b37866bca5';
+    await a.cloud.connect(); await a.cloud.flush();
+    assert.equal(f.state.profile.wallet.coins, 730);
+    assert.equal(f.state.profile.inventory.hint, baseline.inventory.hint + 3);
+    assert.deepEqual(f.executions, ['purchaseOffer']);
+});
+test('compatible hot updates re-read the server fingerprint and resolve lost responses without double spending', async () => {
+    const f = server(), a = await device(f); await a.cloud.connect();
+    const app = a.app();
+    await app.transact(() => app.claimSignIn());
+    f.state.command_contract = 'guolianmeng.commands.v1'; f.state.rules_version = 'a'.repeat(64);
+    f.drop = true;
+    await assert.rejects(a.cloud.flush(), { code: 'network_unavailable' });
+    f.state.rules_version = 'b'.repeat(64);
+    await a.cloud.connect();
+    assert.deepEqual(f.executions, ['claimSignIn']);
+    assert.equal(app.snapshot().wallet.coins, 40);
+    assert.equal(a.cloud.syncStatus().pending, 0);
+    const requests = f.calls.filter(c => c.url.endsWith('/state/commands'));
+    assert.equal(requests.length, 2);
+    assert.equal(requests[0].input.operation_id, requests[1].input.operation_id);
+    assert.equal(requests[1].input.rules_version, 'a'.repeat(64));
+});
+test('an expired offline discount is never charged at the regular price on reconnect', async t => {
+    const f = server(), storage = disk();
+    const baseline = new LocalPlaySession(storage, LOCAL_CAMPAIGN, () => f.now).snapshot();
+    baseline.wallet.coins = 1000;
+    storage.setItem(LOCAL_PLAY_SAVE_KEY, JSON.stringify(baseline));
+    const offer = SHOP_OFFERS.find(row => row.id === 'hint.single');
+    offer.discount = { minQuantity: 3, unitCoins: 60, endsAt: f.now + 500 };
+    t.after(() => { delete offer.discount; });
+    const deviceA = await device(f, 'one', storage);
+    await deviceA.cloud.connect();
+    const app = deviceA.app();
+    f.offline = true;
+    const order = quoteShopItem(offer, 3, app.snapshot().features.purchaseSequence, f.now);
+    assert.equal(await purchaseShopItem(app, order), true);
+    assert.equal(app.snapshot().wallet.coins, 820);
+    f.now += 500;
+    f.offline = false;
+    await deviceA.cloud.connect();
+    assert.equal(deviceA.cloud.syncStatus().conflicts, 1);
+    assert.equal(deviceA.cloud.syncStatus().pending, 0);
+    assert.equal(f.state.profile.wallet.coins, 1000);
+    assert.deepEqual(f.state.profile.inventory, baseline.inventory);
+    assert.equal(app.snapshot().wallet.coins, 1000);
+    assert.deepEqual(app.snapshot().inventory, baseline.inventory);
+});
+test('a readable save under an unknown command contract restores without opening a writer; offline work stays queued', async () => {
+    const f = server(), a = await device(f); await a.cloud.connect();
+    const app = a.app(); await app.transact(() => app.claimSignIn()); await a.cloud.flush();
+    f.state.command_contract = 'future.commands.v2';
+    const fresh = await device(f, 'fresh'), before = f.calls.length;
+    await assert.rejects(fresh.cloud.connect(), { code: 'rules_version_conflict' });
+    const local = fresh.app();
+    assert.equal(local.snapshot().wallet.coins, 40);
+    await local.transact(() => local.start('fruit.intro.001'));
+    await assert.rejects(fresh.cloud.flush(), { code: 'rules_version_conflict' });
+    assert.equal(fresh.cloud.syncStatus().pending, 1);
+    assert.ok(local.snapshot().activeRun);
+    assert.equal(f.calls.slice(before).some(c => c.method !== 'GET'), false);
+});
+test('playing on an empty offline device merges new commands onto the existing wallet and experience', async () => {
+    const f = server(), first = await device(f);
+    await first.cloud.connect();
+    const original = first.app();
+    await original.transact(() => original.start('fruit.intro.001')); await win(original); await first.cloud.flush();
+    const earned = copy(f.state.profile);
+
+    const storage = disk(), offline = new CloudPlayTransactions(null, storage, undefined, undefined, { onQueued() {} });
+    const local = new LocalPlaySession(offline.storage, LOCAL_CAMPAIGN, () => f.now);
+    assert.equal(local.snapshot().wallet.coins, 0);
+    await local.transact(() => local.claimSignIn());
+    const reward = local.snapshot().wallet.coins;
+    assert.ok(reward > 0);
+    const account = new AccountClient(config, storage, f.transport('returning'), () => f.now);
+    await account.login('code'); offline.attachAccount(account); await offline.connect(); await offline.flush();
+    assert.equal(local.snapshot().wallet.coins, earned.wallet.coins + reward);
+    assert.deepEqual(local.snapshot().character, earned.character);
+    assert.deepEqual(local.snapshot().levels, earned.levels);
+    assert.equal(f.executions.filter(name => name === 'claimSignIn').length, 1);
+});
 test('long outboxes upload in bounded rounds and resume by receipt across restarts', async () => {
     const f=server(), storage=disk(), initial=new LocalPlaySession(storage,LOCAL_CAMPAIGN,()=>f.now,()=>.4).snapshot();
     initial.wallet.coins=100000;storage.setItem(LOCAL_PLAY_SAVE_KEY,JSON.stringify(initial));
@@ -208,4 +355,24 @@ test('a failing status observer cannot make an already persisted local spend fai
     await app.transact(()=>app.start('fruit.intro.001'));await cloud.flush();await app.transact(()=>app.useHint());
     assert.equal(app.snapshot().inventory.hint,2);assert.equal(cloud.syncStatus().pending,1);
     await cloud.flush();assert.equal(f.state.profile.inventory.hint,2);assert.equal(f.executions.filter(name=>name==='useHint').length,1);
+});
+
+test('switching gardens reuses the original synced attempt, with its board and remaining moves', async () => {
+    const f = server(), client = await device(f);
+    await client.cloud.connect();
+    const app = client.app(), level = 'fruit.intro.001';
+    await app.transact(() => app.resumeOrStart(level));
+    await app.transact(() => app.submit(app.hint()));
+    const original = app.snapshot().activeRun;
+    await app.transact(() => app.resumeOrStart('pet.intro.001'));
+    await app.transact(() => app.resumeOrStart('ocean.intro.001'));
+    await app.transact(() => app.resumeOrStart(level));
+    await client.cloud.flush();
+    const restored = client.app().snapshot().activeRun;
+    assert.deepEqual(restored.board,original.board);
+    assert.equal(restored.context.syncId,original.context.syncId);
+    const remote = Object.values(f.state.runs);
+    assert.equal(remote.length,3);
+    assert.ok(remote.every(run=>!run.settlement&&run.summary.status==='ready'));
+    assert.equal(f.state.runs[f.state.current_run].context.syncId,original.context.syncId);
 });

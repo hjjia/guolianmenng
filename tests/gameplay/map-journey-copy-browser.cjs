@@ -1,69 +1,128 @@
-const fs=require('node:fs'),assert=require('node:assert/strict');
-const {managedBrowser}=require('./helpers/managed-browser.cjs');
-const out=process.env.MAP_JOURNEY_OUTPUT||'output/map-journey-copy-2026-11-23/browser';fs.mkdirSync(out,{recursive:true});
-(async()=>{
-    const session=await managedBrowser({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args:['--use-angle=swiftshader','--enable-webgl']});
-    const page=await session.browser.newPage({viewport:{width:390,height:844},hasTouch:true}),errors=[],checks=[];
-    page.on('pageerror',error=>errors.push(error.stack||error.message));page.setDefaultTimeout(45000);
-    const frames=()=>page.evaluate(()=>new Promise(resolve=>f.cc.director.once(f.cc.Director.EVENT_AFTER_DRAW,()=>f.cc.director.once(f.cc.Director.EVENT_AFTER_DRAW,resolve))));
-    try{
-        await page.goto(process.env.COCOS_GAMEPLAY_URL||'http://127.0.0.1:8796/',{waitUntil:'networkidle'});
-        await page.evaluate(async()=>{
-            const cc=await System.import('cc'),get=name=>cc.director.getScene()?.getComponentInChildren(name);
-            window.f={cc,get,m:()=>get('MapPageController'),g:()=>get('GardenMapController'),key:'guolianmeng.local.play.v1',prefs:'guolianmeng.ui.preferences.v1',
-                nav:System.get('chunks:///_virtual/SceneNavigation.ts'),session:System.get('chunks:///_virtual/LocalPlaySession.ts'),catalog:System.get('chunks:///_virtual/LocalLevelCatalog.ts'),worlds:System.get('chunks:///_virtual/WorldCatalog.ts')};
+/** Touch the shared map entrances against the exported Cocos scenes. */
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const { managedBrowser } = require('./helpers/managed-browser.cjs');
+const { useLaunchConfiguration } = require('./helpers/launch-configuration.cjs');
+const { wechatWebHost } = require('./helpers/wechat-web-host.cjs');
+const out = process.env.MAP_JOURNEY_OUTPUT || 'output/map-entries-2026-12-02';
+fs.mkdirSync(out, { recursive: true });
+
+(async () => {
+    const host = process.env.COCOS_WECHAT_EXPORT ? await wechatWebHost(process.env.COCOS_WECHAT_EXPORT) : null;
+    const browser = await managedBrowser({ headless: true, executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+        args: ['--use-angle=swiftshader', '--enable-webgl'] });
+    const page = await browser.browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    const errors = [], checks = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.setDefaultTimeout(30000);
+    await useLaunchConfiguration(page, { account: { enabled: false }, developmentAccount: { enabled: false }, showAccountEntry: false });
+    const frames = () => page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const world = () => page.waitForFunction(() => f.get('MapPageController')?.ready && f.side()?.eventsButton.interactable);
+    const level = () => page.waitForFunction(() => f.get('GardenMapController')?.model && !f.get('GardenMapController').busy && f.side()?.eventsButton.interactable);
+    const activities = () => page.waitForFunction(() => f.find('EventPanel'));
+    const tap = async name => {
+        await page.waitForFunction(name => !!f.find(name), name);
+        await frames();
+        const point = await page.evaluate(name => f.center(f.find(name)), name);
+        await page.touchscreen.tap(point.x, point.y);
+    };
+    const screenshot = async name => { await frames(); await page.screenshot({ path: out + '/' + name + '.png' }); };
+    try {
+        await page.goto(host?.url || process.env.COCOS_GAMEPLAY_URL || 'http://127.0.0.1:18768/', { waitUntil: 'networkidle' });
+        await page.evaluate(async () => {
+            const cc = await System.import('cc'), module = name => System.get('chunks:///_virtual/' + name + '.ts');
+            const nodes = n => [n, ...n.children.flatMap(nodes)];
+            window.f = { cc, module, nav: module('SceneNavigation'), key: 'guolianmeng.local.play.v1',
+                get: name => cc.director.getScene()?.getComponentInChildren(name),
+                find: name => nodes(cc.director.getScene()).find(n => n.name === name && n.activeInHierarchy),
+                rect: n => n.getComponent(cc.UITransform).getBoundingBoxToWorld() };
+            f.center = n => {
+                const t = n.getComponent(cc.UITransform), p = t.convertToWorldSpaceAR(new cc.Vec3((.5 - t.anchorX) * t.width, (.5 - t.anchorY) * t.height));
+                const v = cc.view.getVisibleSize(), r = document.querySelector('canvas').getBoundingClientRect();
+                return { x: r.left + p.x / v.width * r.width, y: r.top + (1 - p.y / v.height) * r.height };
+            };
+            f.side = () => f.get('MapFeaturesController')?.side;
+            f.footer = () => f.get('MapContinueView');
         });
-        await page.waitForFunction(()=>f.get('LaunchScreen')?.ready);
-        await page.evaluate(()=>{
-            const p=new f.session.LocalPlaySession({getItem:()=>null,setItem(){}},f.catalog.LOCAL_CAMPAIGN).snapshot();
-            for(let n=1;n<=3;n++)p.levels['fruit.intro.'+String(n).padStart(3,'0')]={clears:1,bestScore:3000,bestStars:2};
-            f.cc.sys.localStorage.setItem(f.key,JSON.stringify(p));
-            const app=new f.session.LocalPlaySession(f.cc.sys.localStorage,f.catalog.LOCAL_CAMPAIGN);app.start('fruit.intro.004');app.submit(app.hint());
-            f.raw=f.cc.sys.localStorage.getItem(f.key);
-            f.cc.sys.localStorage.setItem(f.prefs,JSON.stringify({sound:false,battleGuideSeen:true,location:'map',worldExperienceInviteSeen:true,worldExperienceInviteDay:new Date(Date.now()+8*3600000).toISOString().slice(0,10)}));
+        await page.waitForFunction(() => f.get('LaunchScreen')?.ready);
+        await page.evaluate(() => {
+            const profile = new (f.module('LocalPlaySession').LocalPlaySession)({ getItem: () => null, setItem() {} }, f.module('LocalLevelCatalog').LOCAL_CAMPAIGN).snapshot();
+            for (let n = 1; n <= 3; n++) profile.levels['fruit.intro.00' + n] = { clears: 1, bestStars: 2, bestScore: 3000 };
+            profile.character.experience = 120; profile.wallet.coins = 580;
+            f.cc.sys.localStorage.setItem(f.key, JSON.stringify(profile));
+            f.cc.sys.localStorage.setItem('guolianmeng.ui.preferences.v1', JSON.stringify({ avatar: 'orchard-guardian-girl', sound: false,
+                battleGuideSeen: true, worldExperienceInviteSeen: true, worldExperienceInviteDay: new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10) }));
+            return f.nav.loadAdventureScene('AtlasMap');
         });
-        await page.evaluate(()=>f.nav.loadAdventureScene('AtlasMap'));await page.waitForFunction(()=>f.m()?.ready);await frames();
-        const read=()=>page.evaluate(()=>{const label=f.get('MapContinueView').journey;return {active:label.node.activeInHierarchy,text:label.string};});
-        assert.match((await read()).text,/森林与海洋.*可免费体验/);assert.match((await read()).text,/点击未开放的园区入口/);assert(!(await read()).text.includes('前往世界地图'));
-        await page.screenshot({path:out+'/world-both.png'});
-        const style=await page.evaluate(()=>{const label=f.get('MapContinueView').journey;label.fontSize=21;label.node.setPosition(label.node.position.x+9,label.node.position.y-3);return {font:label.fontSize,x:label.node.position.x,y:label.node.position.y};});
-        for(const [visits,title]of [[['world.pet'],'珊瑚幻海'],[['world.ocean'],'绒绒森境']]){
-            await page.evaluate(visits=>{f.m().preferences.worldExperienceVisits=visits;f.m().savePreferences();f.m().refreshView();},visits);
-            assert((await read()).text.startsWith(title));
+        await world();
+        assert.equal(await page.evaluate(() => f.footer().caption.string), '开始第4关');
+        await screenshot('世界地图');
+        await tap('EventsEntry'); await activities();
+        assert.deepEqual(await page.evaluate(() => f.side().activities.entries.filter(b => b.node.active).map(b => b.node.name)), ['gifts','spin']);
+        await screenshot('活动中心'); await tap('Upcoming');
+        assert.deepEqual(await page.evaluate(() => f.side().activities.entries.filter(b => b.node.active).map(b => [b.node.name,b.interactable])), [['orchard',false]]);
+        await screenshot('即将开放'); await tap('Close');
+        await tap('EnterArrow'); await level();
+        assert.equal(await page.evaluate(() => f.footer().journey.string), '晴风果乡');
+        await screenshot('关卡地图');
+        checks.push('Tap the unlocked island plaque and use the same route card on the level map.');
+        await tap('EventsEntry'); await tap('spin');
+        await page.waitForFunction(() => f.get('CampController')?.activityPage === 'wheel');
+        const closePoint = await page.evaluate(() => f.center(f.get('CampController').modal.getComponent('GrowthDialogShell').closeNode));
+        await page.touchscreen.tap(closePoint.x, closePoint.y); await level(); await activities();
+        await tap('Close'); await tap('DailyEntry');
+        await page.waitForFunction(() => f.get('CampController')?.ready && f.get('CampController').state.page === 'services');
+        assert.equal(await page.evaluate(() => f.get('CampController').backCaption), '‹ 返回地图');
+        const backPoint = await page.evaluate(() => f.center(f.find('Return')));
+        await page.touchscreen.tap(backPoint.x, backPoint.y); await level();
+        checks.push('Daily tasks and the wheel return to the originating route, and the wheel reopens the activity list.');
+        for (const [width, height] of [[360,640],[390,844],[430,932]]) {
+            await page.setViewportSize({width,height}); await frames();
+            const bounds = await page.evaluate(() => {
+                const s = f.side(), h = f.get('MapHeaderView');
+                return [h.profileButton.node,h.backButton.node,s.staminaButton.node,h.coinsLabel.node,h.settingsButton.node,s.dailyButton.node,s.eventsButton.node,
+                    f.footer().button.node,s.shopButton.node,s.campButton.node,s.backpackButton.node,s.worldButton.node].map(n => {
+                    const p=f.center(n);return [p.x,p.y];
+                });
+            });
+            bounds.forEach(([x,y]) => assert(x > 0 && x < width && y > 0 && y < height));
+            assert(bounds[5][0] < bounds[6][0] && bounds[7][1] < bounds[8][1]);
+            for (let i = 8; i < 11; i++) assert(bounds[i][0] < bounds[i+1][0]);
         }
-        await page.evaluate(()=>{f.m().preferences.worldExperienceVisits=['world.pet','world.ocean'];f.m().savePreferences();f.m().refreshView();});
-        assert(!(await read()).text.includes('体验'));assert.match((await read()).text,/旅途纪念/);
-        checks.push('world map follows each world visit and falls back to a journey target after both visits; copy gives an action on the current map');
-        await page.evaluate(()=>{
-            const p=JSON.parse(f.raw);p.worldUnlocks={version:1,opened:['world.pet'],nextSequence:2};
-            p.discoveries={known:f.worlds.GARDEN_WORLDS.filter(w=>w.id!=='world.ocean').flatMap(w=>[w.id,...w.districts.map(d=>d.id)]),pending:[]};
-            f.cc.sys.localStorage.setItem(f.key,JSON.stringify(p));f.m().preferences.worldExperienceVisits=[];f.m().savePreferences();f.m().reloadProgress();
+        await page.setViewportSize({width:390,height:844});
+        await tap('MapBack'); await world();
+        const original = await page.evaluate(() => {
+            const storage = f.cc.sys.localStorage, raw = storage.getItem(f.key), profile = JSON.parse(raw);
+            profile.character.experience = 100000;
+            storage.setItem(f.key, JSON.stringify(profile)); f.get('MapPageController').reloadProgress();
+            return raw;
         });
-        assert((await read()).text.startsWith('珊瑚幻海'));
-        await page.screenshot({path:out+'/world-ocean-only.png'});
-        await page.setViewportSize({width:360,height:640});await frames();await page.evaluate(()=>f.m().refreshView());
-        assert.deepEqual(await page.evaluate(()=>{const l=f.get('MapContinueView').journey;return {font:l.fontSize,x:l.node.position.x,y:l.node.position.y};}),style);
-        await page.screenshot({path:out+'/world-360x640.png'});await page.setViewportSize({width:390,height:844});await frames();
-        await page.evaluate(()=>{const p=JSON.parse(f.cc.sys.localStorage.getItem(f.key));p.worldUnlocks={version:1,opened:['world.pet','world.ocean'],nextSequence:3};p.discoveries={known:f.worlds.GARDEN_WORLDS.flatMap(w=>[w.id,...w.districts.map(d=>d.id)]),pending:[]};f.cc.sys.localStorage.setItem(f.key,JSON.stringify(p));f.m().reloadProgress();});
-        assert(!(await read()).text.includes('体验'));assert.match((await read()).text,/旅途纪念/);
-        await page.screenshot({path:out+'/world-unlocked.png'});
-        checks.push('permanent forest unlock leaves only ocean copy; both permanent unlocks remove experience copy; author font and position survive state changes and resize');
-        const baseline=await page.evaluate(()=>f.cc.sys.localStorage.getItem(f.key));
-        for(const [index,world]of ['world.fruit','world.pet','world.ocean','world.fruit'].entries()){
-            await page.evaluate(world=>f.m().enterGarden(world),world);await page.waitForFunction(()=>f.g()?.model&&!f.g().busy);await frames();
-            const clean=()=>page.evaluate(()=>{const v=f.get('MapContinueView'),node=v.node.getChildByName('JourneyProgress');return v.journey===null&&(!node||!node.activeInHierarchy);});
-            assert(await clean());
-            await page.evaluate(()=>{f.g().refreshView();f.get('MapContinueView').message('');});
-            await page.setViewportSize({width:360,height:640});await frames();assert(await clean());
-            const name=world+(index===3?'-reentered':'');
-            await page.screenshot({path:out+'/'+name+'-clean-360x640.png'});await page.setViewportSize({width:390,height:844});await frames();
-            await page.screenshot({path:out+'/'+name+'-clean.png'});
-            await page.evaluate(()=>f.g().returnToMap(null));await page.waitForFunction(()=>f.m()?.ready);await frames();
-            assert.equal(await page.evaluate(()=>f.cc.sys.localStorage.getItem(f.key)),baseline);
-            checks.push(name+' level map stays free of journey text after refresh, empty message, resize and return; main archive is unchanged');
+        for (const [id, name] of [['world.pet','绒绒森境'],['world.ocean','珊瑚幻海']]) {
+            await page.evaluate(id => f.get('MapPageController').enterGarden(id), id);
+            await level();
+            assert.equal(await page.evaluate(() => f.footer().journey.string), name);
+            await tap('WorldEntry'); await world();
         }
-        assert.deepEqual(errors,[]);fs.rmSync(out+'/failure.png',{force:true});
-        fs.writeFileSync(out+'/report.json',JSON.stringify({checks,errors},null,2)+'\n');console.log(JSON.stringify({checks,errors},null,2));
-    }catch(error){await page.screenshot({path:out+'/failure.png'}).catch(()=>{});console.error('page errors',errors);throw error;}
-    finally{await session.close();}
-})().catch(error=>{console.error(error);process.exitCode=1;});
+        await page.evaluate(raw => { f.cc.sys.localStorage.setItem(f.key, raw); f.get('MapPageController').reloadProgress(); }, original);
+        checks.push('The forest and ocean level maps use the same navigation and return to the world map.');
+        const raw = await page.evaluate(() => {
+            const app = new (f.module('LocalPlaySession').LocalPlaySession)(f.cc.sys.localStorage, f.module('LocalLevelCatalog').LOCAL_CAMPAIGN);
+            app.start('fruit.intro.004'); app.submit(app.hint()); f.get('MapPageController').reloadProgress(); return f.cc.sys.localStorage.getItem(f.key);
+        });
+        assert.equal(await page.evaluate(() => f.footer().caption.string), '继续本局');
+        const style = await page.evaluate(() => {
+            const label = f.footer().journey; label.fontSize += 2; label.node.setPosition(label.node.position.x + 5, label.node.position.y);
+            f.get('MapPageController').refreshView(); return [label.fontSize,label.node.position.x];
+        });
+        await tap('EventsEntry'); await tap('Close');
+        assert.deepEqual(await page.evaluate(() => [f.footer().journey.fontSize,f.footer().journey.node.position.x]), style);
+        assert.equal(await page.evaluate(() => f.cc.sys.localStorage.getItem(f.key)), raw);
+        await tap('Continue'); await page.waitForFunction(() => f.get('GameplayScreen')?.controller?.app);
+        checks.push('All four tabs stay on screen at three phone sizes. Resuming uses the saved run and refresh keeps authored styles.');
+        assert.deepEqual(errors, []);
+        fs.writeFileSync(out+'/report.json',JSON.stringify({status:'passed',checks,errors},null,2)+'\n');
+        console.log(checks.join('\n'));
+    } catch (error) {
+        await screenshot('failure').catch(() => {}); throw error;
+    } finally { await browser.close(); await host?.close(); }
+})().catch(error => { console.error(error); process.exitCode=1; });

@@ -1,4 +1,12 @@
 {
+  "previewOnly": [
+    "world-route-art/atlas-background.png",
+    "world-route-art/fruit-nameplate.png",
+    "world-route-art/forest-nameplate.png",
+    "world-route-art/ocean-nameplate.png",
+    "world-route-art/AtlasCurrentMarker.prefab",
+    "world-route-art/AtlasCurrentRadiance.anim"
+  ],
   "authoringMetadata": [
     "growth-ui/camp-layout-v5.json",
     "growth-ui/camp-layout-v6.json",

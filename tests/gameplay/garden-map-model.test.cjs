@@ -54,8 +54,8 @@ test('new clears advance the footer directly and the seventh level remains playa
  const {app}=setup(4);assert.equal(model(app).continueId,'fruit.intro.005');
  const done=setup(6),m=model(done.app);assert.equal(m.complete,false);assert.equal(m.currentNumber,7);assert.equal(m.maxPreview,27);assert.equal(m.continueId,'fruit.intro.007');assert.equal(done.app.canEnter(m.continueId),true);
 });
-test('locked gardens cannot be opened and invalid view preferences cannot replace gameplay data',()=>{
- const {data,storage,app}=setup();assert.throws(()=>gardenMapModel('chapter.pet.intro',app.snapshot(),id=>app.canEnter(id)),/尚未开放/);storage.setItem(GARDEN_VIEW_KEY,'{bad');assert.equal(readGardenVisit(storage,'chapter.fruit.intro'),undefined);assert.equal(new LocalPlaySession(storage,LOCAL_CAMPAIGN).snapshot().wallet.coins,0);assert.ok(data[LOCAL_PLAY_SAVE_KEY]);
+test('a new player can enter the forest and invalid view preferences cannot replace gameplay data',()=>{
+ const {data,storage,app}=setup();assert.equal(gardenMapModel('chapter.pet.intro',app.snapshot(),id=>app.canEnter(id)).currentNumber,1);storage.setItem(GARDEN_VIEW_KEY,'{bad');assert.equal(readGardenVisit(storage,'chapter.fruit.intro'),undefined);assert.equal(new LocalPlaySession(storage,LOCAL_CAMPAIGN).snapshot().wallet.coins,0);assert.ok(data[LOCAL_PLAY_SAVE_KEY]);
 });
 test('battle return marker survives reload but cannot hijack a different attempt',()=>{
  const {storage,app}=setup(1);app.start('fruit.intro.001');markGardenBattle(storage,app.snapshot());assert.equal(gardenBattleOrigin(storage,new LocalPlaySession(storage,LOCAL_CAMPAIGN).snapshot()),'chapter.fruit.intro');app.start('fruit.intro.002');assert.equal(gardenBattleOrigin(storage,app.snapshot()),null);

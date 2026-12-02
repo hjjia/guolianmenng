@@ -1,6 +1,6 @@
 import { _decorator, Button, Component, instantiate, isValid, Label, Layout, Node, Prefab, UITransform, view } from 'cc';
 import { NativeUserButton } from '../../gameplay/platform/gameapi/wechat';
-import { ensureGameAccount, authenticateGameAccount, accountMessage, GameAccount, developmentLoginAvailable, gameSyncStatus, gameAccountAuthenticated, observeGameSync } from './GameAccountRuntime';
+import { ensureGameAccount, authenticateGameAccount, accountMessage, GameAccount, developmentLoginAvailable, gameSyncStatus, gameAccountAuthenticated, observeGameSync, showAccountDiagnostics } from './GameAccountRuntime';
 import { loadAssetBundle } from './AssetBundleLoader';
 import { currentScreenInsets } from './SafeAreaLayout';
 import { DialogSkinFrame } from './DialogSkinFrame';
@@ -58,9 +58,9 @@ export class GameAccountDialog extends Component {
         view.on('canvas-resize', this.layout, this); this.layout();
         this.render();
         this.stopObservingSync = observeGameSync(() => { if (this.alive && this.account && !this.busy) this.render(); });
-        void ensureGameAccount().then(value => { if (this.alive) { this.account = value; this.render(); } }, error => { if (this.alive && !this.busy) this.statusLabel!.string = accountMessage(error); });
+        void ensureGameAccount().then(value => { if (this.alive) { this.account = value; this.render(); } }, error => { if (this.alive && !this.busy) this.render(error); });
     }
-    private render(): void {
+    private render(loginError?: unknown): void {
         const value = this.account?.client.current();
         const preview = this.account?.mode === 'development' || !this.account && developmentLoginAvailable();
         if (this.titleLabel) this.titleLabel.string = preview ? '开发者账号' : '微信账号';
@@ -82,8 +82,12 @@ export class GameAccountDialog extends Component {
             : preview ? value ? '已连接本地后台，当前使用开发身份' : '连接开发后台，使用默认开发者账号'
                 : saved ? '头像昵称已设置，可随时更新' : authenticated ? '头像昵称可按需设置，不影响游戏进度' : '连接账号后可设置头像昵称，当前可继续游戏';
         const sync = gameSyncStatus();
-        if (!this.busy && sync.conflicts) this.statusLabel!.string = `已恢复确认进度，${sync.conflicts} 项离线冲突记录已保留`;
-        else if (!this.busy && sync.pending) this.statusLabel!.string = '游戏进度已保存在本机，联网后会自动同步';
+        const issue = loginError ?? sync.code;
+        if (!this.busy && (issue || sync.conflicts)) {
+            if (showAccountDiagnostics()) {
+                this.statusLabel!.string = issue ? accountMessage(issue) : `已恢复确认进度，${sync.conflicts} 项离线冲突记录已保留`;
+            }
+        } else if (!this.busy && sync.pending) this.statusLabel!.string = '游戏进度已保存在本机，联网后会自动同步';
         this.layout();
         if (!this.authorizeButton!.node.activeInHierarchy) this.clearNative();
         else if (!this.busy) this.mountNative();
@@ -95,7 +99,7 @@ export class GameAccountDialog extends Component {
             const account = await authenticateGameAccount();
             if (!this.alive || revision !== this.revision) return;
             this.account = account; this.operation = null; this.render();
-        } catch (error) { if (this.alive && revision === this.revision) { this.operation = null; this.render(); this.statusLabel!.string = accountMessage(error); } }
+        } catch (error) { if (this.alive && revision === this.revision) { this.operation = null; this.render(error); } }
     }
     async prepareProfile(): Promise<void> {
         if (this.busy || !this.account || this.account.mode !== 'wechat') return;

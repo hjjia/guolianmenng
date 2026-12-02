@@ -781,9 +781,9 @@
     {
       "id": "PAV-camp",
       "bundle": "map-hud-ui",
-      "path": "art/camp",
-      "width": 176,
-      "height": 176
+      "path": "art/map-album",
+      "width": 160,
+      "height": 160
     },
     {
       "id": "PAV-backpack",
@@ -910,90 +910,6 @@
       "path": "pavilion-corrections/ocean",
       "width": 96,
       "height": 66
-    },
-    {
-      "id": "GF-soil",
-      "bundle": "growth-ui",
-      "path": "camp-garden/soil",
-      "width": 384,
-      "height": 196
-    },
-    {
-      "id": "GF-sprout",
-      "bundle": "growth-ui",
-      "path": "camp-garden/sprout",
-      "width": 160,
-      "height": 96
-    },
-    {
-      "id": "GF-bud",
-      "bundle": "growth-ui",
-      "path": "camp-garden/bud",
-      "width": 256,
-      "height": 259
-    },
-    {
-      "id": "GF-bloom",
-      "bundle": "growth-ui",
-      "path": "camp-garden/bloom",
-      "width": 256,
-      "height": 272
-    },
-    {
-      "id": "GF-seeds",
-      "bundle": "growth-ui",
-      "path": "camp-garden/seeds",
-      "width": 192,
-      "height": 199
-    },
-    {
-      "id": "GF-field",
-      "bundle": "growth-ui",
-      "path": "camp-garden/field",
-      "width": 640,
-      "height": 960
-    },
-    {
-      "id": "GF-fallow",
-      "bundle": "growth-ui",
-      "path": "camp-garden/fallow",
-      "width": 256,
-      "height": 214
-    },
-    {
-      "id": "GF-daisy-bloom",
-      "bundle": "growth-ui",
-      "path": "camp-garden/daisy-bloom",
-      "width": 256,
-      "height": 256
-    },
-    {
-      "id": "GF-bell-bloom",
-      "bundle": "growth-ui",
-      "path": "camp-garden/bell-bloom",
-      "width": 256,
-      "height": 256
-    },
-    {
-      "id": "GF-orchid-bloom",
-      "bundle": "growth-ui",
-      "path": "camp-garden/orchid-bloom",
-      "width": 256,
-      "height": 264
-    },
-    {
-      "id": "GF-peony-bloom",
-      "bundle": "growth-ui",
-      "path": "camp-garden/peony-bloom",
-      "width": 256,
-      "height": 234
-    },
-    {
-      "id": "GF-lotus-bloom",
-      "bundle": "growth-ui",
-      "path": "camp-garden/lotus-bloom",
-      "width": 256,
-      "height": 234
     }
   ]
 }

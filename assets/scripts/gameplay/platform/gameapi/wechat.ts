@@ -6,6 +6,8 @@ export interface UserInfo { nickName: string; avatarUrl: string; }
 export interface ButtonRect { left: number; top: number; width: number; height: number; }
 export interface NativeUserButton { onTap(callback: (value: { userInfo?: UserInfo; errMsg?: string }) => void): void; hide?(): void; destroy(): void; }
 export interface WechatAPI {
+    getLaunchOptionsSync?(): { scene?: number };
+    getAccountInfoSync?(): { miniProgram?: { envVersion?: string } };
     login(options: Callback & { timeout: number }): void;
     checkSession?(options: Callback): void;
     request(options: Callback & { url: string; method: string; data?: unknown; header: Record<string, string>; timeout: number }): void;
@@ -15,19 +17,45 @@ export interface WechatAPI {
     getUserInfo(options: Callback): void;
     createUserInfoButton(options: { type: 'text'; text: string; style: ButtonRect & Record<string, string | number>; lang: 'zh_CN'; withCredentials: false }): NativeUserButton;
 }
+export function wechatEdition(wx?: Pick<WechatAPI, 'getAccountInfoSync'>): 'develop' | 'trial' | 'release' | 'unknown' {
+    try {
+        const value = wx?.getAccountInfoSync?.().miniProgram?.envVersion;
+        if (value === 'trial' || value === 'release' || value === 'develop') return value;
+    } catch { /* older hosts may not expose their edition */ }
+    return 'unknown';
+}
+class WechatFailure extends AccountError {
+    constructor(code: string, readonly reason: string, readonly errno: number) { super(code); }
+}
+function loginFailure(code: string, value?: { errMsg?: string; errno?: number }): WechatFailure {
+    const message = typeof value?.errMsg === 'string' ? value.errMsg : '';
+    const errno = value?.errno;
+    let reason = 'unknown';
+    if (errno === 5 || /time(?:d)?\s*out/i.test(message)) reason = 'timeout';
+    else if (/domain list|合法域名/i.test(message)) reason = 'domain';
+    else if (/ssl|tls|certificat/i.test(message)) reason = 'tls';
+    else if (/dns|resolve host/i.test(message)) reason = 'dns';
+    else if (/offline|unreachable|not connected/i.test(message)) reason = 'offline';
+    else if (/interrupted|abort|cancel/i.test(message)) reason = 'interrupted';
+    return new WechatFailure(code === 'network_unavailable' && ['domain', 'tls', 'dns', 'timeout'].includes(reason) ? 'wechat_request_' + reason : code,
+        reason, typeof errno === 'number' && Number.isInteger(errno) && Math.abs(errno) <= 999999 ? errno : 0);
+}
 function callback<T>(invoke: (options: Callback) => void, code: string, timeout = 10000): Promise<T> {
     return new Promise((resolve, reject) => {
-        const timer = setTimeout(() => reject(new AccountError(code)), timeout);
+        const timer = setTimeout(() => reject(loginFailure(code, { errMsg: 'timeout' })), timeout);
         const finish = (action: () => void): void => { clearTimeout(timer); action(); };
-        try { invoke({ success: value => finish(() => resolve(value)), fail: () => finish(() => reject(new AccountError(code))) }); }
-        catch { finish(() => reject(new AccountError(code))); }
+        try { invoke({ success: value => finish(() => resolve(value)), fail: value => finish(() => reject(loginFailure(code, value))) }); }
+        catch { finish(() => reject(new WechatFailure(code, 'exception', 0))); }
     });
 }
 export class WechatTransport implements Transport {
-    constructor(private readonly wx: WechatAPI) { }
+    constructor(private readonly wx: WechatAPI, private readonly loginHeaders?: () => Record<string, string>) { }
     async request(method: 'GET' | 'POST' | 'PUT', url: string, data: unknown, token?: string): Promise<unknown> {
+        const login = url.endsWith('/auth/login');
+        // The server's login deadline includes the WeChat credential exchange (15s total).
+        const timeout = login ? 20000 : 8000;
         const response = await callback<{ statusCode: number; data: { data?: unknown; error?: { code?: string } } }>(options => this.wx.request({ ...options, url, method, data,
-            timeout: 8000, header: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) } }), 'network_unavailable');
+            timeout, header: { 'Content-Type': 'application/json', ...(login && this.loginHeaders ? this.loginHeaders() : {}), ...(token ? { Authorization: 'Bearer ' + token } : {}) } }), 'network_unavailable', timeout + 2000);
         if (!response || !response.data || typeof response.statusCode !== 'number') throw new AccountError('invalid_response');
         if (response.statusCode < 200 || response.statusCode >= 300) throw new AccountError(response.data.error?.code || 'request_failed', response.statusCode);
         if (!Object.prototype.hasOwnProperty.call(response.data, 'data')) throw new AccountError('invalid_response');
@@ -39,7 +67,23 @@ export class WechatAccount {
     readonly mode = 'wechat' as const;
     readonly client: AccountClient;
     private loginFlight?: Promise<AccountSnapshot>;
-    constructor(config: AccountConfig, storage: StoragePort, private readonly wx: WechatAPI) { this.client = new AccountClient(config, storage, new WechatTransport(wx)); }
+    private readonly failureKey: string;
+    constructor(config: AccountConfig, private readonly storage: StoragePort, private readonly wx: WechatAPI) {
+        this.failureKey = 'gameapi.login-failure:' + [config.environment, config.baseUrl, config.gameId, config.applicationId].join(':');
+        this.client = new AccountClient(config, storage, new WechatTransport(wx, () => this.diagnosticHeaders()));
+    }
+    private scene(): number {
+        try { const value = this.wx.getLaunchOptionsSync?.().scene; if (typeof value === 'number' && Number.isInteger(value) && value >= 1000 && value <= 9999) return value; } catch {}
+        return 0;
+    }
+    private diagnosticHeaders(): Record<string, string> {
+        const headers: Record<string, string> = { 'X-Wechat-Scene': String(this.scene()), 'X-Wechat-Edition': wechatEdition(this.wx) };
+        try {
+            const prior = this.storage.getItem(this.failureKey);
+            if (prior && /^\d{10}\.(?:0|\d{4})\.(trial|release|develop|unknown)\.(login|request)\.(unknown|domain|tls|dns|timeout|offline|interrupted|exception)\.-?\d{1,6}$/.test(prior)) headers['X-Wechat-Last-Login-Failure'] = prior;
+        } catch { /* Diagnostics must never prevent login. */ }
+        return headers;
+    }
     async privacy(): Promise<void> {
         if (!this.wx.requirePrivacyAuthorize) throw new AccountError('privacy_unavailable');
         await callback(options => this.wx.requirePrivacyAuthorize!(options), 'privacy_not_authorized', 120000);
@@ -72,9 +116,21 @@ export class WechatAccount {
         }
     }
     private async performLogin(): Promise<AccountSnapshot> {
-        const result = await callback<{ code: string }>(options => this.wx.login({ ...options, timeout: 8000 }), 'wechat_login_failed');
-        if (!result.code) throw new AccountError('wechat_login_failed');
-        return this.client.login(result.code);
+        let stage = 'login';
+        try {
+            const result = await callback<{ code: string }>(options => this.wx.login({ ...options, timeout: 8000 }), 'wechat_login_failed');
+            if (!result?.code) throw new WechatFailure('wechat_login_failed', 'unknown', 0);
+            stage = 'request';
+            const account = await this.client.login(result.code);
+            try { this.storage.setItem(this.failureKey, ''); } catch { /* best effort */ }
+            return account;
+        } catch (error) {
+            if (error instanceof WechatFailure) {
+                const previous = [Math.floor(Date.now() / 1000), this.scene(), wechatEdition(this.wx), stage, error.reason, error.errno].join('.');
+                try { this.storage.setItem(this.failureKey, previous); } catch { /* the game still works offline */ }
+            }
+            throw error;
+        }
     }
     private async save(info: UserInfo): Promise<void> {
         if (!info || typeof info.nickName !== 'string' || typeof info.avatarUrl !== 'string') throw new AccountError('invalid_user_info');

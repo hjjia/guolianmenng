@@ -75,6 +75,10 @@ export class DeferredBattle {
         return [this.active, ...this.suspendedEntries().map(([, run]) => run)].map(run => this.summary(run))
             .find(run => run?.board.status === 'ready' && run.context.side?.mode === 'daily') || undefined;
     }
+    gardenRuns(): BattleResumeInfo[] {
+        return this.suspendedEntries().filter(([key]) => key.startsWith('world.'))
+            .map(([, run]) => this.summary(run)).filter((run): run is BattleResumeInfo => !!run && !run.context.side && run.board.status === 'ready');
+    }
     mainRun(): BattleResumeInfo | null {
         const stored = this.suspendedEntries().find(([key]) => key === 'main');
         return stored ? this.summary(stored[1]) : null;

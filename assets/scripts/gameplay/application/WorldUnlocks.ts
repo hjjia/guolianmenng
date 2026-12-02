@@ -14,8 +14,8 @@ const natural = (value: unknown): value is number => Number.isSafeInteger(value)
 
 export function validWorldUnlocks(value: WorldUnlockState | undefined): boolean {
     return value === undefined || !!value && value.version === 1 && natural(value.nextSequence) && value.nextSequence > 0
-        && Array.isArray(value.opened) && value.opened.length <= GARDEN_WORLDS.filter(w => w.unlockCoins > 0).length
-        && new Set(value.opened).size === value.opened.length && value.opened.every(id => typeof id === 'string' && paidWorld(id));
+        && Array.isArray(value.opened) && value.opened.length <= GARDEN_WORLDS.length
+        && new Set(value.opened).size === value.opened.length && value.opened.every(id => id === 'world.pet' || id === 'world.ocean');
 }
 
 /** Normalize only a validated draft. Merely opening a map never writes the player's archive. */

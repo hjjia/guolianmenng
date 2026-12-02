@@ -58,6 +58,7 @@ export class DiscoveryNoticeView extends Component {
         }
     }
     protected onLoad(): void {
+        if (this.node.scene?.name.startsWith('GardenMap')) return;
         const canvas = this.node.parent!;
         this.owner = (canvas.getComponent('MapPageController') || canvas.getComponent('GardenMapController')) as unknown as MapOwner;
         this.confirm?.node.on(Button.EventType.CLICK, this.explore, this);

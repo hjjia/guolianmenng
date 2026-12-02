@@ -32,12 +32,14 @@ export class GrowthBindings {
         const frame=this.frames.get(id); if (!frame) throw new Error('贴图未准备好：'+id);
         this.setImage(this.find(root, name), frame);
     }
+    private readonly thumbnailIds = new WeakMap<Node, string>();
     thumbnail(node: Node, id: string): void {
+        this.thumbnailIds.set(node,id);
         const frame = this.frames.get(id);
         if (frame) { this.setImage(node, frame); return; }
         if (EDITOR) return;
         this.setImage(node, null);
-        queueGrowthThumbnail({ id, active: () => isValid(node, true) && node.activeInHierarchy,
+        queueGrowthThumbnail({ id, active: () => isValid(node, true) && node.activeInHierarchy && this.thumbnailIds.get(node) === id,
             show: loaded => this.setImage(node, loaded) });
     }
     private setImage(node: Node, frame: SpriteFrame | null): void {

@@ -1,11 +1,8 @@
 export type GameLanguage = 'zh' | 'en';
 const zh = {
     vibrationLabel: '连线震动', preferenceSaveFailed: '设置未保存，请重试',
-    battleGuideTitle: '连线小指南', battleGuideLead: '连起同类图案，完成本关目标',
-    battleGuideDrag: '按住棋子，拖动连线', battleGuideDragNote: '连接至少3个相邻的同类图案\n横、竖、斜着都能连',
-    battleGuideRelease: '松开手指，消除收集', battleGuideReleaseNote: '连好后松手，棋子就会消除\n每次有效连线消耗1步',
-    battleGuideGoals: '看目标，也要看步数', battleGuideGoalsNote: '在步数用完前，完成上方全部目标',
-    battleGuideAction: '知道了，开始连线',
+    battleGuideTitle: '试试连线', battleGuideLead: '连起至少 3 个相邻同类，松手消除',
+    battleGuideAction: '开始连线', collectionLinkHint: '至少连 3 个同类',
     staminaEmptyTitle: '体力不足',
     staminaAdOffer: '看完广告可恢复 1 格体力\n当前 {lives}/{maximum} 格 · 今日剩余 {remaining} 次',
     staminaWatchAd: '看广告恢复1格体力',
@@ -106,11 +103,8 @@ const zh = {
 type TextKey = keyof typeof zh;
 const en: Record<TextKey, string> = {
     vibrationLabel: 'Link vibration', preferenceSaveFailed: 'Settings not saved. Please retry.',
-    battleGuideTitle: 'How to play', battleGuideLead: 'Link matching pieces to complete the goals',
-    battleGuideDrag: 'Hold a piece and drag', battleGuideDragNote: 'Link 3 or more neighboring matching pieces\nYou can link diagonally too',
-    battleGuideRelease: 'Release to collect', battleGuideReleaseNote: 'Lift your finger to clear the linked pieces\nEach valid link uses one move',
-    battleGuideGoals: 'Watch the goals and moves', battleGuideGoalsNote: 'Complete every goal before your moves run out',
-    battleGuideAction: 'Got it, let’s link',
+    battleGuideTitle: 'Try a link', battleGuideLead: 'Drag through 3+ matching neighbors. Lift to clear.',
+    battleGuideAction: 'Let’s play', collectionLinkHint: 'Link 3 or more',
     staminaEmptyTitle: 'Out of energy',
     staminaAdOffer: 'Watch an ad to recover 1 energy\nEnergy {lives}/{maximum} · {remaining} claims left today',
     staminaWatchAd: 'Watch ad · +1 energy',

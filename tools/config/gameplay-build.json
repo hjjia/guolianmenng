@@ -5,8 +5,6 @@
     "Battle",
     "Shop",
     "Backpack",
-    "Camp",
-    "AtlasMapV4",
     "GardenMapOrchard",
     "GardenMapForest",
     "GardenMapOcean",
@@ -16,7 +14,7 @@
     "CampMilestones",
     "CampServices"
   ],
-  "previewScenes": [],
+  "previewScenes": ["AtlasMapV4"],
   "sceneSources": {
     "CampWorkshop": "assets/bundles/camp-scenes/CampWorkshop.scene",
     "CampCollection": "assets/bundles/camp-scenes/CampCollection.scene",

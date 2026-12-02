@@ -19,7 +19,7 @@ test('continue retains the last played garden while newly opened worlds remain o
     profile.character.experience=30*26*25; clear(profile, 'pet', 'intro');
     assert.equal(mapDestination(profile).worldId, 'world.pet');
     assert.equal(mapDestination(profile, 'world.pet').gardenId, 'chapter.pet.intro');
-    assert.throws(() => mapDestination(fresh().snapshot(), 'world.pet'));
+    assert.equal(mapDestination(fresh().snapshot(), 'world.pet').worldId, 'world.pet');
     assert.throws(() => mapDestination(profile, 'missing'));
 });
 
@@ -32,12 +32,12 @@ test('recommendation retains an unfinished run without starting or changing any 
     assert.deepEqual(profile, before);
 });
 
-test('locked world hints show the key price and free explorer level in both languages', () => {
+test('open world hints confirm access in both languages', () => {
     const profile = fresh().snapshot();
-    assert.equal(gardenGateHint('chapter.fruit.advanced', profile, 'zh'), '探险等级达到 1 级免费开放');
-    assert.equal(gardenGateHint('chapter.pet.intro', profile, 'zh'), '8888金币解锁，或探险10级免费开放');
-    assert.equal(gardenGateHint('chapter.ocean.intro', profile, 'zh'), '18888金币解锁，或探险18级免费开放');
+    assert.equal(gardenGateHint('chapter.fruit.advanced', profile, 'zh'), '已开放');
+    assert.equal(gardenGateHint('chapter.pet.intro', profile, 'zh'), '已开放');
+    assert.equal(gardenGateHint('chapter.ocean.intro', profile, 'zh'), '已开放');
     clear(profile, 'fruit', 'intro');
-    assert.equal(gardenGateHint('chapter.pet.advanced', profile, 'zh'), '8888金币解锁，或探险10级免费开放');
-    assert.match(gardenGateHint('chapter.pet.advanced', profile, 'en'), /8888 coins.*level 10/);
+    assert.equal(gardenGateHint('chapter.pet.advanced', profile, 'zh'), '已开放');
+    assert.match(gardenGateHint('chapter.pet.advanced', profile, 'en'), /^Open$/);
 });

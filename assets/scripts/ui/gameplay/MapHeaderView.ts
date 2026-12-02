@@ -3,6 +3,9 @@ import { EDITOR } from 'cc/env';
 import type { LocalPlayProfile } from '../../gameplay/application/LocalPlaySession';
 import { journeyExperience } from '../../gameplay/levels/WorldCatalog';
 import { MAP_BACK, MAP_PROFILE, MAP_SETTINGS } from './MapUiEvents';
+import { avatarSprite } from './FeatureAssets';
+import { applyAvatarFrame } from './GrowthAppearance';
+import type { AdventurePreferences } from './controllers/AdventurePreferences';
 import type { GameLanguage } from './GameText';
 
 const { ccclass, executeInEditMode, menu, property } = _decorator;
@@ -12,6 +15,8 @@ const { ccclass, executeInEditMode, menu, property } = _decorator;
 @executeInEditMode
 @menu('UI/MapHeaderView')
 export class MapHeaderView extends Component {
+    @property(Sprite) portrait: Sprite | null = null;
+    private portraitKey = '';
     @property(Label) levelLabel: Label | null = null;
     @property(Label) coinsLabel: Label | null = null;
     @property(Sprite) coinIcon: Sprite | null = null;
@@ -22,6 +27,7 @@ export class MapHeaderView extends Component {
     @property(Button) profileButton: Button | null = null;
     @property(Button) settingsButton: Button | null = null;
     @property(Button) backButton: Button | null = null;
+    @property(Label) placeLabel: Label | null = null;
     @property(Label) backLabel: Label | null = null;
     private readonly profile = (): void => { this.node.emit(MAP_PROFILE); };
     private readonly settings = (): void => { this.node.emit(MAP_SETTINGS); };
@@ -49,10 +55,7 @@ export class MapHeaderView extends Component {
     }
 
     protected onEnable(): void {
-        if (EDITOR) {
-            if (this.backButton) this.backButton.node.active = this.node.scene?.name === 'ParkMapNew';
-            return;
-        }
+        if (EDITOR) return;
         this.profileButton?.node.on(Button.EventType.CLICK, this.profile, this);
         this.settingsButton?.node.on(Button.EventType.CLICK, this.settings, this);
         this.backButton?.node.on(Button.EventType.CLICK, this.back, this);
@@ -62,7 +65,19 @@ export class MapHeaderView extends Component {
         for (const [button, action] of [[this.profileButton, this.profile], [this.settingsButton, this.settings], [this.backButton, this.back]] as const)
             if (button && isValid(button, true)) button.node.off(Button.EventType.CLICK, action, this);
     }
-    render(profile: LocalPlayProfile, canBack: boolean, language: GameLanguage = 'zh'): void {
+    render(profile: LocalPlayProfile, canBack: boolean, language: GameLanguage = 'zh', appearance?: AdventurePreferences, place?: string): void {
+        if (this.placeLabel) this.placeLabel.string = place || (language === 'en' ? 'World Map' : '世界地图');
+        if (appearance && this.portrait) {
+            const key = appearance.avatar + '/' + (appearance.avatarFrame || '');
+            if (key !== this.portraitKey) {
+                this.portraitKey = key;
+                const portrait = this.portrait, frame = appearance.avatarFrame;
+                void avatarSprite(appearance.avatar).then(image => {
+                    if (!isValid(portrait, true) || this.portraitKey !== key) return;
+                    portrait.spriteFrame = image; applyAvatarFrame(portrait, frame);
+                }).catch(error => { if (this.portraitKey === key) this.portraitKey = ''; console.warn('[MapHeader] avatar', error); });
+            }
+        }
         const xp = journeyExperience(profile.character.experience);
         if (this.levelLabel) this.levelLabel.string = `Lv.${xp.level}`;
         if (this.coinsLabel) this.coinsLabel.string = String(profile.wallet.coins);

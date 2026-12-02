@@ -5,7 +5,7 @@ const { durableProfile } = require('../../temp/gameplay-tests/gameplay/applicati
 const { evaluate } = require('../../temp/gameplay-tests/gameplay/application/CloudEconomyRules.js');
 function fixture() {
     const values = new Map(), disk = { fail: false, writes: 0, getItem: key => values.get(key) ?? null, setItem(key, value) { if (this.fail) throw Error('quota'); values.set(key, value); this.writes++; } };
-    const levels = [1, 2, 3, 4, 5].map(n => ({ id: 'fruit.intro.' + String(n).padStart(3, '0'), worldId: 'world.fruit', chapterId: 'chapter.fruit.intro', defaultThemeId: 'fruit', seed: 1, starScores: [100, 200], rewards: { firstClearCoins: 100, replayCoins: 20, firstClearExperience: 30 }, board: { id: 'fruit.intro.' + String(n).padStart(3, '0'), rulesVersion: 'local-v7', rows: 3, cols: 3, steps: 5, kinds: ['red'], inactiveCells: [], bridgeCells: [], bridgeThreshold: 99, objectives: [{ kind: 'red', count: 3 }] } }));
+    const levels = [1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ id: 'fruit.intro.' + String(n).padStart(3, '0'), worldId: 'world.fruit', chapterId: 'chapter.fruit.intro', defaultThemeId: 'fruit', seed: 1, starScores: [100, 200], rewards: { firstClearCoins: 100, replayCoins: 20, firstClearExperience: 30 }, board: { id: 'fruit.intro.' + String(n).padStart(3, '0'), rulesVersion: 'local-v7', rows: 3, cols: 3, steps: 5, kinds: ['red'], inactiveCells: [], bridgeCells: [], bridgeThreshold: 99, objectives: [{ kind: 'red', count: 3 }] } }));
     let now = 1_800_000_000_000; const clock = () => now, app = new LocalPlaySession(disk, levels, clock);
     const win = n => { app.start(levels[n - 1].id); app.submit(app.hint()); assert.equal(app.settlement().outcome, 'won'); };
     win(1); app.inviteCampFox(app.campHomeStatus().revision);
@@ -40,6 +40,45 @@ test('three crop choices unlock through actual orders and retain distinct offlin
     const restored = new LocalPlaySession(f.disk, f.levels, f.clock);
     assert.deepEqual(restored.campGardenStatus().plots.slice(0, 3).map(p => p.stage), ['bloom', 'bloom', 'bloom']);
     assert.equal(validCampGarden(restored.snapshot()), true);
+});
+test('original camp milestones unlock real garden purchases on first clears, independently of house upgrades', () => {
+    const f = fixture(); f.starter();
+    const buy = (productId, coins) => f.act({ type: 'buy', productId, catalogVersion: 2, coins });
+    const available = () => f.status().milestones.map(row => row.unlocked);
+    assert.deepEqual(available(), [false, false, false]);
+    assert.equal(buy('garden.fertilizer', 90), false);
+    f.win(2); assert.deepEqual(available(), [true, false, false]);
+    assert.equal(buy('garden.seed.daisy', 60), true);
+    f.plant('daisy'); f.win(2); assert.deepEqual(available(), [true, false, false]);
+    f.win(3); assert.equal(buy('garden.fertilizer', 90), false);
+    f.win(4); assert.deepEqual(available(), [true, true, false]);
+    assert.equal(buy('garden.fertilizer', 90), true); assert.equal(f.act({ type: 'fertilize', plot: 0 }), true);
+    for (const n of [5, 6, 7]) f.win(n);
+    assert.equal(buy('garden.seed.bell', 180), false);
+    f.win(8); assert.deepEqual(available(), [true, true, true]);
+    const before = f.app.snapshot(), command = { type: 'buy', productId: 'garden.seed.bell', catalogVersion: 2, coins: 180, quantity: 2, revision: f.status().revision };
+    const server = evaluate({ mode: 'command', profile: durableProfile(before), command: { name: 'campGardenCommand', args: [command] }, now: f.clock(), random: .5 });
+    assert.equal(server.result, true); assert.equal(f.act(command), true);
+    assert.equal(server.profile.wallet.coins, before.wallet.coins - 360);
+    assert.equal(server.profile.campGarden.stocks.bell.seeds, before.campGarden.stocks.bell.seeds + 6);
+    assert.deepEqual(server.profile.campGarden, f.app.snapshot().campGarden);
+    assert.equal(f.act(command), false); f.plant('bell', 1);
+    assert.deepEqual(new LocalPlaySession(f.disk, f.levels, f.clock).campGardenStatus(), f.status());
+    assert.equal(f.app.campHomeStatus().level, 0);
+});
+test('order unlocks and a legacy fertilizer purchase remain usable before the clear milestones', () => {
+    const f = fixture(); f.welcome();
+    assert.deepEqual(f.status().milestones.map(row => row.unlocked), [true, true, false]);
+    f.win(2); assert.equal(f.status().milestones.some(row => row.reachedThisClear), false);
+    const old = fixture(); old.starter();
+    const profile = old.app.snapshot();
+    profile.campGarden.purchases['garden.fertilizer'] = 1;
+    profile.campGarden.fertilizer = 3; profile.wallet.coins -= 90;
+    old.disk.setItem(LOCAL_PLAY_SAVE_KEY, JSON.stringify(profile));
+    assert.equal(validCampGarden(profile), true);
+    assert.equal(old.status().products.find(row => row.id === 'garden.fertilizer').available, true);
+    old.plant('moon'); assert.equal(old.act({ type: 'fertilize', plot: 0 }), true);
+    assert.equal(old.status().fertilizer, 2);
 });
 test('garden purchases validate unlock, quote, balance and revision before atomically granting a pack', () => {
     const f = fixture(); f.starter();
