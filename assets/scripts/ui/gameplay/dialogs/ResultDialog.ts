@@ -18,10 +18,10 @@ export class ResultDialog {
         const won = result.outcome === 'won', panel = this.host.openDialog('result', won ? 760 : 700, won ? 'win' : 'loss'), ui = this.host.dialogs.content;
         ui.prepare({ rating: won ? result.stars : 0 });
         this.host.dialogs.title(panel, 'ResultTitle', this.host.level.experience&&won?'体验完成':this.host.t(won ? 'win' : 'lose'));
-        const eligible=!!run && !this.host.level.experience && !this.host.level.side && isWorldRouteLevel(this.host.level.id);
+        const eligible=won && !!run && !this.host.level.experience && !this.host.level.side && isWorldRouteLevel(this.host.level.id);
         const pkButton=ui.section.getChildByName('FriendPk');
         if(pkButton)pkButton.active=eligible;
-        if(pkButton && eligible && run) ui.button('FriendPk',this.host.preferences.language === 'en' ? 'Challenge friends' : '邀好友 PK',()=>{
+        if(pkButton && eligible && run) ui.button('FriendPk',this.host.preferences.language === 'en' ? 'Invite friends' : '邀请好友',()=>{
             const level=this.host.level.id;
             void openFriendPk(this.host.node,{level,source:{level,run:run.context.syncId||run.context.runId,seed:run.context.seed,definition:this.host.level.board},preview:{level,seed:run.context.seed,definition:this.host.level.board,palette:this.host.level.piecePalette}})
                 .catch(()=>this.host.message('挑战资源暂未加载，请重试'));
@@ -87,7 +87,7 @@ export class ResultDialog {
         ui.visible('Rewards', hasRewards);
         ui.visible('BestScore', !hasRewards);
         if (!hasRewards) {
-            const best = profile.levels[result.levelId]?.bestScore ?? profile.orchardRewards?.challenges[result.levelId]?.bestScore ?? result.score;
+            const best = Math.max(result.score, profile.levels[result.levelId]?.bestScore ?? profile.orchardRewards?.challenges[result.levelId]?.bestScore ?? 0);
             ui.text('RewardKind', '');
             ui.text('BestScore', best === result.score ? (en ? 'Personal best!' : '已达个人最高分')
                 : (en ? 'Best score  ' : '本关最高分  ') + best);

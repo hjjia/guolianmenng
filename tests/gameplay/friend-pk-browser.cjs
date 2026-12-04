@@ -45,6 +45,23 @@ if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and bu
         await page.evaluate(() => pkTest.runtime.authenticateGameAccount().then(() => true));
     };
     const waitPanel = () => page.waitForFunction(() => pkTest.panel() && !pkTest.panel().busy);
+    async function tapAction(kind) {
+        const point = await page.evaluate((kind) => {
+            const { cc } = pkTest;
+            const node = kind === 'result' ? pkTest.get('GameplayScreen').controller.dialogs.actionNode('FriendPk')
+                : pkTest.panel().invitation.primary.node;
+            let ancestor = node;
+            while (ancestor && !ancestor.getComponent(cc.Canvas)) ancestor = ancestor.parent;
+            const canvas = ancestor.getComponent(cc.Canvas);
+            const projected = canvas.cameraComponent.worldToScreen(node.worldPosition);
+            const surface = cc.game.canvas, box = surface.getBoundingClientRect();
+            return {
+                x: box.left + projected.x * box.width / surface.width,
+                y: box.bottom - projected.y * box.height / surface.height
+            };
+        }, kind);
+        await page.touchscreen.tap(point.x, point.y);
+    }
     const capture = async (name) => {
         await page.waitForTimeout(120);
         await page.screenshot({ path: output + '/' + name + '.png' });
@@ -164,20 +181,39 @@ if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and bu
         assert.equal(report.extra, 3);
         assert.ok(report.extraUsed > 0 && report.extraUsed <= 3);
         assert.ok(report.steps > 0);
-        await capture('settlement');
-        await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+        assert.equal(report.won, true);
+        // The unsupported-browser path previews the card locally, without touching the clipboard.
+        await page.evaluate(() => Object.defineProperty(navigator, 'share', { configurable: true, value: undefined }));
         await page.evaluate(() => pkTest.click(pkTest.panel().invitation.primary));
         await waitPanel();
-        const link = await page.evaluate(() => navigator.clipboard.readText());
+        assert.equal(await page.evaluate(() => pkTest.panel().invitation.heading.string), '邀请预览');
+        await page.evaluate(() => {
+            Object.defineProperty(navigator, 'share', { configurable: true, value: async (data) => {
+                window.browserShare = { ...data, activated: navigator.userActivation.isActive };
+            } });
+            pkTest.click(pkTest.panel().invitation.primary);
+        });
+        await waitPanel();
+        await capture('settlement');
+        await tapAction('send');
+        await waitPanel();
+        const link = await page.evaluate(() => window.browserShare.url);
+        assert.equal(await page.evaluate(() => window.browserShare.activated), true);
         assert.equal(new URL(link).searchParams.get('friendPk'), id);
+        await page.evaluate(() => {
+            Object.defineProperty(navigator, 'share', { configurable: true, value: () => Promise.reject(new DOMException('', 'AbortError')) });
+            pkTest.click(pkTest.panel().invitation.primary);
+        });
+        await waitPanel();
+        assert.equal(await page.evaluate(() => pkTest.panel().invitation.note.string), '好友可在 24 小时内接招');
         console.log('Browser invitation: ' + link);
+        await page.addInitScript(() => {
+            window.wx = { ...window.wx, shareAppMessage: card => { window.receivedCard = card; } };
+        });
         await init(link);
         await page.waitForFunction(() => pkTest.panel()?.invitation.card.active && !pkTest.panel().busy);
         assert.equal(await page.evaluate(() => pkTest.panel().match.id), id);
-        await page.evaluate(() => {
-            window.wx = { shareAppMessage: (card) => (window.receivedCard = card) };
-            pkTest.click(pkTest.panel().invitation.primary);
-        });
+        await tapAction('send');
         await page.waitForFunction(() => !!window.receivedCard);
         assert.equal(await page.evaluate(() => receivedCard.query), 'friendPk=' + id);
         assert.equal(await page.evaluate(() => receivedCard.imageUrlId), undefined);
@@ -229,6 +265,15 @@ if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and bu
         await page.waitForFunction(() => pkTest.get('MapFeaturesController')?.isPageReady());
         const after = await main();
         assert.deepEqual(after, { ...before, inventory: { ...before.inventory, shuffle: before.inventory.shuffle - 1 } });
+        await activities();
+        await clickButton(0);
+        await playUntilTerminal();
+        await clickButton(0);
+        assert.equal(await page.evaluate(() => pkTest.panel().match.status), 'uncleared');
+        assert.equal(await page.evaluate(() => pkTest.panel().invitation.node.active), false);
+        await capture('pk-loss');
+        await page.evaluate(() => pkTest.click(pkTest.panel().close));
+        await page.waitForFunction(() => !pkTest.panel());
         // A real cloud-confirmed main result opens the same challenge on repeated taps.
         await page.evaluate(async () => {
             const f = pkTest,
@@ -251,9 +296,7 @@ if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and bu
             s.showResult();
         });
         const openResult = async () => {
-            await page.evaluate(() =>
-                pkTest.get('GameplayScreen').controller.dialogs.actionNode('FriendPk').emit(pkTest.cc.Button.EventType.CLICK)
-            );
+            await tapAction('result');
             await waitPanel();
             await page.waitForFunction(() => pkTest.panel()?.match?.status === 'open');
             return page.evaluate(() => pkTest.panel().match.id);
@@ -262,21 +305,37 @@ if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and bu
             if (!await page.evaluate(() => pkTest.get('DiscoveryCelebrationView')?.node.activeInHierarchy)) break;
             await page.touchscreen.tap(195, 420);
         }
+        await page.waitForFunction(() => pkTest.get('GameplayScreen').controller.rewards.rewardNodes.size === 0);
         await capture('main-result');
-        // An older backend can still display the real completed board. Retry creates the invitation once.
+        // An older backend can still display the real board and return the player to their result.
         await page.route(api + '/**/friend-pk', route => route.fulfill({ status: 404, json: { error: { code: 'not_found' } } }), { times: 1 });
         await page.evaluate(() => pkTest.get('GameplayScreen').controller.dialogs.actionNode('FriendPk').emit(pkTest.cc.Button.EventType.CLICK));
         await waitPanel();
         assert.equal(await page.evaluate(() => pkTest.panel().invitation.note.string), '当前服务尚未开放好友 PK');
         assert.ok(await page.evaluate(() => pkTest.panel().invitation.card.active && !pkTest.panel().shareImage));
         await page.evaluate(() => pkTest.click(pkTest.panel().invitation.primary));
-        await waitPanel();
-        const original = await page.evaluate(() => pkTest.panel().match.id);
+        await page.waitForFunction(() => !pkTest.panel());
+        const original = await openResult();
         await page.evaluate(() => pkTest.click(pkTest.panel().close));
         await page.waitForFunction(() => !pkTest.panel());
         assert.equal(await openResult(), original);
+        await page.evaluate(() => pkTest.click(pkTest.panel().close));
+        await page.waitForFunction(() => !pkTest.panel());
+        await page.evaluate(() => pkTest.get('GameplayScreen').controller.dialogs.actionNode('ReplayLevel').emit(pkTest.cc.Button.EventType.CLICK));
+        await page.waitForFunction(() => pkTest.get('GameplayScreen')?.controller?.app.snapshot().activeRun?.board.turn === 0);
+        await page.evaluate(async () => {
+            const s = pkTest.get('GameplayScreen').controller, app = s.app;
+            while (app.snapshot().activeRun.board.status === 'ready') await app.transact(() => app.submit(app.hint()));
+            if (app.snapshot().activeRun.board.status !== 'lost') throw Error('Expected a main campaign loss');
+            await app.transact(() => app.finalizeLoss());
+            await s.assets.editorUI('battle', ['Loss']);
+            s.showResult();
+        });
+        assert.equal(await page.evaluate(() => pkTest.get('GameplayScreen').controller.dialogs.actionNode('FriendPk')), null);
+        await capture('main-loss');
         await page.addInitScript((id) => {
             window.wx = {
+                ...window.wx,
                 getLaunchOptionsSync: () => ({ query: { friendPk: id } }),
                 onShow: (fn) => {
                     window.simulateWxShow = fn;
@@ -284,12 +343,12 @@ if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and bu
             };
         }, id);
         await init();
-        await page.waitForFunction(() => pkTest.panel()?.match?.status === 'open');
+        await page.waitForFunction(() => pkTest.panel()?.match?.status === 'open' && !pkTest.panel().busy);
         assert.equal(await page.evaluate(() => pkTest.panel().match.id), id);
         await page.evaluate(() => pkTest.click(pkTest.panel().close));
         await page.waitForFunction(() => !pkTest.panel());
         await page.evaluate((other) => window.simulateWxShow({ query: { friendPk: other } }), original);
-        await page.waitForFunction((m) => pkTest.panel()?.match?.id === m, original);
+        await page.waitForFunction((m) => pkTest.panel()?.match?.id === m && !pkTest.panel().busy, original);
         assert.deepEqual(errors, []);
         console.log(
             'Cocos map and result entry, durable spend retry, both WeChat entry callbacks and main archive isolation passed'

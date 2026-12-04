@@ -8255,6 +8255,9 @@
       },
       {
         "__id__": 487
+      },
+      {
+        "__id__": 495
       }
     ],
     "_active": false,
@@ -8386,8 +8389,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 748,
-      "height": 1038
+      "width": 684,
+      "height": 878
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -8420,7 +8423,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "fcdcd417-0db4-5beb-9466-8cd674183374@f9941",
+      "__uuid__": "f34ad4f5-9d8c-41a2-934b-0b1f439fa905@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -8461,8 +8464,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 0,
-      "y": 298,
+      "x": 13,
+      "y": 309,
       "z": 0
     },
     "_lrot": {
@@ -8502,7 +8505,7 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 380,
+      "width": 328,
       "height": 75
     },
     "_anchorPoint": {
@@ -8530,18 +8533,18 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 98,
-      "g": 56,
-      "b": 24,
+      "r": 35,
+      "g": 76,
+      "b": 58,
       "a": 255
     },
-    "_string": "同盘挑战",
+    "_string": "好友挑战信",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 48,
-    "_fontSize": 48,
+    "_actualFontSize": 46,
+    "_fontSize": 46,
     "_fontFamily": "Ma Shan Zheng",
-    "_lineHeight": 56,
+    "_lineHeight": 53,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
@@ -8575,9 +8578,6 @@
         "__id__": 371
       },
       {
-        "__id__": 374
-      },
-      {
         "__id__": 377
       },
       {
@@ -8591,6 +8591,9 @@
       },
       {
         "__id__": 361
+      },
+      {
+        "__id__": 374
       }
     ],
     "_active": true,
@@ -8608,7 +8611,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 14,
+      "y": 42,
       "z": 0
     },
     "_lrot": {
@@ -8620,8 +8623,8 @@
     },
     "_lscale": {
       "__type__": "cc.Vec3",
-      "x": 0.94,
-      "y": 0.94,
+      "x": 0.96,
+      "y": 0.96,
       "z": 1
     },
     "_mobility": 0,
@@ -8750,9 +8753,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 199,
-      "g": 150,
-      "b": 69,
+      "r": 192,
+      "g": 154,
+      "b": 83,
       "a": 255
     },
     "_spriteFrame": {
@@ -8999,10 +9002,10 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 22,
-      "g": 63,
-      "b": 55,
-      "a": 48
+      "r": 21,
+      "g": 61,
+      "b": 52,
+      "a": 50
     },
     "_spriteFrame": {
       "__uuid__": "bcda0ba4-1f06-547f-a3e6-ff1d893d269f@f9941",
@@ -9032,7 +9035,7 @@
       "__id__": 359
     },
     "_children": [],
-    "_active": true,
+    "_active": false,
     "_components": [
       {
         "__id__": 372
@@ -9162,8 +9165,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 0,
-      "y": 200,
+      "x": -140,
+      "y": -202,
       "z": 0
     },
     "_lrot": {
@@ -9203,8 +9206,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 532,
-      "height": 53
+      "width": 258,
+      "height": 48
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -9231,18 +9234,18 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 241,
-      "b": 201,
+      "r": 49,
+      "g": 85,
+      "b": 60,
       "a": 255
     },
     "_string": "晴风果乡 · 第 1 关",
-    "_horizontalAlign": 1,
+    "_horizontalAlign": 0,
     "_verticalAlign": 1,
-    "_actualFontSize": 33,
-    "_fontSize": 33,
+    "_actualFontSize": 26,
+    "_fontSize": 26,
     "_fontFamily": "Ma Shan Zheng",
-    "_lineHeight": 41,
+    "_lineHeight": 33,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
@@ -9281,7 +9284,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 169,
+      "y": -174,
       "z": 0
     },
     "_lrot": {
@@ -9349,9 +9352,9 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 216,
-      "g": 180,
-      "b": 111,
+      "r": 192,
+      "g": 154,
+      "b": 83,
       "a": 255
     },
     "_spriteFrame": {
@@ -9394,7 +9397,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -9,
+      "y": 25,
       "z": 0
     },
     "_lrot": {
@@ -9434,8 +9437,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 528,
-      "height": 358
+      "width": 550,
+      "height": 395
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -9468,7 +9471,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -210,
+      "y": -203,
       "z": 0
     },
     "_lrot": {
@@ -9509,7 +9512,7 @@
     "_contentSize": {
       "__type__": "cc.Size",
       "width": 580,
-      "height": 45
+      "height": 58
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -9536,10 +9539,10 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 24,
-      "g": 61,
-      "b": 49,
-      "a": 222
+      "r": 255,
+      "g": 243,
+      "b": 214,
+      "a": 255
     },
     "_spriteFrame": {
       "__uuid__": "bcda0ba4-1f06-547f-a3e6-ff1d893d269f@f9941",
@@ -9583,8 +9586,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 0,
-      "y": -210,
+      "x": 136,
+      "y": -202,
       "z": 0
     },
     "_lrot": {
@@ -9624,8 +9627,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 535,
-      "height": 39
+      "width": 262,
+      "height": 47
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -9652,18 +9655,18 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 255,
-      "g": 246,
-      "b": 222,
+      "r": 104,
+      "g": 73,
+      "b": 45,
       "a": 255
     },
     "_string": "我的挑战",
-    "_horizontalAlign": 1,
+    "_horizontalAlign": 2,
     "_verticalAlign": 1,
-    "_actualFontSize": 23,
-    "_fontSize": 23,
+    "_actualFontSize": 20,
+    "_fontSize": 20,
     "_fontFamily": "sans-serif",
-    "_lineHeight": 31,
+    "_lineHeight": 27,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": null,
@@ -9699,7 +9702,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -226,
+      "y": -221,
       "z": 0
     },
     "_lrot": {
@@ -9739,8 +9742,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 590,
-      "height": 52
+      "width": 570,
+      "height": 54
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -9767,18 +9770,18 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 101,
-      "g": 72,
-      "b": 41,
+      "r": 112,
+      "g": 86,
+      "b": 59,
       "a": 255
     },
-    "_string": "每人一次 · 接招后 30 分钟",
+    "_string": "好友可在 24 小时内接招",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 25,
-    "_fontSize": 25,
+    "_actualFontSize": 24,
+    "_fontSize": 24,
     "_fontFamily": "Ma Shan Zheng",
-    "_lineHeight": 33,
+    "_lineHeight": 31,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
@@ -9864,8 +9867,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 300,
-      "height": 76
+      "width": 349,
+      "height": 84
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -9994,7 +9997,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 0,
+      "y": 1,
       "z": 0
     },
     "_lrot": {
@@ -10034,8 +10037,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 284,
-      "height": 72
+      "width": 319,
+      "height": 71
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -10064,16 +10067,16 @@
       "__type__": "cc.Color",
       "r": 255,
       "g": 243,
-      "b": 204,
+      "b": 208,
       "a": 255
     },
-    "_string": "邀请好友",
+    "_string": "发给好友",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
     "_actualFontSize": 35,
     "_fontSize": 35,
     "_fontFamily": "Ma Shan Zheng",
-    "_lineHeight": 43,
+    "_lineHeight": 42,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
@@ -10119,7 +10122,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 0,
+      "y": -66,
       "z": 0
     },
     "_lrot": {
@@ -10159,8 +10162,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 176,
-      "height": 64
+      "width": 260,
+      "height": 53
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -10287,8 +10290,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 160,
-      "height": 60
+      "width": 254,
+      "height": 47
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -10315,18 +10318,18 @@
     "_dstBlendFactor": 4,
     "_color": {
       "__type__": "cc.Color",
-      "r": 89,
-      "g": 56,
-      "b": 24,
+      "r": 54,
+      "g": 85,
+      "b": 63,
       "a": 255
     },
     "_string": "接招记录",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 25,
-    "_fontSize": 25,
+    "_actualFontSize": 24,
+    "_fontSize": 24,
     "_fontFamily": "Ma Shan Zheng",
-    "_lineHeight": 33,
+    "_lineHeight": 31,
     "_overflow": 2,
     "_enableWrapText": false,
     "_font": {
@@ -10336,7 +10339,7 @@
     "_isSystemFontUsed": false,
     "_isItalic": false,
     "_isBold": false,
-    "_isUnderline": false,
+    "_isUnderline": true,
     "_underlineHeight": 0,
     "_cacheMode": 0,
     "_id": ""
@@ -11085,7 +11088,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": 0,
+      "y": 30,
       "z": 0
     },
     "_lrot": {
@@ -11125,8 +11128,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 275,
-      "height": 186
+      "width": 154,
+      "height": 154
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -11159,7 +11162,7 @@
       "a": 255
     },
     "_spriteFrame": {
-      "__uuid__": "574532f8-a4d0-5633-b498-c64f3c0f99f5@f9941",
+      "__uuid__": "e6e33392-b6fd-4d85-884e-b751b37936ad@f9941",
       "__expectedType__": "cc.SpriteFrame"
     },
     "_type": 0,
@@ -11203,8 +11206,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 278,
-      "y": 297,
+      "x": 272,
+      "y": 346,
       "z": 0
     },
     "_lrot": {
@@ -11244,8 +11247,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 65,
-      "height": 65
+      "width": 52,
+      "height": 52
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -11427,7 +11430,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -294,
+      "y": -276,
       "z": 0
     },
     "_lrot": {
@@ -11467,8 +11470,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 488,
-      "height": 86
+      "width": 480,
+      "height": 158
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -11485,7 +11488,7 @@
     "node": {
       "__id__": 487
     },
-    "_enabled": true,
+    "_enabled": false,
     "__prefab": {
       "__id__": 493
     },
@@ -11504,7 +11507,7 @@
     "node": {
       "__id__": 398
     },
-    "_enabled": true,
+    "_enabled": false,
     "__prefab": {
       "__id__": 494
     },
@@ -11562,5 +11565,142 @@
   {
     "__type__": "cc.CompPrefabInfo",
     "fileId": "48f3a752e3b4bddbecd586"
+  },
+  {
+    "__type__": "cc.Node",
+    "_name": "LetterMark",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "_parent": {
+      "__id__": 351
+    },
+    "_children": [],
+    "_active": true,
+    "_components": [
+      {
+        "__id__": 496
+      },
+      {
+        "__id__": 497
+      }
+    ],
+    "_prefab": {
+      "__id__": 498
+    },
+    "_lpos": {
+      "__type__": "cc.Vec3",
+      "x": -200,
+      "y": 307,
+      "z": 0
+    },
+    "_lrot": {
+      "__type__": "cc.Quat",
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    },
+    "_lscale": {
+      "__type__": "cc.Vec3",
+      "x": 1,
+      "y": 1,
+      "z": 1
+    },
+    "_mobility": 0,
+    "_layer": 33554432,
+    "_euler": {
+      "__type__": "cc.Vec3",
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "_id": ""
+  },
+  {
+    "__type__": "cc.UITransform",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 495
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 499
+    },
+    "_contentSize": {
+      "__type__": "cc.Size",
+      "width": 104,
+      "height": 104
+    },
+    "_anchorPoint": {
+      "__type__": "cc.Vec2",
+      "x": 0.5,
+      "y": 0.5
+    },
+    "_id": ""
+  },
+  {
+    "__type__": "cc.Sprite",
+    "_name": "",
+    "_objFlags": 0,
+    "__editorExtras__": {},
+    "node": {
+      "__id__": 495
+    },
+    "_enabled": true,
+    "__prefab": {
+      "__id__": 500
+    },
+    "_visFlags": 0,
+    "_customMaterial": null,
+    "_srcBlendFactor": 2,
+    "_dstBlendFactor": 4,
+    "_color": {
+      "__type__": "cc.Color",
+      "r": 255,
+      "g": 255,
+      "b": 255,
+      "a": 255
+    },
+    "_spriteFrame": {
+      "__uuid__": "e6e33392-b6fd-4d85-884e-b751b37936ad@f9941",
+      "__expectedType__": "cc.SpriteFrame"
+    },
+    "_type": 0,
+    "_fillType": 0,
+    "_sizeMode": 0,
+    "_fillCenter": {
+      "__type__": "cc.Vec2",
+      "x": 0,
+      "y": 0
+    },
+    "_fillStart": 0,
+    "_fillRange": 1,
+    "_isTrimmedMode": false,
+    "_useGrayscale": false,
+    "_atlas": null,
+    "_id": ""
+  },
+  {
+    "__type__": "cc.PrefabInfo",
+    "root": {
+      "__id__": 1
+    },
+    "asset": {
+      "__id__": 0
+    },
+    "fileId": "ee795b122882d938563139",
+    "instance": null,
+    "targetOverrides": null,
+    "nestedPrefabInstanceRoots": null
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "5338102dc1412de9f6ab41"
+  },
+  {
+    "__type__": "cc.CompPrefabInfo",
+    "fileId": "3686062e81fde805c9b586"
   }
 ]

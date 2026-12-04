@@ -30,7 +30,7 @@ import { boardGoals } from './BoardGoals';
 import { confirmRankingProfile } from './GameAccountDialog';
 import { authenticateGameAccount, gameAccount, reconcileIdleMapProgress } from './GameAccountRuntime';
 import { watchPkExtra } from './PlatformAds';
-import { createPk, pkMessage, pkRequest, pkShareCard, sharePk, usesPkWechatShare } from './FriendPkData';
+import { canSendPk, createPk, pkMessage, pkRequest, pkShareCard, sharePk, usesPkWechatShare } from './FriendPkData';
 import type { PkMatch, PkSource } from './FriendPkData';
 import type { GameplayTheme, GameplayUIArt } from './GameplayAssets';
 import type { ThemeId } from '../../themes/ThemeCatalog';
@@ -38,6 +38,7 @@ import type { ThemeId } from '../../themes/ThemeCatalog';
 const { ccclass, property } = _decorator;
 const names = {
     draft: '待完成',
+    uncleared: '未通关',
     open: '邀请中',
     playing: '挑战中',
     finished: '已完成',
@@ -163,41 +164,41 @@ export class FriendPkPanel extends Component {
         else if (this.entry.invite) await this.detail(this.entry.invite);
         else await this.lobby();
     }
-    private run(fn: Click): void {
+    private async run(fn: Click): Promise<void> {
         if (this.busy) return;
         this.busy = true;
         this.notice.string = '';
         this.board?.setEnabled(false);
         this.close.interactable = false;
-        void Promise.resolve()
-            .then(fn)
-            .catch((error) => {
-                if (!isValid(this, true)) return;
-                const message = (error as { code?: string }).code === 'not_found' && this.entry.source
-                    ? '当前服务尚未开放好友 PK' : pkMessage(error);
-                if (this.invitation.node.active) {
-                    this.invitation.note.string = message;
-                    if (!this.actions.size) this.bind(this.invitation.primary, '重试', fn);
-                    return;
-                }
-                this.info.string = '';
-                this.notice.string = message;
-                if (this.journal?.pending) this.battleButtons();
-                else if (!this.actions.size) {
-                    this.bind(this.buttons[0], '重试', fn);
-                }
-            })
-            .finally(() => {
-                if (!isValid(this, true)) return;
-                this.busy = false;
-                this.close.interactable = true;
-                this.board?.setEnabled(
-                    !!this.journal &&
-                        !this.journal.pending &&
-                        this.journal.game.snapshot().status === 'ready' &&
-                        !this.timedOut()
-                );
-            });
+        try {
+            await fn();
+        } catch (error) {
+            if (!isValid(this, true)) return;
+            const unavailable = (error as { code?: string })?.code === 'not_found' && !!this.entry.source;
+            const message = unavailable ? '当前服务尚未开放好友 PK' : pkMessage(error);
+            if (this.invitation.node.active) {
+                this.invitation.note.string = message;
+                if (unavailable) this.bind(this.invitation.primary, '返回成绩', () => { this.node.destroy(); });
+                else if (!this.actions.size) this.bind(this.invitation.primary, '重试', fn);
+                return;
+            }
+            this.info.string = '';
+            this.notice.string = message;
+            if (this.journal?.pending) this.battleButtons();
+            else if (!this.actions.size) {
+                this.bind(this.buttons[0], '重试', fn);
+            }
+        } finally {
+            if (!isValid(this, true)) return;
+            this.busy = false;
+            this.close.interactable = true;
+            this.board?.setEnabled(
+                !!this.journal &&
+                    !this.journal.pending &&
+                    this.journal.game.snapshot().status === 'ready' &&
+                    !this.timedOut()
+            );
+        }
     }
     private bind(button: Button, text: string, fn: Click, label = button.node.getComponentInChildren(Label)!): void {
         button.node.active = true;
@@ -208,7 +209,7 @@ export class FriendPkPanel extends Component {
         this.consoleRoot.active = false;
         this.close.node.active = false;
         this.invitation.node.active = true;
-        this.invitation.heading.string = '同盘挑战';
+        this.invitation.heading.string = '好友挑战信';
         this.invitation.note.string = note;
     }
     private clear(keepPreview = false): void {
@@ -280,7 +281,7 @@ export class FriendPkPanel extends Component {
             let label = '我接招 · ' + m.host.name;
             if (m.role === 'host') {
                 label = m.guest ? m.guest.name : '我发起 · 第 ' + Number(m.level.split('.').pop()) + ' 关';
-                if (!m.guest && m.hostResult) label += ' · ' + (m.acceptedCount || 0) + ' 人接招';
+                if (!m.guest && m.hostResult && m.status !== 'uncleared') label += ' · ' + (m.acceptedCount || 0) + ' 人接招';
             }
             this.bind(button, label + '  ' + names[m.status], () => this.detail(m.id), this.historyNicknames[index]);
         });
@@ -347,6 +348,12 @@ export class FriendPkPanel extends Component {
             sys.localStorage.removeItem(FriendPkJournal.storageKey(this.owner, m.id));
         this.clockDelta = m.now - Date.now();
         this.tick();
+        if (m.status === 'uncleared' && m.hostResult) {
+            this.title.string = '本局未通关';
+            this.info.string = this.report(m.hostResult);
+            this.bind(this.buttons[0], '返回活动', () => this.lobby());
+            return;
+        }
         if (m.status === 'open') {
             await this.showInvitation(m);
             return;
@@ -392,15 +399,10 @@ export class FriendPkPanel extends Component {
         await view.showBoard(m.preview, m.host.name, this.audio);
         if (!isValid(this, true)) return;
         const host = m.role === 'host';
-        const readyNote = host ? '24 小时内可接招 · 每位好友一次' : '每人一次 · 接招后 30 分钟';
+        const readyNote = host ? '好友可在 24 小时内接招' : '每人一次，接招后 30 分钟内完成';
         view.note.string = readyNote;
         if (host) {
-            this.bind(view.primary, usesPkWechatShare() ? '邀请微信好友' : '复制邀请链接', async () => {
-                if (Date.now() + this.clockDelta >= m.inviteUntil) return this.detail(m.id);
-                if (usesPkWechatShare() && !this.shareImage) await this.prepareShare(m);
-                view.note.string = (await sharePk(m, this.shareImage)) || readyNote;
-            });
-            this.bind(view.secondary, '接招记录 · ' + (m.acceptedCount || 0), () => this.lobby(m.id));
+            this.hostInvitation(m, readyNote);
         } else {
             this.bind(view.primary, '接受挑战', async () => {
                 if (await confirmRankingProfile(this.node, 'pk'))
@@ -411,6 +413,29 @@ export class FriendPkPanel extends Component {
             try { await this.prepareShare(m); }
             catch { view.note.string = '邀请图片暂未就绪，点击可重试'; }
         }
+    }
+    private hostInvitation(m: PkMatch, note: string): void {
+        const view = this.invitation;
+        view.heading.string = '好友挑战信';
+        view.note.string = note;
+        this.bind(view.secondary, m.acceptedCount ? '已有 ' + m.acceptedCount + ' 位好友接招' : '查看接招记录', () => this.lobby(m.id));
+        this.bind(view.primary, canSendPk(m) ? '发给好友' : '预览邀请', async () => {
+            if (Date.now() + this.clockDelta >= m.inviteUntil) return this.detail(m.id);
+            if (!canSendPk(m)) {
+                view.heading.string = '邀请预览';
+                view.note.string = '微信小游戏中可直接选择好友发送';
+                view.secondary.node.active = false;
+                this.bind(view.primary, '返回邀请', () => this.hostInvitation(m, note));
+                return;
+            }
+            if (usesPkWechatShare() && !this.shareImage) {
+                await this.prepareShare(m);
+                view.note.string = '棋盘已就绪，轻点发给好友';
+                return;
+            }
+            await sharePk(m, this.shareImage);
+            view.note.string = note;
+        });
     }
     private async prepareShare(m: PkMatch): Promise<void> {
         const image = await this.invitation.snapshot();

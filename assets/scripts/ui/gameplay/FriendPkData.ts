@@ -2,7 +2,7 @@ import type { PkOpening, PkScore, PkTool } from '../../gameplay/application/Frie
 import { FRIEND_PK_VERSION } from '../../gameplay/application/FriendPkVersion';
 import { authenticateGameAccount, gameSyncStatus, refreshGameAccountAfterPk } from './GameAccountRuntime';
 
-export type PkStatus = 'draft' | 'open' | 'playing' | 'finished' | 'expired' | 'forfeit';
+export type PkStatus = 'draft' | 'uncleared' | 'open' | 'playing' | 'finished' | 'expired' | 'forfeit';
 export interface PkBalance {
     coins: number;
     inventory: Record<PkTool, number>;
@@ -93,27 +93,34 @@ export function usesPkWechatShare(): boolean { return typeof wx()?.shareAppMessa
 export function pkShareCard(match: PkMatch, imageUrl: string) {
     return { title: '这盘你会怎么连？来挑战我吧', query: 'friendPk=' + encodeURIComponent(match.id), imageUrl };
 }
-export async function sharePk(match: PkMatch, imageUrl: string): Promise<string> {
+function browserInvitation(match: PkMatch) {
+    const url = new URL(location.href);
+    url.searchParams.set('friendPk', match.id);
+    return { title: '来挑战我的这盘棋', url: url.href };
+}
+export function canSendPk(match: PkMatch): boolean {
+    if (usesPkWechatShare()) return true;
+    return typeof navigator !== 'undefined' && typeof navigator.share === 'function' &&
+        (!navigator.canShare || navigator.canShare(browserInvitation(match)));
+}
+export async function sharePk(match: PkMatch, imageUrl: string): Promise<void> {
     const host = wx();
     if (host?.shareAppMessage) {
         if (!imageUrl) throw Error('棋盘图片尚未准备好，请重试');
         host.shareAppMessage(pkShareCard(match, imageUrl));
-        return '';
+        return;
     }
-    const url = new URL(location.href);
-    url.searchParams.set('friendPk', match.id);
     try {
-        await navigator.clipboard.writeText(url.href);
-        return '邀请链接已复制';
-    } catch {
-        window.prompt('复制这场挑战的链接', url.href);
-        return '';
+        await navigator.share(browserInvitation(match));
+    } catch (error) {
+        if ((error as { name?: string })?.name !== 'AbortError') throw Error('分享面板暂时无法打开，请重试');
     }
 }
 export function pkMessage(error: unknown): string {
     const code = (error as { code?: string })?.code;
     const messages: Record<string, string> = {
         pk_sync: '本局正在同步，请稍后重试',
+        pk_win_required: '通关后可邀请好友挑战这盘',
         pk_version: '请更新游戏后再挑战',
         pk_opening_changed: '这盘使用旧版棋盘，可以从活动页发起新局',
         pk_profile: '请先授权微信头像和昵称',
