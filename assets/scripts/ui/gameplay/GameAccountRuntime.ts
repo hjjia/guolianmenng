@@ -43,6 +43,12 @@ const connectivity = globalThis as unknown as NetworkEvents;
 function connectivityRestored(): void { refreshRequested = true; requestGameSync(true); }
 function networkChanged(value: { isConnected: boolean }): void { if (value.isConnected) connectivityRestored(); }
 
+export async function refreshGameAccountAfterPk(): Promise<void> {
+    if (authenticationFlight) await authenticationFlight;
+    refreshRequested = true;
+    await authenticateGameAccount();
+    reconcileIdleMapProgress();
+}
 export function gameStorage(): LocalStoragePort { return transactions?.storage || sys.localStorage; }
 export function gameSyncStatus(): PlaySyncStatus {
     const status: PlaySyncStatus = transactions?.syncStatus() || { state: 'local', pending: 0, conflicts: 0 };

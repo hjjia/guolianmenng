@@ -1,3 +1,5 @@
+import { openFriendPk } from '../FriendPkPanel';
+import { isWorldRouteLevel } from '../../../gameplay/levels/WorldRoutes';
 import { reportOrchardBalance } from '../OrchardOpeningMetrics';
 import type { DialogRuntime } from '../DialogRuntime';
 import type { LocalPlayProfile, RunSettlement } from '../../../gameplay/application/LocalPlaySession';
@@ -16,6 +18,14 @@ export class ResultDialog {
         const won = result.outcome === 'won', panel = this.host.openDialog('result', won ? 760 : 700, won ? 'win' : 'loss'), ui = this.host.dialogs.content;
         ui.prepare({ rating: won ? result.stars : 0 });
         this.host.dialogs.title(panel, 'ResultTitle', this.host.level.experience&&won?'体验完成':this.host.t(won ? 'win' : 'lose'));
+        const eligible=!!run && !this.host.level.experience && !this.host.level.side && isWorldRouteLevel(this.host.level.id);
+        const pkButton=ui.section.getChildByName('FriendPk');
+        if(pkButton)pkButton.active=eligible;
+        if(pkButton && eligible && run) ui.button('FriendPk','邀好友挑战这盘',()=>{
+            const level=this.host.level.id;
+            void openFriendPk(this.host.node,{level,source:{level,run:run.context.syncId||run.context.runId,seed:run.context.seed,definition:this.host.level.board}})
+                .catch(()=>this.host.message('挑战资源暂未加载，请重试'));
+        });
         if (won) {
             ui.visible('ExperienceScenery', !!this.host.level.experience);
             ui.text('ScoreHeading', this.host.preferences.language === 'en' ? 'Your score' : '本局得分');

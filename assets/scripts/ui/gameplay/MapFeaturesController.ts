@@ -1,3 +1,6 @@
+import { openFriendPk } from './FriendPkPanel';
+import { observePkInvitations, takePkInvitation } from './FriendPkData';
+import { worldRouteFrontier, worldRouteLevelId } from '../../gameplay/levels/WorldRoutes';
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { gameStorage } from './GameAccountRuntime';
 import { _decorator, Component, Game, Node, ScrollView, game, view, instantiate, isValid, sys } from 'cc';
@@ -25,6 +28,7 @@ export class MapFeaturesController extends Component {
     app!: LocalPlaySession;
     side: MapSideActionsView | null = null;
     panel: FeaturePanelView | null = null;
+    private stopInvites?:()=>void;
     private version = 0;
     private orchardFromEvents = false;
     private alive = true;
@@ -34,6 +38,7 @@ export class MapFeaturesController extends Component {
     private readonly pageReady = () => { this.refresh(false); this.openReturnActivity(); };
     private readonly resume = () => { try { this.refresh(false); this.redrawPanel(); this.scheduleRewardDay(); } catch { this.side?.notice('档案读取失败，请重试。'); } };
     protected onLoad(): void {
+        this.stopInvites=observePkInvitations(()=>this.openReturnActivity());
         this.side = this.commonUI?.getComponent(MapSideActionsView) || null;
         this.side?.node.on(MAP_FEATURE_OPEN, this.enter, this);
         this.node.on(MAP_PAGE_READY, this.pageReady, this);
@@ -53,7 +58,7 @@ export class MapFeaturesController extends Component {
         this.scheduleRewardDay();
     };
     protected onDestroy(): void {
-        this.alive = false; this.version++;
+        this.alive = false; this.version++;this.stopInvites?.();
         this.node.off(MAP_PAGE_READY, this.pageReady, this);
         if (this.side && isValid(this.side, true) && this.side.node && isValid(this.side.node, true)) this.side.node.off(MAP_FEATURE_OPEN, this.enter, this);
         game.off(Game.EVENT_SHOW, this.resume, this); view.off('canvas-resize', this.layoutPanel, this);
@@ -79,8 +84,17 @@ export class MapFeaturesController extends Component {
     }
     private openReturnActivity(): void {
         if (!this.alive || !this.app || !this.isPageReady()) return;
+        if(this.node.getChildByName('FriendPkPanel'))return;
+        const invite=takePkInvitation();
+        if(invite){void this.openPk(invite);return;}
         const id = takeShopActivity(this.node.getComponent(GardenMapController) ? 'GardenMap' : 'AtlasMap');
         if (id) void this.open(id);
+    }
+    private async openPk(invite?:string):Promise<void>{
+        const garden=this.node.getComponent(GardenMapController)?.gardenId||mapDestination(this.app.snapshot()).gardenId;
+        const level=worldRouteLevelId(garden,worldRouteFrontier(garden,this.app.snapshot()));
+        try{await openFriendPk(this.node,{level,invite},()=>{if(this.alive){this.refresh();this.scheduleOnce(()=>this.openReturnActivity(),0);}});}
+        catch{this.side?.notice('挑战资源暂未加载，请重试');}
     }
     private origin(): ShopReturnContext {
         const garden = this.node.getComponent(GardenMapController);
@@ -97,6 +111,7 @@ export class MapFeaturesController extends Component {
     }
     async open(id: string, fromEvents = false): Promise<void> {
         if (this.busy || !this.app || !this.isPageReady()) return;
+        if(id==='friendPk'){await this.openPk();return;}
         if (id === 'events') { this.side?.showActivities(this.app.featureStatus()); return; }
         if (id === 'world') {
             const garden = this.node.getComponent(GardenMapController);

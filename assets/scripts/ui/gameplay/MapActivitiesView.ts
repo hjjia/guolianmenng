@@ -10,6 +10,7 @@ function activityEntries(status: Status) {
     const giftReady = status.gifts.some(gift => gift.ready);
     const orchard = status.orchard;
     return [
+        { id: 'friendPk', open: true, ready: false, unlockAt: 0, detail: '邀好友玩同一盘，看看谁的分数高' },
         { id: 'gifts', open: status.unlocked.gifts, ready: giftReady, unlockAt: FEATURE_UNLOCK_CLEARS.gifts,
             detail: giftReady ? '有旅途礼物可领取' : '沿主线探索，收集旅途礼物' },
         { id: 'spin', open: status.unlocked.spin, ready: wheelReady, unlockAt: FEATURE_UNLOCK_CLEARS.spin,

@@ -27,7 +27,7 @@ export async function openGameAccount(parent: Node, continued: () => void = () =
     dialog.node.active = true;
 }
 
-export async function confirmRankingProfile(parent: Node): Promise<boolean> {
+export async function confirmRankingProfile(parent: Node, purpose: 'ranking'|'pk' = 'ranking'): Promise<boolean> {
     if (sys.platform !== sys.Platform.WECHAT_GAME && gameAccount()?.mode !== 'wechat') return true;
     const account = gameAccountAuthenticated() ? gameAccount()! : await authenticateGameAccount();
     const player = account.client.current();
@@ -37,6 +37,7 @@ export async function confirmRankingProfile(parent: Node): Promise<boolean> {
     const dialog = await loadAccountDialog(parent);
     if (!dialog) return false;
     return new Promise(resolve => {
+        dialog.pkConsent = purpose === 'pk';
         dialog.rankingResult = saved => {
             const current = account.client.current();
             resolve(saved && current?.player.id === player.player.id && current.profile.source === 'wechat');
@@ -65,6 +66,7 @@ export class GameAccountDialog extends Component {
     @property(Button) privacyButton: Button | null = null;
     @property({ min: 0 }) safeMargin = 24;
     continued: () => void = () => {};
+    pkConsent = false;
     rankingResult?: (saved: boolean) => void;
     private account: GameAccount | null = null;
     private native: NativeUserButton | null = null;
@@ -111,7 +113,7 @@ export class GameAccountDialog extends Component {
         const saved = value?.profile.source === 'wechat';
         const confirmed = this.justSaved && saved && authenticated;
         const choosing = !!saved && !preview && !confirmed && !this.busy;
-        if (this.titleLabel) this.titleLabel.string = this.rankingResult ? '排行榜资料' : choosing ? '换头像' : preview ? '开发者账号' : authenticated ? '微信资料' : '微信账号';
+        if (this.titleLabel) this.titleLabel.string = this.pkConsent ? '好友挑战资料' : this.rankingResult ? '排行榜资料' : choosing ? '换头像' : preview ? '开发者账号' : authenticated ? '微信资料' : '微信账号';
         this.avatarPicker.node.active = choosing;
         this.profileConfirmation!.active = !!confirmed;
         if (confirmed) this.confirmationDetail!.string = value!.profile.display_name;
@@ -125,13 +127,13 @@ export class GameAccountDialog extends Component {
         this.loginButton!.interactable = !this.busy;
         this.continueButton!.interactable = true;
         this.privacyButton!.interactable = !this.busy;
-        this.continueLabel!.string = this.rankingResult ? '返回地图' : '继续游戏';
+        this.continueLabel!.string = this.pkConsent ? '返回挑战' : this.rankingResult ? '返回地图' : '继续游戏';
         const caption = this.authorizeButton!.node.getComponentInChildren(Label);
         if (caption) caption.string = this.operation === 'profile' ? '正在保存…' : this.operation === 'authorize' ? '等待微信确认…'
             : this.profileStep === 'settings' ? '打开微信授权设置' : saved ? '更新微信头像昵称' : '授权微信头像昵称';
         this.statusLabel!.string = this.operation === 'login' ? '正在连接账号并同步游戏数据…' : this.operation === 'profile' ? '正在同步微信头像和昵称…'
             : preview ? value ? '已连接本地后台，当前使用开发身份' : '连接开发后台，使用默认开发者账号'
-                : this.rankingResult ? '授权后即可查看排名。其他玩家会在榜上看到你的微信头像和昵称。'
+                : this.pkConsent ? '接受后，对手可以看到你的微信头像和昵称。' : this.rankingResult ? '授权后即可查看排名。其他玩家会在榜上看到你的微信头像和昵称。'
                 : saved ? '点选头像，昵称和头像框会保留' : authenticated ? '授权后，在地图和我的旅程显示头像和昵称' : '连接账号后可设置头像昵称，当前可继续游戏';
         const sync = gameSyncStatus();
         const issue = loginError ?? sync.code;

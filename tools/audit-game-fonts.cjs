@@ -17,7 +17,7 @@ for(const file of files){
  const expectedLookup=file.startsWith('assets/bundles/launch-ui/')?launchLookup:lookup;
  const a=JSON.parse(fs.readFileSync(path.join(root,file)));let count=0;
  // User-supplied nicknames can contain emoji and characters outside the packaged brush font.
- const nicknames=new Set(a.flatMap(o=>[o.nickname,o.profileCaption,o.identityLabel,o.confirmationDetail]).filter(r=>r?.__id__!==undefined).map(r=>a[r.__id__]));
+ const nicknames=new Set(a.flatMap(o=>[o.nickname,o.profileCaption,o.identityLabel,o.confirmationDetail,...(o.nicknames||[]),...(o.historyNicknames||[])]).filter(r=>r?.__id__!==undefined).map(r=>a[r.__id__]));
  for(const o of a){
   if(o.__type__==='cc.Label'){
    labels++;count++;

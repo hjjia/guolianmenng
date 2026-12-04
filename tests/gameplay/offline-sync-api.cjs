@@ -35,7 +35,12 @@ async function win(app) {
     assert.equal(app.settlement()?.outcome, 'won');
 }
 (async () => {
-    const a = await device(); a.control.offline = true; let appA = play(a.cloud);
+    // This scenario spends two gloves offline and retries a third spend after losing a response.
+    const initial = disk();
+    const legacy = new LocalPlaySession(initial, LOCAL_CAMPAIGN).snapshot();
+    legacy.inventory.hint = 3;
+    initial.setItem(LOCAL_PLAY_SAVE_KEY, JSON.stringify(legacy));
+    const a = await device(initial); a.control.offline = true; let appA = play(a.cloud);
     await appA.transact(() => appA.claimSignIn());
     await appA.transact(() => appA.start('fruit.intro.001')); await appA.transact(() => appA.useHint()); await win(appA);
     await appA.transact(() => appA.start('fruit.intro.002')); await appA.transact(() => appA.useHint());

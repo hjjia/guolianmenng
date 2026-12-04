@@ -1,3 +1,5 @@
+import { openFriendPk } from './FriendPkPanel';
+import { installPkInvitations, observePkInvitations, takePkInvitation } from './FriendPkData';
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { _decorator, Animation, Button, Color, Component, Director, director, Graphics, JsonAsset, Label, Node, Sprite, UIOpacity, isValid, sys } from 'cc';
 import { EDITOR } from 'cc/env';
@@ -92,11 +94,21 @@ export class LaunchScreen extends Component {
         }
         this.ready = true;
     }
+    private stopPkInvites?:()=>void;
+    private readonly openInvitation=():void=>{
+        if(!this.alive||this.busy||this.node.getChildByName('FriendPkPanel'))return;
+        const invite=takePkInvitation();
+        if(invite)void openFriendPk(this.node,{level:'fruit.intro.001',invite},this.openInvitation)
+            .catch(()=>{if(this.alive&&this.status)this.status.string='挑战资源暂未加载，请从分享卡重试';});
+    };
     protected start(): void {
         if (!EDITOR) director.once(Director.EVENT_AFTER_DRAW, this.onLaunchDrawn, this);
     }
     private onLaunchDrawn(): void {
+        installPkInvitations();
+        this.stopPkInvites=observePkInvitations(this.openInvitation);
         startGameAccountSync();
+        this.openInvitation();
         if (GARDEN_PLAYTEST.brook || GARDEN_PLAYTEST.atlas) void this.begin();
         else if (!this.busy && !this.previewReset && !atlasPreviewMode()) {
             // The actual tap resolves the current archive again, including any intervening cloud restore.
@@ -113,6 +125,7 @@ export class LaunchScreen extends Component {
         this.layout(); this.refreshAccounts();
     }
     protected onDestroy(): void {
+        this.stopPkInvites?.();
         this.alive = false; this.revision++;
         director.off(Director.EVENT_AFTER_DRAW, this.onLaunchDrawn, this);
         this.releaseWarmGarden?.();

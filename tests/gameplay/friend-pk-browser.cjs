@@ -1,0 +1,254 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { managedBrowser } = require('./helpers/managed-browser.cjs');
+const { useLaunchConfiguration } = require('./helpers/launch-configuration.cjs');
+const api = process.env.LOCAL_API_URL,
+    url = process.env.COCOS_GAMEPLAY_URL;
+if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and built Cocos preview');
+(async () => {
+    const session = await managedBrowser({
+        headless: true,
+        executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+        args: ['--use-angle=swiftshader', '--enable-webgl']
+    });
+    const page = await session.browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    const output = 'output/friend-pk-browser';
+    fs.mkdirSync(output, { recursive: true });
+    const errors = [];
+    page.setDefaultTimeout(35000);
+    page.on('pageerror', (e) => errors.push(e.message));
+    await useLaunchConfiguration(page, {
+        account: { enabled: false },
+        developmentAccount: {
+            enabled: true,
+            environment: 'development',
+            baseUrl: api,
+            gameCode: 'guolianmeng',
+            identity: 'cloudtest'
+        },
+        showAccountEntry: false
+    });
+    const init = async () => {
+        await page.goto(url, { waitUntil: 'networkidle' });
+        await page.evaluate(async () => {
+            const cc = await System.import('cc');
+            window.pkTest = {
+                cc,
+                runtime: System.get('chunks:///_virtual/GameAccountRuntime.ts'),
+                get: (name) => cc.director.getScene()?.getComponentInChildren(name),
+                panel: () => cc.director.getScene()?.getComponentInChildren('FriendPkPanel'),
+                click: (b) => b.node.emit(cc.Button.EventType.CLICK)
+            };
+        });
+        await page.waitForFunction(() => pkTest.get('LaunchScreen')?.ready);
+        await page.evaluate(() => pkTest.runtime.authenticateGameAccount().then(() => true));
+    };
+    const waitPanel = () => page.waitForFunction(() => pkTest.panel() && !pkTest.panel().busy);
+    const capture = async (name) => {
+        await page.waitForTimeout(120);
+        await page.screenshot({ path: output + '/' + name + '.png' });
+    };
+    try {
+        await init();
+        await page.evaluate(() => pkTest.click(pkTest.get('LaunchScreen').startButton));
+        await page.waitForFunction(() => pkTest.get('MapFeaturesController')?.isPageReady());
+        const main = () =>
+            page.evaluate(() => {
+                const s = pkTest.get('MapFeaturesController').app.snapshot();
+                return {
+                    levels: s.levels,
+                    stamina: s.stamina?.lives,
+                    coins: s.wallet.coins,
+                    inventory: s.inventory,
+                    next: s.nextRunSequence
+                };
+            });
+        const before = await main();
+        async function activities() {
+            await page.evaluate(() => pkTest.click(pkTest.get('MapSideActionsView').eventsButton));
+            await page.evaluate(() =>
+                pkTest.click(pkTest.get('MapActivitiesView').entries.find((b) => b.node.name === 'friendPk'))
+            );
+            await waitPanel();
+        }
+        // A client can still return to the map while the old backend has no PK endpoints.
+        await page.route(
+            api + '/**/friend-pk?offset=*',
+            (route) => route.fulfill({ status: 404, json: { error: { code: 'not_found' } } }),
+            { times: 1 }
+        );
+        await activities();
+        assert.ok(await page.evaluate(() => pkTest.panel().notice.string));
+        await page.evaluate(() => pkTest.click(pkTest.panel().close));
+        await page.waitForFunction(() => !pkTest.panel());
+        assert.deepEqual(await main(), before);
+        await activities();
+        await page.evaluate(() => pkTest.click(pkTest.panel().buttons[0]));
+        await page.waitForFunction(() => pkTest.panel()?.board && !pkTest.panel().busy);
+        await capture('board');
+        const id = await page.evaluate(() => pkTest.panel().match.id);
+        // A paid shuffle reaches the server, then the response is lost. Retry after leaving the panel.
+        let cut = true;
+        await page.route(api + '/**/actions', async (route) => {
+            if (!cut) return route.continue();
+            cut = false;
+            const r = await route.fetch();
+            assert.equal(r.status(), 200);
+            await route.abort();
+        });
+        await page.evaluate(() => pkTest.click(pkTest.panel().buttons[1]));
+        await page.waitForFunction(() => pkTest.panel()?.journal.pending && !pkTest.panel().busy);
+        await page.evaluate(() => pkTest.click(pkTest.panel().close));
+        await page.waitForFunction(() => !pkTest.panel());
+        await activities();
+        await page.evaluate(() => pkTest.click(pkTest.panel().buttons[1]));
+        await page.waitForFunction(() => pkTest.panel()?.journal?.pending && !pkTest.panel().busy);
+        await page.evaluate(() => pkTest.click(pkTest.panel().buttons[0]));
+        await page.waitForFunction(() => pkTest.panel()?.journal?.moves.length === 1 && !pkTest.panel().busy);
+        async function playUntilTerminal() {
+            for (let i = 0; i < 30; i++) {
+                const more = await page.evaluate(() => {
+                    const p = pkTest.panel(),
+                        j = p.journal;
+                    if (!j || j.game.snapshot().status !== 'ready') return false;
+                    if (j.game.canFinishExploration()) pkTest.click(p.buttons[3]);
+                    else p.board.callbacks.submit(j.game.hint());
+                    return true;
+                });
+                if (!more) break;
+                await waitPanel();
+            }
+        }
+        await playUntilTerminal();
+        assert.equal(await page.evaluate(() => pkTest.panel().journal.game.snapshot().status), 'lost');
+        await page.evaluate(() => {
+            const ads = System.get('chunks:///_virtual/PlatformAds.ts');
+            window.extraOutcome = 'cancelled';
+            ads.installRewardedAdProvider({
+                platform: 'wechat',
+                available: () => true,
+                show: async () => window.extraOutcome
+            });
+            pkTest.click(pkTest.panel().buttons[1]);
+        });
+        await waitPanel();
+        assert.equal(await page.evaluate(() => pkTest.panel().journal.game.snapshot().adSteps || 0), 0);
+        await page.evaluate(() => {
+            window.extraOutcome = 'completed';
+            pkTest.click(pkTest.panel().buttons[1]);
+        });
+        await waitPanel();
+        assert.equal(await page.evaluate(() => pkTest.panel().journal.game.snapshot().adSteps), 3);
+        await page.route(
+            api + '/**/finish',
+            async (route) => {
+                const response = await route.fetch();
+                assert.equal(response.status(), 200);
+                await route.abort();
+            },
+            { times: 1 }
+        );
+        await playUntilTerminal();
+        if (!(await page.evaluate(() => pkTest.panel().journal.finishing))) {
+            await page.evaluate(() => pkTest.click(pkTest.panel().buttons[0]));
+            await waitPanel();
+        }
+        assert.ok(await page.evaluate(() => pkTest.panel().journal.finishing));
+        await page.evaluate(() => pkTest.click(pkTest.panel().buttons[0]));
+        await waitPanel();
+        await page.waitForFunction(() => pkTest.panel()?.match.status === 'open');
+        const report = await page.evaluate(() => pkTest.panel().match.hostResult);
+        assert.equal(report.tools.shuffle, 1);
+        assert.equal(report.extra, 3);
+        assert.ok(report.extraUsed > 0 && report.extraUsed <= 3);
+        assert.ok(report.steps > 0);
+        await capture('settlement');
+        await page.evaluate(() => {
+            window.wx = { shareAppMessage: (card) => (window.receivedCard = card) };
+            pkTest.click(pkTest.panel().buttons[0]);
+        });
+        await page.waitForFunction(() => !!window.receivedCard);
+        assert.equal(await page.evaluate(() => receivedCard.query), 'friendPk=' + id);
+        await page.evaluate(() => pkTest.click(pkTest.panel().close));
+        await page.waitForFunction(() => !pkTest.panel());
+        await page.evaluate(async () => {
+            await pkTest.runtime.authenticateGameAccount();
+            pkTest.runtime.reconcileIdleMapProgress();
+        });
+        const after = await main();
+        assert.deepEqual(after, { ...before, inventory: { ...before.inventory, shuffle: before.inventory.shuffle - 1 } });
+        // A real cloud-confirmed main result opens the same challenge on repeated taps.
+        await page.evaluate(async () => {
+            const f = pkTest,
+                features = f.get('MapFeaturesController'),
+                app = features.app;
+            const runtime = System.get('chunks:///_virtual/BattleEntry.ts'),
+                prefs = System.get('chunks:///_virtual/AdventurePreferences.ts').loadPreferences(f.cc.sys.localStorage);
+            await runtime.enterBattle(app, prefs, 'fruit.intro.001', true, () => true);
+        });
+        await page.waitForFunction(() => pkTest.get('GameplayScreen')?.controller?.board);
+        await page.evaluate(async () => {
+            const s = pkTest.get('GameplayScreen').controller,
+                app = s.app;
+            for (let i = 0; i < 45 && app.snapshot().activeRun.board.status === 'ready'; i++)
+                await app.transact(() => app.submit(app.hint()));
+            if (app.snapshot().activeRun.board.status === 'lost') await app.transact(() => app.finalizeLoss());
+            await pkTest.runtime.authenticateGameAccount();
+            await s.assets.editorUI('battle', [app.settlement().outcome === 'won' ? 'Win' : 'Loss']);
+            s.showResult();
+        });
+        const openResult = async () => {
+            await page.evaluate(() =>
+                pkTest.get('GameplayScreen').controller.dialogs.actionNode('FriendPk').emit(pkTest.cc.Button.EventType.CLICK)
+            );
+            await waitPanel();
+            await page.waitForFunction(() => pkTest.panel()?.match?.status === 'open');
+            return page.evaluate(() => pkTest.panel().match.id);
+        };
+        const original = await openResult();
+        await page.evaluate(() => pkTest.click(pkTest.panel().close));
+        await page.waitForFunction(() => !pkTest.panel());
+        assert.equal(await openResult(), original);
+        await page.addInitScript((id) => {
+            window.wx = {
+                getLaunchOptionsSync: () => ({ query: { friendPk: id } }),
+                onShow: (fn) => {
+                    window.simulateWxShow = fn;
+                }
+            };
+        }, id);
+        await init();
+        await page.waitForFunction(() => pkTest.panel()?.match?.status === 'open');
+        assert.equal(await page.evaluate(() => pkTest.panel().match.id), id);
+        await page.evaluate(() => pkTest.click(pkTest.panel().close));
+        await page.waitForFunction(() => !pkTest.panel());
+        await page.evaluate((other) => window.simulateWxShow({ query: { friendPk: other } }), original);
+        await page.waitForFunction((m) => pkTest.panel()?.match?.id === m, original);
+        assert.deepEqual(errors, []);
+        console.log(
+            'Cocos map and result entry, durable spend retry, both WeChat entry callbacks and main archive isolation passed'
+        );
+    } catch (e) {
+        console.error(
+            await page
+                .evaluate(() => {
+                    const p = window.pkTest?.panel();
+                    return {
+                        scene: window.pkTest?.cc.director.getScene()?.name,
+                        panel: p?.title?.string,
+                        notice: p?.notice?.string,
+                        busy: p?.busy,
+                        errors: window.__errors
+                    };
+                })
+                .catch(() => null)
+        );
+        await capture('failure').catch(() => {});
+        throw e;
+    } finally {
+        await session.close();
+    }
+})().catch((e) => {
+    console.error(e);
+    process.exitCode = 1;
+});

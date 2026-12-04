@@ -6,6 +6,7 @@ import type { WechatAdApi } from '../../gameplay/platform/WechatRewardedAds';
 import { gameAdAnalytics } from './GameAdAnalyticsRuntime';
 import { AdventureMusic } from './AdventureMusic';
 import { loadAssetBundle } from './AssetBundleLoader';
+let pkProvider: RewardedAdProvider | null = null;
 let installed: RewardedAdService | null = null;
 let pending: Promise<RewardedAdService> | null = null;
 /** A ByteDance or native host registers its adapter here; game UI and rewards stay unchanged. */
@@ -17,6 +18,7 @@ function service(provider: RewardedAdProvider): RewardedAdService {
         } };
     if (provider.prepare) focused.prepare = placement => provider.prepare!(placement);
     if (provider.reportScene) focused.reportScene = (placement, dimension, eventType) => provider.reportScene!(placement, dimension, eventType);
+    pkProvider = focused;
     return new RewardedAdService(focused, gameAdAnalytics);
 }
 export function installRewardedAdProvider(provider: RewardedAdProvider): void { installed = service(provider); }
@@ -39,3 +41,9 @@ export const adNotice = (outcome: string): string => outcome === 'granted' ? '�
     : outcome === 'save-failed' ? '奖励尚未保存，点击重试即可，无需再次观看'
     : outcome === 'busy' ? '请先完成当前广告操作' : '广告暂时不可用，请稍后再试';
 export async function adAvailable(placement: AdPlacement): Promise<boolean> { try { return (await platformAds()).available(placement); } catch { return false; } }
+
+export async function watchPkExtra(): Promise<boolean> {
+    const ads = await platformAds();
+    if (!await ads.prepare('continue') || !pkProvider) return false;
+    return await pkProvider.show('continue') === 'completed';
+}
