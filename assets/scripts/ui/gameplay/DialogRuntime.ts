@@ -11,11 +11,13 @@ import { goalToken, uiNode } from './GameUI';
 export class DialogRuntime {
     readonly body: DialogContentView;
     readonly frame: DialogSkinFrame;
+    readonly authoredPanelY: number;
     private readonly actions = new Map<string, Node>();
     constructor(readonly root: Node, readonly key: string, skin: string, alternate = false) {
         this.body = root.getComponent(DialogContentView)!;
         this.frame = root.getComponentInChildren(DialogSkinFrame)!;
         if (!this.body || !this.frame) throw new Error('Invalid business dialog: ' + key);
+        this.authoredPanelY = this.frame.node.position.y;
         this.frame.setSkin(skin);
         this.prepare({ alternate });
         // The review components own editor samples; a live dialog updates them explicitly.

@@ -12,6 +12,7 @@ import { loadGrowthArt } from './GrowthAssets';
 import { HUB_REWARD_ART } from './GrowthResourcePlan';
 import type { HubState } from './GrowthHubState';
 import type { GardenMapController } from './GardenMapController';
+import { returningGarden } from './MapPageModel';
 import { worldContinueId } from '../../gameplay/levels/WorldRoutes';
 import { LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
 import { activeCampaign } from '../../gameplay/levels/LocalLevelCatalog';
@@ -23,7 +24,7 @@ import type { CollectionAvatarId } from '../../gameplay/application/GrowthCatalo
 import { COLLECTION_AVATARS } from '../../gameplay/application/GrowthCatalog';
 import { loadAssetBundle } from './AssetBundleLoader';
 
-export type AdventureScene = 'Launch' | 'AtlasMap' | 'GardenMap' | 'Battle' | 'Shop' | 'Backpack' | 'Camp' | CampScene;
+export type AdventureScene = 'Launch' | 'AtlasMap' | 'GardenMap' | 'Battle' | 'Shop' | 'Backpack' | 'GardenRanking' | 'Camp' | CampScene;
 type AdventureSceneAsset = Exclude<AdventureScene, 'AtlasMap' | 'GardenMap' | 'Camp'> | 'AtlasMapV4' | 'GardenMapOrchard' | 'GardenMapForest' | 'GardenMapOcean';
 
 export function atlasPreviewMode(): 'progress' | 'all' | null {
@@ -38,8 +39,7 @@ export function atlasPreviewMode(): 'progress' | 'all' | null {
 }
 
 function preferredGarden(): string {
-    const preferences = loadPreferences(sys.localStorage);
-    return gardenRouteRoot(preferences.homeWorldId || preferences.mapWorldId || 'world.fruit');
+    return returningGarden(loadPreferences(sys.localStorage));
 }
 function sceneAsset(scene: AdventureScene): AdventureSceneAsset {
     if (scene === 'Camp') return 'CampCollection';
@@ -199,6 +199,18 @@ function readMapReturn(key: string): ShopReturnContext {
     } catch { /* A UI return preference never replaces the play archive. */ }
     return { scene: 'AtlasMap', theme: 'fruit', gardenId: 'chapter.fruit.intro', offset: 0 };
 }
+const RANK_RETURN_KEY = 'guolianmeng.ranking.return.v1';
+export function rankingOrigin(): ShopReturnContext { return readMapReturn(RANK_RETURN_KEY); }
+export function openGardenRanking(context: ShopReturnContext): Promise<void> {
+    sys.localStorage.setItem(RANK_RETURN_KEY, JSON.stringify(context));
+    return loadAdventureScene('GardenRanking');
+}
+let returnedFromBattle = false;
+export function takeRankBattleReturn(): boolean {
+    const value = returnedFromBattle;
+    returnedFromBattle = false;
+    return value;
+}
 export function readShopReturn(): ShopReturnContext { return readMapReturn(SHOP_RETURN_KEY); }
 export function readBackpackReturn(): ShopReturnContext { return readMapReturn(BACKPACK_RETURN_KEY); }
 export function readCampReturn():ShopReturnContext{return readMapReturn(CAMP_RETURN_KEY);}
@@ -304,7 +316,7 @@ async function switchAdventureScene(name: AdventureScene, beforeSwitch?: () => v
     if (switchingScene) throw new Error(`Scene navigation already in progress: ${name}`);
     switchingScene = true;
     const origin = director.getScene();
-    const hub = name === 'Shop' || !!campPageForScene(name) || name === 'Backpack';
+    const hub = name === 'GardenRanking' || name === 'Shop' || !!campPageForScene(name) || name === 'Backpack';
     const scene = sceneAsset(name);
     try {
         const bundle = await getAdventureSceneBundle(scene);
@@ -331,6 +343,7 @@ async function switchAdventureScene(name: AdventureScene, beforeSwitch?: () => v
                         beforeSwitch?.();
                         if (origin?.getComponentInChildren('GardenMapController') && hub) retainGardenForHub();
                         reconcileGameAccount(name);
+                        returnedFromBattle = origin?.name === 'Battle' && (name === 'GardenMap' || name === 'AtlasMap');
                         director.runSceneImmediate(asset);
                         resolve();
                     } catch (error) { reject(error); }

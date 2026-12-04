@@ -44,7 +44,11 @@ const out=process.env.ATLAS_LAYOUT_OUT||'temp/gameplay-checks/atlas-v3/';
    assert.equal(view.title,'世界地图');assert.ok(view.scale>0);assert.ok(view.button.top<=view.map.top+1&&view.button.bottom>=view.map.bottom-1,'full entry hit area remains within the map');
    await page.screenshot({path:out+['fruit','forest','ocean'][i]+'-region.png'});
    await tap('garden',i);await garden();assert.equal(await page.evaluate(()=>f.g().gardenId),names[i]);
-   const gardenXp=await page.evaluate(()=>({leaf:f.g().header.portrait.node.active,width:f.g().header.profileButton.node.getComponent(f.cc.UITransform).width}));assert.equal(gardenXp.leaf,true);assert.equal(gardenXp.width,178);
+   const gardenXp=await page.evaluate(()=>{
+    const h=f.g().header, halfWidth=h.profileButton.node.getComponent(f.cc.UITransform).width/2;
+    const fits=node=>Math.abs(node.position.x)+node.getComponent(f.cc.UITransform).width/2<=halfWidth;
+    return {portrait:h.portrait.node.active,nickname:h.profileCaption.string,fits:fits(h.portrait.node)&&fits(h.profileCaption.node)};
+   });assert.equal(gardenXp.portrait,true);assert.ok(gardenXp.nickname);assert.equal(gardenXp.fits,true);
    await tap('back');await atlas();visits.push({garden:names[i],...view});
   }
   // At the northernmost garden the portrait stays inside the map rather than colliding with the HUD.

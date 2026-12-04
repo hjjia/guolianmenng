@@ -1,6 +1,5 @@
 import type { AvatarId } from '../../gameplay/application/GardenWorkshop';
-import { avatarSprite } from './FeatureAssets';
-import { applyAvatarFrame } from './GrowthAppearance';
+import { PlayerPortraitView } from './PlayerPortraitView';
 import type { GrowthCosmeticId } from '../../gameplay/application/GrowthCatalog';
 import { _decorator, Component, instantiate, isValid, JsonAsset, Node, Prefab, Sprite, SpriteFrame, UIOpacity, UITransform, Vec3 } from 'cc';
 
@@ -39,7 +38,7 @@ export class MapProgressMarkerView extends Component {
     private portraitScale: Vec3 | null = null;
     private portraitLayerOpacity: UIOpacity | null = null;
     private portraitLayerAlpha = 1;
-    private avatarVersion = 0;
+    private playerPortrait: PlayerPortraitView | null = null;
 
     showBuilding(entry: Node | null, avatar: MapAvatar, worldMap: boolean,frame?:GrowthCosmeticId): void {
         this.portraitLayerOpacity = null;
@@ -109,7 +108,7 @@ export class MapProgressMarkerView extends Component {
     protected lateUpdate(): void { this.syncLevelPortrait(); }
 
     hide(): void {
-        this.avatarVersion++; this.target = null;
+        this.target = null;
         if (this.effect && isValid(this.effect, true)) this.effect.active = false;
         if (this.portrait && isValid(this.portrait, true)) this.portrait.active = false;
     }
@@ -117,21 +116,11 @@ export class MapProgressMarkerView extends Component {
     private place(parent: Node, avatar: MapAvatar, withEffect = true,frame?:GrowthCosmeticId): boolean {
         if (!this.effectPrefab || !this.portraitPrefab) { this.hide(); return false; }
         if (!this.effect || !isValid(this.effect, true)) {this.effect = instantiate(this.effectPrefab);this.effectScale=this.effect.scale.clone();}
-        if (!this.portrait || !isValid(this.portrait, true)) {this.portrait = instantiate(this.portraitPrefab);this.portraitScale=this.portrait.scale.clone();}
+        if (!this.portrait || !isValid(this.portrait, true)) {this.portrait = instantiate(this.portraitPrefab);this.portraitScale=this.portrait.scale.clone();this.playerPortrait=this.portrait.getComponentInChildren(PlayerPortraitView);}
         if (this.effect.parent !== parent) this.effect.parent = parent;
         if (this.portrait.parent !== parent) this.portrait.parent = parent;
         this.effect.setSiblingIndex(0); this.portrait.setSiblingIndex(parent.children.length - 1);
-        const sprite = this.portrait.getChildByPath('Float/Portrait')?.getComponent(Sprite);
-        const token = ++this.avatarVersion;
-        if (sprite) {
-            sprite.spriteFrame = this.avatarFrames[avatar === 'girl' ? 1 : 0] || sprite.spriteFrame;
-            applyAvatarFrame(sprite,frame);
-            if (avatar !== 'boy' && avatar !== 'girl') void avatarSprite(avatar).then(picture => {
-                if (token !== this.avatarVersion || !isValid(sprite, true)) return;
-                sprite.spriteFrame = picture;
-                applyAvatarFrame(sprite,frame);
-            }).catch(error => console.warn('[Avatar]', error));
-        }
+        this.playerPortrait?.show(avatar, frame, 'active', this.avatarFrames[avatar === 'girl' ? 1 : 0]);
         this.effect.active = withEffect; this.portrait.active = true;
         return true;
     }

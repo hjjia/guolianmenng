@@ -4,7 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { LocalPlaySession } = require('../../temp/gameplay-tests/gameplay/application/LocalPlaySession.js');
 const { LOCAL_CAMPAIGN, LOCAL_LEVELS } = require('../../temp/gameplay-tests/gameplay/levels/LocalLevelCatalog.js');
-const { mapDestination, gardenGateHint } = require('../../temp/gameplay-tests/ui/gameplay/MapPageModel.js');
+const { mapDestination, gardenGateHint, returningGarden } = require('../../temp/gameplay-tests/ui/gameplay/MapPageModel.js');
 const fresh = () => { const values = new Map(); return new LocalPlaySession({ getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) }, LOCAL_CAMPAIGN); };
 const clear = (profile, theme, tier) => {
     for (let i = 1; i <= 12; i++) profile.levels[`${theme}.${tier}.${String(i).padStart(3, '0')}`] = { clears: 1, bestScore: 1000, bestStars: 2 };
@@ -40,4 +40,19 @@ test('open world hints confirm access in both languages', () => {
     clear(profile, 'fruit', 'intro');
     assert.equal(gardenGateHint('chapter.pet.advanced', profile, 'zh'), '已开放');
     assert.match(gardenGateHint('chapter.pet.advanced', profile, 'en'), /^Open$/);
+});
+
+test('launch restores legacy district, main battle or clear history without overwriting a new garden choice', () => {
+    const {defaultPreferences} = require('../../temp/gameplay-tests/ui/gameplay/controllers/AdventurePreferences.js');
+    const prefs = defaultPreferences(), profile = fresh().snapshot();
+    assert.equal(returningGarden(prefs), 'chapter.fruit.intro');
+    clear(profile, 'ocean', 'intro');
+    assert.equal(returningGarden(prefs, profile), 'chapter.ocean.intro');
+    profile.pendingBattle = {context:{ chapterId:'chapter.pet.intro', levelId:'pet.intro.001' }, board:{status:'ready'}};
+    assert.equal(returningGarden(prefs, profile), 'chapter.pet.intro');
+    assert.equal(returningGarden({...prefs, mapWorldId:'world.ocean'}, profile), 'chapter.ocean.intro');
+    assert.equal(returningGarden({...prefs, mapDistrictId:'chapter.fruit.advanced'}, profile), 'chapter.fruit.intro');
+    profile.pendingMainBattle = profile.pendingBattle;
+    profile.pendingBattle = {context:{ chapterId:'chapter.fruit.intro', side:{mode:'daily'} }, board:{status:'ready'}};
+    assert.equal(returningGarden(prefs, profile), 'chapter.pet.intro');
 });

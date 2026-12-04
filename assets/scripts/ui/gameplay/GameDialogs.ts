@@ -5,7 +5,7 @@ import { color } from './GameUI';
 import { DialogRuntime } from './DialogRuntime';
 import { currentScreenInsets } from './SafeAreaLayout';
 
-export type DialogKind = 'none' | 'intro' | 'guide' | 'pause' | 'themes' | 'result' | 'restart' | 'shop' | 'chapter' | 'error' | 'profile' | 'reset' | 'locked' | 'bridge' | 'continue' | 'abandon' | 'stamina' | 'treasure' | 'experience-invite';
+export type DialogKind = 'none' | 'intro' | 'guide' | 'pause' | 'themes' | 'result' | 'restart' | 'shop' | 'chapter' | 'error' | 'profile' | 'reset' | 'locked' | 'bridge' | 'continue' | 'abandon' | 'stamina' | 'treasure' | 'garden-atlas' | 'experience-invite';
 export type DialogVariant = 'settings-map' | 'settings-battle' | 'win' | 'loss' | 'restart' | 'switch' | 'load-error' | 'restore' | 'continue' | 'abandon' | 'stamina-empty' | 'stamina-restored';
 const VARIANTS: Record<DialogVariant, string> = {
     'settings-map': 'Settings', 'settings-battle': 'Settings', win: 'Win', loss: 'Loss',
@@ -34,7 +34,7 @@ export class GameDialogs {
         const key = variant ? VARIANTS[variant] : kind === 'pause' ? 'Settings' : kind === 'profile' ? 'Profile' : kind === 'guide' ? 'BattleGuide' : kind === 'intro' ? 'Intro'
             : kind === 'result' ? height >= 760 ? 'Win' : 'Loss' : kind === 'restart' ? height === 440 ? 'Switch' : 'Restart'
             : kind === 'shop' ? 'Shop' : kind === 'chapter' ? 'Chapter' : kind === 'locked' ? 'Locked' : kind === 'experience-invite' ? 'WorldExperience'
-            : kind === 'bridge' ? 'Bridge' : kind === 'reset' ? 'Reset' : kind === 'error' ? height === 360 ? 'Restore' : 'LoadError' : '';
+            : kind === 'garden-atlas' ? 'GardenAtlas' : kind === 'bridge' ? 'Bridge' : kind === 'reset' ? 'Reset' : kind === 'error' ? height === 360 ? 'Restore' : 'LoadError' : '';
         const business = key ? editorTemplate('Business/Dialog' + key, this.root) : null;
         if (business) {
             const skin = this.skinOverride || (gameStyle().id === 'pet' ? 'forest' : gameStyle().id);
@@ -85,16 +85,19 @@ export class GameDialogs {
     layout(): void {
         const height = view.getVisibleSize().height;
         const insets = currentScreenInsets();
-        const fitPanel = (panel: Node): void => {
+        const fitPanel = (panel: Node, authoredY = 0): void => {
             const box = panel.getComponent(UITransform)!;
-            const scale = Math.min(1, (720 - insets.left - insets.right - 20) / box.width, (height - insets.top - insets.bottom - 48) / box.height);
+            const availableHeight = height - insets.top - insets.bottom - 48;
+            const scale = Math.min(1, (720 - insets.left - insets.right - 20) / box.width, availableHeight / box.height);
+            const spareY = Math.max(0, (availableHeight - box.height * scale) / 2);
+            const offsetY = Math.max(-spareY, Math.min(spareY, authoredY * scale));
             panel.setScale(scale, scale, 1);
-            panel.setPosition((insets.left - insets.right) / 2, (insets.bottom - insets.top) / 2);
+            panel.setPosition((insets.left - insets.right) / 2, (insets.bottom - insets.top) / 2 + offsetY);
         };
         this.root.getComponent(UITransform)!.setContentSize(720, height);
         if (this.current) {
             this.current.root.getComponent(UITransform)!.setContentSize(720, height);
-            fitPanel(this.current.frame.node);
+            fitPanel(this.current.frame.node, this.current.authoredPanelY);
             const backdrop = this.current.frame.backdrop;
             backdrop?.getComponent(UITransform)?.setContentSize(720, height);
             if (backdrop) {

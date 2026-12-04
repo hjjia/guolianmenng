@@ -13,6 +13,7 @@ export interface WechatAPI {
     request(options: Callback & { url: string; method: string; data?: unknown; header: Record<string, string>; timeout: number }): void;
     requirePrivacyAuthorize?(options: Callback): void;
     openPrivacyContract?(options: Callback): void;
+    showToast?(options: { title: string; icon: 'success'; duration: number }): void;
     getSetting(options: Callback): void;
     getUserInfo(options: Callback): void;
     createUserInfoButton(options: { type: 'text'; text: string; style: ButtonRect & Record<string, string | number>; lang: 'zh_CN'; withCredentials: false }): NativeUserButton;
@@ -68,7 +69,8 @@ export class WechatAccount {
     readonly client: AccountClient;
     private loginFlight?: Promise<AccountSnapshot>;
     private readonly failureKey: string;
-    constructor(config: AccountConfig, private readonly storage: StoragePort, private readonly wx: WechatAPI) {
+    constructor(config: AccountConfig, private readonly storage: StoragePort, private readonly wx: WechatAPI,
+        private readonly profileSaved?: () => void) {
         this.failureKey = 'gameapi.login-failure:' + [config.environment, config.baseUrl, config.gameId, config.applicationId].join(':');
         this.client = new AccountClient(config, storage, new WechatTransport(wx, () => this.diagnosticHeaders()));
     }
@@ -134,7 +136,9 @@ export class WechatAccount {
     }
     private async save(info: UserInfo): Promise<void> {
         if (!info || typeof info.nickName !== 'string' || typeof info.avatarUrl !== 'string') throw new AccountError('invalid_user_info');
-        await this.client.saveWechatProfile(info.nickName, info.avatarUrl.replace(/^http:\/\//, 'https://'));
+        const saved = await this.client.saveWechatProfile(info.nickName, info.avatarUrl.replace(/^http:\/\//, 'https://'));
+        if (saved.source !== 'wechat') throw new AccountError('invalid_user_info');
+        try { this.profileSaved?.(); } catch { /* Presentation cannot change a confirmed save. */ }
     }
     async syncAuthorizedProfile(): Promise<boolean> {
         await this.privacy();

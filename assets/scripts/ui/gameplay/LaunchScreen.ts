@@ -3,11 +3,13 @@ import { _decorator, Animation, Button, Color, Component, Director, director, Gr
 import { EDITOR } from 'cc/env';
 import { launchAccountProvider, LaunchLoginMethod, validLaunchIdentity } from '../../gameplay/application/LaunchAccount';
 import { LaunchViewport } from './LaunchViewport';
-import { loadAdventureScene, preloadAdventureScene, prepareBattle } from './SceneNavigation';
+import { atlasPreviewMode, loadAdventureScene, preloadAdventureScene, prepareBattle, selectGardenMap } from './SceneNavigation';
 import { configureSceneEnvironment } from './controllers/SceneEnvironment';
 import { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } from '../../gameplay/application/LocalPlaySession';
 import { ProfileReadError, profileReadDiagnostic, readStoredProfile } from '../../gameplay/application/ProfileRepository';
 import { activeCampaign } from '../../gameplay/levels/LocalLevelCatalog';
+import { returningGarden } from './MapPageModel';
+import { loadPreferences } from './controllers/AdventurePreferences';
 import { currentRunInfo } from '../../gameplay/application/DeferredBattle';
 import { BROOK_CHAPTER } from '../../gameplay/levels/fruit/BrookCampaign';
 import { GARDEN_PLAYTEST, gardenFrontier, gardenLevelId } from '../../gameplay/levels/WorldCatalog';
@@ -159,14 +161,18 @@ export class LaunchScreen extends Component {
         let archived: string | null = null;
         try {
             archived = readStoredProfile(gameStorage(), key);
-            if (archived === null) return (this.previewReset && !GARDEN_PLAYTEST.atlas) || GARDEN_PLAYTEST.brook ? 'Battle' : 'AtlasMap';
-            // Validate and present legacy migrations in a copy before leaving the launch screen.
+            if (archived === null && this.previewReset && !GARDEN_PLAYTEST.atlas) return 'Battle';
+            // Validate migrations in a copy, then use that same archive to find a returning player's garden.
             const draft = new Map([[key, archived]]);
-            LocalPlaySession.browse({
+            const session = archived === null ? null : LocalPlaySession.browse({
                 getItem: name => draft.get(name) ?? null,
                 setItem: (name, value) => { draft.set(name, value); },
             }, campaign);
-            return GARDEN_PLAYTEST.brook ? 'Battle' : 'AtlasMap';
+            if (GARDEN_PLAYTEST.brook) return 'Battle';
+            if (atlasPreviewMode()) return 'AtlasMap';
+            const preferences = loadPreferences(sys.localStorage);
+            selectGardenMap(returningGarden(preferences, session?.snapshot()));
+            return 'GardenMap';
         } catch (error) {
             this.archiveDiagnostic = profileReadDiagnostic(error, archived);
             throw error;

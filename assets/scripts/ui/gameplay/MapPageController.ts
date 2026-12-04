@@ -1,5 +1,5 @@
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
-import { gameAccount, gameStorage, observeGameSync, reconcileIdleMapProgress, showAccountDiagnostics } from './GameAccountRuntime';
+import { PLAYER_IDENTITY_CHANGED, gameAccount, gameStorage, observeGameSync, reconcileIdleMapProgress, showAccountDiagnostics } from './GameAccountRuntime';
 import { currentRunInfo } from '../../gameplay/application/DeferredBattle';
 import { _decorator, Component, Game, Node, game, isValid, sys, view } from 'cc';
 import { LOCAL_PLAY_SAVE_KEY, LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
@@ -70,6 +70,12 @@ export class MapPageController extends Component implements CommonDialogContext 
         return recommendedLevel(profile.levels, id => this.app.canEnter(id), currentRunInfo(profile)?.context.levelId, currentRunInfo(profile)?.board.status==='ready',profile);
     }
 
+    private readonly updatePlayerIdentity = (): void => {
+        if (!this.app) return;
+        this.preferences = loadPreferences(sys.localStorage);
+        this.refreshView();
+    };
+
     protected onLoad(): void {
         configureSceneEnvironment();
         this.resize();
@@ -83,6 +89,7 @@ export class MapPageController extends Component implements CommonDialogContext 
         this.header?.node.on(MAP_BACK, this.backClick, this);
         this.footer?.node.on(MAP_CONTINUE, this.continueClick, this);
         this.node.on(MAP_PAGE_READY,this.scheduleExperienceReminder,this);
+        game.on(PLAYER_IDENTITY_CHANGED, this.updatePlayerIdentity, this);
         game.on(Game.EVENT_SHOW, this.show, this);
         view.on('canvas-resize', this.resize, this);
         try {
@@ -96,6 +103,7 @@ export class MapPageController extends Component implements CommonDialogContext 
         this.scheduleExperienceReminder();
     }
     protected onDestroy(): void {
+        game.off(PLAYER_IDENTITY_CHANGED, this.updatePlayerIdentity, this);
         this.alive = false; this.modalVersion++;
         this.stopObservingSync?.();
         this.node.off(MAP_PAGE_READY,this.scheduleExperienceReminder,this);

@@ -3,8 +3,8 @@ import { EDITOR } from 'cc/env';
 import type { LocalPlayProfile } from '../../gameplay/application/LocalPlaySession';
 import { journeyExperience } from '../../gameplay/levels/WorldCatalog';
 import { MAP_BACK, MAP_PROFILE, MAP_SETTINGS } from './MapUiEvents';
-import { avatarSprite } from './FeatureAssets';
-import { applyAvatarFrame } from './GrowthAppearance';
+import { PlayerPortraitView } from './PlayerPortraitView';
+import { mapPlayerName, playerDisplayProfile } from './PlayerIdentity';
 import type { AdventurePreferences } from './controllers/AdventurePreferences';
 import type { GameLanguage } from './GameText';
 
@@ -16,7 +16,7 @@ const { ccclass, executeInEditMode, menu, property } = _decorator;
 @menu('UI/MapHeaderView')
 export class MapHeaderView extends Component {
     @property(Sprite) portrait: Sprite | null = null;
-    private portraitKey = '';
+    @property(PlayerPortraitView) playerPortrait: PlayerPortraitView | null = null;
     @property(Label) levelLabel: Label | null = null;
     @property(Label) coinsLabel: Label | null = null;
     @property(Sprite) coinIcon: Sprite | null = null;
@@ -25,6 +25,7 @@ export class MapHeaderView extends Component {
     @property(ProgressBar) experienceBar: ProgressBar | null = null;
     @property({ type: [Sprite] }) leafMarkers: Sprite[] = [];
     @property(Button) profileButton: Button | null = null;
+    @property(Label) profileCaption: Label | null = null;
     @property(Button) settingsButton: Button | null = null;
     @property(Button) backButton: Button | null = null;
     @property(Label) placeLabel: Label | null = null;
@@ -66,18 +67,13 @@ export class MapHeaderView extends Component {
             if (button && isValid(button, true)) button.node.off(Button.EventType.CLICK, action, this);
     }
     render(profile: LocalPlayProfile, canBack: boolean, language: GameLanguage = 'zh', appearance?: AdventurePreferences, place?: string): void {
-        if (this.placeLabel) this.placeLabel.string = place || (language === 'en' ? 'World Map' : '世界地图');
-        if (appearance && this.portrait) {
-            const key = appearance.avatar + '/' + (appearance.avatarFrame || '');
-            if (key !== this.portraitKey) {
-                this.portraitKey = key;
-                const portrait = this.portrait, frame = appearance.avatarFrame;
-                void avatarSprite(appearance.avatar).then(image => {
-                    if (!isValid(portrait, true) || this.portraitKey !== key) return;
-                    portrait.spriteFrame = image; applyAvatarFrame(portrait, frame);
-                }).catch(error => { if (this.portraitKey === key) this.portraitKey = ''; console.warn('[MapHeader] avatar', error); });
-            }
+        if (this.profileCaption) {
+            const identity = playerDisplayProfile();
+            const name = identity?.display_name || (language === 'en' ? 'Explorer' : '果园旅人');
+            this.profileCaption.string = identity?.source === 'default' ? name : mapPlayerName(name);
         }
+        if (this.placeLabel) this.placeLabel.string = place || (language === 'en' ? 'World Map' : '世界地图');
+        if (appearance) this.playerPortrait?.show(appearance.avatar, appearance.avatarFrame);
         const xp = journeyExperience(profile.character.experience);
         if (this.levelLabel) this.levelLabel.string = `Lv.${xp.level}`;
         if (this.coinsLabel) this.coinsLabel.string = String(profile.wallet.coins);

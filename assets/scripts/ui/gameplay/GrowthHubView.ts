@@ -1,3 +1,4 @@
+import { usesWechatPortrait } from './PlayerIdentity';
 import { gardenAlbum, discoveryHint, discoveryGroupRule } from '../../gameplay/application/GardenDiscoveries';
 import { Node } from 'cc';
 import { LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
@@ -26,7 +27,7 @@ export class GrowthHubView {
     private act(action:string,arg?:string):()=>void{return()=>this.host.act(action,arg);}
     private get s(){return this.host.state;}
     private get app(){return this.host.app;}
-    inventoryRows(){return ownedGrowthItems(this.app.snapshot(),this.host.preferences);}
+    inventoryRows(){return ownedGrowthItems(this.app.snapshot(),this.host.preferences, usesWechatPortrait());}
     chrome(root:Node):void {
         const head=this.b.find(root,'Header'),nav=this.b.find(root,'GlobalNavigation');
         head.active = this.s.page !== 'camp' && !this.editor.overlayPageKeys.includes(this.s.page);

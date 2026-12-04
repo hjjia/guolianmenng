@@ -4,6 +4,7 @@ import { localLevel, recommendedLevel } from '../../gameplay/levels/LocalLevelCa
 import { GARDEN_PLAYTEST, GARDEN_WORLDS, currentGarden, gardenDistrict, gardenIsOpen, worldIsOpen } from '../../gameplay/levels/WorldCatalog';
 import { PARK_THEMES, ParkTheme } from './ParkMapThemes';
 import type { GameLanguage } from './GameText';
+import type { AdventurePreferences } from './controllers/AdventurePreferences';
 import { worldRouteGarden } from '../../gameplay/levels/WorldRoutes';
 
 export interface MapDestination { theme: ParkTheme; worldId: string; gardenId: string; }
@@ -19,6 +20,20 @@ export function mapDestination(profile: LocalPlayProfile, worldId?: string): Map
     if (!world || !worldIsOpen(world, profile)) throw new Error('大园尚未开放。');
     const theme = (Object.keys(PARK_THEMES) as ParkTheme[]).find(key => PARK_THEMES[key].worldId === world.id)!;
     return { theme, worldId: world.id, gardenId: worldRouteGarden(world.id) };
+}
+
+/** Old releases could save a main run or clears without ever writing a garden preference. */
+export function returningGarden(preferences: AdventurePreferences, profile?: LocalPlayProfile): string {
+    const saved = preferences.homeWorldId || preferences.mapWorldId || preferences.mapDistrictId;
+    if (saved) return worldRouteGarden(saved);
+    if (profile) {
+        const current = currentRunInfo(profile);
+        const main = current?.context.side ? profile.pendingMainBattle || profile.suspendedRuns?.main : current;
+        if (main && gardenDistrict(main.context.chapterId)) return worldRouteGarden(main.context.chapterId);
+        // With only historical clears left, use the same recommendation as the map.
+        return mapDestination({ ...profile, activeRun: null, pendingBattle: undefined }).gardenId;
+    }
+    return worldRouteGarden('world.fruit');
 }
 
 export function gardenGateHint(gardenId: string, profile: LocalPlayProfile, language: GameLanguage): string {

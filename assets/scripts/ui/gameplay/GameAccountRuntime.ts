@@ -9,10 +9,11 @@ import { DevelopmentAccount, DevelopmentSettings } from '../../gameplay/platform
 import { CloudPlayTransactions } from '../../gameplay/application/CloudPlayTransactions';
 import type { PlaySyncStatus } from '../../gameplay/application/CloudPlayTransactions';
 import type { LocalStoragePort } from '../../gameplay/application/LocalPlaySession';
-import { loadPreferences, savePreferences } from './controllers/AdventurePreferences';
+import { loadPreferences, portraitChoiceKey, savePreferences } from './controllers/AdventurePreferences';
 import { installGameActivity, recordGameplayScene, stopGameActivity } from './GameActivityRuntime';
 
 export type GameAccount = WechatAccount | DevelopmentAccount;
+export const PLAYER_IDENTITY_CHANGED = 'player-identity-changed';
 interface AccountConfiguration { account?: AccountConfig; developmentAccount?: DevelopmentSettings; showAccountEntry?: boolean; }
 export function gameAccountConfiguration<T extends AccountConfiguration>(source: T): T {
     const environment = settings.querySettings<AccountConfiguration>('gameEnvironment', 'configuration');
@@ -125,6 +126,7 @@ export async function authenticateGameAccount(): Promise<GameAccount> {
             if (value.mode === 'wechat') await value.ensureSession();
             else await value.signIn();
             authenticatedThisRun = true;
+            game.emit(PLAYER_IDENTITY_CHANGED);
         }
         installGameActivity(value.client, !hidden); installGameAdAnalytics(value.client, !hidden);
         transactions!.attachAccount(value.client);
@@ -177,7 +179,16 @@ export function installGameAccount(config?: AccountConfig, development?: Develop
     try {
         prepareTransactions(config, development);
         const host = globalThis as unknown as { wx?: WechatAPI; tt?: unknown };
-        if (!account && config && configured(config) && !host.tt && host.wx?.login) register(new WechatAccount(config, sys.localStorage, host.wx));
+        if (!account && config && configured(config) && !host.tt && host.wx?.login) {
+            const wx = host.wx;
+            register(new WechatAccount(config, sys.localStorage, wx, () => {
+                const profile = account?.client.current()?.profile;
+                if (profile?.source === 'wechat') sys.localStorage.setItem(portraitChoiceKey(profile), 'wechat');
+                // The player may have returned to the map while the profile was being saved.
+                game.emit(PLAYER_IDENTITY_CHANGED);
+                wx.showToast?.({ title: '微信头像已同步', icon: 'success', duration: 2200 });
+            }));
+        }
     } catch (error) { installationError = error; }
 }
 export async function ensureGameAccount(): Promise<GameAccount> {

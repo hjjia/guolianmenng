@@ -5,6 +5,7 @@ import { loadAssetBundle } from './AssetBundleLoader';
 import { currentScreenInsets } from './SafeAreaLayout';
 import { DialogSkinFrame } from './DialogSkinFrame';
 import { wechatProfileButtonRect } from './WechatProfileButton';
+import { PlayerAvatarPicker } from './PlayerAvatarPicker';
 const { ccclass, property } = _decorator;
 
 export async function openGameAccount(parent: Node, continued: () => void = () => {}): Promise<void> {
@@ -25,6 +26,9 @@ export class GameAccountDialog extends Component {
     @property(Node) backdrop: Node | null = null;
     @property(Label) titleLabel: Label | null = null;
     @property(Label) statusLabel: Label | null = null;
+    @property(Node) profileConfirmation: Node | null = null;
+    @property(Label) confirmationDetail: Label | null = null;
+    @property(PlayerAvatarPicker) avatarPicker: PlayerAvatarPicker = null!;
     @property({ type: Layout, tooltip: '正文高度由原生 Layout 及其子节点尺寸决定，外框随正文收拢。' }) contentLayout: Layout | null = null;
     @property(Layout) actionsLayout: Layout | null = null;
     @property(Button) loginButton: Button | null = null;
@@ -38,6 +42,7 @@ export class GameAccountDialog extends Component {
     private native: NativeUserButton | null = null;
     private alive = true;
     private operation: 'login' | 'profile' | null = null;
+    private justSaved = false;
     private get busy(): boolean { return this.operation !== null; }
     private frame: DialogSkinFrame | null = null;
     private revision = 0;
@@ -47,9 +52,10 @@ export class GameAccountDialog extends Component {
     protected onLoad(): void {
         this.frame = this.shell?.getComponentInChildren(DialogSkinFrame) || null;
         if (!this.frame?.titleLabel || !this.frame.closeRoot || !this.panel || !this.backdrop
-            || !this.statusLabel || !this.loginButton || !this.authorizeButton
+            || !this.statusLabel || !this.profileConfirmation || !this.confirmationDetail || !this.loginButton || !this.authorizeButton
             || !this.continueButton || !this.continueLabel || !this.privacyButton || !this.contentLayout || !this.actionsLayout) throw new Error('Account dialog native bindings missing');
         this.titleLabel = this.frame.titleLabel;
+        this.avatarPicker.completed = () => this.finish();
         this.frame.closeRoot.on(Node.EventType.TOUCH_END, this.finish, this);
         this.loginButton!.node.on(Button.EventType.CLICK, this.login, this);
         this.authorizeButton!.node.on(Button.EventType.CLICK, this.prepareProfile, this);
@@ -63,10 +69,17 @@ export class GameAccountDialog extends Component {
     private render(loginError?: unknown): void {
         const value = this.account?.client.current();
         const preview = this.account?.mode === 'development' || !this.account && developmentLoginAvailable();
-        if (this.titleLabel) this.titleLabel.string = preview ? '开发者账号' : '微信账号';
         const authenticated = !!this.account && (preview ? this.account.client.hasCredentials() : gameAccountAuthenticated());
+        const saved = value?.profile.source === 'wechat';
+        const confirmed = this.justSaved && saved && authenticated;
+        const choosing = !!saved && !preview && !confirmed && !this.busy;
+        if (this.titleLabel) this.titleLabel.string = choosing ? '换头像' : preview ? '开发者账号' : authenticated ? '微信资料' : '微信账号';
+        this.avatarPicker.node.active = choosing;
+        this.profileConfirmation!.active = !!confirmed;
+        if (confirmed) this.confirmationDetail!.string = value!.profile.display_name;
+        this.statusLabel!.node.active = !confirmed;
         this.loginButton!.node.active = !authenticated || this.operation === 'login';
-        this.authorizeButton!.node.active = !!authenticated && !preview && this.operation !== 'login';
+        this.authorizeButton!.node.active = !!authenticated && !preview && !confirmed && this.operation !== 'login';
         this.privacyButton!.node.active = !preview;
         const loginCaption = this.loginButton!.node.getComponentInChildren(Label);
         if (loginCaption) loginCaption.string = this.operation === 'login' ? '正在连接…' : preview ? '开发者登录' : '微信登录';
@@ -74,13 +87,12 @@ export class GameAccountDialog extends Component {
         this.loginButton!.interactable = !this.busy;
         this.continueButton!.interactable = true;
         this.privacyButton!.interactable = !this.busy;
-        const saved = value?.profile.source === 'wechat';
         this.continueLabel!.string = '继续游戏';
         const caption = this.authorizeButton!.node.getComponentInChildren(Label);
-        if (caption) caption.string = this.operation === 'profile' ? '正在设置…' : saved ? '更新微信头像昵称' : '设置微信头像昵称';
+        if (caption) caption.string = this.operation === 'profile' ? '正在保存…' : saved ? '更新微信头像昵称' : '授权微信头像昵称';
         this.statusLabel!.string = this.operation === 'login' ? '正在连接账号并同步游戏数据…' : this.operation === 'profile' ? '正在同步微信头像和昵称…'
             : preview ? value ? '已连接本地后台，当前使用开发身份' : '连接开发后台，使用默认开发者账号'
-                : saved ? '头像昵称已设置，可随时更新' : authenticated ? '头像昵称可按需设置，不影响游戏进度' : '连接账号后可设置头像昵称，当前可继续游戏';
+                : saved ? '点选头像，昵称和头像框会保留' : authenticated ? '授权后，在地图和我的旅程显示头像和昵称' : '连接账号后可设置头像昵称，当前可继续游戏';
         const sync = gameSyncStatus();
         const issue = loginError ?? sync.code;
         if (!this.busy && (issue || sync.conflicts)) {
@@ -107,16 +119,21 @@ export class GameAccountDialog extends Component {
         this.operation = 'profile'; this.clearNative(); this.render(); const revision = ++this.revision;
         try {
             if (await account.syncAuthorizedProfile()) {
-                if (this.alive && revision === this.revision) { this.operation = null; this.render(); this.statusLabel!.string = '微信头像昵称已更新'; }
+                if (this.alive && revision === this.revision) this.showProfileSaved();
                 return;
             }
             if (!this.alive || revision !== this.revision) return;
             this.operation = null; this.render();
-            this.statusLabel!.string = this.native ? '点击设置按钮授权微信头像昵称，也可继续游戏' : '当前环境暂不支持资料授权，可继续游戏';
+            this.statusLabel!.string = this.native ? '点下方授权按钮，使用微信头像和昵称' : '当前环境暂不支持资料授权，可继续游戏';
         } catch (error) { if (this.alive && revision === this.revision) { this.operation = null; this.render(); this.statusLabel!.string = '已登录，头像昵称未保存，可稍后再试'; } }
     }
     private buttonRect(): { left: number; top: number; width: number; height: number } {
         return wechatProfileButtonRect(this.authorizeButton!.node);
+    }
+    private showProfileSaved(): void {
+        this.operation = null;
+        this.justSaved = true;
+        this.render();
     }
     private mountNative(): void {
         if (this.nativeUnavailable || !this.account || this.account.mode !== 'wechat' || !this.alive || !this.authorizeButton!.node.activeInHierarchy) return;
@@ -125,8 +142,9 @@ export class GameAccountDialog extends Component {
         this.clearNative(); this.bounds = bounds;
         try { this.native = this.account.createProfileButton(rect, status => {
             if (!this.alive) return;
+            if (status === 'saved') { this.showProfileSaved(); return; }
             this.operation = null; this.clearNative(); this.render();
-            this.statusLabel!.string = status === 'saved' ? '微信头像昵称已更新' : status === 'denied' ? '已登录，可稍后设置头像昵称' : '头像昵称未保存，可重试或稍后设置';
+            this.statusLabel!.string = status === 'denied' ? '已取消授权，可稍后再来设置' : '头像昵称未保存，可重试或稍后设置';
             if (status === 'denied') { try { this.account!.client.skipProfilePrompt(); } catch { this.statusLabel!.string = '设置未能保存，可先继续游戏'; } }
         }, () => {
             if (!this.alive) return;

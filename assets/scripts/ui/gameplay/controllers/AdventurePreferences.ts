@@ -8,6 +8,9 @@ import type { GrowthCosmeticId } from '../../../gameplay/application/GrowthCatal
 import { growthCosmetics } from '../../../gameplay/application/GrowthCatalog';
 import { validBattleLessonKey } from '../../../gameplay/application/BattleLessons';
 import type { WorldExperienceReminderState } from '../../../gameplay/application/WorldExperience';
+export function portraitChoiceKey(profile: { game_id: string; player_id: string }): string {
+    return 'guolianmeng.avatar-source.v1:' + profile.game_id + ':' + profile.player_id;
+}
 export const SETTINGS_KEY = 'guolianmeng.ui.preferences.v1';
 export interface AdventurePreferences extends WorldExperienceReminderState {
     language: GameLanguage;
@@ -22,6 +25,7 @@ export interface AdventurePreferences extends WorldExperienceReminderState {
     battleGuideSeen: boolean;
     seenBattleLessons: string[];
     location: 'game' | 'map';
+    gardenMapHintSeen?: boolean;
     homeWorldId?: string;
     mapWorldId: string;
     mapDistrictId: string;
@@ -65,6 +69,7 @@ export function loadPreferences(storage: LocalStoragePort): AdventurePreferences
             value.guideSeen = saved.guideSeen;
         if (saved.location === 'game' || saved.location === 'map')
             value.location = saved.location;
+        if (saved.gardenMapHintSeen === true) value.gardenMapHintSeen = true;
         if (GARDEN_WORLDS.some(world => world.id === saved.homeWorldId)) value.homeWorldId = saved.homeWorldId;
         if (typeof saved.mapWorldId === 'string' && GARDEN_WORLDS.some(world => world.id === saved.mapWorldId))
             value.mapWorldId = saved.mapWorldId;
@@ -74,6 +79,12 @@ export function loadPreferences(storage: LocalStoragePort): AdventurePreferences
     catch { /* Keep defaults without reading or replacing gameplay progress. */ }
     return value;
 }
+export function rememberGarden(value: AdventurePreferences, worldId: string, districtId: string): void {
+    value.mapWorldId = worldId;
+    value.mapDistrictId = districtId;
+    delete value.homeWorldId;
+}
+
 export function savePreferences(storage: LocalStoragePort, value: AdventurePreferences): boolean {
     try {
         let previous: { avatar?: unknown; playtestAvatar?: unknown } = {};

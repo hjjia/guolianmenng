@@ -1,3 +1,4 @@
+import { choosePortraitSource, usesWechatPortrait } from './PlayerIdentity';
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { gameStorage } from './GameAccountRuntime';
 import { Button, Component, Node, ScrollView, Vec2, Label, Game, game, sys, view, isValid } from 'cc';
@@ -781,7 +782,8 @@ export abstract class GrowthHubController extends Component {
             this.modalText(n, 'AvatarDescription', (a?.style || old?.description.zh || '陪伴你探索三园') + ' · 永久拥有');
             this.modalText(n, 'AvatarPrice', owned ? '已拥有' : a ? MATERIALS.find(m => m.id === status.crafted)!.name.zh + ' ' + status.balance + '/' + a.cost : '旧系列头像');
             if (owned) {
-                this.modalButton(n, 'EquipAvatar', this.preferences.avatar === id ? '使用中' : '立即装备', () => this.equipAvatar(id), this.preferences.avatar !== id);
+                const equipped = this.preferences.avatar === id && !usesWechatPortrait();
+                this.modalButton(n, 'EquipAvatar', equipped ? '使用中' : '立即装备', () => this.equipAvatar(id), !equipped);
                 this.modalButton(n, 'BackToCollection', '继续收藏', () => this.closeModal(), true);
             }
 
@@ -790,7 +792,7 @@ export abstract class GrowthHubController extends Component {
     private equipAvatar(id: AvatarId): void {
         if(!avatarOwned(this.app.snapshot(),id))return;
         void this.commit(()=>gameTransaction(this.app,()=>this.app.setEquipment({avatar:id})),()=>{
-            this.preferences.avatar=id;savePreferences(sys.localStorage,this.preferences);this.render();this.notice('头像已装备。');
+            this.preferences.avatar=id;savePreferences(sys.localStorage,this.preferences);choosePortraitSource('costume');this.render();this.notice('头像已装备。');
         });
     }
     private source(id: RegionalMaterialId): void {

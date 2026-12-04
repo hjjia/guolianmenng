@@ -17,9 +17,9 @@ const craftedWorld: Record<string, GrowthWorld> = { harvestBadge:'world.fruit', 
 const materialArt: Record<string, string> = { harvestBadge:'BD-01', forestSeal:'BD-02', tideBadge:'BD-03' };
 
 /** Read-only view data. Never grants, spends, or invents ownership. */
-export function ownedGrowthItems(profile: LocalPlayProfile, preferences: InventoryPreferences): OwnedGrowthItem[] {
+export function ownedGrowthItems(profile: LocalPlayProfile, preferences: InventoryPreferences, wechatPortrait = false): OwnedGrowthItem[] {
     const items: OwnedGrowthItem[] = backpackItems(profile, preferences.avatar).filter(i=>i.quantity>0&&!(i.category==='materials'&&retiredRawMaterials.has(i.material))).map(i=>{
-        if(i.category==='avatars')return {id:i.id,name:i.name.zh,art:COLLECTION_AVATARS.find(a=>a.id===i.avatar)?.art||'avatar:'+i.avatar,quantity:1,category:'avatars',avatar:i.avatar,source:'旅途收藏',description:i.description.zh,equipped:i.equipped,permanent:true};
+        if(i.category==='avatars')return {id:i.id,name:i.name.zh,art:COLLECTION_AVATARS.find(a=>a.id===i.avatar)?.art||'avatar:'+i.avatar,quantity:1,category:'avatars',avatar:i.avatar,source:'旅途收藏',description:i.description.zh,equipped:i.equipped && !wechatPortrait,permanent:true};
         if(i.category==='tools')return {id:i.id,name:i.name.zh,art:{hint:'BT-01',hammer:'BT-02',shuffle:'BT-03'}[i.tool],quantity:i.quantity,category:'tools',source:'旅途奖励与商店',description:i.description.zh,equipped:false,permanent:false};
         const regional=REGIONAL_MATERIALS.find(m=>m.id===i.material),world=regional?.world||craftedWorld[i.material];
         return {id:i.id,name:i.name.zh,art:regional?.art||materialArt[i.material],quantity:i.quantity,category:'materials',source:regional?regional.world==='world.fruit'?'果园主线':regional.world==='world.pet'?'森林主线':'海洋主线':'合成工坊',description:i.description.zh,equipped:false,permanent:false,world,material:i.material,regional:regional?.id};
