@@ -24,7 +24,7 @@ import type { CollectionAvatarId } from '../../gameplay/application/GrowthCatalo
 import { COLLECTION_AVATARS } from '../../gameplay/application/GrowthCatalog';
 import { loadAssetBundle } from './AssetBundleLoader';
 
-export type AdventureScene = 'Launch' | 'AtlasMap' | 'GardenMap' | 'Battle' | 'Shop' | 'Backpack' | 'GardenRanking' | 'Camp' | CampScene;
+export type AdventureScene = 'Launch' | 'AtlasMap' | 'GardenMap' | 'Battle' | 'Shop' | 'Backpack' | 'GardenRanking' | 'FriendPk' | 'Camp' | CampScene;
 type AdventureSceneAsset = Exclude<AdventureScene, 'AtlasMap' | 'GardenMap' | 'Camp'> | 'AtlasMapV4' | 'GardenMapOrchard' | 'GardenMapForest' | 'GardenMapOcean';
 
 export function atlasPreviewMode(): 'progress' | 'all' | null {

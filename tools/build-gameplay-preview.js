@@ -219,7 +219,6 @@ if (platform === 'wechatgame') {
             delete settings.splashScreen.bgBase64;
         }
         fs.writeFileSync(settingsFile, JSON.stringify(settings));
-        fs.copyFileSync(path.join(root, 'build-templates/wechatgame/boot-logo.png'), path.join(directory, 'logo.png'));
     }
     // The template includes archived posters. Current share cards use WeChat-hosted images.
     fs.rmSync(path.join(directory, 'share'), { recursive: true, force: true });
@@ -228,6 +227,18 @@ if (platform === 'wechatgame') {
     const images = require('./lib/wechat-image-compatibility.cjs').prepareWechatImages(directory,
         fs.existsSync(bundledEncoder) ? bundledEncoder : 'cwebp');
     console.log(`微信图片兼容处理通过：${images.adaptedImages} 张；无损压缩 ${images.compressedImages} 张 PNG，节省 ${(images.savedBytes / 1024).toFixed(1)} KiB`);
+    if (splitWechatScenes) {
+        // Both screens display the same artwork. The native splash can read the launch texture before Cocos starts.
+        const { uuid } = JSON.parse(fs.readFileSync(path.join(root, 'assets/bundles/launch-ui/art/logo-guolianmeng.webp.meta'), 'utf8'));
+        const logo = `assets/main/native/${uuid.slice(0, 2)}/${uuid}.png`;
+        if (!fs.statSync(path.join(directory, logo)).size) throw Error('微信开屏缺少主包标志图');
+        const splash = path.join(directory, 'first-screen.js');
+        const source = fs.readFileSync(splash, 'utf8');
+        const logoCall = /\bloadImage\((['"])logo\.png\1\)/g;
+        if (source.match(logoCall)?.length !== 1) throw Error('微信开屏模板缺少唯一的标志图入口');
+        fs.writeFileSync(splash, source.replace(logoCall, 'loadImage(' + JSON.stringify(logo) + ')'));
+        fs.rmSync(path.join(directory, 'logo.png'), { force: true });
+    }
     const backgrounds = require('./lib/wechat-background-compression.cjs').prepareWechatBackgrounds(directory, root, {
         encoder: fs.existsSync(bundledEncoder) ? bundledEncoder : 'cwebp',
         decoder: fs.existsSync(path.join(path.dirname(bundledEncoder), 'dwebp')) ? path.join(path.dirname(bundledEncoder), 'dwebp') : 'dwebp',

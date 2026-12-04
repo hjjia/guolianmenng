@@ -22,6 +22,7 @@ export class MapSideActionsView extends Component {
     @property(Label) gardenHintSkipText: Label | null = null;
     @property(Button) dailyButton: Button | null = null;
     @property(Button) eventsButton: Button | null = null;
+    @property(Button) friendPkButton: Button | null = null;
     @property(Button) staminaButton: Button | null = null;
     @property(Label) staminaLabel: Label | null = null;
     @property(Node) campDot: Node | null = null;
@@ -37,7 +38,8 @@ export class MapSideActionsView extends Component {
     protected onEnable(): void {
         this.gardenHintSkip?.node.on(Button.EventType.CLICK, this.skipGardenHint, this);
         for (const [button, id] of [[this.shopButton,'shop'],[this.campButton,'camp'],[this.backpackButton,'backpack'],
-            [this.worldButton,'world'],[this.dailyButton,'signin'],[this.eventsButton,'events'],[this.staminaButton,'stamina']] as const) {
+            [this.worldButton,'world'],[this.dailyButton,'signin'],[this.eventsButton,'events'],[this.staminaButton,'stamina'],
+            [this.friendPkButton,'friendPk']] as const) {
             if (!button) continue;
             const click = () => this.open(id);
             this.callbacks.set(button, click); button.node.on(Button.EventType.CLICK, click, this);

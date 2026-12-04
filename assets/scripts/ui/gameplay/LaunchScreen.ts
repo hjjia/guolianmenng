@@ -1,5 +1,4 @@
-import { openFriendPk } from './FriendPkPanel';
-import { installPkInvitations, observePkInvitations, takePkInvitation } from './FriendPkData';
+import { installPkInvitations, observePkInvitations, pendingPkInvitation } from './FriendPkData';
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { _decorator, Animation, Button, Color, Component, Director, director, Graphics, JsonAsset, Label, Node, Sprite, UIOpacity, isValid, sys } from 'cc';
 import { EDITOR } from 'cc/env';
@@ -94,12 +93,9 @@ export class LaunchScreen extends Component {
         }
         this.ready = true;
     }
-    private stopPkInvites?:()=>void;
-    private readonly openInvitation=():void=>{
-        if(!this.alive||this.busy||this.node.getChildByName('FriendPkPanel'))return;
-        const invite=takePkInvitation();
-        if(invite)void openFriendPk(this.node,{level:'fruit.intro.001',invite},this.openInvitation)
-            .catch(()=>{if(this.alive&&this.status)this.status.string='挑战资源暂未加载，请从分享卡重试';});
+    private stopPkInvites?: () => void;
+    private readonly openInvitation = (): void => {
+        if (this.alive && pendingPkInvitation()) void this.begin();
     };
     protected start(): void {
         if (!EDITOR) director.once(Director.EVENT_AFTER_DRAW, this.onLaunchDrawn, this);
@@ -184,15 +180,16 @@ export class LaunchScreen extends Component {
         let archived: string | null = null;
         try {
             archived = readStoredProfile(gameStorage(), key);
-            if (archived === null && this.previewReset && !GARDEN_PLAYTEST.atlas) return 'Battle';
+            const shared = !!pendingPkInvitation();
+            if (!shared && archived === null && this.previewReset && !GARDEN_PLAYTEST.atlas) return 'Battle';
             // Validate migrations in a copy, then use that same archive to find a returning player's garden.
             const draft = new Map([[key, archived]]);
             const session = archived === null ? null : LocalPlaySession.browse({
                 getItem: name => draft.get(name) ?? null,
                 setItem: (name, value) => { draft.set(name, value); },
             }, campaign);
-            if (GARDEN_PLAYTEST.brook) return 'Battle';
-            if (atlasPreviewMode()) return 'AtlasMap';
+            if (!shared && GARDEN_PLAYTEST.brook) return 'Battle';
+            if (!shared && atlasPreviewMode()) return 'AtlasMap';
             const preferences = loadPreferences(sys.localStorage);
             selectGardenMap(returningGarden(preferences, session?.snapshot()));
             return 'GardenMap';
@@ -223,14 +220,14 @@ export class LaunchScreen extends Component {
         if (this.busy || !this.accountLayer || this.config.showAccountEntry === false) return;
         if (gameAccount()) {
             this.busy = true; this.refreshAccounts();
-            void openGameAccount(this.node, () => { if (this.alive) { this.busy = false; this.refreshAccounts(); } })
+            void openGameAccount(this.node, () => { if (this.alive) { this.busy = false; this.refreshAccounts(); this.openInvitation(); } })
                 .catch(() => { if (this.alive) { this.busy = false; this.refreshAccounts(); if (this.status) this.status.string = '账号界面暂未打开，请重试'; } });
             return;
         }
         this.accountLayer.active = true; this.refreshAccounts();
     }
     closeAccount(): void {
-        if (!this.busy && this.accountLayer) { this.accountLayer.active = false; this.refreshAccounts(); }
+        if (!this.busy && this.accountLayer) { this.accountLayer.active = false; this.refreshAccounts(); this.openInvitation(); }
     }
     refreshAccounts(): void {
         const provider = launchAccountProvider(), current = provider?.currentAccount?.();
@@ -269,6 +266,7 @@ export class LaunchScreen extends Component {
             this.busy = false; this.accountLayer.active = false; this.refreshAccounts();
             this.accountCaption!.string = identity.displayName;
             if (this.status) this.status.string = '登录成功';
+            this.openInvitation();
         } catch {
             if (!this.alive || revision !== this.revision) return;
             this.busy = false; this.refreshAccounts();

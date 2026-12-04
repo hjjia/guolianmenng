@@ -70,11 +70,11 @@ export class PlayerPortraitView extends Component {
         this.renderPhoto(avatar, frameId, url, starter);
     }
 
-    showPublic(avatar: AvatarId, url: string): void {
-        this.renderPhoto(avatar, undefined, url);
+    showPublic(avatar: AvatarId, url: string, starter?: SpriteFrame, photoReady?: () => void): void {
+        this.renderPhoto(avatar, undefined, url, starter, photoReady);
     }
 
-    private renderPhoto(avatar: AvatarId, frameId: GrowthCosmeticId | undefined, url: string, starter?: SpriteFrame): void {
+    private renderPhoto(avatar: AvatarId, frameId: GrowthCosmeticId | undefined, url: string, starter?: SpriteFrame, onPhotoReady?: () => void): void {
         const key = [avatar,frameId,url].join('|');
         if (this.key === key && (!this.retryAt || Date.now() < this.retryAt)) return;
         this.original ||= this.portrait.spriteFrame;
@@ -103,11 +103,11 @@ export class PlayerPortraitView extends Component {
         const request = this.request = requestPhoto(url);
         void request.ready.then(photo => {
             if (this.request !== request || this.key !== key || !isValid(this, true)) return;
-            photoReady = true; assign(photo.frame, true);
+            photoReady = true; assign(photo.frame, true); onPhotoReady?.();
         }, () => {
             if (this.request === request && this.key === key) { this.dropRequest(); this.retryAt = Date.now() + 30000;
                 this.scheduleOnce(() => {
-                    if (this.key === key && this.retryAt) this.renderPhoto(avatar, frameId, url, starter);
+                    if (this.key === key && this.retryAt) this.renderPhoto(avatar, frameId, url, starter, onPhotoReady);
                 }, 31); }
         });
     }

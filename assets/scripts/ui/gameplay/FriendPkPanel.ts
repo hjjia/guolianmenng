@@ -1,84 +1,61 @@
-import {
-    _decorator,
-    AudioSource,
-    Button,
-    Component,
-    instantiate,
-    isValid,
-    Label,
-    Node,
-    Prefab,
-    Sprite,
-    sys,
-    UITransform,
-    Vec3,
-    view
-} from 'cc';
+import { _decorator, AudioSource, Button, Component, isValid, Label, Node, Sprite, sys, UITransform, view } from 'cc';
+import { currentPkEntry, enterPkBattle, leavePk, openFriendPk, openPkInvitationMap, playCurrentGardenLevel, type PkEntry } from './FriendPkNavigation';
+import { currentScreenInsets } from './SafeAreaLayout';
+import { avatarSprite } from './FeatureAssets';
 import { FriendPkInviteView } from './FriendPkInviteView';
 import { useInvitationShare } from '../../gameplay/platform/WechatSharing';
 import { FriendPkJournal } from '../../gameplay/application/FriendPkJournal';
-import { BOOSTER_OFFERS } from '../../gameplay/application/LocalPlaySession';
-import type { PkMove, PkOpening, PkScore, PkTool } from '../../gameplay/application/FriendPkRules';
+import type { PkScore } from '../../gameplay/application/FriendPkRules';
 import { FRIEND_PK_VERSION } from '../../gameplay/application/FriendPkVersion';
+import { THEME_CATALOG, type ThemeId } from '../../themes/ThemeCatalog';
+import { PkDuelUsage } from './PkDuelUsage';
+import { PkDuelSide } from './PkDuelSide';
 import { PlayerPortraitView } from './PlayerPortraitView';
-import { loadPreferences } from './controllers/AdventurePreferences';
-import { loadAssetBundle } from './AssetBundleLoader';
-import { adventureAssets } from './SceneNavigation';
-import { BoardView } from './BoardView';
-import { boardDimensions, BOARD_EDGE_PADDING } from './BoardLayout';
-import { boardGoals } from './BoardGoals';
 import { confirmRankingProfile } from './GameAccountDialog';
-import { authenticateGameAccount, gameAccount, reconcileIdleMapProgress } from './GameAccountRuntime';
-import { watchPkExtra } from './PlatformAds';
-import { canSendPk, createPk, pkMessage, pkNotice, pkRequest, pkShareCard, sharePk, sendPkToWechat, usesPkWechatShare } from './FriendPkData';
+import { authenticateGameAccount, gameAccount } from './GameAccountRuntime';
+import {
+    canSendPk,
+    createPk,
+    observePkInvitations,
+    takePkInvitation,
+    pkMessage,
+    pkNotice,
+    pkRequest,
+    pkShareCard,
+    sharePk,
+    sendPkToWechat,
+    usesPkWechatShare
+} from './FriendPkData';
 import type { PkMatch, PkSource } from './FriendPkData';
-import type { GameplayTheme, GameplayUIArt } from './GameplayAssets';
-import type { ThemeId } from '../../themes/ThemeCatalog';
 
 const { ccclass, property } = _decorator;
 const names = {
     draft: '待完成',
-    uncleared: '未通关',
+    uncleared: '失败',
     open: '邀请中',
     playing: '挑战中',
     finished: '已完成',
     expired: '已过期',
     forfeit: '接招方超时'
 };
-const tools: PkTool[] = ['hammer', 'shuffle', 'hint'];
-const toolNames = { hammer: '锤子', shuffle: '重排', hint: '换位手套' };
-type Click = () => void | Promise<void>;
-interface Entry {
-    level: string;
-    invite?: string;
-    source?: PkSource;
-    preview?: PkOpening;
-}
-const loading = new WeakSet<Node>();
-export async function openFriendPk(parent: Node, entry: Entry, closed?: () => void): Promise<void> {
-    if (loading.has(parent) || parent.getChildByName('FriendPkPanel')) return;
-    loading.add(parent);
-    try {
-        const bundle = await loadAssetBundle('dialog-ui');
-        const prefab = await new Promise<Prefab>((resolve, reject) =>
-            bundle.load('dialogs/FriendPkPanel', Prefab, (error, value) =>
-                error || !value ? reject(error || Error('挑战资源加载失败')) : resolve(value)
-            )
-        );
-        if (!isValid(parent, true)) return;
-        const node = instantiate(prefab);
-        parent.addChild(node);
-        node.getComponent(FriendPkPanel)!.open(entry, closed);
-    } finally {
-        loading.delete(parent);
-    }
+function scoreText(score: PkScore | undefined, forfeit = false): string {
+    if (!score) return forfeit ? '失败' : '—';
+    return score.won ? String(score.score) : '失败';
 }
 
+function pkLevelTitle(level: string): string {
+    const parts = level.split('.');
+    const garden = THEME_CATALOG[parts[0] as ThemeId]?.title;
+    const number = Number(parts[parts.length - 1]);
+    return (garden ? garden + ' · ' : '') + '第 ' + number + ' 关';
+}
+
+type Click = () => void | Promise<void>;
 @ccclass('FriendPkPanel')
 export class FriendPkPanel extends Component {
     @property(Node) consoleRoot: Node = null!;
     @property(FriendPkInviteView) invitation: FriendPkInviteView = null!;
-    @property([Label]) resultStats: Label[] = [];
+    @property([PkDuelUsage]) resultStats: PkDuelUsage[] = [];
     private clearShare?: () => void;
     private shareImage = '';
     @property([PlayerPortraitView]) portraits: PlayerPortraitView[] = [];
@@ -90,30 +67,46 @@ export class FriendPkPanel extends Component {
     @property(Label) info: Label = null!;
     @property(Label) clock: Label = null!;
     @property(Label) notice: Label = null!;
-    @property(Node) boardSlot: Node = null!;
+    @property(Node) mapShade: Node = null!;
+    @property(Sprite) backdropArt: Sprite = null!;
+    @property([Label]) rowScores: Label[] = [];
+    @property(Node) scorecard: Node = null!;
+    @property([Label]) totals: Label[] = [];
+    @property([PkDuelSide]) sides: PkDuelSide[] = [];
+    @property([Label]) roles: Label[] = [];
+    @property(Node) resultHome: Node = null!;
+    @property(Node) detailHome: Node = null!;
+    @property(Node) duelReport: Node = null!;
+    @property(Label) reason: Label = null!;
+    @property(Label) resultLevel: Label = null!;
+    @property([Label]) rowLevels: Label[] = [];
+    @property([Label]) rowOutcomes: Label[] = [];
+    @property(Node) recordDialog: Node = null!;
+    @property(Label) recordTitle: Label = null!;
+    @property(Button) recordBack: Button = null!;
     @property(AudioSource) audio: AudioSource = null!;
     @property([Button]) buttons: Button[] = [];
     @property([Button]) items: Button[] = [];
-    @property([Sprite]) goals: Sprite[] = [];
     @property(Button) close: Button = null!;
-    private entry!: Entry;
+    private mapHost?: Node;
+    private entry!: PkEntry;
+
+    mountOnMap(map: Node, invite: string, level: string): void {
+        this.mapHost = map;
+        this.entry = { level, invite };
+        this.backdropArt.node.parent!.active = false;
+        this.mapShade.active = true;
+    }
     private owner = '';
     private match: PkMatch | null = null;
-    private board?: BoardView;
-    private theme?: GameplayTheme;
-    private art?: GameplayUIArt;
-    private journal?: FriendPkJournal;
     private busy = false;
     private clockDelta = 0;
-    private armed?: PkTool;
-    private closed?: () => void;
     private offset = 0;
     private page = 0;
     private history: PkMatch[] = [];
     private historyInvite = '';
     private moreHistory = false;
     private actions = new Map<Button, Click>();
-    private nextRetry = 0;
     private createKey = '';
     private historyScreen = false;
     protected onLoad(): void {
@@ -126,10 +119,22 @@ export class FriendPkPanel extends Component {
                 },
                 this
             );
-        for (const close of [this.close, this.invitation.close]) close.node.on(
+        for (const close of [this.close, this.invitation.close])
+            close.node.on(
+                Button.EventType.CLICK,
+                () => {
+                    if (this.busy) return;
+                    if (this.mapHost) this.node.destroy();
+                    else void this.run(leavePk);
+                },
+                this
+            );
+        this.recordBack.node.on(
             Button.EventType.CLICK,
             () => {
-                if (!this.busy) this.node.destroy();
+                this.recordDialog.active = false;
+                this.duelReport.active = false;
+                this.duelReport.setParent(this.resultHome);
             },
             this
         );
@@ -140,12 +145,32 @@ export class FriendPkPanel extends Component {
     private layout = (): void => {
         const size = view.getVisibleSize(),
             page = this.pageRoot.getComponent(UITransform)!;
-        const fit = Math.min(1, size.width / page.width, size.height / (page.height + 96));
+        const art = this.backdropArt.spriteFrame!.originalSize;
+        const cover = Math.max(size.width / art.width, size.height / art.height);
+        this.backdropArt.node.getComponent(UITransform)!.setContentSize(art.width * cover, art.height * cover);
+        const inset = currentScreenInsets();
+        const fit = Math.min(1, size.width / page.width, (size.height - inset.top - inset.bottom) / page.height);
+        this.pageRoot.setPosition(0, (inset.bottom - inset.top) / 2);
         this.pageRoot.setScale(fit, fit, 1);
     };
-    open(entry: Entry, closed?: () => void): void {
-        this.closed = closed;
-        this.entry = entry;
+    private stopInvites?: () => void;
+    readonly openIncoming = (): void => {
+        if (this.busy || !this.owner) return;
+        const invite = takePkInvitation();
+        if (!invite || invite === this.match?.id || invite === this.match?.inviteId) return;
+        this.entry = { level: this.entry.level, invite };
+        this.run(async () => {
+            this.clear();
+            this.envelope('正在拆开挑战信…');
+            if (this.mapHost) await this.detail(invite);
+            else await openPkInvitationMap(invite);
+        });
+    };
+    protected start(): void {
+        if (!this.mapHost) {
+            this.stopInvites = observePkInvitations(this.openIncoming);
+            this.entry = currentPkEntry();
+        }
         this.clear();
         this.envelope('正在准备挑战…');
         this.run(() => this.initialize());
@@ -159,8 +184,10 @@ export class FriendPkPanel extends Component {
             if (cached?.client.hasCredentials()) return cached;
             throw error;
         });
+        if (!isValid(this, true)) return;
         this.owner = account.client.current()!.player.id;
-        if (this.entry.source) await this.create(this.entry.source);
+        if (this.entry.result && this.entry.owner === this.owner) await this.present(this.entry.result);
+        else if (this.entry.source) await this.create(this.entry.source);
         else if (this.entry.invite) await this.detail(this.entry.invite);
         else await this.lobby();
     }
@@ -168,7 +195,6 @@ export class FriendPkPanel extends Component {
         if (this.busy) return;
         this.busy = true;
         this.notice.string = '';
-        this.board?.setEnabled(false);
         this.close.interactable = false;
         try {
             await fn();
@@ -178,26 +204,20 @@ export class FriendPkPanel extends Component {
             const message = unavailable ? '当前服务尚未开放好友 PK' : pkMessage(error);
             if (this.invitation.node.active) {
                 this.invitation.note.string = message;
-                if (unavailable) this.bind(this.invitation.primary, '返回成绩', () => { this.node.destroy(); });
+                if (unavailable) this.bind(this.invitation.primary, '返回成绩', leavePk);
                 else if (!this.actions.size) this.bind(this.invitation.primary, '重试', fn);
                 return;
             }
             this.info.string = '';
             this.notice.string = message;
-            if (this.journal?.pending) this.battleButtons();
-            else if (!this.actions.size) {
+            if (!this.actions.size) {
                 this.bind(this.buttons[0], '重试', fn);
             }
         } finally {
             if (!isValid(this, true)) return;
             this.busy = false;
             this.close.interactable = true;
-            this.board?.setEnabled(
-                !!this.journal &&
-                    !this.journal.pending &&
-                    this.journal.game.snapshot().status === 'ready' &&
-                    !this.timedOut()
-            );
+            this.openIncoming();
         }
     }
     private bind(button: Button, text: string, fn: Click, label = button.node.getComponentInChildren(Label)!): void {
@@ -221,21 +241,15 @@ export class FriendPkPanel extends Component {
         this.invitation.primary.node.active = this.invitation.secondary.node.active = false;
         this.consoleRoot.active = true;
         this.close.node.active = true;
-        this.resultStats.forEach(label => label.node.active = false);
         this.actions.clear();
         for (const b of [...this.buttons, ...this.items]) b.node.active = false;
         this.portraits.forEach((p) => (p.node.active = false));
         this.nicknames.forEach((n) => (n.node.active = false));
-        this.goals.forEach((g) => (g.node.active = false));
-        this.clock.string = '';
-        this.notice.string = '';
-        this.info.string = '';
-        this.intro.string = '';
-        this.board?.dispose();
-        this.board = undefined;
-        this.journal = undefined;
-        this.armed = undefined;
-        this.boardSlot.active = false;
+        this.duelReport.active = false;
+        this.duelReport.setParent(this.resultHome);
+        this.scorecard.active = false;
+        this.recordDialog.active = false;
+        this.clock.string = this.notice.string = this.info.string = this.intro.string = '';
         this.historyScreen = false;
     }
     private cacheKey(): string {
@@ -256,12 +270,12 @@ export class FriendPkPanel extends Component {
         this.historyScreen = true;
         if (invite) {
             this.title.string = '本场接招记录';
-            this.intro.string = '点选好友，查看你们的对局。';
+            this.intro.string = '本场好友';
             this.bind(this.buttons[0], '返回邀请', () => this.detail(invite));
         } else {
             this.title.string = '好友 PK';
-            this.intro.string = '一张邀请可发给多位好友，每人可接一次。\n各玩同一盘，通关优先，再比分数。';
-            this.bind(this.buttons[0], '发起新挑战', () => this.create({ level: this.entry.level }));
+            this.intro.string = '对战记录';
+            this.bind(this.buttons[0], '闯关邀好友', () => playCurrentGardenLevel(() => isValid(this, true)));
             const resume = this.cached();
             if (resume) this.bind(this.buttons[1], '继续本机对局', () => this.detail(resume.id));
         }
@@ -270,6 +284,8 @@ export class FriendPkPanel extends Component {
         if (!isValid(this, true)) return;
         this.moreHistory = history.hasMore;
         this.history = history.records;
+        if (invite && this.history.length)
+            this.intro.string = pkLevelTitle(this.history[0].level);
         this.showHistory();
     }
     private showHistory(): void {
@@ -278,12 +294,29 @@ export class FriendPkPanel extends Component {
             const m = this.history[this.page * pageSize + index];
             button.node.active = !!m;
             if (!m) return;
-            let label = '我接招 · ' + m.host.name;
-            if (m.role === 'host') {
-                label = m.guest ? m.guest.name : '我发起 · 第 ' + Number(m.level.split('.').pop()) + ' 关';
-                if (!m.guest && m.hostResult && m.status !== 'uncleared') label += ' · ' + (m.acceptedCount || 0) + ' 人接招';
-            }
-            this.bind(button, label + '  ' + names[m.status], () => this.detail(m.id), this.historyNicknames[index]);
+            const opponent = m.role === 'guest' ? m.host : m.guest;
+            this.rowLevels[index].string = '第 ' + Number(m.level.split('.').pop()) + ' 关';
+            this.rowOutcomes[index].string = m.winner ? this.outcome(m) : names[m.status];
+            const caption = opponent?.name || '我的邀请 · ' + (m.acceptedCount || 0) + ' 人接招';
+            this.rowScores[index].string =
+                m.status === 'finished' || m.status === 'forfeit'
+                    ? scoreText(m.hostResult) + '  /  ' + scoreText(m.guestResult, m.status === 'forfeit')
+                    : m.status === 'uncleared'
+                      ? ''
+                      : m.status === 'playing'
+                        ? '正在对局'
+                        : m.hostResult
+                          ? '出题成绩 ' + m.hostResult.score + ' 分'
+                          : '同盘挑战';
+            this.bind(
+                button,
+                caption,
+                () => {
+                    if (m.winner) return this.showRecord(m);
+                    return this.detail(m.id);
+                },
+                this.historyNicknames[index]
+            );
         });
         const prev = this.buttons[2],
             next = this.buttons[3];
@@ -313,6 +346,16 @@ export class FriendPkPanel extends Component {
             });
         if (!this.history.length) this.notice.string = this.historyInvite ? '还没有好友接招' : '暂无挑战记录';
     }
+    private outcome(m: PkMatch): string {
+        const own = m.role === 'guest' ? m.guestResult : m.hostResult;
+        if (own?.won === false || (m.status === 'forfeit' && m.role === 'guest')) return '挑战失败';
+        return m.winner === 'draw' ? '平局' : m.role === m.winner ? '你赢了' : '好友胜出';
+    }
+    private async showRecord(m: PkMatch): Promise<void> {
+        this.recordTitle.string = this.outcome(m);
+        this.recordDialog.active = true;
+        await this.showDuel(m, this.detailHome);
+    }
     private async create(source: PkSource): Promise<void> {
         if (!this.createKey) this.createKey = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2);
         const m = await createPk(source, this.createKey, this.owner);
@@ -332,7 +375,17 @@ export class FriendPkPanel extends Component {
     }
     private async present(m: PkMatch): Promise<void> {
         if (!isValid(this, true)) return;
+        if (this.mapHost && !m.opening && m.role !== 'visitor') {
+            await openFriendPk(this.mapHost, { level: m.level, result: m, owner: this.owner, invite: this.entry.invite });
+            return;
+        }
         this.clear(m.status === 'open');
+        if (this.mapHost && m.role === 'visitor' && m.status !== 'open') {
+            this.match = m;
+            this.envelope('这封邀请已结束');
+            this.bind(this.invitation.primary, '返回地图', () => { this.node.destroy(); });
+            return;
+        }
         this.match = m;
         this.title.string = '好友 PK · ' + names[m.status];
         const cached = this.cached();
@@ -340,7 +393,7 @@ export class FriendPkPanel extends Component {
             if (m.rules !== FRIEND_PK_VERSION) throw Error('请更新游戏后继续本场挑战');
             this.clockDelta = (m as PkMatch & { delta?: number }).delta ?? m.now - Date.now();
             sys.localStorage.setItem(this.cacheKey(), JSON.stringify({ ...m, delta: this.clockDelta }));
-            await this.battle(m);
+            await enterPkBattle(m, this.owner, this.clockDelta, this.mapHost);
             return;
         }
         if (cached?.id === m.id) sys.localStorage.removeItem(this.cacheKey());
@@ -349,8 +402,8 @@ export class FriendPkPanel extends Component {
         this.clockDelta = m.now - Date.now();
         this.tick();
         if (m.status === 'uncleared' && m.hostResult) {
-            this.title.string = '本局未通关';
-            this.info.string = this.report(m.hostResult);
+            this.title.string = '挑战失败';
+            this.intro.string = pkLevelTitle(m.level);
             this.bind(this.buttons[0], '返回活动', () => this.lobby());
             return;
         }
@@ -360,36 +413,70 @@ export class FriendPkPanel extends Component {
         }
         const participant = m.role !== 'visitor',
             done = m.status === 'finished' || m.status === 'forfeit';
-        const outcome = m.winner === 'draw' ? '平局' : m.winner === m.role ? '你赢了' : '你输了';
-        this.title.string = participant && done ? outcome : '好友 PK · ' + names[m.status];
-        [m.host, m.guest].forEach((p, i) => {
-            this.portraits[i].node.active = this.nicknames[i].node.active = !!p;
-            if (p) {
-                this.portraits[i].showPublic('boy', p.avatar);
-                this.nicknames[i].string = (i ? '接招 · ' : '发起 · ') + p.name;
-            }
-        });
+        this.title.string = participant && done ? '同盘战报' : '好友 PK · ' + names[m.status];
         const lines: string[] = m.otherDevice ? ['请回到开局设备继续这盘挑战。'] : [];
         const invitation = m.role === 'host' && !m.inviteId && !!m.hostResult;
         if (invitation) lines.push('已有 ' + (m.acceptedCount || 0) + ' 位好友接招');
-        if (m.status === 'expired') lines.push(m.hostResult || m.role === 'visitor' ? '接招时间已结束。' : '发起挑战已超时。');
+        if (m.status === 'expired')
+            lines.push(m.hostResult || m.role === 'visitor' ? '接招时间已结束。' : '发起挑战已超时。');
         if (m.status === 'forfeit') lines.push('接招方未在规定时间内完成。');
         if (participant && done) {
-            [m.hostResult, m.guestResult].forEach((score, i) => {
-                const label = this.resultStats[i];
-                label.node.active = true;
-                label.string = score ? this.report(score) : '超时';
-            });
-        } else if (m.hostResult) lines.push(this.report(m.hostResult));
+            this.title.string = this.outcome(m);
+            await this.showDuel(m, this.resultHome);
+            if (!isValid(this, true)) return;
+        } else if (m.hostResult) lines.push(m.hostResult.score + ' 分 · ' + m.hostResult.steps + ' 步');
         this.info.string = done ? '' : lines.filter(Boolean).join('\n');
         if (invitation) this.bind(this.buttons[1], '本场接招记录', () => this.lobby(m.id));
         if (participant && done)
-            this.bind(this.buttons[0], '再来一盘', () =>
-                this.create({ level: m.level.replace(/\d+$/, (n) => String(Number(n) + 1).padStart(3, '0')), rematch: m.id })
-            );
+            this.bind(this.buttons[0], '再来一局', () => playCurrentGardenLevel(() => isValid(this, true)));
         if (m.role === 'host' && m.inviteId) this.bind(this.buttons[2], '本场接招记录', () => this.lobby(m.inviteId));
         else this.bind(this.buttons[2], '挑战记录', () => this.lobby());
-        this.bind(this.buttons[3], '刷新', () => this.detail(m.id));
+        if (done && participant && m.inviteId && canSendPk(m)) {
+            const share = async () => {
+                if (usesPkWechatShare() && !this.shareImage)
+                    this.shareImage = await this.invitation.snapshot(this.scorecard);
+                await sharePk({ ...m, now: Date.now() + this.clockDelta }, this.shareImage);
+            };
+            this.bind(this.buttons[1], '分享战报', share);
+            if (usesPkWechatShare()) {
+                await this.refreshScorecard(m);
+            }
+        } else if (!done) this.bind(this.buttons[3], '刷新', () => this.detail(m.id));
+    }
+    private async showDuel(m: PkMatch, parent: Node): Promise<void> {
+        this.duelReport.setParent(parent);
+        this.duelReport.active = this.scorecard.active = true;
+        this.resultLevel.string = pkLevelTitle(m.level);
+        const gap = Math.abs((m.hostResult?.score || 0) - (m.guestResult?.score || 0));
+        const victor = m.winner === 'host' ? m.host : m.guest;
+        const bothCleared = m.hostResult?.won && m.guestResult?.won;
+        if (m.status === 'forfeit') this.reason.string = '接招超时';
+        else if (bothCleared) this.reason.string = gap ? (victor?.name || '胜者') + ' 领先 ' + gap + ' 分' : '双方同分';
+        else this.reason.string = '';
+        this.reason.node.parent!.active = !!this.reason.string;
+        const starter = await avatarSprite('boy').catch(() => undefined);
+        if (!isValid(this, true) || !parent.activeInHierarchy || this.duelReport.parent !== parent) return;
+        [m.host, m.guest].forEach((p, i) => {
+            const side = i === 0 ? 'host' : 'guest';
+            this.sides[i].show(m.winner, side);
+            this.roles[i].string = (i === 0 ? '发起方' : '接招方') + (m.winner === side ? ' · 胜出' : '');
+            this.portraits[i].node.active = this.nicknames[i].node.active = true;
+            this.portraits[i].showPublic('boy', p?.avatar || '', starter, () => {
+                if (parent === this.resultHome && usesPkWechatShare()) void this.refreshScorecard(m);
+            });
+            this.nicknames[i].string = p?.name || '接招好友';
+            const score = i ? m.guestResult : m.hostResult;
+            this.totals[i].string = scoreText(score, side === 'guest' && m.status === 'forfeit');
+            this.resultStats[i].show(score);
+        });
+    }
+    private async refreshScorecard(m: PkMatch): Promise<void> {
+        if (this.match !== m || !this.scorecard.activeInHierarchy) return;
+        const image = await this.invitation.snapshot(this.scorecard).catch(() => '');
+        if (!image || !isValid(this, true) || this.match !== m) return;
+        this.clearShare?.();
+        this.shareImage = image;
+        this.clearShare = useInvitationShare(pkShareCard(m, image));
     }
     private async showInvitation(m: PkMatch): Promise<void> {
         const view = this.invitation;
@@ -398,11 +485,12 @@ export class FriendPkPanel extends Component {
         if (!m.preview) throw Error('邀请棋盘暂时无法读取');
         const [notice] = await Promise.all([
             pkNotice(m, this.owner).catch(() => undefined),
-            view.showBoard(m.preview, m.host.name, this.audio)
+            view.showBoard(m.preview, m.host.name, this.audio, m.hostResult?.score)
         ]);
         if (!isValid(this, true)) return;
         const host = m.role === 'host';
-        const readyNote = host ? '好友可在 24 小时内接招' : '每人一次，接招后 30 分钟内完成';
+        view.heading.string = host ? '好友挑战书' : '你收到来自' + m.host.name + '的挑战';
+        const readyNote = host ? '好友可在 24 小时内接招' : '限玩一次 · 30 分钟 · 仅计 PK 战绩';
         view.note.string = readyNote;
         if (host) {
             this.hostInvitation(m, readyNote, notice);
@@ -413,15 +501,20 @@ export class FriendPkPanel extends Component {
             });
         }
         if (usesPkWechatShare()) {
-            try { await this.prepareShare(m); }
-            catch { view.note.string = '邀请图片暂未就绪，点击可重试'; }
+            try {
+                await this.prepareShare(m);
+            } catch {
+                view.note.string = '邀请图片暂未就绪，点击可重试';
+            }
         }
     }
     private hostInvitation(m: PkMatch, note: string, notify?: Awaited<ReturnType<typeof pkNotice>>): void {
         const view = this.invitation;
         view.heading.string = '好友挑战信';
         view.note.string = note;
-        this.bind(view.secondary, m.acceptedCount ? '已有 ' + m.acceptedCount + ' 位好友接招' : '查看接招记录', () => this.lobby(m.id));
+        this.bind(view.secondary, m.acceptedCount ? '已有 ' + m.acceptedCount + ' 位好友接招' : '查看接招记录', () =>
+            this.lobby(m.id)
+        );
         this.bind(view.primary, canSendPk(m) ? '发给好友' : '预览邀请', async () => {
             if (Date.now() + this.clockDelta >= m.inviteUntil) return this.detail(m.id);
             if (!canSendPk(m)) {
@@ -439,7 +532,12 @@ export class FriendPkPanel extends Component {
             if (notify) {
                 const status = await notify(() => sendPkToWechat(m, this.shareImage));
                 if (isValid(this, true) && this.match === m)
-                    view.note.string = status === 'registered' ? '已订阅本次挑战的一条战报' : status === 'retry' ? '战报提醒登记失败，可再次点发给好友' : note;
+                    view.note.string =
+                        status === 'registered'
+                            ? '已订阅本次挑战的一条战报'
+                            : status === 'retry'
+                              ? '战报提醒登记失败，可再次点发给好友'
+                              : note;
             } else {
                 await sharePk(m, this.shareImage);
                 view.note.string = note;
@@ -453,193 +551,9 @@ export class FriendPkPanel extends Component {
         this.clearShare?.();
         this.clearShare = useInvitationShare(pkShareCard(m, image));
     }
-    private report(s: PkScore): string {
-        return [(s.won ? '通关' : '未通关') + ' · ' + s.score + ' 分',
-            '用步 ' + s.steps + '　额外 +' + s.extra + '（用 ' + s.extraUsed + '）',
-            ...tools.filter(t => s.tools[t]).map(t => toolNames[t] + ' ×' + s.tools[t]),
-            ...(tools.some(t => s.tools[t]) ? [] : ['未使用道具'])].join('\n');
-    }
-    private async battle(m: PkMatch): Promise<void> {
-        const opening = m.opening!,
-            themeId = opening.level.split('.')[0] as ThemeId;
-        const journal = new FriendPkJournal(sys.localStorage, this.owner, m.id, opening);
-        const [common, theme] = await Promise.all([
-            adventureAssets.loadCommon(themeId, opening.definition.mechanic?.kind),
-            adventureAssets.theme(themeId, opening.palette)
-        ]);
-        if (!isValid(this, true)) return;
-        this.journal = journal;
-        this.theme = theme;
-        this.art = common.art;
-        this.boardSlot.active = true;
-        this.board = new BoardView(
-            this.boardSlot,
-            common.art,
-            common.feedback,
-            common.sounds,
-            this.audio,
-            () => new Vec3(),
-            () => this.boardSlot,
-            {
-                submit: (cells) => this.run(() => this.move({ kind: 'link', cells })),
-                hammer: (id) => this.run(() => this.move({ kind: 'hammer', cells: [id] })),
-                swap: (a, b) => this.run(() => this.move({ kind: 'hint', cells: [a, b] })),
-                selection: () => {},
-                mechanicHint: () => journal.game.hint()
-            }
-        );
-        const size = boardDimensions(opening.definition),
-            slot = this.boardSlot.getComponent(UITransform)!;
-        const fit = Math.min(
-            slot.width / (size.width + 2 * BOARD_EDGE_PADDING),
-            slot.height / (size.height + 2 * BOARD_EDGE_PADDING)
-        );
-        this.board.root.setScale(fit, fit, 1);
-        this.board.setArt(common.art);
-        this.board.feedback.setSound(loadPreferences(sys.localStorage).sound);
-        await this.draw();
-        this.tick();
-    }
-    private async draw(): Promise<void> {
-        const state = this.journal!.game.snapshot();
-        await this.board!.render(state, this.theme!);
-        if (!isValid(this, true)) return;
-        this.title.string = '好友 PK · 第 ' + Number(this.match!.level.split('.').pop()) + ' 关';
-        this.intro.string =
-            (state.status === 'ready' ? '剩余 ' + state.steps + ' 步' : state.status === 'won' ? '已通关' : '步数已用完') +
-            '　' +
-            state.score +
-            ' 分　金币 ' +
-            this.match!.balance!.coins;
-        const targets = boardGoals(state, this.theme!, this.art!);
-        this.goals.forEach((sprite, i) => {
-            const target = targets[i];
-            sprite.node.active = !!target;
-            if (target) {
-                sprite.spriteFrame = target.icon;
-                sprite.node.getComponentInChildren(Label)!.string = String(target.remaining);
-            }
-        });
-        this.battleButtons();
-        if (state.status === 'won' || this.journal!.finishing) await this.settle();
-    }
-    private async settle(): Promise<void> {
-        const j = this.journal!,
-            id = this.match!.id;
-        if (!j.finishing) j.finish();
-        this.battleButtons();
-        this.nextRetry = Date.now() + 15000;
-        const m = await pkRequest<PkMatch>('/' + id + '/finish', { moves: j.moves }, this.owner);
-        await this.present(m);
-    }
-    private battleButtons(): void {
-        const j = this.journal!,
-            m = this.match!;
-        for (const b of this.buttons) {
-            this.actions.delete(b);
-            b.node.active = false;
-        }
-        if (j.pending) {
-            this.bind(this.buttons[0], '同步上次操作', () => this.syncAction());
-            return;
-        }
-        if (this.timedOut()) {
-            this.bind(this.buttons[0], '查看结果', () => this.detail(m.id));
-            return;
-        }
-        const board = j.game.snapshot();
-        if (board.status !== 'ready') {
-            this.bind(this.buttons[0], j.finishing ? '重新提交成绩' : '结束本局', () => this.settle());
-            if (!j.finishing && board.status === 'lost' && !board.adSteps)
-                this.bind(this.buttons[1], '额外加步 +3', async () => {
-                    if (!(await watchPkExtra())) throw Error('未获得额外步数，可以稍后重试');
-                    j.begin('extra', 'steps', { kind: 'extra' });
-                    await this.syncAction();
-                });
-            return;
-        }
-        tools.forEach((t, i) => {
-            const count = m.balance!.inventory[t] || 0,
-                pack = BOOSTER_OFFERS[t];
-            this.bind(
-                this.buttons[i],
-                count ? toolNames[t] + ' ×' + count : '购买' + toolNames[t] + ' ' + pack.coins + '金',
-                async () => {
-                    if (!count) {
-                        this.buttons.forEach((b) => {
-                            b.node.active = false;
-                            this.actions.delete(b);
-                        });
-                        this.notice.string =
-                            '花费 ' + pack.coins + ' 金币，购买 ' + pack.amount + ' 个' + toolNames[t] + '？';
-                        this.bind(this.buttons[0], '确认购买', async () => {
-                            j.begin('buy', t);
-                            await this.syncAction();
-                        });
-                        this.bind(this.buttons[1], '返回棋盘', () => {
-                            this.battleButtons();
-                        });
-                        return;
-                    }
-                    if (t === 'shuffle') {
-                        await this.move({ kind: t });
-                        return;
-                    }
-                    this.armed = this.armed === t ? undefined : t;
-                    this.board!.setSwap(this.armed === 'hint');
-                    this.board!.setHammer(this.armed === 'hammer');
-                    this.notice.string =
-                        this.armed === 'hammer'
-                            ? '点选要敲碎的棋子'
-                            : this.armed === 'hint'
-                              ? '点选要交换的两个相邻棋子'
-                              : '';
-                }
-            );
-        });
-        if (j.game.canFinishExploration()) this.bind(this.buttons[3], '完成探索', () => this.move({ kind: 'explore' }));
-    }
-    private async move(move: PkMove): Promise<void> {
-        if (this.timedOut()) return this.detail(this.match!.id);
-        const j = this.journal!;
-        if (move.kind === 'hammer' || move.kind === 'hint' || move.kind === 'shuffle') {
-            j.begin('use', move.kind, move);
-            await this.syncAction();
-            return;
-        }
-        j.move(move);
-        await this.draw();
-    }
-    private async syncAction(): Promise<void> {
-        const j = this.journal!,
-            m = this.match!,
-            a = j.pending!.action;
-        try {
-            m.balance = await pkRequest('/' + m.id + '/actions', a, this.owner);
-        } catch (error) {
-            if (['pk_balance', 'pk_ended'].includes((error as { code: string }).code)) {
-                j.reject();
-                await this.detail(m.id);
-            }
-            throw error;
-        }
-        j.complete();
-        this.armed = undefined;
-        this.board!.setSwap(false);
-        this.board!.setHammer(false);
-        await this.draw();
-    }
-    private timedOut(): boolean {
-        const m = this.match;
-        return !!m && m.role === 'guest' && m.status === 'playing' && Date.now() + this.clockDelta >= m.playUntil;
-    }
     private tick = (): void => {
         const m = this.match;
         if (!m || this.historyScreen) return;
-        if (!this.busy && this.journal?.finishing && Date.now() >= this.nextRetry) {
-            this.run(() => this.settle());
-            return;
-        }
         if (m.status === 'open' && this.invitation.node.active) {
             if (Date.now() + this.clockDelta >= m.inviteUntil && !this.busy && this.invitation.primary.node.active) {
                 this.clearShare?.();
@@ -648,33 +562,10 @@ export class FriendPkPanel extends Component {
             }
             return;
         }
-        const deadline = m.status === 'open' ? m.inviteUntil : m.status === 'playing' ? m.playUntil : 0;
-        if (!deadline) {
-            this.clock.string = '';
-            return;
-        }
-        const sec = Math.max(0, Math.ceil((deadline - Date.now() - this.clockDelta) / 1000));
-        this.clock.string =
-            (m.status === 'open' ? '接招剩余 ' : '挑战剩余 ') +
-            Math.floor(sec / 3600) +
-            '时 ' +
-            Math.floor((sec % 3600) / 60) +
-            '分 ' +
-            (sec % 60) +
-            '秒';
-        if (!sec && this.journal) {
-            this.board?.setEnabled(false);
-            this.battleButtons();
-        }
     };
-    protected update(dt: number): void {
-        if (!this.busy) this.board?.advanceIdle(dt);
-    }
     protected onDestroy(): void {
+        this.stopInvites?.();
         this.clearShare?.();
         view.off('canvas-resize', this.layout, this);
-        this.board?.dispose();
-        reconcileIdleMapProgress();
-        this.closed?.();
     }
 }

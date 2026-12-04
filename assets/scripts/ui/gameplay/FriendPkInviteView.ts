@@ -21,6 +21,7 @@ export class FriendPkInviteView extends Component {
     @property(Sprite) landscape: Sprite = null!;
     @property(Label) heading: Label = null!;
     @property(Label) region: Label = null!;
+    @property(Label) stake: Label = null!;
     @property(Label) nickname: Label = null!;
     @property(Label) note: Label = null!;
     @property(Button) primary: Button = null!;
@@ -40,9 +41,10 @@ export class FriendPkInviteView extends Component {
         this.note.string = '';
     }
 
-    async showBoard(opening: PkOpening, host: string, audio: AudioSource): Promise<void> {
+    async showBoard(opening: PkOpening, host: string, audio: AudioSource, score?: number): Promise<void> {
         const key = JSON.stringify([opening.level, opening.seed, opening.definition, opening.palette]);
-        this.nickname.string = host ? host + ' 的挑战' : '我的挑战';
+        this.nickname.string = host || '我的挑战';
+        this.stake.string = score ? '挑战 '+score+' 分' : '一局定胜负';
         if (this.board && key === this.openingKey) return;
         const version = ++this.generation;
         const themeId = opening.level.split('.')[0] as ThemeId;
@@ -74,13 +76,13 @@ export class FriendPkInviteView extends Component {
         if (version === this.generation) this.openingKey = key;
     }
 
-    async snapshot(): Promise<string> {
+    async snapshot(target = this.card): Promise<string> {
         // Read in the draw callback while the WebGL back buffer still contains this frame.
         return new Promise((resolve, reject) => director.once(Director.EVENT_AFTER_DRAW, () => {
             try {
-                if (!isValid(this, true) || !this.card.activeInHierarchy) return resolve('');
+                if (!isValid(this, true) || !target.activeInHierarchy) return resolve('');
                 const surface = game.canvas as NativeCanvas;
-                const box = this.card.getComponent(UITransform)!;
+                const box = target.getComponent(UITransform)!;
                 let root: Node | null = this.node;
                 while (root && !root.getComponent(Canvas)) root = root.parent;
                 const camera = root?.getComponent(Canvas)?.cameraComponent;

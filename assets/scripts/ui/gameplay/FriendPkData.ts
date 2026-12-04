@@ -85,6 +85,15 @@ export function observePkInvitations(callback: () => void): () => void {
         if (listener === callback) listener = undefined;
     };
 }
+export function pendingPkInvitation(): string {
+    return pending;
+}
+
+// During a scene switch a newer onShow may already have replaced the invitation.
+export function keepPkInvitation(id: string): void {
+    pending ||= id;
+}
+
 export function takePkInvitation(): string {
     const id = pending;
     pending = '';
@@ -97,13 +106,24 @@ export async function pkNotice(match: PkMatch, owner: string) {
     if (client.current()?.player.id !== owner) return undefined;
     return preparePkNotice(wx(), client, match.id);
 }
+function publicInvite(match: PkMatch): string {
+    if (!match.inviteId) return match.id;
+    return match.targeted || match.now >= match.inviteUntil ? '' : match.inviteId;
+}
 export function pkShareCard(match: PkMatch, imageUrl: string) {
-    return { title: '这盘你会怎么连？来挑战我吧', query: 'friendPk=' + encodeURIComponent(match.id), imageUrl };
+    const level = Number(match.level.split('.').pop());
+    const target = publicInvite(match);
+    const points = match.hostResult?.score;
+    const title = match.inviteId ? '第'+level+'关同盘对决，'+(match.winner === 'draw' ? '这次打成了平手！' : (match.winner === 'host' ? match.host.name : match.guest?.name || '好友')+'胜出！')
+        : points ? '第'+level+'关我拿了'+points+'分，同一盘你能超我吗？' : '第'+level+'关，同一盘棋，你能赢我吗？';
+    return { title, query: target ? 'friendPk=' + encodeURIComponent(target) : '', imageUrl };
 }
 function browserInvitation(match: PkMatch) {
     const url = new URL(location.href);
-    url.searchParams.set('friendPk', match.id);
-    return { title: '来挑战我的这盘棋', url: url.href };
+    const target = publicInvite(match);
+    if (target) url.searchParams.set('friendPk', target);
+    else url.searchParams.delete('friendPk');
+    return { title: pkShareCard(match, '').title, url: url.href };
 }
 export function canSendPk(match: PkMatch): boolean {
     if (usesPkWechatShare()) return true;

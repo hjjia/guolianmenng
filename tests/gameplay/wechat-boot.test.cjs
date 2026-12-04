@@ -6,12 +6,18 @@ const vm = require('node:vm');
 
 const startupDirectory = process.env.WECHAT_BOOT_EXPORT || path.join(__dirname, '../../build-templates/wechatgame');
 const source = fs.readFileSync(path.join(startupDirectory, 'first-screen.js'), 'utf8');
+const logoMeta = path.join(__dirname, '../../assets/bundles/launch-ui/art/logo-guolianmeng.webp.meta');
+const { uuid: logoUuid } = JSON.parse(fs.readFileSync(logoMeta, 'utf8'));
+const logoPath = process.env.WECHAT_BOOT_EXPORT && !fs.existsSync(path.join(startupDirectory, 'logo.png'))
+    ? `assets/main/native/${logoUuid.slice(0, 2)}/${logoUuid}.png` : 'logo.png';
+const expectedArtwork = [logoPath, 'background.png', 'slogan.png'].sort();
 
 async function bootArtwork(missing = {}, stalledFrames = false) {
     const uploads = [], warnings = [];
     class Image {
         set src(url) {
             this.url = url;
+            if (process.env.WECHAT_BOOT_EXPORT) assert.ok(fs.existsSync(path.join(startupDirectory, url)), url);
             if (missing[url] === 'pending') return;
             queueMicrotask(() => {
                 if (missing[url] === 'error') this.onerror(Error(url));
@@ -44,14 +50,14 @@ async function bootArtwork(missing = {}, stalledFrames = false) {
 }
 
 test('WeChat boot uploads branding when available and continues without failing or stalled decoration', async () => {
-    assert.deepEqual(await bootArtwork(), { uploads: ['background.png', 'logo.png', 'slogan.png'], warnings: [] });
-    const result = await bootArtwork({ 'logo.png': 'pending', 'background.png': 'error' });
+    assert.deepEqual(await bootArtwork(), { uploads: expectedArtwork, warnings: [] });
+    const result = await bootArtwork({ [logoPath]: 'pending', 'background.png': 'error' });
     assert.deepEqual(result.uploads, []);
     assert.equal(result.warnings.length, 1);
 });
 
 test('a suspended splash animation does not delay the engine handoff', async () => {
-    assert.deepEqual(await bootArtwork({}, true), { uploads: ['background.png', 'logo.png', 'slogan.png'], warnings: [] });
+    assert.deepEqual(await bootArtwork({}, true), { uploads: expectedArtwork, warnings: [] });
 });
 
 async function runStartup({ failures = 0, stalledProject = false, stalledScene = false, stalledDraw = false } = {}) {

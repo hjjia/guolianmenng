@@ -1,3 +1,4 @@
+import type { BoardState } from '../../gameplay/model/BoardState';
 import { inlineAppleLesson } from '../../gameplay/levels/fruit/OrchardOpening';
 import { Label, Node, Sprite, UITransform, Vec3 } from 'cc';
 import { battleLessonKey } from '../../gameplay/application/BattleLessons';
@@ -183,14 +184,22 @@ export class GameplayHud {
     }
 
     update(profile: LocalPlayProfile, level: LocalLevel, theme: GameplayTheme, language: GameLanguage, height: number): void {
+        const run = profile.activeRun!;
+        this.renderBoard(run.board, level, theme, language, height, profile.wallet.coins, profile.inventory,
+            run.context.runId, run.context.starScores, swapGloveUnlocked(profile), !!battleLessonKey(level, profile));
+    }
+
+    renderBoard(board: BoardState,
+        level: LocalLevel, theme: GameplayTheme, language: GameLanguage, height: number,
+        coins: number, inventory: Pick<LocalPlayProfile['inventory'], 'hammer' | 'shuffle' | 'hint'>,
+        runId: string, starScores: readonly number[], gloveVisible: boolean, lesson: boolean, challenge?: string): void {
         const t = (key: Parameters<typeof gameText>[1], values?: Record<string, string | number>) => gameText(language, key, values);
-        const run = profile.activeRun!, board = run.board;
         this.background.spriteFrame = theme.background;
         this.title.string = level.side ? level.title[language] : t('level', { n: level.order }); this.subtitle.string = gardenWorld(level.worldId).name[language];
         if (level.fruit && !level.side) {
             const labels = language === 'en' ? { teaching: 'Learn', rest: 'Relaxed', normal: 'Normal', hard: 'Hard', trial: 'Trial' }
                 : { teaching: '教学', rest: '轻松', normal: '普通', hard: '困难', trial: '试炼' };
-            const difficulty=level.fruit.difficulty==='teaching'&&!battleLessonKey(level,profile)?'normal':level.fruit.difficulty;
+            const difficulty=level.fruit.difficulty==='teaching'&&!lesson?'normal':level.fruit.difficulty;
             this.subtitle.string += ' · ' + labels[difficulty];
         }
         if(level.companion){const labels=language==='en'?{normal:'Normal',hard:'Hard',trial:'Trial'}:{normal:'普通',hard:'困难',trial:'试炼'};
@@ -199,7 +208,8 @@ export class GameplayHud {
         const mechanicCaption = this.objectives.getChildByName('MechanicGoalCaption')!;
         mechanicCaption.active = board.mechanic?.kind !== 'brook-irrigation' && (board.objectives.length === 0 || board.bridge.energyMode === 'target-pieces');
         mechanicCaption.getComponent(Label)!.string = board.mechanic?.kind === 'forest-rescue' ? language === 'en' ? 'Collection / rescue' : board.objectives.length ? '收集目标／救回伙伴' : '救回伙伴' : board.mechanic?.kind === 'ocean-delivery' ? language === 'en' ? 'Pearls to deliver' : '送出珍珠' : language === 'en' ? 'Grow the bridge' : '生长目标';
-        this.coins.string = String(profile.wallet.coins);
+        if (challenge) this.subtitle.string = challenge;
+        this.coins.string = String(coins);
         this.moveTitle.string = t('moves'); this.moves.string = String(board.steps);
         this.moves.color = color(board.status === 'won' ? '#477E28' : board.steps <= 3 ? '#BB4027' : '#6C3414');
         // Serialized children are editor layout previews; hide them before rendering real goals.
@@ -214,9 +224,9 @@ export class GameplayHud {
         this.scoreText.string = String(board.score);
         for (const child of this.stars.children) child.active = false;
         this.stars.destroyAllChildren();
-        const earned = board.score > 0 ? 1 + Number(board.score >= run.context.starScores[0]) + Number(board.score >= run.context.starScores[1]) : 0;
+        const earned = board.score > 0 ? 1 + Number(board.score >= starScores[0]) + Number(board.score >= starScores[1]) : 0;
         for (let index = 0; index < 3; index++) star('ScoreStar_' + index, this.stars, (index - 1) * 43, 0, 16, index < earned);
-        this.bridgeView.render(board.bridge.energy,board.bridge.threshold,run.context.runId,!!board.bridgeRequired,language);
+        this.bridgeView.render(board.bridge.energy,board.bridge.threshold,runId,!!board.bridgeRequired,language);
         const presentation = mechanicPresentation(board.mechanic?.kind);
         const forestBridge = theme.definition.id === 'pet' && board.bridge.cells.length > 0 && !hasForestEnclosure(board);
         const mechanicMode = !!presentation && !forestBridge;
@@ -264,16 +274,16 @@ export class GameplayHud {
             guide.getChildByName('CrateRule')!.getComponent(Label)!.string = ice && !board.freezeIce ? language === 'en' ? 'Clear fruit on ice / specials' : '消除本格水果或特效命中' : language === 'en' ? 'Adjacent clears / specials' : '相邻消除或特效命中';
             guide.getChildByName('CrateHelp')!.getComponent(Label)!.string = language === 'en' ? 'One layer per move · Tap' : '每步最多一层 · 点击说明';
         }
-        const gloveVisible = swapGloveUnlocked(profile);
         if (this.toolNodes[0].active !== gloveVisible) {
             this.toolNodes[0].active = gloveVisible;
             this.layoutTools();
         }
-        this.toolStocks[0].string = profile.inventory.hint > 0 ? String(profile.inventory.hint) : '+'; this.toolStocks[1].string = String(profile.inventory.hammer); this.toolStocks[2].string = String(profile.inventory.shuffle);
+        this.toolStocks[0].string = inventory.hint > 0 ? String(inventory.hint) : '+'; this.toolStocks[1].string = String(inventory.hammer); this.toolStocks[2].string = String(inventory.shuffle);
         this.layout(height);
         this.fitBoard(board);
     }
 
+    setChallengeCaption(value: string): void { this.subtitle.string = value; }
     message(value: string): void { this.footer.string = value; this.toast.active = value.length > 0; }
     swapMode(enabled: boolean): void { this.toolViews[0]?.setSelected(enabled); }
     hammerMode(enabled: boolean): void {

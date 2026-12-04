@@ -1,5 +1,6 @@
-import { openFriendPk } from './FriendPkPanel';
-import { observePkInvitations, takePkInvitation } from './FriendPkData';
+import { openFriendPk } from './FriendPkNavigation';
+import type { FriendPkPanel } from './FriendPkPanel';
+import { observePkInvitations, pendingPkInvitation, takePkInvitation } from './FriendPkData';
 import { worldRouteFrontier, worldRouteLevelId } from '../../gameplay/levels/WorldRoutes';
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { gameStorage } from './GameAccountRuntime';
@@ -16,7 +17,7 @@ import { MapPageController } from './MapPageController';
 import { GardenMapController } from './GardenMapController';
 import { mapDestination } from './MapPageModel';
 import { saveGardenVisit } from './GardenMapModel';
-import { openShop, openBackpack, openCamp, ShopReturnContext, takeShopActivity } from './SceneNavigation';
+import { adventureAssets, openShop, openBackpack, openCamp, ShopReturnContext, takeShopActivity } from './SceneNavigation';
 import { MAP_PAGE_READY } from './MapUiEvents';
 import { ATLAS_LAYOUT_VERSION } from './AtlasMapModel';
 import { AtlasMapView } from './AtlasMapView';
@@ -28,7 +29,8 @@ export class MapFeaturesController extends Component {
     app!: LocalPlaySession;
     side: MapSideActionsView | null = null;
     panel: FeaturePanelView | null = null;
-    private stopInvites?:()=>void;
+    private stopInvites?: () => void;
+    private loadingInvitation = false;
     private version = 0;
     private orchardFromEvents = false;
     private alive = true;
@@ -84,17 +86,60 @@ export class MapFeaturesController extends Component {
     }
     private openReturnActivity(): void {
         if (!this.alive || !this.app || !this.isPageReady()) return;
-        if(this.node.getChildByName('FriendPkPanel'))return;
-        const invite=takePkInvitation();
-        if(invite){void this.openPk(invite);return;}
+        const letter = this.node.getChildByName('FriendPkPanel')?.getComponent('FriendPkPanel') as FriendPkPanel | null;
+        if (letter) {
+            if (pendingPkInvitation()) letter.openIncoming();
+            return;
+        }
+        if (pendingPkInvitation()) {
+            if (!this.loadingInvitation) void this.openMapInvitation();
+            return;
+        }
         const id = takeShopActivity(this.node.getComponent(GardenMapController) ? 'GardenMap' : 'AtlasMap');
         if (id) void this.open(id);
     }
-    private async openPk(invite?:string):Promise<void>{
-        const garden=this.node.getComponent(GardenMapController)?.gardenId||mapDestination(this.app.snapshot()).gardenId;
-        const level=worldRouteLevelId(garden,worldRouteFrontier(garden,this.app.snapshot()));
-        try{await openFriendPk(this.node,{level,invite},()=>{if(this.alive){this.refresh();this.scheduleOnce(()=>this.openReturnActivity(),0);}});}
-        catch{this.side?.notice('挑战资源暂未加载，请重试');}
+    private mapLevel(): string {
+        const profile = this.app.snapshot();
+        const garden = this.node.getComponent(GardenMapController)?.gardenId || mapDestination(profile).gardenId;
+        return worldRouteLevelId(garden, worldRouteFrontier(garden, profile));
+    }
+    private async openMapInvitation(): Promise<void> {
+        this.loadingInvitation = true;
+        try {
+            const prefab = await adventureAssets.acquirePrefab('dialog-ui', 'dialogs/FriendPkPanel');
+            if (!this.alive || !this.isPageReady() || !pendingPkInvitation()) {
+                prefab.decRef();
+                return;
+            }
+            const root = instantiate(prefab);
+            root.once(Node.EventType.NODE_DESTROYED, () => prefab.decRef());
+            const letter = root.getComponent('FriendPkPanel') as FriendPkPanel | null;
+            if (!letter) {
+                root.destroy();
+                throw new Error('挑战信组件未绑定');
+            }
+            letter.mountOnMap(this.node, takePkInvitation(), this.mapLevel());
+            this.node.addChild(root);
+        } catch (error) {
+            if (this.alive) this.side?.notice('挑战信暂未打开，可在好友 PK 中重试');
+            console.warn('[MapFeatures] invitation', error);
+        } finally {
+            this.loadingInvitation = false;
+        }
+    }
+    private async openPk(): Promise<void> {
+        if (pendingPkInvitation()) {
+            this.openReturnActivity();
+            return;
+        }
+        this.busy = true;
+        this.refresh(false);
+        try { await openFriendPk(this.node, { level: this.mapLevel() }); }
+        catch { if (this.alive) this.side?.notice('挑战资源暂未加载，请重试'); }
+        finally {
+            this.busy = false;
+            if (this.alive) this.refresh(false);
+        }
     }
     private origin(): ShopReturnContext {
         const garden = this.node.getComponent(GardenMapController);

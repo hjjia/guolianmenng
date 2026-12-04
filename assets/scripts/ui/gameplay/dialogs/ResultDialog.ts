@@ -1,4 +1,4 @@
-import { openFriendPk } from '../FriendPkPanel';
+import { openFriendPk } from '../FriendPkNavigation';
 import { isWorldRouteLevel } from '../../../gameplay/levels/WorldRoutes';
 import { reportOrchardBalance } from '../OrchardOpeningMetrics';
 import type { DialogRuntime } from '../DialogRuntime';
