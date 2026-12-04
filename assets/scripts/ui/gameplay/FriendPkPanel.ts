@@ -30,7 +30,7 @@ import { boardGoals } from './BoardGoals';
 import { confirmRankingProfile } from './GameAccountDialog';
 import { authenticateGameAccount, gameAccount, reconcileIdleMapProgress } from './GameAccountRuntime';
 import { watchPkExtra } from './PlatformAds';
-import { canSendPk, createPk, pkMessage, pkRequest, pkShareCard, sharePk, usesPkWechatShare } from './FriendPkData';
+import { canSendPk, createPk, pkMessage, pkNotice, pkRequest, pkShareCard, sharePk, sendPkToWechat, usesPkWechatShare } from './FriendPkData';
 import type { PkMatch, PkSource } from './FriendPkData';
 import type { GameplayTheme, GameplayUIArt } from './GameplayAssets';
 import type { ThemeId } from '../../themes/ThemeCatalog';
@@ -396,13 +396,16 @@ export class FriendPkPanel extends Component {
         this.envelope('正在准备棋盘…');
         if (m.rules !== FRIEND_PK_VERSION) throw Error('请更新游戏后查看挑战');
         if (!m.preview) throw Error('邀请棋盘暂时无法读取');
-        await view.showBoard(m.preview, m.host.name, this.audio);
+        const [notice] = await Promise.all([
+            pkNotice(m, this.owner).catch(() => undefined),
+            view.showBoard(m.preview, m.host.name, this.audio)
+        ]);
         if (!isValid(this, true)) return;
         const host = m.role === 'host';
         const readyNote = host ? '好友可在 24 小时内接招' : '每人一次，接招后 30 分钟内完成';
         view.note.string = readyNote;
         if (host) {
-            this.hostInvitation(m, readyNote);
+            this.hostInvitation(m, readyNote, notice);
         } else {
             this.bind(view.primary, '接受挑战', async () => {
                 if (await confirmRankingProfile(this.node, 'pk'))
@@ -414,7 +417,7 @@ export class FriendPkPanel extends Component {
             catch { view.note.string = '邀请图片暂未就绪，点击可重试'; }
         }
     }
-    private hostInvitation(m: PkMatch, note: string): void {
+    private hostInvitation(m: PkMatch, note: string, notify?: Awaited<ReturnType<typeof pkNotice>>): void {
         const view = this.invitation;
         view.heading.string = '好友挑战信';
         view.note.string = note;
@@ -425,7 +428,7 @@ export class FriendPkPanel extends Component {
                 view.heading.string = '邀请预览';
                 view.note.string = '微信小游戏中可直接选择好友发送';
                 view.secondary.node.active = false;
-                this.bind(view.primary, '返回邀请', () => this.hostInvitation(m, note));
+                this.bind(view.primary, '返回邀请', () => this.hostInvitation(m, note, notify));
                 return;
             }
             if (usesPkWechatShare() && !this.shareImage) {
@@ -433,8 +436,14 @@ export class FriendPkPanel extends Component {
                 view.note.string = '棋盘已就绪，轻点发给好友';
                 return;
             }
-            await sharePk(m, this.shareImage);
-            view.note.string = note;
+            if (notify) {
+                const status = await notify(() => sendPkToWechat(m, this.shareImage));
+                if (isValid(this, true) && this.match === m)
+                    view.note.string = status === 'registered' ? '已订阅本次挑战的一条战报' : status === 'retry' ? '战报提醒登记失败，可再次点发给好友' : note;
+            } else {
+                await sharePk(m, this.shareImage);
+                view.note.string = note;
+            }
         });
     }
     private async prepareShare(m: PkMatch): Promise<void> {

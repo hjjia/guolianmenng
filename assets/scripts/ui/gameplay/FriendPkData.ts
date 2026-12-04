@@ -1,3 +1,4 @@
+import { preparePkNotice, pkLaunchTarget, type NoticeWechat } from '../../gameplay/platform/gameapi/subscriptions';
 import type { PkOpening, PkScore, PkTool } from '../../gameplay/application/FriendPkRules';
 import { FRIEND_PK_VERSION } from '../../gameplay/application/FriendPkVersion';
 import { authenticateGameAccount, gameSyncStatus, refreshGameAccountAfterPk } from './GameAccountRuntime';
@@ -53,7 +54,7 @@ export function createPk(input: PkSource, key: string, owner: string): Promise<P
 interface ShareOptions {
     query?: Record<string, string>;
 }
-interface WechatShare {
+interface WechatShare extends NoticeWechat {
     getLaunchOptionsSync?(): ShareOptions;
     onShow?(cb: (options: ShareOptions) => void): void;
     shareAppMessage?(card: { title: string; query: string }): void;
@@ -66,8 +67,8 @@ export function installPkInvitations(): void {
     if (installed) return;
     installed = true;
     const received = (options?: ShareOptions) => {
-        const id = options?.query?.friendPk;
-        if (id && /^pk_[a-zA-Z0-9_-]{8,90}$/.test(id)) {
+        const id = pkLaunchTarget(options);
+        if (id) {
             pending = id;
             listener?.();
         }
@@ -90,6 +91,12 @@ export function takePkInvitation(): string {
     return id;
 }
 export function usesPkWechatShare(): boolean { return typeof wx()?.shareAppMessage === 'function'; }
+export async function pkNotice(match: PkMatch, owner: string) {
+    if (!wx()?.requestSubscribeMessage || match.role !== 'host') return undefined;
+    const {client} = await authenticateGameAccount();
+    if (client.current()?.player.id !== owner) return undefined;
+    return preparePkNotice(wx(), client, match.id);
+}
 export function pkShareCard(match: PkMatch, imageUrl: string) {
     return { title: '这盘你会怎么连？来挑战我吧', query: 'friendPk=' + encodeURIComponent(match.id), imageUrl };
 }
@@ -103,11 +110,15 @@ export function canSendPk(match: PkMatch): boolean {
     return typeof navigator !== 'undefined' && typeof navigator.share === 'function' &&
         (!navigator.canShare || navigator.canShare(browserInvitation(match)));
 }
+export function sendPkToWechat(match: PkMatch, imageUrl: string): void {
+    const host = wx();
+    if (!host?.shareAppMessage || !imageUrl) throw Error('棋盘邀请尚未就绪，请重试');
+    host.shareAppMessage(pkShareCard(match, imageUrl));
+}
 export async function sharePk(match: PkMatch, imageUrl: string): Promise<void> {
     const host = wx();
     if (host?.shareAppMessage) {
-        if (!imageUrl) throw Error('棋盘图片尚未准备好，请重试');
-        host.shareAppMessage(pkShareCard(match, imageUrl));
+        sendPkToWechat(match, imageUrl);
         return;
     }
     try {
