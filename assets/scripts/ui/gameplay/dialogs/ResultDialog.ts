@@ -21,9 +21,9 @@ export class ResultDialog {
         const eligible=!!run && !this.host.level.experience && !this.host.level.side && isWorldRouteLevel(this.host.level.id);
         const pkButton=ui.section.getChildByName('FriendPk');
         if(pkButton)pkButton.active=eligible;
-        if(pkButton && eligible && run) ui.button('FriendPk','邀好友挑战这盘',()=>{
+        if(pkButton && eligible && run) ui.button('FriendPk',this.host.preferences.language === 'en' ? 'Challenge friends' : '邀好友 PK',()=>{
             const level=this.host.level.id;
-            void openFriendPk(this.host.node,{level,source:{level,run:run.context.syncId||run.context.runId,seed:run.context.seed,definition:this.host.level.board}})
+            void openFriendPk(this.host.node,{level,source:{level,run:run.context.syncId||run.context.runId,seed:run.context.seed,definition:this.host.level.board},preview:{level,seed:run.context.seed,definition:this.host.level.board,palette:this.host.level.piecePalette}})
                 .catch(()=>this.host.message('挑战资源暂未加载，请重试'));
         });
         if (won) {
@@ -88,7 +88,7 @@ export class ResultDialog {
         ui.visible('BestScore', !hasRewards);
         if (!hasRewards) {
             const best = profile.levels[result.levelId]?.bestScore ?? profile.orchardRewards?.challenges[result.levelId]?.bestScore ?? result.score;
-            ui.text('RewardKind', result.discoveryReward ? (en ? 'Level record' : '本关记录') : (en ? 'No new rewards' : '本局无新增奖励'));
+            ui.text('RewardKind', '');
             ui.text('BestScore', best === result.score ? (en ? 'Personal best!' : '已达个人最高分')
                 : (en ? 'Best score  ' : '本关最高分  ') + best);
             return;

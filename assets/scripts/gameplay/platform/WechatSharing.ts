@@ -1,4 +1,4 @@
-interface WechatShareImage { imageUrl: string; imageUrlId: string; }
+interface WechatShareImage { imageUrl: string; imageUrlId?: string; }
 export interface WechatSharePayload extends WechatShareImage { title: string; query: string; }
 type ShareMenu = 'shareAppMessage' | 'shareTimeline';
 export interface WechatShareApi {
@@ -75,6 +75,14 @@ function shareRotation<T>(items: readonly T[]): () => T {
     };
 }
 
+let invitation: WechatSharePayload | undefined;
+
+/** The active invitation owns the native friend-menu card until its view closes. */
+export function useInvitationShare(card: WechatSharePayload): () => void {
+    invitation = card;
+    return () => { if (invitation === card) invitation = undefined; };
+}
+
 /** Native menu handlers and rotations survive scene changes. The SDK loads artwork directly from WeChat. */
 export function configureWechatSharing(host: WechatShareHost = globalThis as WechatShareHost): void {
     const api = host.wx;
@@ -85,7 +93,7 @@ export function configureWechatSharing(host: WechatShareHost = globalThis as Wec
     installed.set(api, state);
     if (!state.friend && typeof api.onShareAppMessage === 'function') {
         try {
-            api.onShareAppMessage(() => ({ title: state.friendTitle(), query: 'source=friend', ...state.friendImage() }));
+            api.onShareAppMessage(() => invitation ? { ...invitation } : { title: state.friendTitle(), query: 'source=friend', ...state.friendImage() });
             state.friend = true;
         } catch { /* Retry on the next scene. */ }
     }

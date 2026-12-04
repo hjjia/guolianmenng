@@ -23,6 +23,7 @@ export interface PkMatch {
     hostResult?: PkScore;
     guestResult?: PkScore;
     opening?: PkOpening;
+    preview?: PkOpening;
     balance?: PkBalance;
     now: number;
     inviteUntil: number;
@@ -71,6 +72,9 @@ export function installPkInvitations(): void {
             listener?.();
         }
     };
+    if (typeof location !== 'undefined' && /^https?:$/.test(location.protocol)) {
+        received({ query: { friendPk: new URL(location.href).searchParams.get('friendPk') || '' } });
+    }
     received(wx()?.getLaunchOptionsSync?.());
     wx()?.onShow?.(received);
 }
@@ -85,10 +89,26 @@ export function takePkInvitation(): string {
     pending = '';
     return id;
 }
-export function sharePk(match: PkMatch): void {
+export function usesPkWechatShare(): boolean { return typeof wx()?.shareAppMessage === 'function'; }
+export function pkShareCard(match: PkMatch, imageUrl: string) {
+    return { title: '这盘你会怎么连？来挑战我吧', query: 'friendPk=' + encodeURIComponent(match.id), imageUrl };
+}
+export async function sharePk(match: PkMatch, imageUrl: string): Promise<string> {
     const host = wx();
-    if (!host?.shareAppMessage) throw Error('请在微信小游戏中分享邀请');
-    host.shareAppMessage({ title: '我刚打完这盘，来同一盘挑战我吧！', query: 'friendPk=' + encodeURIComponent(match.id) });
+    if (host?.shareAppMessage) {
+        if (!imageUrl) throw Error('棋盘图片尚未准备好，请重试');
+        host.shareAppMessage(pkShareCard(match, imageUrl));
+        return '';
+    }
+    const url = new URL(location.href);
+    url.searchParams.set('friendPk', match.id);
+    try {
+        await navigator.clipboard.writeText(url.href);
+        return '邀请链接已复制';
+    } catch {
+        window.prompt('复制这场挑战的链接', url.href);
+        return '';
+    }
 }
 export function pkMessage(error: unknown): string {
     const code = (error as { code?: string })?.code;

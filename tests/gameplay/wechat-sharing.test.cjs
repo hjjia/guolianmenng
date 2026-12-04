@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert/strict');
-const { configureWechatSharing, WECHAT_SHARE_TITLES, WECHAT_SHARE_IMAGES } = require('../../temp/gameplay-tests/gameplay/platform/WechatSharing.js');
+const { configureWechatSharing, useInvitationShare, WECHAT_SHARE_TITLES, WECHAT_SHARE_IMAGES } = require('../../temp/gameplay-tests/gameplay/platform/WechatSharing.js');
 const { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } = require('../../temp/gameplay-tests/gameplay/application/LocalPlaySession.js');
 const { LOCAL_CAMPAIGN } = require('../../temp/gameplay-tests/gameplay/levels/LocalLevelCatalog.js');
 function sdk(overrides = {}) {
@@ -9,6 +9,21 @@ function sdk(overrides = {}) {
         showShareMenu(options) { calls.menus.push(options); }, ...overrides };
     return { api, calls };
 }
+
+test('the visible PK card supplies the friend menu with its board and expires when its view closes', () => {
+    const { api, calls } = sdk();
+    configureWechatSharing({ wx: api });
+    const first = { title: '同盘挑战', query: 'friendPk=pk_one', imageUrl: 'wxfile://one.png' };
+    const next = { ...first, query: 'friendPk=pk_two', imageUrl: 'wxfile://two.png' };
+    const closeFirst = useInvitationShare(first);
+    assert.deepEqual(calls.friendPayload(), first);
+    const closeNext = useInvitationShare(next);
+    closeFirst();
+    assert.deepEqual(calls.friendPayload(), next);
+    assert.notEqual(calls.timelinePayload().imageUrl, next.imageUrl);
+    closeNext();
+    assert.equal(calls.friendPayload().query, 'source=friend');
+});
 
 test('friend cards rotate three paired WeChat covers across scenes independently from the square Moments cover', () => {
     const { api, calls } = sdk();

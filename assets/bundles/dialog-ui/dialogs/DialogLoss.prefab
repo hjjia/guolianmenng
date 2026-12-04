@@ -1617,7 +1617,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -254,
+      "y": -226,
       "z": 0
     },
     "_lrot": {
@@ -3152,7 +3152,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -18,
+      "y": -4,
       "z": 0
     },
     "_lrot": {
@@ -3292,7 +3292,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -64,
+      "y": -45,
       "z": 0
     },
     "_lrot": {
@@ -3659,7 +3659,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": -134,
-      "y": -64,
+      "y": -45,
       "z": 0
     },
     "_lrot": {
@@ -3887,7 +3887,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 134,
-      "y": -64,
+      "y": -45,
       "z": 0
     },
     "_lrot": {
@@ -4121,7 +4121,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -145,
+      "y": -115,
       "z": 0
     },
     "_lrot": {
@@ -5234,7 +5234,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": -122,
-      "y": -352,
+      "y": -367,
       "z": 0
     },
     "_lrot": {
@@ -5410,8 +5410,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 84,
-      "height": 84
+      "width": 74,
+      "height": 74
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -5528,8 +5528,8 @@
     },
     "_lpos": {
       "__type__": "cc.Vec3",
-      "x": 122,
-      "y": -352,
+      "x": 114,
+      "y": -367,
       "z": 0
     },
     "_lrot": {
@@ -5755,8 +5755,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 154,
-      "height": 48
+      "width": 206,
+      "height": 54
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -5980,8 +5980,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 220,
-      "height": 64
+      "width": 224,
+      "height": 62
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -6299,8 +6299,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 380,
-      "height": 84
+      "width": 405,
+      "height": 80
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -6419,8 +6419,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 436,
-      "height": 104
+      "width": 423,
+      "height": 88
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -8002,7 +8002,7 @@
     "_lpos": {
       "__type__": "cc.Vec3",
       "x": 0,
-      "y": -429,
+      "y": -304,
       "z": 0
     },
     "_lrot": {
@@ -8042,8 +8042,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 306,
-      "height": 66
+      "width": 366,
+      "height": 73
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -8212,8 +8212,8 @@
     },
     "_contentSize": {
       "__type__": "cc.Size",
-      "width": 278,
-      "height": 52
+      "width": 348,
+      "height": 65
     },
     "_anchorPoint": {
       "__type__": "cc.Vec2",
@@ -8245,11 +8245,11 @@
       "b": 44,
       "a": 255
     },
-    "_string": "邀好友挑战这盘",
+    "_string": "好友 PK",
     "_horizontalAlign": 1,
     "_verticalAlign": 1,
-    "_actualFontSize": 29,
-    "_fontSize": 29,
+    "_actualFontSize": 32,
+    "_fontSize": 32,
     "_fontFamily": "Ma Shan Zheng",
     "_lineHeight": 37,
     "_overflow": 2,
