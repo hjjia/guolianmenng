@@ -73,16 +73,17 @@ if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and bu
         }
         // A client can still return to the map while the old backend has no PK endpoints.
         await page.route(
-            api + '/**/friend-pk?offset=*',
+            api + '/**/friend-pk/history/*',
             (route) => route.fulfill({ status: 404, json: { error: { code: 'not_found' } } }),
             { times: 1 }
         );
         await activities();
-        assert.ok(await page.evaluate(() => pkTest.panel().notice.string));
+        assert.equal(await page.evaluate(() => pkTest.panel().notice.string), '挑战暂未开放或邀请已失效');
         await page.evaluate(() => pkTest.click(pkTest.panel().close));
         await page.waitForFunction(() => !pkTest.panel());
         assert.deepEqual(await main(), before);
         await activities();
+        assert.equal(await page.evaluate(() => pkTest.panel().notice.string), '暂无挑战记录');
         await page.evaluate(() => pkTest.click(pkTest.panel().buttons[0]));
         await page.waitForFunction(() => pkTest.panel()?.board && !pkTest.panel().busy);
         await capture('board');
@@ -169,6 +170,37 @@ if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and bu
         });
         await page.waitForFunction(() => !!window.receivedCard);
         assert.equal(await page.evaluate(() => receivedCard.query), 'friendPk=' + id);
+        // The isolated development provider has one account. Exercise the real empty list first,
+        // then supply two opponent reports to check row navigation in the built Cocos panel.
+        const clickButton = async (i) => {
+            await page.evaluate((n) => pkTest.click(pkTest.panel().buttons[n]), i);
+            await waitPanel();
+        };
+        await clickButton(1);
+        assert.equal(await page.evaluate(() => pkTest.panel().notice.string), '还没有好友接招');
+        await clickButton(0);
+        const shared = await page.evaluate(() => pkTest.panel().match);
+        const opponents = ['小林', '小陈'].map((name, index) => ({
+            ...shared, id: 'duel_ui_' + index, inviteId: id, guest: { name, avatar: '' },
+            status: index ? 'playing' : 'finished', playUntil: shared.now + 1800000,
+            ...(index ? {} : { guestResult: report, winner: 'draw' })
+        }));
+        await page.route(api + '/**/friend-pk/' + id + '/challengers/0',
+            route => route.fulfill({ json: { data: { records: opponents, hasMore: false } } }));
+        await page.route(api + '/**/friend-pk/duel_ui_*', route =>
+            route.fulfill({ json: { data: opponents.find(m => route.request().url().endsWith(m.id)) } }));
+        await clickButton(1);
+        assert.deepEqual(await page.evaluate(() => pkTest.panel().historyNicknames.slice(0, 2).map(l => l.string)),
+            ['小林  已完成', '小陈  挑战中']);
+        for (let i = 0; i < opponents.length; i++) {
+            await page.evaluate((n) => pkTest.click(pkTest.panel().items[n]), i);
+            await waitPanel();
+            assert.equal(await page.evaluate(() => pkTest.panel().match.id), opponents[i].id);
+            assert.equal(await page.evaluate(() => pkTest.panel().nicknames[1].string), '接招 · ' + opponents[i].guest.name);
+            await clickButton(2);
+        }
+        await clickButton(0);
+        assert.equal(await page.evaluate(() => pkTest.panel().match.id), id);
         await page.evaluate(() => pkTest.click(pkTest.panel().close));
         await page.waitForFunction(() => !pkTest.panel());
         await page.evaluate(async () => {

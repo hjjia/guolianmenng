@@ -8,6 +8,9 @@ export interface PkBalance {
     inventory: Record<PkTool, number>;
 }
 export interface PkMatch {
+    inviteId?: string;
+    acceptedCount?: number;
+    targeted?: boolean;
     otherDevice?: boolean;
     id: string;
     rules: string;
@@ -95,7 +98,7 @@ export function pkMessage(error: unknown): string {
         pk_opening_changed: '这盘使用旧版棋盘，可以从活动页发起新局',
         pk_profile: '请先授权微信头像和昵称',
         pk_balance: '道具或金币不足',
-        pk_unavailable: '邀请已结束或已有人接招',
+        pk_unavailable: '邀请未开放或已结束',
         pk_ended: '本次挑战已结束',
         pk_device: '请回到开局设备继续挑战',
         pk_writer: '请在开局设备同步游戏进度后重试',
