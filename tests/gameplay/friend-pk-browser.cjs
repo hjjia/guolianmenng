@@ -35,14 +35,16 @@ if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and bu
             const cc = await System.import('cc');
             window.pkTest = {
                 cc,
-                runtime: System.get('chunks:///_virtual/GameAccountRuntime.ts'),
                 get: (name) => cc.director.getScene()?.getComponentInChildren(name),
                 panel: () => cc.director.getScene()?.getComponentInChildren('FriendPkPanel'),
                 click: (b) => b.node.emit(cc.Button.EventType.CLICK)
             };
         });
         await page.waitForFunction(() => pkTest.get('LaunchScreen')?.ready);
-        await page.evaluate(() => pkTest.runtime.authenticateGameAccount().then(() => true));
+        await page.evaluate(async () => {
+            pkTest.runtime = await System.import('chunks:///_virtual/GameAccountRuntime.ts');
+            await pkTest.runtime.authenticateGameAccount();
+        });
     };
     const waitPanel = () => page.waitForFunction(() => pkTest.panel() && !pkTest.panel().busy);
     async function tapAction(kind) {
@@ -306,6 +308,31 @@ if (!api || !url) throw Error('Use the isolated friend-pk-browser backend and bu
             await page.touchscreen.tap(195, 420);
         }
         await page.waitForFunction(() => pkTest.get('GameplayScreen').controller.rewards.rewardNodes.size === 0);
+        const resultButtons = await page.evaluate(() => {
+            const ui = pkTest.get('GameplayScreen').controller.dialogs.content;
+            return ['FriendPk', 'NextLevel'].map(action => {
+                const node = ui.actionNode(action);
+                const box = node.getComponent(pkTest.cc.UITransform).getBoundingBox();
+                return { row: node.parent.uuid, left: box.xMin, right: box.xMax, centerY: box.center.y, height: box.height };
+            });
+        });
+        const [inviteButton, nextButton] = resultButtons;
+        assert.equal(inviteButton.row, nextButton.row);
+        assert.ok(inviteButton.right < nextButton.left, 'separate victory button hit areas');
+        assert.ok(Math.abs(inviteButton.centerY - nextButton.centerY) < 2);
+        assert.ok(Math.abs(inviteButton.height - nextButton.height) < 3);
+        const solo = await page.evaluate(async () => {
+            const ui = pkTest.get('GameplayScreen').controller.dialogs.content;
+            const next = ui.actionNode('NextLevel'), face = ui.find('NextFace');
+            ui.visible('FriendPk', false);
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+            const bounds = next.getComponent(pkTest.cc.UITransform).getBoundingBox();
+            const faceWidth = face.getComponent(pkTest.cc.UITransform).width * face.scale.x;
+            ui.visible('FriendPk', true);
+            return { center: bounds.center.x, width: bounds.width, faceWidth };
+        });
+        assert.ok(Math.abs(solo.center) < 1 && solo.width > nextButton.right - nextButton.left);
+        assert.ok(Math.abs(solo.width - solo.faceWidth) < 2, 'single continuation button stretches with its hit area');
         await capture('main-result');
         // An older backend can still display the real board and return the player to their result.
         await page.route(api + '/**/friend-pk', route => route.fulfill({ status: 404, json: { error: { code: 'not_found' } } }), { times: 1 });

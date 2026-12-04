@@ -18,15 +18,20 @@ export class ResultDialog {
         const won = result.outcome === 'won', panel = this.host.openDialog('result', won ? 760 : 700, won ? 'win' : 'loss'), ui = this.host.dialogs.content;
         ui.prepare({ rating: won ? result.stars : 0 });
         this.host.dialogs.title(panel, 'ResultTitle', this.host.level.experience&&won?'体验完成':this.host.t(won ? 'win' : 'lose'));
-        const eligible=won && !!run && !this.host.level.experience && !this.host.level.side && isWorldRouteLevel(this.host.level.id);
-        const pkButton=ui.section.getChildByName('FriendPk');
-        if(pkButton)pkButton.active=eligible;
-        if(pkButton && eligible && run) ui.button('FriendPk',this.host.preferences.language === 'en' ? 'Invite friends' : '邀请好友',()=>{
-            const level=this.host.level.id;
-            void openFriendPk(this.host.node,{level,source:{level,run:run.context.syncId||run.context.runId,seed:run.context.seed,definition:this.host.level.board},preview:{level,seed:run.context.seed,definition:this.host.level.board,palette:this.host.level.piecePalette}})
-                .catch(()=>this.host.message('挑战资源暂未加载，请重试'));
-        });
         if (won) {
+            const level = this.host.level;
+            const canInvite = !!run && !level.experience && !level.side && isWorldRouteLevel(level.id);
+            ui.visible('FriendPk', canInvite);
+            if (run && canInvite) {
+                ui.button('FriendPk', this.host.preferences.language === 'en' ? 'Invite friends' : '邀好友挑战', () => {
+                    const opening = { level: level.id, seed: run.context.seed, definition: level.board };
+                    void openFriendPk(this.host.node, {
+                        level: level.id,
+                        source: { ...opening, run: run.context.syncId || run.context.runId },
+                        preview: { ...opening, palette: level.piecePalette }
+                    }).catch(() => this.host.message('挑战资源暂未加载，请重试'));
+                });
+            }
             ui.visible('ExperienceScenery', !!this.host.level.experience);
             ui.text('ScoreHeading', this.host.preferences.language === 'en' ? 'Your score' : '本局得分');
             ui.text('ScoreValue', result.score);
