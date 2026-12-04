@@ -1,4 +1,4 @@
-import { _decorator, Button, Component, game, instantiate, isValid, Label, Layout, Node, ScrollView, UITransform, view } from 'cc';
+import { _decorator, Button, Component, game, instantiate, isValid, Label, Layout, Node, ScrollView, UITransform, Vec3, view, Widget } from 'cc';
 import { GardenRankRow } from './GardenRankRow';
 import { gardenRanking, rankNotice } from './GardenRankingData';
 import type { GardenRankBoard, RankGarden, RankMetric } from './GardenRankingData';
@@ -11,6 +11,9 @@ const metrics: RankMetric[] = ['stars', 'clears'];
 
 @ccclass('GardenRankingPage')
 export class GardenRankingPage extends Component {
+    @property(UITransform) screenBackdrop: UITransform = null!;
+    @property(UITransform) headerFill: UITransform = null!;
+    @property(UITransform) footerFill: UITransform = null!;
     @property([Button]) tabs: Button[] = [];
     @property([Node]) selectedTabs: Node[] = [];
     @property([Button]) metricTabs: Button[] = [];
@@ -37,10 +40,25 @@ export class GardenRankingPage extends Component {
     private leaving = false;
 
     private readonly layout = (): void => {
-        layoutSafePage(this.node, 'Background');
+        layoutSafePage(this.node, this.screenBackdrop.node.name);
+        const screen = this.screenBackdrop;
+        this.extendFill(this.headerFill, screen.height * (1 - screen.anchorY));
+        this.extendFill(this.footerFill, -screen.height * screen.anchorY);
         this.listLayout.updateLayout(true);
         this.bindVisibleRows();
     };
+
+    // Each solid band is anchored at the list-facing edge. The artwork stays at that edge
+    // while the base colour continues under the device notch or home indicator.
+    private extendFill(fill: UITransform, screenEdgeY: number): void {
+        const screen = this.screenBackdrop;
+        const edge = screen.convertToWorldSpaceAR(new Vec3(0, screenEdgeY));
+        const withinBar = fill.node.parent!.getComponent(UITransform)!.convertToNodeSpaceAR(edge);
+        const { y, z } = fill.node.position;
+        fill.node.setPosition(withinBar.x, y, z);
+        fill.setContentSize(screen.width, Math.abs(withinBar.y - y));
+        fill.node.getComponentsInChildren(Widget).forEach(widget => widget.updateAlignment());
+    }
 
     protected onLoad(): void {
         const origin = rankingOrigin();

@@ -442,6 +442,39 @@ const url = process.env.COCOS_GAMEPLAY_URL || 'http://127.0.0.1:8779/';
                 };
             });
             const initial = await snapshot();
+            // The device insets protect controls while the painted bands extend to the glass edges.
+            for (const phone of [{ width: 390, height: 844 }, { width: 375, height: 667 }]) {
+                await page.setViewportSize(phone);
+                const bounds = await page.evaluate(async () => {
+                    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                    const r = f.scene().getComponentInChildren('GardenRankingPage');
+                    const cc = f.cc, size = cc.view.getVisibleSize(), scale = size.height / innerHeight;
+                    f.originalSafeArea ||= cc.sys.getSafeAreaRect;
+                    cc.sys.getSafeAreaRect = () => new cc.Rect(0, 34 * scale, size.width, size.height - 81 * scale);
+                    accountFixture.safeTop = 76;
+                    r.layout();
+                    const box = node => node.getComponent(cc.UITransform).getBoundingBoxToWorld();
+                    const top = box(r.headerFill.node), bottom = box(r.footerFill.node);
+                    return {
+                        gaps: [size.height - top.yMax, bottom.yMin, top.xMin, size.width - top.xMax,
+                            bottom.xMin, size.width - bottom.xMax],
+                        backFromTop: (size.height - box(r.back.node).yMax) / scale,
+                        backRight: box(r.back.node).xMax / scale,
+                        personalFromBottom: r.mine.nickname.node.worldPosition.y / scale
+                    };
+                });
+                assert.ok(bounds.gaps.every(gap => Math.abs(gap) < 1), 'header and footer reach all screen edges');
+                assert.ok(bounds.backFromTop >= 47 && bounds.backRight < phone.width - 98 &&
+                    bounds.personalFromBottom > 34, 'navigation and personal rank clear the notch, capsule and home indicator: ' + JSON.stringify(bounds));
+                if (phone.height === 844) await page.screenshot({ path: output + 'garden-ranking-safe-area.png' });
+            }
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.evaluate(async () => {
+                accountFixture.safeTop = 0;
+                f.cc.sys.getSafeAreaRect = f.originalSafeArea;
+                await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                f.scene().getComponentInChildren('GardenRankingPage').layout();
+            });
             assert.equal(initial.name,'果园小伙伴');
             assert.equal(initial.score,'27 星'); assert.equal(initial.rank,'2');
             assert.equal(initial.winner,'拾光小满'); assert.ok(initial.max > 0); assert.ok(Math.abs(initial.offset)<2);
