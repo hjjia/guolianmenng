@@ -18,11 +18,11 @@ const values=new Map(),disk={getItem:key=>values.get(key)||null,setItem:(key,val
  console.log('settlement',app.settlement());assert.equal(app.settlement()?.outcome,'won');
  await cloud.flush();
  const before=app.snapshot();assert.ok(await app.transact(()=>app.purchaseOffer('hint.single',before.features.purchaseSequence,{version:2,coins:90})));
- const bought=app.snapshot();assert.equal(bought.wallet.coins,before.wallet.coins-90);assert.equal(bought.inventory.hint,4);
+ const bought=app.snapshot();assert.equal(bought.wallet.coins,before.wallet.coins-90);assert.equal(bought.inventory.hint,before.inventory.hint+1);
  await cloud.flush();
  values.clear();const restoredAccount=await DevelopmentAccount.connect({enabled:true,environment:'development',baseUrl:api,gameCode:'guolianmeng',identity:'cloudtest'},disk);await restoredAccount.signIn();
  cloud=new CloudPlayTransactions(restoredAccount.client,disk);await cloud.connect();app=new LocalPlaySession(cloud.storage,LOCAL_CAMPAIGN);
- assert.equal(app.snapshot().wallet.coins,bought.wallet.coins);assert.equal(app.snapshot().inventory.hint,4);assert.equal(app.snapshot().levels['fruit.intro.001'].clears,1);assert.equal(app.snapshot().activeRun,null);
+ assert.equal(app.snapshot().wallet.coins,bought.wallet.coins);assert.equal(app.snapshot().inventory.hint,bought.inventory.hint);assert.equal(app.snapshot().levels['fruit.intro.001'].clears,1);assert.equal(app.snapshot().activeRun,null);
  // Crash before sending a command, followed by a deployment rejecting that old
  // rule fingerprint: preserve evidence and allow the next login to recover.
  const snapshotKey=[...values.keys()].find(key=>key.endsWith(':snapshot'));
