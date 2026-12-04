@@ -1,4 +1,5 @@
 import { rankNotice } from './GardenRankingData';
+import { confirmRankingProfile } from './GameAccountDialog';
 import { openGardenRanking, takeRankBattleReturn } from './SceneNavigation';
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { PLAYER_IDENTITY_CHANGED, gameStorage, observeGameSync, reconcileIdleMapProgress } from './GameAccountRuntime';
@@ -64,10 +65,13 @@ export class GardenMapController extends Component implements CommonDialogContex
         this.remember();
         this.busy = true;
         try {
+            if (!await confirmRankingProfile(this.node) || !this.alive) return;
             await openGardenRanking({ scene: 'GardenMap', theme: theme === 'pet' ? 'forest' : theme,
                 gardenId: this.gardenId, mapVersion: this.layoutVersion, offset: this.mapView?.getComponent(ScrollView)?.getScrollOffset().y || 0 });
         } catch {
-            if (this.alive) { this.busy = false; this.message('暂时无法打开排行榜'); }
+            if (this.alive) this.message('暂时无法打开排行榜，请重试');
+        } finally {
+            if (this.alive) { this.busy = false; this.refreshView(); }
         }
     };
     private readonly checkRankReminder = async (): Promise<void> => {

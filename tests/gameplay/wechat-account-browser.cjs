@@ -60,6 +60,7 @@ const url = process.env.COCOS_GAMEPLAY_URL || 'http://127.0.0.1:8779/';
                     const [garden, , metric = 'stars'] = route.split('/');
                     if (route.endsWith('/reminder')) data = { kind: '', rank: 0, gain: 0 };
                     else {
+                        f.boardRequests = (f.boardRequests || 0) + 1;
                         const nicknames = ['拾光小满', f.profile.display_name, '橘子汽水', '山间来信', '海盐泡芙', '青禾', '一棵栗子树', '晚风', '枫叶红了', '胖松鼠', '小岛', '稻香', '听雨', '茶茶'];
                         const costumes = ['girl', 'boy', 'orchard-guardian-girl', 'forest-ranger-boy', 'ocean-warden-girl', 'girl', 'boy', 'forest-ranger-girl'];
                         const scoreField = metric === 'clears' ? 'cleared_levels' : 'stars';
@@ -169,7 +170,7 @@ const url = process.env.COCOS_GAMEPLAY_URL || 'http://127.0.0.1:8779/';
         await page.waitForFunction(() => !f.scene().getComponentsInChildren('DialogSkinFrame').some(frame => frame.node.activeInHierarchy));
     }
     async function verifyProfileAuthorization() {
-        // Profile authorization belongs exclusively to the personal page.
+        // Opening the personal page allows an explicit profile update.
         await page.evaluate(()=>localStorage.clear()); await init();
         await page.waitForFunction(()=>System.get('chunks:///_virtual/GameAccountRuntime.ts').gameAccountAuthenticated());
         await enterMap();
@@ -374,7 +375,28 @@ const url = process.env.COCOS_GAMEPLAY_URL || 'http://127.0.0.1:8779/';
         if (process.argv.includes('--ranking-only')) {
             await init(); await enterMap();
             await page.evaluate(()=>{accountFixture.fullRanking=true;});
-            await tap('RankEntry');
+            const openRankingPrompt = async () => {
+                await tap('RankEntry');
+                await page.waitForFunction(() => f.dialog()?.titleLabel.string === '排行榜资料' && accountFixture.native.some(button => button.active));
+            };
+            await openRankingPrompt();
+            assert.match(await page.evaluate(() => f.dialog().statusLabel.string), /其他玩家/);
+            await tap('AccountClose');
+            await page.waitForFunction(() => !f.dialog() && !f.map()?.busy);
+            await openRankingPrompt();
+            await tap('AuthorizeWechatProfile');
+            await page.waitForFunction(() => !f.dialog() && !f.map()?.busy);
+            assert.equal(await page.evaluate(() => accountFixture.puts), 0);
+            await openRankingPrompt();
+            const grant = () => page.evaluate(() => {
+                accountFixture.nextNativeResult = {userInfo:{nickName:'果园小伙伴',avatarUrl:'https://wx.qlogo.cn/test/132'}};
+            });
+            await page.evaluate(() => { accountFixture.saveFailed = true; });
+            await grant(); await tap('AuthorizeWechatProfile');
+            await page.waitForFunction(() => f.dialog()?.statusLabel.string.includes('未保存'));
+            assert.equal(await page.evaluate(() => accountFixture.boardRequests || 0), 0);
+            await page.evaluate(() => { accountFixture.saveFailed = false; });
+            await grant(); await tap('AuthorizeWechatProfile');
             await page.waitForFunction(() => f.scene().getComponentInChildren('GardenRankingPage')?.board?.mine?.rank === 2);
             const snapshot = () => page.evaluate(() => {
                 const r = f.scene().getComponentInChildren('GardenRankingPage');
@@ -386,7 +408,7 @@ const url = process.env.COCOS_GAMEPLAY_URL || 'http://127.0.0.1:8779/';
                 };
             });
             const initial = await snapshot();
-            assert.equal(initial.name,'旅人7ab239');
+            assert.equal(initial.name,'果园小伙伴');
             assert.equal(initial.score,'27 星'); assert.equal(initial.rank,'2');
             assert.equal(initial.winner,'拾光小满'); assert.ok(initial.max > 0); assert.ok(Math.abs(initial.offset)<2);
             await page.screenshot({path:output+'garden-ranking.png'});
@@ -453,6 +475,10 @@ const url = process.env.COCOS_GAMEPLAY_URL || 'http://127.0.0.1:8779/';
             await tap('MetricTab0');
             await page.waitForFunction(()=>f.scene().getComponentInChildren('GardenRankingPage')?.board?.metric==='stars');
             await tap('Back'); await page.waitForFunction(()=>f.mapReady()); assert.equal(await page.evaluate(()=>f.map().gardenId),'chapter.fruit.intro');
+            const prompts = await page.evaluate(() => accountFixture.native.length);
+            await tap('RankEntry');
+            await page.waitForFunction(() => !!f.scene().getComponentInChildren('GardenRankingPage')?.board);
+            assert.equal(await page.evaluate(() => accountFixture.native.length), prompts, 'a saved WeChat profile enters without a new prompt');
             assert.deepEqual(errors,[]);console.log('领奖台、50 人触屏滚动、固定个人名次、切榜回顶、单人和双人居中、空榜与屏幕适配通过');return;
         }
         if (process.argv.includes('--profile-only')) {

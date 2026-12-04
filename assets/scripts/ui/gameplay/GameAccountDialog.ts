@@ -1,6 +1,6 @@
-import { _decorator, Button, Component, instantiate, isValid, Label, Layout, Node, Prefab, UITransform, view } from 'cc';
+import { _decorator, Button, Component, instantiate, isValid, Label, Layout, Node, Prefab, sys, UITransform, view } from 'cc';
 import { NativeUserButton } from '../../gameplay/platform/gameapi/wechat';
-import { ensureGameAccount, authenticateGameAccount, accountMessage, GameAccount, developmentLoginAvailable, gameSyncStatus, gameAccountAuthenticated, observeGameSync, showAccountDiagnostics } from './GameAccountRuntime';
+import { ensureGameAccount, authenticateGameAccount, accountMessage, GameAccount, developmentLoginAvailable, gameAccount, gameSyncStatus, gameAccountAuthenticated, observeGameSync, showAccountDiagnostics } from './GameAccountRuntime';
 import { loadAssetBundle } from './AssetBundleLoader';
 import { currentScreenInsets } from './SafeAreaLayout';
 import { DialogSkinFrame } from './DialogSkinFrame';
@@ -8,14 +8,39 @@ import { wechatProfileButtonRect } from './WechatProfileButton';
 import { PlayerAvatarPicker } from './PlayerAvatarPicker';
 const { ccclass, property } = _decorator;
 
-export async function openGameAccount(parent: Node, continued: () => void = () => {}): Promise<void> {
+async function loadAccountDialog(parent: Node): Promise<GameAccountDialog | null> {
     const bundle = await loadAssetBundle('dialog-ui');
     const prefab = await new Promise<Prefab>((resolve, reject) => bundle.load('dialogs/DialogAccount', Prefab, (error, value) => error || !value ? reject(error || new Error('Account dialog asset missing')) : resolve(value)));
-    if (!isValid(parent, true)) return;
+    if (!isValid(parent, true)) return null;
     const node = instantiate(prefab); node.active = false; node.parent = parent;
     const dialog = node.getComponent(GameAccountDialog);
     if (!dialog) { node.destroy(); throw new Error('GameAccountDialog binding missing'); }
-    dialog.continued = continued; node.active = true;
+    return dialog;
+}
+
+export async function openGameAccount(parent: Node, continued: () => void = () => {}): Promise<void> {
+    const dialog = await loadAccountDialog(parent);
+    if (!dialog) return;
+    dialog.continued = continued;
+    dialog.node.active = true;
+}
+
+export async function confirmRankingProfile(parent: Node): Promise<boolean> {
+    if (sys.platform !== sys.Platform.WECHAT_GAME && gameAccount()?.mode !== 'wechat') return true;
+    const account = gameAccountAuthenticated() ? gameAccount()! : await authenticateGameAccount();
+    const player = account.client.current();
+    if (account.mode !== 'wechat' || !player) return false;
+    const profile = player.profileLoaded ? player.profile : await account.client.readProfile();
+    if (profile.source === 'wechat') return true;
+    const dialog = await loadAccountDialog(parent);
+    if (!dialog) return false;
+    return new Promise(resolve => {
+        dialog.rankingResult = saved => {
+            const current = account.client.current();
+            resolve(saved && current?.player.id === player.player.id && current.profile.source === 'wechat');
+        };
+        dialog.node.active = true;
+    });
 }
 
 /** Cocos owns the visible layout; the native WeChat authorization hit area follows it. */
@@ -38,6 +63,7 @@ export class GameAccountDialog extends Component {
     @property(Button) privacyButton: Button | null = null;
     @property({ min: 0 }) safeMargin = 24;
     continued: () => void = () => {};
+    rankingResult?: (saved: boolean) => void;
     private account: GameAccount | null = null;
     private native: NativeUserButton | null = null;
     private alive = true;
@@ -73,7 +99,7 @@ export class GameAccountDialog extends Component {
         const saved = value?.profile.source === 'wechat';
         const confirmed = this.justSaved && saved && authenticated;
         const choosing = !!saved && !preview && !confirmed && !this.busy;
-        if (this.titleLabel) this.titleLabel.string = choosing ? '换头像' : preview ? '开发者账号' : authenticated ? '微信资料' : '微信账号';
+        if (this.titleLabel) this.titleLabel.string = this.rankingResult ? '排行榜资料' : choosing ? '换头像' : preview ? '开发者账号' : authenticated ? '微信资料' : '微信账号';
         this.avatarPicker.node.active = choosing;
         this.profileConfirmation!.active = !!confirmed;
         if (confirmed) this.confirmationDetail!.string = value!.profile.display_name;
@@ -87,19 +113,20 @@ export class GameAccountDialog extends Component {
         this.loginButton!.interactable = !this.busy;
         this.continueButton!.interactable = true;
         this.privacyButton!.interactable = !this.busy;
-        this.continueLabel!.string = '继续游戏';
+        this.continueLabel!.string = this.rankingResult ? '返回地图' : '继续游戏';
         const caption = this.authorizeButton!.node.getComponentInChildren(Label);
         if (caption) caption.string = this.operation === 'profile' ? '正在保存…' : saved ? '更新微信头像昵称' : '授权微信头像昵称';
         this.statusLabel!.string = this.operation === 'login' ? '正在连接账号并同步游戏数据…' : this.operation === 'profile' ? '正在同步微信头像和昵称…'
             : preview ? value ? '已连接本地后台，当前使用开发身份' : '连接开发后台，使用默认开发者账号'
+                : this.rankingResult ? '授权后即可查看排名。其他玩家会在榜上看到你的微信头像和昵称。'
                 : saved ? '点选头像，昵称和头像框会保留' : authenticated ? '授权后，在地图和我的旅程显示头像和昵称' : '连接账号后可设置头像昵称，当前可继续游戏';
         const sync = gameSyncStatus();
         const issue = loginError ?? sync.code;
-        if (!this.busy && (issue || sync.conflicts)) {
+        if (!this.busy && !this.rankingResult && (issue || sync.conflicts)) {
             if (showAccountDiagnostics()) {
                 this.statusLabel!.string = issue ? accountMessage(issue) : `已恢复确认进度，${sync.conflicts} 项离线冲突记录已保留`;
             }
-        } else if (!this.busy && sync.pending) this.statusLabel!.string = '游戏进度已保存在本机，联网后会自动同步';
+        } else if (!this.busy && sync.pending && !this.rankingResult) this.statusLabel!.string = '游戏进度已保存在本机，联网后会自动同步';
         this.layout();
         if (!this.authorizeButton!.node.activeInHierarchy) this.clearNative();
         else if (!this.busy) this.mountNative();
@@ -131,6 +158,7 @@ export class GameAccountDialog extends Component {
         return wechatProfileButtonRect(this.authorizeButton!.node);
     }
     private showProfileSaved(): void {
+        if (this.rankingResult) { this.close(true); return; }
         this.operation = null;
         this.justSaved = true;
         this.render();
@@ -143,6 +171,7 @@ export class GameAccountDialog extends Component {
         try { this.native = this.account.createProfileButton(rect, status => {
             if (!this.alive) return;
             if (status === 'saved') { this.showProfileSaved(); return; }
+            if (status === 'denied' && this.rankingResult) { this.finish(); return; }
             this.operation = null; this.clearNative(); this.render();
             this.statusLabel!.string = status === 'denied' ? '已取消授权，可稍后再来设置' : '头像昵称未保存，可重试或稍后设置';
             if (status === 'denied') { try { this.account!.client.skipProfilePrompt(); } catch { this.statusLabel!.string = '设置未能保存，可先继续游戏'; } }
@@ -163,8 +192,15 @@ export class GameAccountDialog extends Component {
     }
     private clearNative(): void { this.native?.destroy(); this.native = null; this.bounds = ''; }
     private finish(): void {
+        this.close(false);
+    }
+    private close(saved: boolean): void {
         if (!this.alive) return;
-        const action = this.continued; this.node.active = false; this.node.destroy(); action();
+        const result = this.rankingResult;
+        this.rankingResult = undefined;
+        this.node.active = false; this.node.destroy();
+        if (result) result(saved);
+        else this.continued();
     }
     private openPrivacy(): void { if (this.account?.mode === 'wechat') this.account.openPrivacy(); }
     private readonly layout = (): void => {
@@ -183,6 +219,7 @@ export class GameAccountDialog extends Component {
     };
     protected onDisable(): void { this.alive = false; this.revision++; this.clearNative(); this.stopObservingSync?.(); }
     protected onDestroy(): void {
+        this.rankingResult?.(false);
         this.alive = false; this.revision++; this.clearNative(); this.stopObservingSync?.();
         if (this.frame?.closeRoot && isValid(this.frame.closeRoot, true)) this.frame.closeRoot.off(Node.EventType.TOUCH_END, this.finish, this);
         view.off('canvas-resize', this.layout, this);
