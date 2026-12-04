@@ -63,23 +63,61 @@ export function gravitySegments(board: BoardState): CellState[][] {
     return segments;
 }
 
+/** Every piece in the gesture must match the starting kind, including specials. */
+export function canAppendLink(board: BoardState, path: readonly CellId[], id: CellId): boolean {
+    const cell = getCell(board, id);
+    if (!cell?.active || !cell.piece || cell.obstacle || cell.fixture || cell.cargo || isFrozen(board, cell) || path.includes(id)) return false;
+    if (!path.length) return true;
+    return cell.piece.kind === getCell(board, path[0])?.piece?.kind && areAdjacent(board, path[path.length - 1], id);
+}
+
 /** Find a legal path, not merely a connected set; hints and deadlock checks share this rule. */
 export function findConnection(board: BoardState, minimum = 3): CellId[] | null {
     if (minimum < 1) return null;
-    const walk = (path: CellId[], kind: string): CellId[] | null => {
+    const walk = (path: CellId[]): CellId[] | null => {
         if (path.length >= minimum) return path;
         for (const next of neighbors(board, path[path.length - 1])) {
-            if (next.piece?.kind !== kind || path.includes(next.id)) continue;
-            const result = walk([...path, next.id], kind);
+            if (!canAppendLink(board, path, next.id)) continue;
+            const result = walk([...path, next.id]);
             if (result) return result;
         }
         return null;
     };
     for (const cell of board.cells) {
-        if (cell.active && cell.piece && !isFrozen(board, cell)) {
-            const path = walk([cell.id], cell.piece.kind);
+        if (canAppendLink(board, [], cell.id)) {
+            const path = walk([cell.id]);
             if (path) return path;
         }
     }
     return null;
+}
+
+/** Samples a legal three-piece gesture without consuming the board's refill RNG. */
+export function idleConnection(board: BoardState, mechanicPath: readonly CellId[] = [], random = Math.random): CellId[] | null {
+    if (board.status !== 'ready') return null;
+    const targets = board.objectives.filter(goal => goal.remaining > 0).map(goal => goal.kind);
+    const obstacles = board.cells.filter(cell => cell.obstacle || isFrozen(board, cell));
+    const weights = new Map<CellId, number>();
+    for (const cell of board.cells) {
+        const nearObstacle = obstacles.some(other => Math.abs(cell.row - other.row) + Math.abs(cell.col - other.col) === 1);
+        weights.set(cell.id, Number(!!cell.piece && targets.includes(cell.piece.kind)) + Number(nearObstacle || !!cell.cover)
+            + Number(mechanicPath.includes(cell.id)) + Number(!!cell.piece?.effect));
+    }
+    let best = -1;
+    let choices: CellId[][] = [];
+    for (const middle of board.cells) {
+        if (!canAppendLink(board, [], middle.id)) continue;
+        const adjacent = neighbors(board, middle.id).filter(cell => canAppendLink(board, [middle.id], cell.id));
+        for (let i = 0; i < adjacent.length; i++) {
+            const first = adjacent[i].id;
+            for (let j = i + 1; j < adjacent.length; j++) {
+                const end = adjacent[j].id;
+                const path = [first, middle.id, end];
+                const priority = path.reduce((sum, id) => sum + weights.get(id)!, 0);
+                if (priority > best) { choices = []; best = priority; }
+                if (priority === best) choices.push(path);
+            }
+        }
+    }
+    return choices.length ? choices[Math.floor(random() * choices.length)] : null;
 }

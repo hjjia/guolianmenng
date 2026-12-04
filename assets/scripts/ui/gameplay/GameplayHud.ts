@@ -1,6 +1,7 @@
+import { inlineAppleLesson } from '../../gameplay/levels/fruit/OrchardOpening';
 import { Label, Node, Sprite, UITransform, Vec3 } from 'cc';
 import { battleLessonKey } from '../../gameplay/application/BattleLessons';
-import { LocalPlayProfile } from '../../gameplay/application/LocalPlaySession';
+import { LocalPlayProfile, swapGloveUnlocked } from '../../gameplay/application/LocalPlaySession';
 import { gardenWorld } from '../../gameplay/levels/WorldCatalog';
 import { LocalLevel } from '../../gameplay/levels/LocalLevelCatalog';
 import { GameplayTheme, GameplayUIArt } from './GameplayAssets';
@@ -47,12 +48,13 @@ export class GameplayHud {
     private toolStocks: Label[] = [];
 
     private toolNodes: Node[] = [];
+    private toolCenters: Vec3[] = [];
     private toolViews: BattleBoosterView[] = [];
     private toolsEnabled = true;
 
 
     constructor(canvas: Node, private art: GameplayUIArt,
-        private readonly actions: { pause: () => void; hint: () => void; hammer: () => void; shuffle: () => void; bridge: () => void; finish: () => void }) {
+        private readonly actions: { pause: () => void; swap: () => void; hammer: () => void; shuffle: () => void; bridge: () => void; finish: () => void }) {
         this.root = uiNode('GameplayHUD', canvas, 720, 1280);
         this.background = picture('GardenBackground', this.root, null, 720, 1280);
         this.background.node.setSiblingIndex(0);
@@ -104,18 +106,19 @@ export class GameplayHud {
         const goalsCaption=this.objectives.getChildByName('GoalsCaption');if(goalsCaption)goalsCaption.active=false;
         this.boosters = uiNode('BoosterTray', this.root, 664, 138);
         containedPicture('TrayArtwork',this.boosters,art.battleTray,664,138).node.setSiblingIndex(0);
-        ['HintTool', 'HammerTool', 'ShuffleTool'].forEach((name, index) => {
+        ['SwapTool', 'HammerTool', 'ShuffleTool'].forEach((name, index) => {
             const node = uiNode(name, this.boosters, 120, 112, (index - 1) * (580 / 3), 0);
             const glow=uiNode('SelectionGlow',node,114,108);glow.active=false;
             const icon=containedPicture('ToolIcon', node, [art.hint, art.hammer, art.shuffle][index], 99).node;
             this.toolNodes.push(node);
+            this.toolCenters.push(node.position.clone());
             const badge = uiNode('StockBadge', node, 32, 32, 35, 33);
             const label = text('ToolStock', badge, '', 0, 1, 19, 30, '#FFF5D6');
             this.toolStocks.push(label);
             const view = node.getComponent(BattleBoosterView) || node.addComponent(BattleBoosterView);
             view.configure(icon, badge, label, glow, art.presentation.id);
             this.toolViews.push(view);
-            pressable(node, () => { if(!this.toolsEnabled)return; this.toolFeedback(index); [actions.hint, actions.hammer, actions.shuffle][index](); });
+            pressable(node, () => { if(!this.toolsEnabled)return; this.toolFeedback(index); [actions.swap, actions.hammer, actions.shuffle][index](); });
         });
         this.layoutTools();
         this.toast = uiNode('TransientMessage', this.root, 610, 42); this.toast.active = false;
@@ -124,16 +127,19 @@ export class GameplayHud {
         const legacyCancel = this.root.getChildByName('CancelHammer');
         if (legacyCancel) legacyCancel.active = false;
     }
-    /** New tools join the same four-slot tray; icon size and hit areas stay fixed. */
-    layoutTools():void{
-        const nodes=this.boosters.children.filter(node=>node.active&&node.name.endsWith('Tool'));
-        if(nodes.length>4)throw new Error('Battle tool tray supports at most four tools');
-        nodes.forEach((node,index)=>node.setPosition((index-(nodes.length-1)/2)*580/nodes.length,0));
+    /** Center the two early tools between their editor-authored slots. */
+    private layoutTools(): void {
+        this.toolNodes.forEach((node, index) => {
+            const slot = this.toolCenters[index], previous = this.toolCenters[index - 1];
+            const x = !this.toolNodes[0].active && previous ? (slot.x + previous.x) / 2 : slot.x;
+            node.setPosition(x, slot.y, slot.z);
+        });
     }
     setArt(art:GameplayUIArt):void{
         if(this.art===art)return;
+        this.toolNodes.forEach((node, index) => node.setPosition(this.toolCenters[index]));
         this.dispose();clearGeneratedUI(this.root);
-        this.toolNodes=[];this.toolViews=[];this.toolStocks=[];
+        this.toolNodes=[];this.toolCenters=[];this.toolViews=[];this.toolStocks=[];
         this.art=art;this.build();
     }
 
@@ -233,7 +239,18 @@ export class GameplayHud {
             const target = board.objectives.find(goal => goal.remaining > 0) || board.objectives[0];
             for (const sprite of collection.getChildByName('Pieces')!.getComponentsInChildren(Sprite))
                 sprite.spriteFrame = theme.pieces[target.kind].normal;
-            collection.getChildByName('CollectionRule')!.getComponent(Label)!.string = t('collectionLinkHint');
+            const opening = inlineAppleLesson(level);
+            const title = collection.getChildByName('OpeningGoal')!;
+            title.active = opening;
+            collection.getChildByName('Pieces')!.active = !opening;
+            collection.getChildByName('Link')!.active = !opening;
+            const rule = collection.getChildByName('CollectionRule')!.getComponent(Label)!;
+            if (opening) {
+                const first = board.turn === 0;
+                const key = first ? 'openingAppleGoal' : 'openingApplesLeft';
+                title.getComponent(Label)!.string = t(key, { n: target.remaining });
+                rule.string = t(first ? 'openingAppleDrag' : 'openingAppleBend');
+            } else rule.string = t('collectionLinkHint');
         }
         pressable(device, this.actions.bridge, !collectMode && !optional);
         guide.active = crateMode;
@@ -247,18 +264,24 @@ export class GameplayHud {
             guide.getChildByName('CrateRule')!.getComponent(Label)!.string = ice && !board.freezeIce ? language === 'en' ? 'Clear fruit on ice / specials' : '消除本格水果或特效命中' : language === 'en' ? 'Adjacent clears / specials' : '相邻消除或特效命中';
             guide.getChildByName('CrateHelp')!.getComponent(Label)!.string = language === 'en' ? 'One layer per move · Tap' : '每步最多一层 · 点击说明';
         }
+        const gloveVisible = swapGloveUnlocked(profile);
+        if (this.toolNodes[0].active !== gloveVisible) {
+            this.toolNodes[0].active = gloveVisible;
+            this.layoutTools();
+        }
         this.toolStocks[0].string = profile.inventory.hint > 0 ? String(profile.inventory.hint) : '+'; this.toolStocks[1].string = String(profile.inventory.hammer); this.toolStocks[2].string = String(profile.inventory.shuffle);
         this.layout(height);
         this.fitBoard(board);
     }
 
     message(value: string): void { this.footer.string = value; this.toast.active = value.length > 0; }
+    swapMode(enabled: boolean): void { this.toolViews[0]?.setSelected(enabled); }
     hammerMode(enabled: boolean): void {
         this.toolViews[1]?.setSelected(enabled);
     }
     setToolAvailability(enabled:boolean):void{this.toolsEnabled=enabled;}
     private toolFeedback(index:number):void{
-        if(index===1)return;
+        if(index!==2)return;
         this.toolViews[index]?.flash();
     }
     get bridgeEffectTarget():Node {return this.bridgeView.artwork;}

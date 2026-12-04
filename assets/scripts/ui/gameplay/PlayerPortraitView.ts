@@ -56,6 +56,8 @@ function releasePhoto(url: string, request: PhotoRequest): void {
 export class PlayerPortraitView extends Component {
     @property(Sprite) portrait: Sprite = null!;
     @property(Sprite) roundPhoto: Sprite = null!;
+    @property({ type: Sprite, tooltip: '地图圆框内的装扮头像，可在 Prefab 中调整透明留白的裁切。' })
+    maskedCostume: Sprite | null = null;
     private key = '';
     private url = '';
     private request?: PhotoRequest;
@@ -81,7 +83,12 @@ export class PlayerPortraitView extends Component {
         const assign = (frame: SpriteFrame | null, remote: boolean): void => {
             this.portrait.spriteFrame = frame;
             this.roundPhoto.spriteFrame = remote ? frame : null;
-            const masked = remote && !frameId;
+            this.roundPhoto.node.active = remote;
+            if (this.maskedCostume) {
+                this.maskedCostume.spriteFrame = remote ? null : frame;
+                this.maskedCostume.node.active = !remote;
+            }
+            const masked = !frameId && (remote || !!this.maskedCostume);
             this.roundPhoto.node.parent!.active = masked;
             applyAvatarFrame(this.portrait, frameId);
             if (masked) this.portrait.enabled = false;

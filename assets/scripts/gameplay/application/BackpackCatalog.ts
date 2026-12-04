@@ -17,7 +17,7 @@ const avatars: readonly (ItemInfo & { avatar: StarterAvatar })[] = [
     { id: 'avatar.girl', avatar: 'girl', name: { zh: '女孩', en: 'Girl' }, description: { zh: '陪伴你探索三园的旅人头像。', en: 'A companion for your adventures across the gardens.' } },
 ];
 const tools: readonly (ItemInfo & { tool: InventoryId })[] = [
-    { id: 'tool.hint', tool: 'hint', name: { zh: '灵光提示', en: 'Hint' }, description: { zh: '在关卡中点亮一条可连接的路线。', en: 'Reveals a possible connection during a level.' } },
+    { id: 'tool.hint', tool: 'hint', name: { zh: '换位手套', en: 'Swap Glove' }, description: { zh: '通关三个主线关后，可交换两颗相邻棋子，不消耗步数。', en: 'After three main clears, swap two neighboring pieces without spending a move.' } },
     { id: 'tool.hammer', tool: 'hammer', name: { zh: '探索锤子', en: 'Hammer' }, description: { zh: '在关卡中选择一格，敲除其中的棋子。', en: 'Removes a piece from a cell you choose during a level.' } },
     { id: 'tool.shuffle', tool: 'shuffle', name: { zh: '重新排列', en: 'Shuffle' }, description: { zh: '在关卡中重新排列棋子，寻找新的连线。', en: 'Rearranges the pieces to create new connections during a level.' } },
 ];

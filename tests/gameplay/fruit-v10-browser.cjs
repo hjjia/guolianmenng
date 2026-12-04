@@ -63,12 +63,13 @@ const directory = 'temp/gameplay-checks/fruit-v10/browser/'; fs.mkdirSync(direct
         }
         await page.evaluate(() => {
             const profile=f.b().app.snapshot();profile.inventory.hint=0;profile.wallet.coins=500;
+            for (const n of [1,2,3]) profile.levels['fruit.intro.00'+n] = {clears:1,bestScore:400,bestStars:2};
             f.cc.sys.localStorage.setItem('guolianmeng.playtest.v1',JSON.stringify(profile));f.b().refreshView();
         });
         const beforePurchase=await inspect();
-        await tap(page,'HintTool');await page.waitForFunction(()=>f.b().dialogs.kind==='shop');
+        await tap(page,'SwapTool');await page.waitForFunction(()=>f.b().dialogs.kind==='shop');
         await page.waitForTimeout(350);
-        await page.screenshot({path:directory+'battle-hint-shop.png'});
+        await page.screenshot({path:directory+'battle-glove-shop.png'});
         const singlePrice=SHOP_OFFERS.find(offer=>offer.id==='hint.single').coins;
         assert.ok((await page.evaluate(()=>f.b().dialogs.content.find('SinglePurchase').getComponentInChildren(f.cc.Label).string)).includes(String(singlePrice)));
         await tap(page,'BuySingleHint');await page.waitForFunction(()=>f.b().dialogs.kind==='none');

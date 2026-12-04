@@ -69,18 +69,6 @@ for(const theme of ['Fruit','Forest','Ocean'])edit('assets/bundles/garden-map-ui
     if(!node._active&&!view.journey&&!label._string)return false;
     node._active=false;label._string='';view.journey=null;return true;
 });
-edit('assets/bundles/dialog-ui/dialogs/DialogWin.prefab',ui=>{
-    if(find(ui,'JourneyGoal')>=0)return false;
-    for(const section of ui.d.filter(o=>o.__type__==='cc.Node'&&/^Content_win_/.test(o._name||''))){
-        const root=ui.d.indexOf(section);
-        const label=ui.label('JourneyGoal',root,'旅途纪念 · 晨露初遇 1/10\n再首通9关收录纪念',500,62,0,-206,23,'#75502F');
-        ui.d[label.c]._enableWrapText=true;ui.d[label.c]._lineHeight=29;
-        for(const r of section._children){const n=ui.d[r.__id__];if(n._name==='Next')n._lpos.y=-291;if(n._name==='Replay'||n._name==='ReturnMap')n._lpos.y=-378;}
-    }
-    const view=ui.d.find(o=>o.__type__===script('DialogContentView'));
-    view.sectionHeights=view.sectionHeights.map(height=>height+44);
-    return true;
-});
 edit('assets/bundles/growth-ui/prefabs/CampHomePage.prefab',ui=>{
     if(find(ui,'FirstJourney')>=0){
         const section=ui.d[find(ui,'FirstJourney')];

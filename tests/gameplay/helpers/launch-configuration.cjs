@@ -1,6 +1,8 @@
 /** Inject a disposable test backend before LaunchScreen can start its background login. */
 async function useLaunchConfiguration(page, configuration) {
-    await page.route('**/*.json', async route => {
+    // The launch configuration is imported by the startup bundles. Leave map
+    // and board downloads on the normal browser path, including during teardown.
+    await page.route('**/{main,launch-ui}/import/**/*.json', async route => {
         const response = await route.fetch(), body = await response.text();
         if (!body.includes('developmentAccount') && !body.includes('gameEnvironment')) return route.fulfill({ response });
         let value; try { value = JSON.parse(body); } catch { return route.fulfill({ response }); }

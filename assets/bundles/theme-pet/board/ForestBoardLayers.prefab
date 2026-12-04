@@ -713,7 +713,9 @@
       "__id__": 17
     },
     "_id": "",
-    "routeGuidanceEnabled": false
+    "routeGuidanceEnabled": false,
+    "idleHintDelay": 5,
+    "idleHintStep": 0.19
   },
   {
     "__type__": "cc.PrefabInfo",

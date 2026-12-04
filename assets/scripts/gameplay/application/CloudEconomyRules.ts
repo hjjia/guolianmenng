@@ -1,4 +1,4 @@
-import { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } from './LocalPlaySession';
+import { swapGloveUnlocked, LocalPlaySession, LOCAL_PLAY_SAVE_KEY } from './LocalPlaySession';
 import type { LocalPlayProfile } from './LocalPlaySession';
 import { LOCAL_CAMPAIGN } from '../levels/LocalLevelCatalog';
 import { validDiscoveryReward } from './GardenDiscoveries';
@@ -18,7 +18,7 @@ export interface EconomyOutput { profile: DurableProfile; runs: Record<string, C
 const ordinary = new Set(['acknowledgeDiscoveries','purchaseWorldUnlock','claimFruitWelcome','inviteCampFox','buildCampHome','placeCampHouse','campGardenAction','campGardenCommand',
     'craftRegional','redeemCollection','setCollectionTarget','buyGrowthCosmetic','claimCommission','claimGrowthMilestone','claimFirstJourney','buyCoinLife',
     'purchaseBooster','purchaseOffer','claimSignIn','spin','claimGifts','prepareAdReward','cancelAdReward','redeemAdReward','setEquipment']);
-const boardCommands = new Set(['submit','useBooster','useHint','finishExploration','finalizeLoss']);
+const boardCommands = new Set(['submit','useBooster','useHint', 'swapPieces','finishExploration','finalizeLoss']);
 const forbidden = new Set(['activeRun','initialBoard','suspendedRuns','pendingBattle','pendingMainBattle','pendingGardenBattles','cells','board']);
 function validateProjection(value: unknown): void {
     let count = 0;
@@ -138,7 +138,15 @@ export function evaluate(input: EconomyInput): EconomyOutput {
             if (!current || !command.summary) throw new Error('没有已确认开局的对局。');
             const summary = command.summary, previous = current.summary;
             const hint = summary.hintSequence-previous.hintSequence, hammer = summary.boostersUsed.hammer-previous.boostersUsed.hammer, shuffle = summary.boostersUsed.shuffle-previous.boostersUsed.shuffle;
-            if (command.name === 'useHint' ? hint !== 1 || hammer !== 0 || shuffle !== 0
+            if (command.name === 'swapPieces') {
+                const before = command.before;
+                if (!before || !swapGloveUnlocked(active.app.snapshot()) || previous.status !== 'ready'
+                    || before.runId !== summary.runId || before.status !== 'ready' || summary.status !== 'ready'
+                    || summary.boardRevision !== before.boardRevision + 1 || summary.boardRevision <= previous.boardRevision
+                    || before.steps !== summary.steps || before.turn !== summary.turn || before.score !== summary.score
+                    || before.validConnections !== summary.validConnections) throw new Error('换位进度无效。');
+            }
+            if ((command.name === 'useHint' || command.name === 'swapPieces') ? hint !== 1 || hammer !== 0 || shuffle !== 0
                 : command.name === 'useBooster' ? hint !== 0 || (command.args[0] === 'hammer' ? hammer !== 1 || shuffle !== 0 : shuffle !== 1 || hammer !== 0)
                 : hint !== 0 || hammer !== 0 || shuffle !== 0) throw new Error('道具变更与业务操作不一致。');
             const applied = active.app.applyRunSummary(current, summary);

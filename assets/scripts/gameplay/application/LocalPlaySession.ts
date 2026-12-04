@@ -26,7 +26,7 @@ import { completeFruitLesson, validFruitCampaign } from '../levels/fruit/FruitCa
 import type { FruitCampaignState } from '../levels/fruit/FruitCampaign';
 import { DeferredBattle } from './DeferredBattle';
 import type { BattleResumeInfo } from './DeferredBattle';
-import { LevelSession, validateSnapshot } from '../LevelSession';
+import { LevelSession, recoverGloveDeadlock, validateSnapshot } from '../LevelSession';
 import { BoardState, CellId, MoveResult, LevelDefinition } from '../model/BoardState';
 import { ThemeId, isThemeId } from '../../themes/ThemeCatalog';
 import type { PiecePalette } from '../../themes/ThemeCatalog';
@@ -56,7 +56,11 @@ const packOffer = (id: InventoryId) => {
 };
 export const BOOSTER_OFFERS = { hint: packOffer('hint'), hammer: packOffer('hammer'), shuffle: packOffer('shuffle') };
 export interface HintRequest { runId: string; boardRevision: number; sequence: number; }
-const starterInventory = (): Record<InventoryId, number> => ({ hint: 3, hammer: 3, shuffle: 3 });
+// The original hint SKU now represents gloves, preserving all balances and purchase receipts.
+const starterInventory = (): Record<InventoryId, number> => ({ hint: 1, hammer: 3, shuffle: 3 });
+export function swapGloveUnlocked(profile: LocalPlayProfile): boolean {
+    return Object.keys(profile.levels).filter(id => /^(fruit|pet|ocean)\.(intro|advanced|master)\.\d+$/.test(id) && profile.levels[id].clears > 0).length >= 3;
+}
 const emptyUsage = (): Record<BoosterId, number> => ({ hammer: 0, shuffle: 0 });
 
 export interface PlayLevel {
@@ -429,6 +433,7 @@ export class LocalPlaySession {
         if (!this.deferred) return action();
         const parked = this.deferred, before = this.profile, raw = this.raw, browsing = this.browsing;
         const next = parked.merge(copy(before), false), issues = [...parked.issues];
+        this.restoreGloveLinks(next);
         const valid = (draft: LocalPlayProfile): boolean => { try { return this.isProfile(draft); } catch { return false; } };
         // The permanent state has already passed validation. Isolate every transient section independently.
         const active = next.activeRun, suspended = next.suspendedRuns;
@@ -805,7 +810,26 @@ export class LocalPlaySession {
         });
     }
 
-    /** Manual hint use is separate from read-only tutorial/dead-board path finding. */
+    swapPieces(first: CellId, second: CellId, request: HintRequest): MoveResult {
+        return this.command('swapPieces', Array.prototype.slice.call(arguments), () => {
+            this.refresh();
+            const run = this.profile.activeRun;
+            if (!run || run.board.status !== 'ready' || this.profile.inventory.hint < 1 || !swapGloveUnlocked(this.profile)
+                || !request || request.runId !== run.context.runId || request.boardRevision !== run.boardRevision || request.sequence !== run.hintSequence)
+                return { accepted: false, reason: '当前不能换位', cleared: [], activated: [], moves: [], reshuffled: false, score: 0 };
+            const session = this.restoreBoard(), result = session.swapPieces(first, second);
+            if (!result.accepted) return result;
+            const next = copy(this.profile);
+            next.inventory.hint--;
+            next.activeRun!.board = session.snapshot();
+            next.activeRun!.hintSequence++;
+            next.activeRun!.boardRevision++;
+            this.commit(next);
+            return result;
+        });
+    }
+
+    /** Kept for historical clients/receipts. Passive hints never call this command. */
     useHint(request?: HintRequest): CellId[] | null {
         return this.command('useHint', Array.prototype.slice.call(arguments), () => {
         this.refresh();
@@ -1092,6 +1116,26 @@ export class LocalPlaySession {
         return profile;
     }
 
+    private restoreGloveLinks(profile: LocalPlayProfile): void {
+        const restore = (run: ActiveRun): ActiveRun => {
+            if (!(run?.hintSequence > 0) || run.board?.status !== 'ready' || !run.context?.levelId) return run;
+            try {
+                const opening = profile.initialBoard;
+                const frozen = opening?.levelId === run.context.levelId && opening.seed === run.context.seed ? opening.definition : undefined;
+                const level = this.resolveLevel(run.context.levelId, profile)?.board;
+                for (const definition of new Set([level, frozen])) {
+                    const board = definition && recoverGloveDeadlock(run.board, definition);
+                    if (board) return { ...run, board };
+                }
+            } catch { /* Malformed archives still go through normal validation and recovery. */ }
+            return run;
+        };
+        if (profile.activeRun) profile.activeRun = restore(profile.activeRun);
+        if (profile.suspendedRuns && typeof profile.suspendedRuns === 'object' && !Array.isArray(profile.suspendedRuns)) {
+            profile.suspendedRuns = Object.fromEntries(Object.entries(profile.suspendedRuns).map(([key, run]) => [key, restore(run)]));
+        }
+    }
+
     private decode(raw: string | null): LocalPlayProfile {
         if (raw === null) {
             const value = this.prepareDiscoveries(blankProfile());
@@ -1120,6 +1164,7 @@ export class LocalPlaySession {
         }
         const migrationBackup = this.source?.migrateProfile?.(value);
         const deferred = this.browsing && value && typeof value === 'object' ? new DeferredBattle(value) : undefined;
+        if (!deferred && value?.schemaVersion === 1) this.restoreGloveLinks(value);
         if (validFruitCampaign(value?.fruitCampaign)) {
             const recipes = value?.fruitCampaign?.recipes;
             const draftRecipe = (recipe: FruitRecipeRef): boolean => recipe.version === 9 || recipe.version === 10 && recipe.calibration === undefined;

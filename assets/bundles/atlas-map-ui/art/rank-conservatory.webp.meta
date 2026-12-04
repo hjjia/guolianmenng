@@ -1,9 +1,12 @@
 {
   "ver": "1.0.26",
   "importer": "image",
-  "imported": false,
+  "imported": true,
   "uuid": "c0a35a8e-4d14-5f81-abeb-d6329007e148",
-  "files": [],
+  "files": [
+    ".json",
+    ".webp"
+  ],
   "subMetas": {
     "6c48a": {
       "importer": "texture",
@@ -23,8 +26,10 @@
         "anisotropy": 0
       },
       "ver": "1.0.22",
-      "imported": false,
-      "files": [],
+      "imported": true,
+      "files": [
+        ".json"
+      ],
       "subMetas": {}
     },
     "f9941": {
@@ -113,15 +118,17 @@
         "atlasUuid": ""
       },
       "ver": "1.0.12",
-      "imported": false,
-      "files": [],
+      "imported": true,
+      "files": [
+        ".json"
+      ],
       "subMetas": {}
     }
   },
   "userData": {
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "hasAlpha": true,
+    "hasAlpha": false,
     "redirect": "c0a35a8e-4d14-5f81-abeb-d6329007e148@f9941"
   }
 }

@@ -216,6 +216,26 @@ extendPrefab('assets/bundles/map-marker-fx/prefabs/PlayerPortrait.prefab', 'Wech
     const portrait = node('Portrait');
     bindPortrait(ui, portrait, ui.d.indexOf(comp(portrait, 'cc.Sprite')), 63);
 });
+for (const [file, opening, costumeSize] of [
+    ['assets/bundles/atlas-map-ui/AtlasHeader.prefab', 68, 84],
+    ['assets/bundles/garden-map-ui/layouts/GardenMapHeader.prefab', 68, 84],
+    ['assets/bundles/map-marker-fx/prefabs/PlayerPortrait.prefab', 82, 102],
+]) {
+    extendPrefab(file, 'MaskedCostume', (ui, node, comp) => {
+        const mask = node('WechatPhotoMask'), photo = node('WechatPhoto');
+        const portrait = ui.d[mask]._parent.__id__;
+        size(comp, mask, opening, opening);
+        size(comp, photo, opening, opening);
+        ui.widget(photo, 45);
+        const costume = ui.image('MaskedCostume', mask, starterArt, costumeSize, costumeSize);
+        const base = comp(portrait, 'cc.Sprite');
+        ui.d[costume.c]._spriteFrame = base._spriteFrame;
+        comp(portrait, script('PlayerPortraitView')).maskedCostume = ref(costume.c);
+        base._enabled = false;
+        ui.d[mask]._active = true;
+        ui.d[photo]._active = false;
+    });
+}
 extendPrefab(profileFile, 'JourneyPortrait', (ui, node, comp) => {
     const row = node('AccountIdentity'), entry = comp(row, script('GameAccountEntry'));
     ui.d[row]._lpos.x = 0; size(comp, row, 476, 136);

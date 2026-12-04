@@ -60,6 +60,12 @@ function server() {
     } });
     return f;
 }
+function returningToolStock() {
+    const storage = disk(), profile = new LocalPlaySession(storage, LOCAL_CAMPAIGN).snapshot();
+    profile.inventory.hint = 3;
+    storage.setItem(LOCAL_PLAY_SAVE_KEY, JSON.stringify(profile));
+    return storage;
+}
 async function device(f, name = 'one', storage = disk(), safe = () => true) {
     const account = new AccountClient(config, storage, f.transport(name), () => f.now); await account.login('code');
     const cloud = new CloudPlayTransactions(account, storage, undefined, undefined, { clock: () => f.now, random: () => .4, onQueued() {}, canReconcile: safe });
@@ -256,7 +262,7 @@ test('standalone callers drain a long queue while yielding between upload rounds
     await cloud.connect();assert.equal(cloud.syncStatus().pending,0);assert.equal(f.executions.length,25);assert.equal(yielded,true);
 });
 test('offline play persists a multi-command queue, survives restart and converges without uploading boards', async () => {
-    const f = server(), a = await device(f); await a.cloud.connect(); const app = a.app();
+    const f = server(), a = await device(f, 'one', returningToolStock()); await a.cloud.connect(); const app = a.app();
     f.offline = true;
     await app.transact(() => app.start('fruit.intro.001'));
     await app.transact(() => app.useHint()); await win(app);
@@ -279,13 +285,13 @@ test('lost response is recovered by receipt after restart without spending a hin
     await app.transact(() => app.start('fruit.intro.001')); await a.cloud.flush();
     await app.transact(() => app.useHint()); f.drop = true;
     await assert.rejects(a.cloud.flush());
-    assert.equal(app.snapshot().inventory.hint, 2); assert.equal(f.state.profile.inventory.hint, 2);
+    assert.equal(app.snapshot().inventory.hint, 0); assert.equal(f.state.profile.inventory.hint, 0);
     const restored = new CloudPlayTransactions(a.account, a.storage, undefined, undefined, { onQueued() {} }); await restored.connect();
     assert.equal(restored.syncStatus().pending, 0); assert.equal(f.executions.filter(name => name === 'useHint').length, 1);
-    assert.equal(new LocalPlaySession(restored.storage, LOCAL_CAMPAIGN).snapshot().inventory.hint, 2);
+    assert.equal(new LocalPlaySession(restored.storage, LOCAL_CAMPAIGN).snapshot().inventory.hint, 0);
 });
 test('two offline devices with the same local run number submit distinct attempts and both debits are retained', async () => {
-    const f = server(), a = await device(f, 'A'); await a.cloud.connect(); const b = await device(f, 'B'); await b.cloud.connect();
+    const f = server(), a = await device(f, 'A', returningToolStock()); await a.cloud.connect(); const b = await device(f, 'B'); await b.cloud.connect();
     const appA = a.app(), appB = b.app();
     await appA.transact(() => appA.start('fruit.intro.001')); await appA.transact(() => appA.useHint());
     await appB.transact(() => appB.start('fruit.intro.001')); await appB.transact(() => appB.useHint());
@@ -353,8 +359,8 @@ test('a failing status observer cannot make an already persisted local spend fai
     const cloud=new CloudPlayTransactions(a.account,a.storage,undefined,undefined,{clock:()=>f.now,onQueued(){},onStatus(){throw Error('view disposed');}});
     const app=new LocalPlaySession(cloud.storage,LOCAL_CAMPAIGN,()=>f.now);
     await app.transact(()=>app.start('fruit.intro.001'));await cloud.flush();await app.transact(()=>app.useHint());
-    assert.equal(app.snapshot().inventory.hint,2);assert.equal(cloud.syncStatus().pending,1);
-    await cloud.flush();assert.equal(f.state.profile.inventory.hint,2);assert.equal(f.executions.filter(name=>name==='useHint').length,1);
+    assert.equal(app.snapshot().inventory.hint,0);assert.equal(cloud.syncStatus().pending,1);
+    await cloud.flush();assert.equal(f.state.profile.inventory.hint,0);assert.equal(f.executions.filter(name=>name==='useHint').length,1);
 });
 
 test('switching gardens reuses the original synced attempt, with its board and remaining moves', async () => {
@@ -375,4 +381,36 @@ test('switching gardens reuses the original synced attempt, with its board and r
     assert.equal(remote.length,3);
     assert.ok(remote.every(run=>!run.settlement&&run.summary.status==='ready'));
     assert.equal(f.state.runs[f.state.current_run].context.syncId,original.context.syncId);
+});
+
+test('a glove swap uploads one debit after offline moves and a lost receipt never replays it', async () => {
+    const f = server(), a = await device(f);
+    await a.cloud.connect();
+    const app = a.app();
+    for (const id of ['fruit.intro.001', 'fruit.intro.002', 'fruit.intro.003']) {
+        await app.transact(() => app.start(id)); await win(app);
+    }
+    await app.transact(() => app.start('fruit.intro.004')); await a.cloud.flush();
+    f.state.command_contract = 'guolianmeng.commands.v1';
+    f.state.rules_version = '5221a22ed6a6bb27d618ae696668028669ba838a7fd947be0da1cdc19e1737be';
+    await a.cloud.connect();
+    const before = app.snapshot();
+    const route = app.hint();
+    await app.transact(() => app.submit(route.slice(0, 3)));
+    const run = app.snapshot().activeRun;
+    const left = run.board.cells.find(c => c.piece && run.board.cells.some(b => b.piece && b.piece.kind !== c.piece.kind && Math.abs(c.row-b.row)+Math.abs(c.col-b.col) === 1));
+    const right = run.board.cells.find(b => b.piece && b.piece.kind !== left.piece.kind && Math.abs(left.row-b.row)+Math.abs(left.col-b.col) === 1);
+    const token = {runId:run.context.runId, boardRevision:run.boardRevision, sequence:run.hintSequence};
+    assert.ok((await app.transact(() => app.swapPieces(left.id, right.id, token))).accepted);
+    await assert.rejects(a.cloud.flush(), {code:'rules_version_conflict'});
+    assert.equal(f.executions.includes('swapPieces'), false);
+    f.state.rules_version = CLOUD_RULES_VERSION; f.drop = true;
+    await assert.rejects(a.cloud.connect());
+    await a.cloud.connect();
+    assert.equal(f.state.profile.inventory.hint, before.inventory.hint - 1);
+    assert.equal(f.executions.filter(name => name === 'swapPieces').length, 1);
+    assert.equal(a.cloud.syncStatus().conflicts, 0);
+    const intent = f.calls.find(c => c.input?.command?.name === 'swapPieces').input.command;
+    assert.deepEqual(intent.args, []);
+    assert.equal(intent.summary.steps, run.board.steps);
 });

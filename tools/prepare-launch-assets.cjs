@@ -9,10 +9,10 @@ const bundleMeta=path.join(root,bundle+'.meta'),m=JSON.parse(fs.readFileSync(bun
 m.userData={...m.userData,isBundle:true,bundleName:'launch-ui',priority:1};fs.writeFileSync(bundleMeta,JSON.stringify(m,null,2)+'\n');
 // Startup artwork shares the main package with protected code; re-export masters to fit its budget.
 const entries=[
- {name:'background',source:'background.png',width:648,height:1400,quality:76,alpha:false},
- {name:'logo-guolianmeng',source:'logo-clean.png',width:640,height:237,quality:86,alpha:true,crop:[196,32,1740,644]},
- {name:'fox-guide',source:'fox-guide.png',width:320,height:402,quality:86,alpha:true,crop:[150,75,940,1180]},
- {name:'button-primary',source:'button-primary.png',width:1040,height:260,quality:86,alpha:true,crop:[24,110,2124,530],border:[170,170,54,54]},
+ {name:'background',source:'background.png',width:648,height:1400,quality:58,alpha:false},
+ {name:'logo-guolianmeng',source:'logo-clean.png',width:640,height:237,quality:72,alpha:true,crop:[196,32,1740,644]},
+ {name:'fox-guide',source:'fox-guide.png',width:320,height:402,quality:72,alpha:true,crop:[150,75,940,1180]},
+ {name:'button-primary',source:'button-primary.png',width:1040,height:260,quality:68,alpha:true,crop:[24,110,2124,530],border:[170,170,54,54]},
 ];
 const manifest=[];
 for(const {name,source:filename,width:w,height:h,quality:q,alpha,crop,border=[0,0,0,0]} of entries){

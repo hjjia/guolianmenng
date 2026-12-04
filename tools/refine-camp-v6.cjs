@@ -40,7 +40,7 @@ function railButton(p,parent,key,title,icon){const b=p.node(key,parent,0,0,48,70
  const p=new P('MilestonePage',390,844),r=p.root;p.u.d[r]._name='Page_milestones';p.widget(r,45);const ws=worlds(p,r,346);p.u.d[ws]._lpos=vec(22,-156);
  const s=p.scroll('CommerceScroll',r,22,199,346,570,550);p.widget(s.node,45,{_left:22,_right:22,_top:199,_bottom:75});p.layout(s.content,2,10,{_paddingBottom:18});
  const hero=p.node('JourneyPostcard',s.content,0,0,346,182);card(p,hero,346,182);text(p,'MilestoneTitle',hero,'果园 · 第一段旅途',21,14,304,29,22,true);p.image('MilestonePostcard',hero,'POST-fruit',24,49,298,87);progress(p,'MilestoneBar',hero,23,151,240,5);p.text('MilestoneProgress',hero,'0 / 30',272,143,53,23,13,true);
- for(const [i,step]of [10,20,30].entries()){const n=p.node('Milestone_'+step,s.content,0,0,346,102);card(p,n,346,102);p.image('Node',n,'UI-10',16,25,45,45);p.text('Step',n,String(step),20,30,37,35,20,true);p.image('MilestoneReward_'+step,n,['BT-01','BD-01','IC-08'][i],77,21,46,46);text(p,'Name',n,step+'关纪念',137,15,180,25,19,true);text(p,'Note',n,['灵光提示 ×1','工坊见面礼','永久纪念风景'][i],138,44,180,19,11,true);p.button('ClaimMilestone_'+step,n,'未达成',227,68,99,28,false,14);}
+ for(const [i,step]of [10,20,30].entries()){const n=p.node('Milestone_'+step,s.content,0,0,346,102);card(p,n,346,102);p.image('Node',n,'UI-10',16,25,45,45);p.text('Step',n,String(step),20,30,37,35,20,true);p.image('MilestoneReward_'+step,n,['BT-01','BD-01','IC-08'][i],77,21,46,46);text(p,'Name',n,step+'关纪念',137,15,180,25,19,true);text(p,'Note',n,['换位手套 ×1','工坊见面礼','永久纪念风景'][i],138,44,180,19,11,true);p.button('ClaimMilestone_'+step,n,'未达成',227,68,99,28,false,14);}
  save(p);
 }
 const bodies={};

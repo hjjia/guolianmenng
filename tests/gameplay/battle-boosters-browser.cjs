@@ -38,10 +38,12 @@ fs.mkdirSync(output, { recursive: true });
             if (cc.director.getScene().name !== 'Battle')
                 await new Promise((resolve, reject) => cc.director.loadScene('Battle', error => error ? reject(error) : resolve()));
         });
-        await ready(page, 'intro'); await tap(page, 'StartLevel'); await ready(page, 'none');
+        const entered = await ready(page);
+        if (entered.dialog === 'intro') await tap(page, 'StartLevel');
+        await ready(page, 'none');
         const baseline = await state(), profile = (await inspect(page)).profile;
         assert(baseline.badges.every(badge => badge.background && badge.outline));
-        assert.deepEqual(baseline.badges.map(badge => badge.count), ['3', '3', '3']);
+        assert.deepEqual(baseline.badges.map(badge => badge.count), ['1', '3', '3']);
         assert.equal(baseline.cancelVisible, false);
         await footerShot('badges'); checks.push('all three quantities have a background and readable outline');
 
@@ -69,9 +71,9 @@ fs.mkdirSync(output, { recursive: true });
         await tap(page, 'HammerTool'); await tap(page, 'PauseButton'); await ready(page, 'pause');
         assert.equal((await state()).armed, false); assert.equal((await state()).cancelVisible, false);
         await tap(page, 'ResumeGame'); await ready(page, 'none');
-        await tap(page, 'HammerTool'); await tap(page, 'HintTool');
-        assert.equal((await state()).armed, false); assert.equal((await state()).glow, false);
-        checks.push('rapid toggles, pause and switching to hint leave no selected hammer');
+        assert.equal(await page.evaluate(() => cc.director.getScene().getComponentInChildren('GameplayScreen')
+            .controller.hud.root.getChildByPath('BoosterTray/SwapTool').activeInHierarchy), false);
+        checks.push('rapid toggles and pause clear the hammer, and the glove waits for three main clears');
 
         await tap(page, 'HammerTool'); await tap(page, 'ShuffleTool'); await ready(page, 'none');
         assert.equal((await state()).armed, false); assert.equal((await state()).glow, false);

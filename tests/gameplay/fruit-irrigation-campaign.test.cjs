@@ -24,7 +24,7 @@ test('irrigation follows double ice, has two focused practice stages, then joins
   if(ref.irrigation){families.add(l.fruit.family);assert.equal(l.board.mechanic.kind,'brook-irrigation');assert.ok(l.board.objectives.length>=2);}
   completeFruitLesson(p,l);p.levels[base.id]=record();
  }
- assert.deepEqual(lessons,[[9,'crate'],[21,'bridge'],[41,'plant'],[71,'dual'],[81,'reinforced'],[111,'ice'],[161,'double-ice'],[171,'irrigation']]);
+ assert.deepEqual(lessons,[[3,'crate'],[21,'bridge'],[41,'plant'],[71,'dual'],[81,'reinforced'],[111,'ice'],[161,'double-ice'],[171,'irrigation']]);
  assert.deepEqual(practice,[172,173]);assert.equal(p.fruitCampaign.learned,255);
  assert.deepEqual([...families].sort(),['irrigation','irrigation-crate','irrigation-crate-ice','irrigation-ice']);
 });

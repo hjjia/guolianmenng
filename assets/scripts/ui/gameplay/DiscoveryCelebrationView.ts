@@ -1,11 +1,12 @@
-import { _decorator, Animation, Component, isValid, Label, Node } from 'cc';
+import { _decorator, Animation, Component, isValid, Label, Node, SpriteFrame } from 'cc';
+import type { DiscoveryReward, gardenAlbum } from '../../gameplay/application/GardenDiscoveries';
 import { GrowthImageSlot } from './GrowthImageSlot';
 import { growthSprite } from './GrowthAssets';
 const { ccclass, property } = _decorator;
 
-interface RevealedSpecies { name: string; en: string; art: string; }
+type Album = ReturnType<typeof gardenAlbum>;
 
-/** Presentation only. Dismissing the overlay never grants or consumes a reward. */
+/** Presents the settlement receipt. Advancing the overlay never changes the album. */
 @ccclass('DiscoveryCelebrationView')
 export class DiscoveryCelebrationView extends Component {
     @property(Label) heading!: Label;
@@ -14,41 +15,64 @@ export class DiscoveryCelebrationView extends Component {
     @property(Label) dismissHint!: Label;
     @property(GrowthImageSlot) portrait!: GrowthImageSlot;
     @property(Animation) entrance!: Animation;
+    @property(SpriteFrame) fragmentArt!: SpriteFrame;
 
-    private queue: readonly RevealedSpecies[] = [];
-    private index = 0;
+    private reveals: Album = [];
+    private current?: Album[number];
+    private albumCount = '';
     private english = false;
+    private onFinished?: () => void;
 
-    show(reveals: readonly RevealedSpecies[], owned: number, total: number, english: boolean): void {
-        if (!reveals.length) return;
-        this.queue = reveals;
-        this.index = 0;
+    show(receipt: DiscoveryReward, album: Album, english: boolean, onFinished: () => void): void {
+        const changed = receipt.slots.map(slot => album[slot]);
+        const partial = changed.find(row => !row.owned);
+        this.reveals = changed.filter(row => row.owned);
         this.english = english;
-        this.heading.string = english ? 'New discovery' : '图鉴点亮';
-        this.progress.string = (english ? 'Garden album  ' : '本园图鉴  ') + owned + ' / ' + total;
-        this.dismissHint.string = english ? 'Tap to continue' : '轻触继续';
+        this.onFinished = onFinished;
+        this.albumCount = (english ? 'Garden album  ' : '本园图鉴  ') + album.filter(row => row.owned).length + ' / ' + album.length;
+        this.current = undefined;
         this.node.active = true;
-        this.present();
+        this.heading.string = english ? 'Album fragments' : '获得图鉴碎片';
+        this.speciesName.string = '+' + receipt.pieces + (english ? '' : ' 片');
+        this.progress.string = partial
+            ? (english ? 'Mystery discovery  ' : '神秘收藏  ') + partial.held + ' / ' + partial.total
+            : (english ? 'Discovery complete!' : '碎片集齐，点亮新图鉴');
+        this.updateDismissHint();
+        this.portrait.setFrame(this.fragmentArt);
+        this.entrance.stop();
+        this.entrance.play();
     }
 
     protected onEnable(): void { this.node.on(Node.EventType.TOUCH_END, this.advance, this); }
-    protected onDisable(): void { this.node.off(Node.EventType.TOUCH_END, this.advance, this); }
-
-    private advance(): void {
-        this.index++;
-        if (this.index === this.queue.length) this.node.active = false;
-        else this.present();
+    protected onDisable(): void {
+        this.node.off(Node.EventType.TOUCH_END, this.advance, this);
+        this.onFinished = undefined;
+        this.current = undefined;
     }
 
-    private present(): void {
-        const species = this.queue[this.index];
+    private updateDismissHint(): void {
+        if (this.reveals.length) this.dismissHint.string = this.english ? 'Tap to continue' : '轻触继续';
+        else this.dismissHint.string = this.english ? 'Tap to close' : '轻触关闭';
+    }
+
+    private advance(): void {
+        const species = this.reveals.shift();
+        this.current = species;
+        if (!species) {
+            const finish = this.onFinished;
+            this.node.active = false;
+            finish?.();
+            return;
+        }
+        this.heading.string = this.english ? 'New discovery' : '图鉴点亮';
         this.speciesName.string = this.english ? species.en : species.name;
+        this.progress.string = this.albumCount;
+        this.updateDismissHint();
         this.portrait.setFrame(null);
         this.entrance.stop();
+        this.entrance.play();
         void growthSprite(species.art).then(frame => {
-            if (!isValid(this, true) || !this.node.activeInHierarchy || this.queue[this.index] !== species) return;
-            this.portrait.setFrame(frame);
-            this.entrance.play();
+            if (isValid(this, true) && this.current === species) this.portrait.setFrame(frame);
         }).catch(error => console.warn('[DiscoveryCelebration] 收藏图像未加载', species.art, error));
     }
 }

@@ -1,12 +1,13 @@
 import { drawFence, drawShell } from './mechanics/BoardMechanicArt';
 import { AudioSource, Color, EventTouch, Graphics, Input, instantiate, isValid, Node, Sprite, UIOpacity, UITransform, Vec3 } from 'cc';
 import { BoardState, CellId, CellState, MoveResult, VictoryBonusPlan } from '../../gameplay/model/BoardState';
-import { areAdjacent, getCell, gravitySegments, isFrozen } from '../../gameplay/systems/BoardTopology';
+import { canAppendLink, idleConnection, isGravityPinned, getCell, gravitySegments, isFrozen } from '../../gameplay/systems/BoardTopology';
 import { AuthoredFeedback, BoardFeedback, FeedbackSound } from './BoardFeedback';
 import { GameplayTheme, GameplayUIArt } from './GameplayAssets';
 import { color, containedPicture, displayText, outlined, picture, roundRect, text, uiNode } from './GameUI';
 import { AudioClip } from 'cc';
 import { specialLinkIndices } from '../../gameplay/systems/SpecialPieces';
+import { MoveRatingView } from './MoveRatingView';
 import { HandGuide } from './HandGuide';
 import { boardCellAtPoint, boardCellPosition, boardDimensions } from './BoardLayout';
 import { mechanicPresentation } from './mechanics/GardenMechanicPresentation';
@@ -36,7 +37,14 @@ export class BoardView {
     private theme: GameplayTheme | null = null;
     private selected: CellId[] = [];
     private hintPath: CellId[] = [];
-    private hintVersion = 0;
+    readonly rating: MoveRatingView;
+    private readonly timing: BoardLayersView;
+    private idleSeconds = 0;
+    private idlePath: CellId[] = [];
+    private touchId: number | null = null;
+    private swapMode = false;
+    private swapFirst: CellId | null = null;
+    private tapStart: CellId | null = null;
     private nodes = new Map<CellId, Node>();
     private obstacleLayer: Node;
     private obstacleNodes = new Map<CellId, Node>();
@@ -53,11 +61,12 @@ export class BoardView {
     constructor(canvas: Node, private art: GameplayUIArt, assets: AuthoredFeedback,
         sounds: Record<FeedbackSound, AudioClip>, audio: AudioSource, destination: () => Vec3,
         private readonly device: () => Node,
-        private readonly callbacks: { submit: (path: CellId[]) => void; hammer: (id: CellId) => void; selection: (count: number) => void; touchPiece?: () => void },
+        private readonly callbacks: { submit: (path: CellId[]) => void; hammer: (id: CellId) => void; swap: (first: CellId, second: CellId) => void; mechanicHint: () => CellId[] | null; selection: (count: number) => void; touchPiece?: () => void },
         private readonly scoreDestination: () => Vec3 = destination, private readonly language: () => GameLanguage = () => 'zh') {
         this.root = instantiate(art.boardLayers); canvas.addChild(this.root);
         const authored = this.root.getComponent(BoardLayersView);
         if (!authored) throw Error('GameBoardLayers.prefab 缺少 BoardLayersView。');
+        this.timing = authored;
         const layers = authored.required();
         this.routeGuidanceEnabled = authored.routeGuidanceEnabled;
         this.tileLayer = layers.tiles;
@@ -80,6 +89,10 @@ export class BoardView {
         this.autoReshuffleNotice = noticeView;
         this.feedback = new BoardFeedback(connections, effects, this.screenEffects, audio, destination);
         this.feedback.configure(assets, sounds);
+        const rating = instantiate(assets.rating);
+        this.screenEffects.addChild(rating);
+        this.rating = rating.getComponent(MoveRatingView)!;
+        if (!this.rating) throw Error('MoveRating.prefab 缺少评级组件。');
         this.guide = new HandGuide(this.root, assets.special?.hand || null);
         this.root.on(Node.EventType.TOUCH_START, this.startTouch, this);
         this.root.on(Node.EventType.TOUCH_MOVE, this.moveTouch, this);
@@ -89,7 +102,9 @@ export class BoardView {
 
     setArt(art:GameplayUIArt):void{this.art=art;this.feedback.setTheme(art.presentation.effect);}
 
-    setEnabled(enabled: boolean, clearSelection = true): void { this.enabled = enabled; if (!enabled) this.stopGuide(); if (!enabled && clearSelection) this.cancel(); }
+    setEnabled(enabled: boolean, clearSelection = true): void { if (enabled !== this.enabled) this.resetIdle(); this.enabled = enabled; if (!enabled) this.stopGuide(); if (!enabled && clearSelection) this.cancel(); }
+    setSwap(enabled: boolean): void { this.swapMode = enabled; this.cancel(); }
+    get waitingForSwapNeighbor(): boolean { return this.swapFirst !== null; }
     setHammer(enabled: boolean): void { this.cancel(); this.hammerMode = enabled; }
     setVisible(visible: boolean): void {
         if (!visible) this.setEnabled(false);
@@ -106,6 +121,8 @@ export class BoardView {
 
     async render(state: BoardState, theme: GameplayTheme, animate = false, activated: CellId[] = [], deferredSpecials: number[] = []): Promise<void> {
         if (this.disposed) return;
+        if (this.idlePath.length && (state.status !== 'ready' || state.levelId !== this.state?.levelId
+            || !this.idlePath.every((id, i) => canAppendLink(state, this.idlePath.slice(0, i), id)))) this.resetIdle();
         this.feedback.clearSelection();
         const previous = new Map<number, Vec3>();
         const previousCargo = new Map<string, { cell: CellId; point: Vec3 }>();
@@ -270,6 +287,7 @@ export class BoardView {
             }
         }
         this.routeGuidance.render(this.routeGuidanceEnabled ? boardRouteGuides(state) : [],id=>this.position(getCell(state,id)!));
+        if (this.idlePath.length) this.selection();
         if (activated.length) jobs.push(this.feedback.reveal(activated.map(id => this.position(getCell(state, id)!)),
             revealed, color(theme.definition.accentColor), this.device()));
         await Promise.all(jobs);
@@ -414,24 +432,51 @@ export class BoardView {
         await this.feedback.settle();
     }
 
-    showHint(path: CellId[]): void {
-        this.stopGuide(); this.cancel(); this.hintPath = path; this.selection();
-        const version = ++this.hintVersion;
-        void this.feedback.delay(1.8).then(() => { if (!this.disposed && version === this.hintVersion) this.clearHint(); });
+    private resetIdle(): void {
+        this.idleSeconds = 0;
+        if (!this.idlePath.length) return;
+        this.idlePath = [];
+        this.hintPath = [];
+        this.selection();
     }
-    clearHint(): void { this.hintPath = []; this.selection(); }
+
+    showMoveRating(score: number): boolean {
+        return this.rating.show(score, clip => this.feedback.playRatingSound(clip));
+    }
+
+    advanceIdle(dt: number): void {
+        if (!this.enabled || !this.state || this.state.status !== 'ready' || this.disposed || this.guide.active
+            || this.hammerMode || this.swapMode || this.touchId !== null) return;
+        if (this.idlePath.length && this.hintPath.length === this.idlePath.length) return;
+        this.idleSeconds += dt;
+        if (!this.idlePath.length) {
+            if (this.idleSeconds < this.timing.idleHintDelay) return;
+            const path = idleConnection(this.state, this.state.mechanic ? this.callbacks.mechanicHint() || [] : []);
+            this.idleSeconds = 0;
+            if (!path) return;
+            this.idlePath = path;
+        }
+        const step = Math.max(.05, this.timing.idleHintStep);
+        const count = Math.min(this.idlePath.length, 1 + Math.floor(this.idleSeconds / step));
+        if (this.hintPath.length !== count) { this.hintPath = this.idlePath.slice(0, count); this.selection(); }
+    }
 
     showGuide(path: CellId[]): void {
-        if (!this.enabled || this.guide.active || !this.state) return;
+        if (!this.enabled || this.guide.active || this.hammerMode || this.swapMode || this.touchId !== null || !this.state) return;
+        this.resetIdle();
         this.guide.start(path.map(id => this.position(getCell(this.state!, id)!)), index => {
             if (!this.enabled || this.disposed) return;
             this.hintPath = path.slice(0, index + 1); this.selection();
         });
     }
 
-    stopGuide(): void { this.guide.stop(); this.hintPath = []; }
+    stopGuide(): void {
+        if (!this.guide.active) return;
+        this.guide.stop(); this.hintPath = []; this.selection();
+    }
 
     cancel(): void {
+        this.touchId = null; this.swapFirst = null; this.tapStart = null; this.resetIdle();
         this.selected = []; this.hintPath = []; this.hammerTarget = null; this.feedback.clearSelection();
         this.selection(); this.callbacks.selection(0);
     }
@@ -444,16 +489,19 @@ export class BoardView {
         if(!coordinate)return null;
         const cell = this.state.cells.find(value => value.row === coordinate.row && value.col === coordinate.col);
         if (!cell?.active || (!cell.piece && !(this.hammerMode && cell.obstacle))) return null;
+        if (this.swapMode && (!cell.piece || cell.obstacle || cell.fixture || cell.cargo || isGravityPinned(this.state, cell))) return null;
         if (!this.hammerMode && isFrozen(this.state, cell)) return null;
         const center = this.position(cell);
         return Math.abs(local.x - center.x) <= 37.5 && Math.abs(local.y - center.y) <= 37.5 ? cell.id : null;
     }
 
     private startTouch(event: EventTouch): void {
-        if (!this.enabled || this.state?.status !== 'ready') return;
+        if (!this.enabled || this.state?.status !== 'ready' || this.touchId !== null) return;
+        this.touchId = event.getID() ?? 0; this.resetIdle();
         this.stopGuide();
         this.hintPath = [];
         const id = this.hit(event);
+        if (this.swapMode) { this.tapStart = id; return; }
         if (this.hammerMode) {
             this.hammerTarget = id; this.selected = id ? [id] : []; this.selection(); return;
         }
@@ -463,7 +511,7 @@ export class BoardView {
     }
 
     private moveTouch(event: EventTouch): void {
-        if (!this.enabled) return;
+        if (!this.enabled || this.touchId !== (event.getID() ?? 0) || this.swapMode) return;
         if (this.hammerMode) {
             const target = this.hit(event); this.hammerTarget = target; this.selected = target ? [target] : []; this.selection(); return;
         }
@@ -471,15 +519,27 @@ export class BoardView {
         const id = this.hit(event), last = this.selected[this.selected.length - 1];
         if (!id || id === last) return;
         if (id === this.selected[this.selected.length - 2]) this.selected.pop();
-        else if (!this.selected.includes(id) && areAdjacent(this.state!, last, id)
-            && getCell(this.state!, id)!.piece!.kind === getCell(this.state!, this.selected[0])!.piece!.kind) {
+        else if (canAppendLink(this.state!, this.selected, id)) {
             this.selected.push(id); this.callbacks.touchPiece?.();
         }
         this.selection();
     }
 
-    private endTouch(): void {
-        if (!this.enabled) return;
+    private endTouch(event: EventTouch): void {
+        if (!this.enabled || this.touchId !== (event.getID() ?? 0)) return;
+        this.touchId = null;
+        if (this.swapMode) {
+            const id = this.hit(event);
+            if (!id || id !== this.tapStart || id === this.swapFirst) { this.cancel(); return; }
+            if (this.swapFirst) {
+                const first = this.swapFirst;
+                this.cancel();
+                this.callbacks.swap(first, id);
+            } else {
+                this.swapFirst = id; this.selected = [id]; this.selection();
+            }
+            return;
+        }
         if (this.hammerMode) { if (this.hammerTarget) this.callbacks.hammer(this.hammerTarget); else this.cancel(); return; }
         if (this.selected.length >= 3) this.callbacks.submit([...this.selected]); else this.cancel();
     }
@@ -488,7 +548,8 @@ export class BoardView {
         // Cocos 3.8 rewrites .type to TOUCH_CANCEL when a normal release is outside this
         // node's bounds. getEventCode() deliberately reads the original input phase.
         // Real OS cancellations and an out-of-board hammer drop must never spend a move/tool.
-        if (!this.hammerMode && event.getEventCode() === Input.EventType.TOUCH_END) this.endTouch();
+        if (this.touchId !== (event.getID() ?? 0)) return;
+        if (!this.hammerMode && !this.swapMode && event.getEventCode() === Input.EventType.TOUCH_END) this.endTouch(event);
         else this.cancel();
     }
 

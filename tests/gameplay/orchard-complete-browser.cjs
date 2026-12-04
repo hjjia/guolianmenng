@@ -83,8 +83,8 @@ const url=process.env.COCOS_GAMEPLAY_URL||'http://127.0.0.1:8767/';
   await battle('result');const repeated=await profile(),repeatTier=repeated.activeRun.settlement.score>=21000?6:repeated.activeRun.settlement.score>=18000?5:4,repeatEarned=Math.max(0,repeatTier-earned);
   assert.equal(repeated.materials.fruitDew,won.materials.fruitDew+repeatEarned);assert.equal(repeated.orchardRewards.harvestCompleted,won.orchardRewards.harvestCompleted);
   await page.evaluate(()=>f.b().returnToMap());await ready('garden');assert.deepEqual((await profile()).activeRun,main);
-  await page.evaluate(()=>f.g().continueAdventure());await battle('intro');await page.screenshot({path:out+'main-intro.png'});await tap('StartLevel');await battle('none');const usable=await profile();await tap('HintTool');await page.waitForTimeout(120);
-  assert.equal((await profile()).inventory.hint,usable.inventory.hint-1);assert.deepEqual((await profile()).activeRun.board,usable.activeRun.board);
+  await page.evaluate(()=>f.g().continueAdventure());await battle('intro');await page.screenshot({path:out+'main-intro.png'});await tap('StartLevel');await battle('none');const usable=await profile();await tap('SwapTool');await page.waitForTimeout(120);await tap('SwapTool');
+  assert.equal((await profile()).inventory.hint,usable.inventory.hint);assert.deepEqual((await profile()).activeRun.board,usable.activeRun.board);
   const production=await raw();
   for(const sample of ['ice','double-ice','mixed']){
    await page.goto(url+'?orchardTest='+sample,{waitUntil:'networkidle'});await install();await begin();await ready('battle');if((await page.evaluate(()=>f.b()?.dialogs.kind))==='intro'){await battle('intro');await tap('StartLevel');}await battle('none');

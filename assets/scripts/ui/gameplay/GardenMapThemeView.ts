@@ -6,7 +6,7 @@ import { GardenSegmentView, GARDEN_POINT_CLICK } from './GardenSegmentView';
 import { GardenFrontierView, GardenFogTheme } from './GardenFrontierView';
 import { GardenBackgroundLoop } from './GardenBackgroundLoop';
 import { GardenMapContentView } from './GardenMapContentView';
-import { adventureAssets } from './SceneNavigation';
+import { acquireGardenLoop, adventureAssets } from './SceneNavigation';
 import type { GardenMapArt } from './SceneNavigation';
 import { currentHudInsets } from './SafeAreaLayout';
 
@@ -80,7 +80,7 @@ export class GardenMapThemeView extends Component {
             }
             else {
                 const loaded = await Promise.all([
-                    this.loadPrefab('layouts/' + gardenArtKey(id) + '/LoopA'),
+                    EDITOR ? this.loadPrefab('layouts/' + gardenArtKey(id) + '/LoopA') : acquireGardenLoop(id),
                     this.loadPrefab('layouts/GardenFrontier', 'garden-map-ui'),
                 ].map(request => request.then(prefab => ({ prefab, error: null }), error => ({ prefab: null, error }))));
                 for (const item of loaded) if (item.prefab) prefabs.push(item.prefab);

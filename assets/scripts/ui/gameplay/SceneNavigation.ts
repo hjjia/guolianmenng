@@ -1,6 +1,6 @@
 import { gameStorage, reconcileGameAccount } from './GameAccountRuntime';
 import { assetManager, Director, director, sys } from 'cc';
-import type { AssetManager, Prefab } from 'cc';
+import type { AssetManager, Prefab, SceneAsset } from 'cc';
 import { DEBUG } from 'cc/env';
 import { GameplayAssets } from './GameplayAssets';
 import type { ParkTheme } from './ParkMapThemes';
@@ -41,11 +41,14 @@ export function atlasPreviewMode(): 'progress' | 'all' | null {
 function preferredGarden(): string {
     return returningGarden(loadPreferences(sys.localStorage));
 }
+function gardenScene(gardenId: string): AdventureSceneAsset {
+    const theme = gardenWorld(gardenDistrict(gardenId).worldId).themeId;
+    return theme === 'fruit' ? 'GardenMapOrchard' : theme === 'pet' ? 'GardenMapForest' : 'GardenMapOcean';
+}
 function sceneAsset(scene: AdventureScene): AdventureSceneAsset {
     if (scene === 'Camp') return 'CampCollection';
     if (scene === 'GardenMap' || scene === 'AtlasMap' && !atlasPreviewMode()) {
-        const theme = gardenWorld(gardenDistrict(selectedGarden?.gardenId || preferredGarden()).worldId).themeId;
-        return theme === 'fruit' ? 'GardenMapOrchard' : theme === 'pet' ? 'GardenMapForest' : 'GardenMapOcean';
+        return gardenScene(selectedGarden?.gardenId || preferredGarden());
     }
     return scene === 'AtlasMap' ? 'AtlasMapV4' : scene;
 }
@@ -70,10 +73,18 @@ async function getAdventureSceneBundle(scene: AdventureSceneAsset): Promise<Asse
     if (loaded) return loadAssetBundle(loaded.name);
     if (scene === 'Launch') throw new Error('Scene unavailable: ' + scene);
 
-    const name = campPageForScene(scene) ? CAMP_SCENE_BUNDLE : 'adventure-scenes';
+    const name = scene.startsWith('GardenMap') ? 'garden-route-' + scene.slice('GardenMap'.length).toLowerCase()
+        : campPageForScene(scene) ? CAMP_SCENE_BUNDLE : 'adventure-scenes';
     const bundle = await loadAssetBundle(name);
     if (!bundle.getSceneInfo(scene)) throw new Error('Scene unavailable: ' + scene);
     return bundle;
+}
+
+/** Release maps carry their district templates. Editor and Web builds keep the authored art bundle. */
+export async function acquireGardenLoop(gardenId: string): Promise<Prefab> {
+    const scene = await getAdventureSceneBundle(gardenScene(gardenId));
+    const owner = scene.name.startsWith('garden-route-') ? scene.name : 'garden-map-art';
+    return adventureAssets.acquirePrefab(owner, 'layouts/' + gardenArtKey(gardenId) + '/LoopA');
 }
 
 export function preloadAdventureScene(name: AdventureScene): Promise<void> {
@@ -100,8 +111,8 @@ async function prepareGarden(gardenId: string): Promise<GardenMapArt> {
     const held: Prefab[] = [];
     let cancelled = false;
     let timeout: ReturnType<typeof setTimeout>;
-    const acquire = async (bundle: string, path: string): Promise<Prefab> => {
-        const prefab = await adventureAssets.acquirePrefab(bundle, path);
+    const acquire = async (request: Promise<Prefab>): Promise<Prefab> => {
+        const prefab = await request;
         if (cancelled) prefab.decRef();
         else held.push(prefab);
         return prefab;
@@ -109,8 +120,8 @@ async function prepareGarden(gardenId: string): Promise<GardenMapArt> {
     try {
         const [loop, frontier] = await Promise.race([
             Promise.all([
-                acquire('garden-map-art', 'layouts/' + gardenArtKey(artGarden) + '/LoopA'),
-                acquire('garden-map-ui', 'layouts/GardenFrontier'),
+                acquire(acquireGardenLoop(artGarden)),
+                acquire(adventureAssets.acquirePrefab('garden-map-ui', 'layouts/GardenFrontier')),
             ]),
             new Promise<never>((_, reject) => {
                 timeout = setTimeout(() => reject(new Error('Garden artwork load timed out: ' + gardenId)), 20000);
@@ -129,18 +140,26 @@ export function releaseGardenArt(art: GardenMapArt | undefined): void {
     art?.loop.decRef();
     art?.frontier.decRef();
 }
-let gardenReturnAssets: { gardenId: string; ready: Promise<GardenMapArt | undefined> } | null = null;
-/** Carry only the current garden's decoded prefabs along a trip through the hubs. */
+let retainedGarden: { gardenId: string; ready: Promise<GardenMapArt | undefined> } | null = null;
+function retainGardenArt(gardenId: string): void {
+    if (retainedGarden?.gardenId === gardenId) return;
+    releaseGardenReturnAssets();
+    retainedGarden = { gardenId, ready: prepareGarden(gardenId).catch(() => undefined) };
+}
+/** Start the native package download and the two map templates after login's first frame.
+ * The button joins the same work, without waiting behind a low-priority scene preload. */
+export function warmLaunchGarden(): () => void {
+    retainGardenArt(preferredGarden());
+    const lease = retainedGarden;
+    return () => { if (retainedGarden === lease) releaseGardenReturnAssets(); };
+}
 function retainGardenForHub(): void {
     const map = director.getScene()?.getComponentInChildren('GardenMapController') as GardenMapController | null;
-    if (!map || gardenReturnAssets?.gardenId === map.gardenId) return;
-    releaseGardenReturnAssets();
-    const ready = prepareGarden(map.gardenId).catch(() => undefined);
-    gardenReturnAssets = { gardenId: map.gardenId, ready };
+    if (map) retainGardenArt(map.gardenId);
 }
 export function releaseGardenReturnAssets(): void {
-    const lease = gardenReturnAssets;
-    gardenReturnAssets = null;
+    const lease = retainedGarden;
+    retainedGarden = null;
     if (lease) void lease.ready.then(releaseGardenArt);
 }
 export async function prepareBattle(levelId:string, prepared?: PlayLevel, dialogs: readonly string[] = []):Promise<void>{
@@ -282,6 +301,7 @@ export function takeHubMapReturn(scene:string):ShopReturnContext|null {if(pendin
 export function consumeShopMapReturn(scene: string): boolean {return !!takeHubMapReturn(scene);}
 
 export async function loadAdventureScene(scene: AdventureScene, beforeSwitch?:()=>void): Promise<void> {
+    if (switchingScene) throw new Error(`Scene navigation already in progress: ${scene}`);
     if (scene === 'AtlasMap' && !atlasPreviewMode()) {
         selectGardenMap(takeAtlasFocus() || preferredGarden());
         scene = 'GardenMap';
@@ -292,28 +312,36 @@ export async function loadAdventureScene(scene: AdventureScene, beforeSwitch?:()
     const selection = scene === 'GardenMap' ? selectedGarden : null;
     if (!selection) return switchAdventureScene(scene,beforeSwitch);
     if (selection.art) throw new Error('Garden navigation already in progress');
-    const origin = director.getScene();
     let art: GardenMapArt | undefined;
-    try {
-        if (gardenReturnAssets?.gardenId === selection.gardenId) {
-            const retained = gardenReturnAssets;
-            gardenReturnAssets = null;
-            art = await retained.ready;
+    let closed = false;
+    const prepare = async (): Promise<void> => {
+        let loaded: GardenMapArt | undefined;
+        if (retainedGarden?.gardenId === selection.gardenId) {
+            const retained = retainedGarden;
+            retainedGarden = null;
+            loaded = await retained.ready;
         }
-        art ??= await prepareGarden(selection.gardenId);
-        if (origin !== director.getScene() || selectedGarden !== selection || selection.art) throw new Error('Garden navigation was superseded');
-        selection.art = art;
-        await switchAdventureScene(scene,()=>{beforeSwitch?.();selection.beforeSwitch?.();});
+        loaded ??= await prepareGarden(selection.gardenId);
+        if (closed) releaseGardenArt(loaded);
+        else art = loaded;
+    };
+    try {
+        await switchAdventureScene(scene, () => {
+            if (selectedGarden !== selection || !art) throw new Error('Garden navigation was superseded');
+            selection.art = art;
+            beforeSwitch?.();
+            selection.beforeSwitch?.();
+        }, prepare);
     } finally {
         // The new map takes its own references during onLoad.
+        closed = true;
         if (selectedGarden === selection && (!selection.art || selection.art === art)) selectedGarden = null;
         releaseGardenArt(art);
     }
 }
 
 let switchingScene = false;
-async function switchAdventureScene(name: AdventureScene, beforeSwitch?: () => void): Promise<void> {
-    if (switchingScene) throw new Error(`Scene navigation already in progress: ${name}`);
+async function switchAdventureScene(name: AdventureScene, beforeSwitch?: () => void, prepare?: () => Promise<void>): Promise<void> {
     switchingScene = true;
     const origin = director.getScene();
     const hub = name === 'GardenRanking' || name === 'Shop' || !!campPageForScene(name) || name === 'Backpack';
@@ -328,13 +356,13 @@ async function switchAdventureScene(name: AdventureScene, beforeSwitch?: () => v
                 if (activate) director.off(Director.EVENT_END_FRAME, activate);
                 reject(new Error(`Scene load timed out: ${name}`));
             }, 20000);
-            bundle.loadScene(scene, (error, asset) => {
+            const decoded = new Promise<SceneAsset>((done, fail) => bundle.loadScene(scene, (error, asset) => {
+                if (error || !asset?.scene) fail(error || new Error(`Scene unavailable: ${name}`));
+                else done(asset);
+            }));
+            // Decode the map and its scrolling templates together, keeping the outgoing scene visible.
+            Promise.all([decoded, prepare?.()]).then(([asset]) => {
                 if (expired) return;
-                if (error || !asset?.scene) {
-                    clearTimeout(timeout);
-                    reject(error || new Error(`Scene unavailable: ${name}`));
-                    return;
-                }
                 // Draw and present the outgoing page before activating the decoded destination.
                 activate = () => {
                     clearTimeout(timeout);
@@ -349,6 +377,9 @@ async function switchAdventureScene(name: AdventureScene, beforeSwitch?: () => v
                     } catch (error) { reject(error); }
                 };
                 director.once(Director.EVENT_END_FRAME, activate);
+            }).catch(error => {
+                clearTimeout(timeout);
+                reject(error);
             });
         });
         if (!hub && name !== 'GardenMap') releaseGardenReturnAssets();

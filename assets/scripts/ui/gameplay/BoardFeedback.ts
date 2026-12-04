@@ -11,6 +11,7 @@ export interface AuthoredSpecialFeedback {
     lineMarker: Prefab; crossMarker: Prefab; burstMarker: Prefab; line: Prefab; burst: Prefab; hand: Prefab; bonusFont: Font;
 }
 export interface AuthoredFeedback {
+    rating: Prefab;
     connection: Prefab; clear: Prefab; collection: Prefab; score: Prefab;
     selected: AnimationClip; hide: AnimationClip; landing: AnimationClip;
     special?: AuthoredSpecialFeedback;
@@ -65,6 +66,9 @@ export class BoardFeedback {
 
     setSound(enabled: boolean): void { this.soundEnabled = enabled; if (!enabled) this.audio.stop(); }
 
+    playRatingSound(clip: AudioClip): void {
+        if (this.soundEnabled && !this.disposed) this.audio.playOneShot(clip, .82);
+    }
     sound(name: FeedbackSound | SpecialSound): void {
         const clip = this.clips[name];
         if (!this.soundEnabled || !clip || this.disposed) return;

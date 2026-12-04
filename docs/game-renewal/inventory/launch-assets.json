@@ -5,14 +5,14 @@
     "width": 648,
     "height": 1400,
     "codec": "webp",
-    "quality": 76,
+    "quality": 58,
     "alphaQuality": 100,
     "crop": null,
     "uuid": "24ea969e-e9f8-536d-a53b-54cf06400d94",
     "sourceBytes": 2265456,
     "sourceSha256": "2dbe44a6661dde80d9e23e1687cc56ca56e76ba8198f2bc3816a71143087dd35",
-    "bytes": 111430,
-    "sha256": "6cb0b990e10d51bdd71cbe93e99561d677aacb5ebebdebfcb118bc0dd8a9636f"
+    "bytes": 88014,
+    "sha256": "60ed599812de66a5e8058daadf0f03e3cdb7ca2a899bcdac9b16e6c6215ff541"
   },
   {
     "file": "assets/bundles/launch-ui/art/logo-guolianmeng.webp",
@@ -20,7 +20,7 @@
     "width": 640,
     "height": 237,
     "codec": "webp",
-    "quality": 86,
+    "quality": 72,
     "alphaQuality": 100,
     "crop": [
       196,
@@ -31,8 +31,8 @@
     "uuid": "ad55bbea-5a62-5142-a12c-76cbc489213e",
     "sourceBytes": 1300874,
     "sourceSha256": "98105648a42608348da4c05f52c9c4dcb587e25928a57e6c3fa1ade93576674b",
-    "bytes": 59704,
-    "sha256": "14d8eda697aabf9d00428925228e593e828d7c1a8a99241ec2803bba1406011d"
+    "bytes": 49160,
+    "sha256": "d4b4cf5cb52ac1a20ff7e3084e8b2bfc1e51be1a67852d1ac3cab2700974e428"
   },
   {
     "file": "assets/bundles/launch-ui/art/fox-guide.webp",
@@ -40,7 +40,7 @@
     "width": 320,
     "height": 402,
     "codec": "webp",
-    "quality": 86,
+    "quality": 72,
     "alphaQuality": 100,
     "crop": [
       150,
@@ -51,8 +51,8 @@
     "uuid": "353a106c-3eca-51dd-a640-b198cae9fa90",
     "sourceBytes": 1257988,
     "sourceSha256": "c91a094d779c11732f923b41615ca92fd32e5a521c248a1f5f704d2dd50e29e7",
-    "bytes": 33146,
-    "sha256": "42fa36edc847d4d4d74100d8faa650b5692344c80c42df89258888e897283d65"
+    "bytes": 26190,
+    "sha256": "7ba3ee2874013a194b61b216bc0e380b37e0a73a97e455a0e93b4b2be27198ee"
   },
   {
     "file": "assets/bundles/launch-ui/art/button-primary.webp",
@@ -60,7 +60,7 @@
     "width": 1040,
     "height": 260,
     "codec": "webp",
-    "quality": 86,
+    "quality": 68,
     "alphaQuality": 100,
     "crop": [
       24,
@@ -71,7 +71,7 @@
     "uuid": "b2cda035-9e84-5ba8-ae46-0a2ca8d95139",
     "sourceBytes": 1211909,
     "sourceSha256": "1d7afca9560043621400557ee1027d9a19b0a6eca0e86c639d62ab7ad96651b3",
-    "bytes": 36428,
-    "sha256": "404197b37fce7c41630523fba0e63c238793ceb32f203d21755ff0214cee2cce"
+    "bytes": 27496,
+    "sha256": "bec8b21d2174bd7ca6dc9a8d7613817b6ce54f31b6f68f826f0907501aa1d0d9"
   }
 ]

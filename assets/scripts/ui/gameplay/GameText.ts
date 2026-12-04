@@ -1,5 +1,7 @@
 export type GameLanguage = 'zh' | 'en';
 const zh = {
+    openingAppleGoal: '收集 {n} 个苹果', openingApplesLeft: '还差 {n} 个苹果',
+    openingAppleDrag: '按住苹果，连起 3 个', openingAppleBend: '试着拐弯，多连几个',
     vibrationLabel: '连线震动', preferenceSaveFailed: '设置未保存，请重试',
     battleGuideTitle: '试试连线', battleGuideLead: '连起至少 3 个相邻同类，松手消除',
     battleGuideAction: '开始连线', collectionLinkHint: '至少连 3 个同类',
@@ -76,7 +78,7 @@ const zh = {
     dismiss: "知道了",
 
     park: '晴风果乡', chapter: '初阶 · 新芽之旅', level: '第 {n} 关', coins: '金币', score: '得分',
-    objectives: '收集目标', moves: '剩余步数', moveUnit:'步', complete: '完成', hint: '提示', hammer: '锤子', shuffle: '重排',
+    objectives: '收集目标', moves: '剩余步数', moveUnit:'步', complete: '完成', hint: '换位手套', swapPick: '依次点两颗相邻棋子换位，再点手套可取消', swapNext: '再点一颗相邻且不同的棋子', hammer: '锤子', shuffle: '重排',
     free: '免费', stock: '库存 {n}', bridge: '开路机关', bridgeReady: '岛屿已连通', bridgeHint: '连线积攒能量，展开休眠地块',
     bridgeReadyHint: '新地块已展开，可以从这里继续连线',
     drag: '连接 3 个以上相同图案', selected: '已连接 {n} 个 · 松手消除', hammerPick: '点击一枚棋子使用锤子 · 点下方取消',
@@ -103,6 +105,8 @@ const zh = {
 type TextKey = keyof typeof zh;
 const en: Record<TextKey, string> = {
     vibrationLabel: 'Link vibration', preferenceSaveFailed: 'Settings not saved. Please retry.',
+    openingAppleGoal: 'Collect {n} apples', openingApplesLeft: '{n} apples left',
+    openingAppleDrag: 'Drag through 3 apples', openingAppleBend: 'Turn to link more',
     battleGuideTitle: 'Try a link', battleGuideLead: 'Drag through 3+ matching neighbors. Lift to clear.',
     battleGuideAction: 'Let’s play', collectionLinkHint: 'Link 3 or more',
     staminaEmptyTitle: 'Out of energy',
@@ -178,7 +182,7 @@ const en: Record<TextKey, string> = {
     dismiss: "Got it",
 
     park: 'Fruit Garden', chapter: 'BEGINNER · FIRST SPROUTS', level: 'LEVEL {n}', coins: 'Coins', score: 'SCORE',
-    objectives: 'COLLECT', moves: 'MOVES', moveUnit:'moves', complete: 'Done', hint: 'Hint', hammer: 'Hammer', shuffle: 'Shuffle',
+    objectives: 'COLLECT', moves: 'MOVES', moveUnit:'moves', complete: 'Done', hint: 'Swap Glove', swapPick: 'Tap two neighbors to swap. Tap the glove to cancel.', swapNext: 'Tap a different neighboring piece.', hammer: 'Hammer', shuffle: 'Shuffle',
     free: 'Free', stock: 'Stock {n}', bridge: 'GROWTH BRIDGE', bridgeReady: 'Islands connected', bridgeHint: 'Connect pieces to grow the sprout tiles',
     bridgeReadyHint: 'New tiles are ready. Connect through them!',
     drag: 'Connect at least 3 matching pieces', selected: '{n} connected · release to clear', hammerPick: 'Tap a piece to use the hammer · cancel below',

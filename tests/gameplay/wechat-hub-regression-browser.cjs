@@ -36,15 +36,15 @@ function profile(legacy){
   });
   await page.waitForFunction(()=>f.launch()?.ready);
   await page.waitForFunction(()=>typeof __hubShare==='function');
-  const share=await page.evaluate(async()=>{const imageUrl=__hubShare(),expected=f.cc.assetManager.getBundle('resources').base+'share/friend.jpg',response=await fetch(imageUrl);return{imageUrl,expected,status:response.status,bytes:(await response.arrayBuffer()).byteLength};});
-  assert.equal(share.imageUrl,share.expected);assert.equal(share.status,200);assert.equal(share.bytes,fs.statSync('build-templates/wechatgame/share/friend.jpg').size);
+  const share=await page.evaluate(()=>__hubShare());
+  assert.equal(new URL(share.imageUrl).host,'mmocgame.qpic.cn');assert.ok(share.imageUrlId);
   if(raw!==undefined)await page.evaluate(raw=>raw===null?f.cc.sys.localStorage.removeItem(f.key):f.cc.sys.localStorage.setItem(f.key,raw),raw);
  };
  const begin=async()=>{await page.evaluate(()=>f.launch().begin());await mapReady();await page.evaluate(()=>{f.raw=f.cc.sys.localStorage.getItem(f.key);f.nav=System.get('chunks:///_virtual/SceneNavigation.ts');});};
  try{
   for(const kind of ['current','legacy','fresh']){
    const context=await session.browser.newContext({viewport:{width:393,height:852},hasTouch:true});page=await context.newPage();page.setDefaultTimeout(60000);page.on('pageerror',e=>errors.push(e.stack||e.message));
-   await page.addInitScript(()=>{window.wx={onShareAppMessage:callback=>window.__hubShare=()=>callback().imageUrl,showShareMenu(){}};});
+   await page.addInitScript(()=>{window.wx={onShareAppMessage:callback=>window.__hubShare=callback,showShareMenu(){}};});
    page.on('console',message=>{const text=message.text();if(message.type()==='warning'&&/\[(MapPageController|GardenMapController|GrowthHub)\]/.test(text)&&!text.includes('expected')
     ||message.type()==='error'&&/TypeError|ReferenceError|SyntaxError/.test(text))errors.push(text);});
    const raw=kind==='fresh'?null:profile(kind==='legacy');await boot(raw);

@@ -42,10 +42,9 @@ const out = 'temp/gameplay-checks/adventure-music/'; fs.mkdirSync(out, { recursi
             assert.equal(await page.evaluate(() => f.calls), calls + 1);
         }
         passed('unexpected pause and stop both recover without switching scenes or changing preferences');
-        // The source track is ~30 seconds. Verify the real loop across its end boundary.
         await page.evaluate(() => { f.source.currentTime = f.source.duration - .35; }); await page.waitForTimeout(1000);
         assert.equal(await page.evaluate(() => f.source.loop && f.source.playing && f.source.currentTime < 3), true);
-        passed('the actual 30-second track loops across its end boundary');
+        passed('the soundtrack loops across its end boundary');
 
         const focusCalls = await page.evaluate(() => { audioFocus.begin.forEach(fn => fn()); return f.calls; });
         await quiet(1200); assert.equal(await page.evaluate(() => f.calls), focusCalls);
@@ -86,13 +85,16 @@ const out = 'temp/gameplay-checks/adventure-music/'; fs.mkdirSync(out, { recursi
         passed('mute survives focus recovery and foregrounding; explicitly enabling sound resumes playback');
 
         const ready = scene => page.waitForFunction(scene => {
-            if (f.scene()?.name !== scene) return false;
             const names = { AtlasMap: 'MapPageController', GardenMap: 'GardenMapController', Battle: 'GameplayScreen', Shop: 'ShopController', Backpack: 'BackpackController' };
-            const c = f.scene().getComponentInChildren(names[scene]); return scene === 'Battle' ? c?.controller?.board && !c.controller.busy : c && !c.busy && (scene === 'GardenMap' ? c.model : c.ready);
+            const c = f.scene()?.getComponentInChildren(names[scene]); return scene === 'Battle' ? c?.controller?.board && !c.controller.busy : c && !c.busy && (scene === 'GardenMap' ? c.model : c.ready);
         }, scene);
         const calls = await page.evaluate(() => f.calls);
-        await page.evaluate(() => f.scene().getComponentInChildren('LaunchScreen').begin()); await ready('AtlasMap');
-        await page.evaluate(() => f.scene().getComponentInChildren('MapPageController').enterGarden('chapter.fruit.intro')); await ready('GardenMap');
+        await page.evaluate(() => f.scene().getComponentInChildren('LaunchScreen').begin());
+        if (await page.evaluate(() => !!f.scene()?.getComponentInChildren('MapPageController'))) {
+            await ready('AtlasMap');
+            await page.evaluate(() => f.scene().getComponentInChildren('MapPageController').enterGarden('chapter.fruit.intro'));
+        }
+        await ready('GardenMap');
         await page.evaluate(() => f.scene().getComponentInChildren('GardenMapController').continueAdventure()); await ready('Battle');
         await page.evaluate(() => System.get('chunks:///_virtual/SceneNavigation.ts').openShop({ scene: 'GardenMap', theme: 'fruit', gardenId: 'chapter.fruit.intro', offset: 0 })); await ready('Shop');
         await page.evaluate(() => System.get('chunks:///_virtual/SceneNavigation.ts').openBackpack({ scene: 'GardenMap', theme: 'fruit', gardenId: 'chapter.fruit.intro', offset: 0 })); await ready('Backpack');
@@ -100,7 +102,7 @@ const out = 'temp/gameplay-checks/adventure-music/'; fs.mkdirSync(out, { recursi
         assert.equal(await page.evaluate(() => f.music().source === f.source && f.source.playing), true);
         assert.equal(await page.evaluate(() => f.calls), calls, 'scene changes must not restart the persistent music source');
         assert.deepEqual(await page.evaluate(() => [audioFocus.begin.size, audioFocus.end.size]), [1, 1]);
-        passed('all six scenes retain one playing music source and one pair of native interruption listeners');
+        passed('the adventure scenes retain one playing music source and one pair of native interruption listeners');
         assert.deepEqual(errors, []);
         const report = { status: 'passed', realCocosAudioSource: true, nativeSdkSimulation: true, checks, errors };
         fs.writeFileSync(out + 'report.json', JSON.stringify(report, null, 2) + '\n');

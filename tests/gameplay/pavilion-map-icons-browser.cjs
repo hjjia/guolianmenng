@@ -8,7 +8,7 @@ const shortcuts = [
     ['ShopEntry', 'ShopEntryIcon', 'map-hud-ui/art/shop'],
     ['CampEntry', 'CampEntryIcon', 'map-hud-ui/art/map-album'],
     ['BackpackEntry', 'BackpackEntryIcon', 'map-features/icons/backpack'],
-    ['WorldEntry', 'WorldEntryIcon', 'world-map-ui/ui/nav_world_v2'],
+    ['WorldEntry', 'WorldEntryIcon', 'world-map-ui/ui/nav_gardens_v2'],
     ['DailyEntry', 'ShortcutIcon', 'map-features/icons/signin'],
     ['EventsEntry', 'ShortcutIcon', 'growth-ui/art/IC-07-green'],
 ];
@@ -64,12 +64,15 @@ const expected = Object.fromEntries(Object.entries(frames).map(([key, file]) => 
             const start = scene.getComponentInChildren('GardenMapController').footer.caption;
             return { side: visibleLabels.map(label => label.string), start: start.enabledInHierarchy && start.string };
         });
-        assert.deepEqual(captions, { side: [], start: '开始第1关' });
+        assert.deepEqual(captions, { side: ['换园'], start: '开始第1关' });
         const retained = await page.evaluate(() => {
             const scene = cc.director.getScene(), map = scene.getComponentInChildren('GardenMapController');
             const album = scene.getComponentInChildren('MapFeaturesController').side.campButton.node;
             const inset = album.getComponent(cc.Widget), originalLeft = inset.left;
             const point = map.mapView.levelAnchor(map.model.currentNumber).getComponentInChildren('GardenLevelPointView');
+            const caption = scene.getComponentInChildren('MapFeaturesController').side.gardenCaption;
+            const originalCaptionSize = caption.fontSize;
+            caption.fontSize += 3;
             const originalSize = point.currentNumberLabel.fontSize;
             inset.left = originalLeft + 8;
             inset.updateAlignment();
@@ -78,10 +81,12 @@ const expected = Object.fromEntries(Object.entries(frames).map(([key, file]) => 
             map.refreshView();
             const preserved = album.position.x === adjustedX && inset.left === originalLeft + 8
                 && point.currentNumberLabel.fontSize === originalSize + 2 && !map.header.placeLabel.node.activeInHierarchy;
+            const captionRetained = caption.fontSize === originalCaptionSize + 3;
+            caption.fontSize = originalCaptionSize;
             inset.left = originalLeft;
             inset.updateAlignment();
             point.currentNumberLabel.fontSize = originalSize;
-            return preserved;
+            return preserved && captionRetained;
         });
         assert.ok(retained, 'A map refresh must preserve authored shortcut spacing and level typography');
         assert.deepEqual(errors, []);

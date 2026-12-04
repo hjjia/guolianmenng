@@ -1,3 +1,4 @@
+import { inlineAppleLesson } from '../../gameplay/levels/fruit/OrchardOpening';
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { parseGardenLevelId } from '../../gameplay/levels/WorldCatalog';
 import { worldReadyBattle } from '../../gameplay/levels/WorldRoutes';
@@ -7,11 +8,11 @@ import type { LocalPlaySession, LocalPlayProfile, PlayLevel } from '../../gamepl
 import { shouldExplainBattle } from '../../gameplay/application/BattleLessons';
 import { markGardenBattle } from './GardenMapModel';
 import { loadAdventureScene, preloadAdventureScene, prepareBattle } from './SceneNavigation';
-import { AdventurePreferences, savePreferences } from './controllers/AdventurePreferences';
+import { AdventurePreferences, rememberGarden, savePreferences } from './controllers/AdventurePreferences';
 
 /** Only unfamiliar rules get an introduction; practice and appearance changes play normally. */
 export function needsBattleIntro(level: PlayLevel, profile: LocalPlayProfile, preferences?: AdventurePreferences): boolean {
-    return shouldExplainBattle(level,profile,preferences?.seenBattleLessons,preferences?.battleGuideSeen);
+    return !inlineAppleLesson(level) && shouldExplainBattle(level,profile,preferences?.seenBattleLessons,preferences?.battleGuideSeen);
 }
 
 /** Shared explicit start/resume path for map buttons. Preload before changing the attempt. */
@@ -23,7 +24,7 @@ export async function enterBattle(app: LocalPlaySession, preferences: AdventureP
     const resuming = current?.board.status === 'ready' && current.context.levelId === levelId;
     const preview = resuming ? app.level(levelId) : app.previewLevel(levelId);
     const dialogs: string[] = [];
-    if (!preferences.battleGuideSeen) dialogs.push('BattleGuide');
+    if (!preferences.battleGuideSeen && preview && !inlineAppleLesson(preview)) dialogs.push('BattleGuide');
     if (preview && (!resuming || preferences.introRunId !== current.context.runId)
         && needsBattleIntro(preview, before,preferences)) dialogs.push('Intro');
     await Promise.all([preloadAdventureScene('Battle'), prepareBattle(levelId, preview, dialogs)]);
@@ -32,6 +33,7 @@ export async function enterBattle(app: LocalPlaySession, preferences: AdventureP
     const profile = app.snapshot();
     markGardenBattle(sys.localStorage, profile);
     preferences.location = 'game';
+    if (garden && !context.side) rememberGarden(preferences, context.worldId, context.chapterId);
     // A map session defers the board even after a cloud-confirmed start. The
     // command result is the confirmed run identity for both start and resume.
     if (!needsBattleIntro(app.level(levelId)!, profile,preferences)) preferences.introRunId = context.runId;

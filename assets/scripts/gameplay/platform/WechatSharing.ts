@@ -1,4 +1,5 @@
-export interface WechatSharePayload { title: string; query: string; imageUrl?: string; }
+interface WechatShareImage { imageUrl: string; imageUrlId: string; }
+export interface WechatSharePayload extends WechatShareImage { title: string; query: string; }
 type ShareMenu = 'shareAppMessage' | 'shareTimeline';
 export interface WechatShareApi {
     canIUse?(name: string): boolean;
@@ -8,7 +9,7 @@ export interface WechatShareApi {
 }
 interface ShareState {
     friend: boolean; timeline: boolean; timelineUnavailable: boolean; menu: string;
-    friendTitle: () => string; timelineTitle: () => string; imageUrl: string;
+    friendTitle: () => string; timelineTitle: () => string; friendImage: () => WechatShareImage;
 }
 interface WechatShareHost { wx?: WechatShareApi; tt?: unknown; }
 const installed = new WeakMap<WechatShareApi, ShareState>();
@@ -35,12 +36,33 @@ export const WECHAT_SHARE_TITLES = {
     ],
 } as const;
 
-/** Presentation-only shuffle: each title appears once per round; round boundaries cannot repeat. */
-function titleRotation(titles: readonly string[]): () => string {
-    let remaining: string[] = [], previous = '';
+export const WECHAT_SHARE_IMAGES = {
+    friend: [
+        {
+            imageUrl: 'https://mmocgame.qpic.cn/wechatgame/N8WwPaGtaSf3Ijcib33niaAk1ickax8rfM1RSib4rpIiaibVHepcpgUPGicP3wdO84yeBtz/0',
+            imageUrlId: 'WlxRJKBfRQWBGXzsBTBNxg==',
+        },
+        {
+            imageUrl: 'https://mmocgame.qpic.cn/wechatgame/N8WwPaGtaSc7NraOzl4TYGial0LFvsA3lsmgCujakI2qTtCSkoZmly6ZWBpWR8vEt/0',
+            imageUrlId: 'FLLiFNQJRumxGNjggCkddQ==',
+        },
+        {
+            imageUrl: 'https://mmocgame.qpic.cn/wechatgame/N8WwPaGtaSeFxyTCt0EHOjgzrwT6txVPrcZpEYZjBI0aJJYme8iaQvMnPS1P9YKEc/0',
+            imageUrlId: 'Wv8WCCrAQ+yRuqWe+8xi7w==',
+        },
+    ],
+    timeline: {
+        imageUrl: 'https://mmocgame.qpic.cn/wechatgame/N8WwPaGtaSd2ScbPhTEYqG8M8cGoOhpOibtAhMKRvvcAAYlHuM8YSwypRmB9kwibja/0',
+        imageUrlId: 'w4K9MC+MQeKipO1qeRu56Q==',
+    },
+} as const;
+
+/** Each round uses every item once and starts with a different item from the preceding round. */
+function shareRotation<T>(items: readonly T[]): () => T {
+    let remaining: T[] = [], previous: T | undefined;
     return () => {
         if (!remaining.length) {
-            remaining = [...titles];
+            remaining = [...items];
             for (let index = remaining.length - 1; index > 0; index--) {
                 const other = Math.floor(Math.random() * (index + 1));
                 [remaining[index], remaining[other]] = [remaining[other], remaining[index]];
@@ -53,28 +75,24 @@ function titleRotation(titles: readonly string[]): () => string {
     };
 }
 
-/** App-lifetime native menu handlers: no scene references, save writes or inferred share rewards.
- * The scene registers sharing after its resources bundle is ready. Moments omits imageUrl/imageUrlId
- * to use the configured game icon instead of a local-poster thumbnail override.
- * https://developers.weixin.qq.com/minigame/dev/api/share/wx.onShareTimeline.html
- */
-export function configureWechatSharing(host: WechatShareHost = globalThis as WechatShareHost, imageUrl = 'share/friend.jpg'): void {
+/** Native menu handlers and rotations survive scene changes. The SDK loads artwork directly from WeChat. */
+export function configureWechatSharing(host: WechatShareHost = globalThis as WechatShareHost): void {
     const api = host.wx;
     if (!api || host.tt || typeof api.showShareMenu !== 'function') return;
     const state = installed.get(api) || { friend: false, timeline: false, timelineUnavailable: false, menu: '',
-        friendTitle: titleRotation(WECHAT_SHARE_TITLES.friend), timelineTitle: titleRotation(WECHAT_SHARE_TITLES.timeline), imageUrl };
-    state.imageUrl = imageUrl;
+        friendTitle: shareRotation(WECHAT_SHARE_TITLES.friend), timelineTitle: shareRotation(WECHAT_SHARE_TITLES.timeline),
+        friendImage: shareRotation(WECHAT_SHARE_IMAGES.friend) };
     installed.set(api, state);
     if (!state.friend && typeof api.onShareAppMessage === 'function') {
         try {
-            api.onShareAppMessage(() => ({ title: state.friendTitle(), query: 'source=friend', imageUrl: state.imageUrl }));
+            api.onShareAppMessage(() => ({ title: state.friendTitle(), query: 'source=friend', ...state.friendImage() }));
             state.friend = true;
         } catch { /* Retry on the next scene. */ }
     }
     if (!state.timeline && !state.timelineUnavailable && typeof api.onShareTimeline === 'function') {
         try {
             if (!api.canIUse || api.canIUse('onShareTimeline')) {
-                api.onShareTimeline(() => ({ title: state.timelineTitle(), query: 'source=timeline' }));
+                api.onShareTimeline(() => ({ title: state.timelineTitle(), query: 'source=timeline', ...WECHAT_SHARE_IMAGES.timeline }));
                 state.timeline = true;
             }
             else state.timelineUnavailable = true;

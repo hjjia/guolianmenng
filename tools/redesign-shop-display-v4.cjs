@@ -18,7 +18,7 @@ function product(avatar){
  else p.image('Background',r,'SHOP-OPEN-TRAY',14,58,114,65);
  const icon=p.image('Icon',r,avatar?'AV-01':'BT-01',avatar?22:40,avatar?13:16,avatar?98:62,avatar?98:62);
  const detail=p.hit('Details',r,8,4,126,110);
- const name=p.text('Name',r,avatar?'花灵药师':'灵光提示',9,117,124,22,14.5,avatar);
+ const name=p.text('Name',r,avatar?'花灵药师':'换位手套',9,117,124,22,14.5,avatar);
  if(!avatar)p.u.outline(name,'#593719',.7);
  let quantity=null,quantityBadge=null;
  if(!avatar){quantityBadge=p.node('QuantityBadge',r,99,83,28,17);p.image('QuantityFace',quantityBadge,'UI-R02',0,0,28,17,'sliced');quantity=p.text('Quantity',quantityBadge,'×1',1,0,26,17,10,true);}

@@ -3,6 +3,7 @@ import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { gameStorage } from './GameAccountRuntime';
 import { Button, Component, Node, ScrollView, Vec2, Label, Game, game, sys, view, isValid } from 'cc';
 import { LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
+import { gardenAlbum, discoveryHint, discoveryGroupRule } from '../../gameplay/application/GardenDiscoveries';
 import { activeCampaign } from '../../gameplay/levels/LocalLevelCatalog';
 import { COLLECTION_AVATARS, REGIONAL_MATERIALS, REGIONAL_CRAFT_COINS, REGIONAL_RECIPE_UNITS, GROWTH_WORLDS, craftedForWorld, growthCosmetics, growthWorldName } from '../../gameplay/application/GrowthCatalog';
 import type { GrowthWorld, RegionalMaterialId, CollectionAvatarId, GrowthCosmeticId } from '../../gameplay/application/GrowthCatalog';
@@ -65,6 +66,7 @@ export abstract class GrowthHubController extends Component {
     private day = '';
     private mapShortcut?: ShopReturnContext['mapShortcut'];
     private activityPage: CampActivity | null = null;
+    private readingDiscovery = false;
     private pendingActivity: CampActivity | null = null;
     private pendingCollectionAvatar: CollectionAvatarId | null = null;
     get backCaption(): string {
@@ -195,7 +197,8 @@ export abstract class GrowthHubController extends Component {
         return; try {
         this.preferences = loadPreferences(sys.localStorage);
         this.editorView.fit();
-        this.render();
+        if (this.readingDiscovery) this.editorView.flush();
+        else this.render();
     }
     catch (e) {
         this.notice('状态读取失败，请保留存档后重试。');
@@ -301,7 +304,7 @@ export abstract class GrowthHubController extends Component {
         this.scheduleOnce(show, .2);
         return finish;
     }
-    private closeModal(): void { this.staminaOffer=null;this.activityPage=null;this.modalVersion++; if (this.modal) {
+    private closeModal(): void { this.staminaOffer=null;this.activityPage=null;this.readingDiscovery=false;this.modalVersion++; if (this.modal) {
         if(isValid(this.modal,true)){this.modal.active = false;this.modal.destroy();}
         this.modal = null;
     } }
@@ -485,7 +488,7 @@ export abstract class GrowthHubController extends Component {
             return;
         if(this.loadingPageArt&&!['nav','page','world','shop-category','shop-world','bag-tab','bag-world','bag-kind','collection-tab'].includes(action))return;
         try {
-            if (action === 'discovery-info') { this.notice(arg); return; }
+            if (action === 'discovery-info') { this.showDiscovery(Number(arg)); return; }
             if (action === 'shop-category' || action === 'shop-world') {
                 const catalog=this.root?.getComponentInChildren(ShopCatalogView);
                 if(this.state.page!=='supply'||!catalog)return;
@@ -762,6 +765,23 @@ export abstract class GrowthHubController extends Component {
             this.modalText(n, 'CraftedRewardCount', MATERIALS.find(m => m.id === crafted)!.name.zh + ' ×' + quantity);
             this.modalButton(n, 'ReturnTarget', '查看背包', () => { void this.openHub('Backpack','backpack',true); });
             this.modalButton(n, 'StayWorkshop', '留在工坊', () => this.closeModal(), true);
+        });
+    }
+    private showDiscovery(index: number): void {
+        const profile = this.app.snapshot(), world = this.state.world;
+        const rows = gardenAlbum(profile, world), row = rows[index];
+        if (!row) return;
+        const current = !row.owned && row === rows.find(entry => !entry.owned);
+        this.dialog('BagItemDialog', HUB_TITLES.collection, content => {
+            this.readingDiscovery = true;
+            this.bindings.thumbnail(this.bindings.find(content, 'DetailIcon'), row.art);
+            this.modalText(content, 'DetailTitle', row.name);
+            this.modalText(content, 'DetailDescription', row.owned ? '已收录'
+                : current ? discoveryHint(profile, world, row.starter) : '点亮前面的收藏后开始收集');
+            if (current && !row.starter) this.modalText(content, 'DetailAmount', discoveryGroupRule());
+            else if (current || row.held) this.modalText(content, 'DetailAmount', '碎片 ' + row.held + ' / ' + row.total);
+            else this.bindings.active(content, 'DetailAmount', false);
+            this.modalButton(content, 'DetailPrimary', '关闭', () => this.closeModal());
         });
     }
     private openAvatarCollection(world: GrowthWorld, id?: CollectionAvatarId): void {

@@ -25,7 +25,7 @@ function item(name,portrait){const p=new BagUI(name,208,274),r=p.root;p.card('Pa
  if(portrait)p.image('PortraitRim',r,'PAV-portrait-rim',26,15,156,156);else p.image('Dish',r,'PAV-dish',35,149,138,26);
  const selected=p.capsule('Selected',r,'tab-selected',10,8,68,30);p.text('SelectionLabel',selected,'已选',2,0,64,30,20,true);p.u.d[selected]._active=false;
  const badge=p.capsule('QuantityBadge',r,'quantity',120,145,76,36);p.text('Amount',badge,'3',4,0,68,36,26);
- p.text('Name',r,portrait?'男孩':'灵光提示',10,183,188,42,29);
+ p.text('Name',r,portrait?'男孩':'换位手套',10,183,188,42,29);
  const equipped=p.capsule('Equipped',r,'primary',40,229,128,32);p.text('EquippedLabel',equipped,'使用中',4,0,120,32,21,true);p.u.d[equipped]._active=false;p.u.button(r);p.save();}
 item('BagGridItem',false);item('BagAvatarItem',true);
 {

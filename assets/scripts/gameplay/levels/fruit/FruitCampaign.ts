@@ -17,13 +17,15 @@ import { challengeCandidate, chooseChallengeCandidate, expandChallengeCandidate 
 import { fruitIrrigationLevel, irrigationCandidate, selectIrrigationCandidate } from './FruitIrrigationCampaign';
 import type { IrrigationFamily } from './FruitIrrigationCampaign';
 
+import { applyOrchardOpening, orchardOpeningStage } from './OrchardOpening';
+
 export const FRUIT_LESSONS = [
     { id: 'crate', minimum: 8 }, { id: 'bridge', minimum: 20 }, { id: 'plant', minimum: 40 },
     { id: 'dual', minimum: 70 }, { id: 'reinforced', minimum: 80 }, { id: 'ice', minimum: 110 }, { id: 'double-ice', minimum: 160 },
     { id: 'irrigation', minimum: 170 },
 ] as const;
 export type FruitLesson = typeof FRUIT_LESSONS[number]['id'];
-export interface FruitRecipeRef { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12; irrigation?:string; candidate?: string; colorSeed?: number; calibration?: 1; plan?: FruitStagePlan; variety?: FruitVarietySelection; ordinal: number; learned: number; lesson?: FruitLesson; practice?: FruitLesson; practiceIndex?: number; }
+export interface FruitRecipeRef { version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12; openingCourse?: 1; irrigation?:string; candidate?: string; colorSeed?: number; calibration?: 1; plan?: FruitStagePlan; variety?: FruitVarietySelection; ordinal: number; learned: number; lesson?: FruitLesson; practice?: FruitLesson; practiceIndex?: number; }
 export const CURRENT_FRUIT_RECIPE = 12;
 export interface FruitCampaignState { version: 1; learned: number; variety?: FruitVarietyState; recent?: FruitRecentStage[]; lessonAt?: number; lastLesson?: FruitLesson; recipes: Record<string, FruitRecipeRef>; }
 export type FruitDifficulty = 'teaching' | 'rest' | 'normal' | 'hard' | 'trial';
@@ -43,6 +45,11 @@ export function fruitRef(level: PlayLevel, profile?: LocalPlayProfile, newAttemp
         ...(profile?.fruitCampaign?.lastLesson && profile.fruitCampaign.lessonAt !== undefined && cleared - profile.fruitCampaign.lessonAt < 2
             ? { practice: profile.fruitCampaign.lastLesson, practiceIndex: cleared - profile.fruitCampaign.lessonAt + 1 } : {}),
         ...(missing && cleared >= missing.minimum && (profile?.fruitCampaign?.lessonAt === undefined || cleared - profile.fruitCampaign.lessonAt >= 4) && !profile?.levels[level.id] ? { lesson: missing.id } : {}) };
+    const opening = orchardOpeningStage(level.id);
+    if (opening && ref.ordinal === opening && !profile?.levels[level.id]?.clears) {
+        ref.openingCourse = 1;
+        if (opening === 3) ref.lesson = 'crate';
+    }
     const tier = ['intro', 'advanced', 'master'].indexOf(gardenDistrict(level.chapterId).tier);
     const stage = Number(level.id.split('.').pop());
     const irrigationLesson=ref.lesson==='irrigation'||ref.practice==='irrigation';
@@ -101,6 +108,8 @@ export function validFruitCampaign(value: FruitCampaignState | undefined): boole
     const mask = (n: number): boolean => Number.isInteger(n) && n >= 0 && n < 256;
     return !!value && value.version === 1 && (value.variety === undefined || validFruitVariety(value.variety)) && (value.lessonAt === undefined || Number.isSafeInteger(value.lessonAt) && value.lessonAt >= 0) && (value.lastLesson === undefined || FRUIT_LESSONS.some(item => item.id === value.lastLesson) && knowsFruit(value.learned, value.lastLesson)) && mask(value.learned) && (value.recent === undefined || Array.isArray(value.recent) && value.recent.length <= 8 && value.recent.every(p => validFruitStagePlan(p) && Number.isSafeInteger(p.ordinal) && p.ordinal > 0)) && !!value.recipes && !Array.isArray(value.recipes)
         && Object.entries(value.recipes).every(([id, r]) => isFruitMain(id) && !!r && [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11,12].includes(r.version)
+            && (r.openingCourse === undefined || r.openingCourse === 1 && r.version === 12 && orchardOpeningStage(id) === r.ordinal
+                && !r.candidate && !r.irrigation && (r.ordinal === 3 ? r.lesson === 'crate' : !r.lesson))
             && (r.calibration === undefined || r.version >= 10 && r.calibration === 1)
             && (r.colorSeed === undefined || (!!r.candidate||!!r.irrigation) && Number.isSafeInteger(r.colorSeed) && r.colorSeed >= 0 && r.colorSeed <= 0xFFFFFFFF)
             && (r.irrigation===undefined||r.version===12&&!!irrigationCandidate(r.irrigation)&&!r.candidate&&r.colorSeed!==undefined
@@ -222,6 +231,11 @@ function fruitRecipeV1(level: LocalLevel, ref: FruitRecipeRef, shapeOverride?: n
 /** New attempts use family-specific budgets and an eighteen-layout cycle; v1 remains restorable. */
 export function formalFruitRecipe(level: LocalLevel, ref: FruitRecipeRef): LocalLevel {
     if (level.piecePalette) { level = { ...level }; delete level.piecePalette; }
+    if (ref.version === 12 && ref.openingCourse === 1) {
+        const opening = fruitLevelV11(level, ref);
+        applyOrchardOpening(opening.board);
+        return opening;
+    }
     if (ref.version === 12 && ref.irrigation) return fruitIrrigationLevel(level,ref);
     if (ref.version >= 11) return ref.candidate ? expandChallengeCandidate(level, challengeCandidate(ref.candidate)!, ref) : fruitLevelV11(level, ref);
     // V9 and V10 were development-only iterations of the same unreleased campaign.

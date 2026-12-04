@@ -1,33 +1,36 @@
-import { Animation, instantiate, Label, Node, Sprite, UITransform } from 'cc';
-import { color } from '../GameUI';
+import { reportOrchardBalance } from '../OrchardOpeningMetrics';
+import type { DialogRuntime } from '../DialogRuntime';
+import type { LocalPlayProfile, RunSettlement } from '../../../gameplay/application/LocalPlaySession';
 import { nextChapterLevel } from '../../../gameplay/levels/LocalLevelCatalog';
 import type { BattleDialogContext } from './DialogContext';
-import { REGIONAL_MATERIALS,craftedForWorld } from '../../../gameplay/application/GrowthCatalog';
+import { craftedForWorld } from '../../../gameplay/application/GrowthCatalog';
 import { MATERIALS } from '../../../gameplay/application/GardenWorkshop';
 import { growthSprite,materialArtId } from '../GrowthAssets';
-import { journeyGoal } from '../../../gameplay/application/JourneyGoals';
-import type { GrowthWorld } from '../../../gameplay/application/GrowthCatalog';
-import { DiscoveryCelebrationView } from '../DiscoveryCelebrationView';
-import { gardenAlbum } from '../../../gameplay/application/GardenDiscoveries';
+import type { MaterialId } from '../../../gameplay/application/GardenWorkshop';
 export class ResultDialog {
     constructor(private readonly host: BattleDialogContext) { }
     show(): void {
         const result = this.host.app.settlement(); if (!result) return;
+        const run = this.host.app.snapshot().activeRun;
+        if (run) reportOrchardBalance(run);
         const won = result.outcome === 'won', panel = this.host.openDialog('result', won ? 760 : 700, won ? 'win' : 'loss'), ui = this.host.dialogs.content;
         ui.prepare({ rating: won ? result.stars : 0 });
         this.host.dialogs.title(panel, 'ResultTitle', this.host.level.experience&&won?'体验完成':this.host.t(won ? 'win' : 'lose'));
-        if(won){ui.visible('ExperienceScenery',!!this.host.level.experience);ui.visible('CollectionIcon',false);}
+        if (won) {
+            ui.visible('ExperienceScenery', !!this.host.level.experience);
+            ui.text('ScoreHeading', this.host.preferences.language === 'en' ? 'Your score' : '本局得分');
+            ui.text('ScoreValue', result.score);
+        }
         if(this.host.level.experience){
             const en=this.host.preferences.language==='en';
             if(won){
                 ui.visible('ForestVisit',this.host.level.worldId==='world.pet');
                 ui.visible('OceanVisit',this.host.level.worldId==='world.ocean');
-                ui.visible('Rewards',false);ui.text('RewardKind',en?'A visit to a new world':'新的风景，等你继续探索');
-                ui.text('JourneyGoal',en?'Continue your adventure':'回到主线，继续你的旅途');
+                ui.visible('Rewards', false);
+                ui.text('RewardKind', en ? 'A visit to a new world' : '新的风景，等你继续探索');
                 ui.button('Next',en?'Back to adventure':'返回主线',()=>{void this.host.returnToMap(null);},'ReturnFromExperience');
                 ui.button('Replay',this.host.t('retry'),()=>{void this.host.startLevel(this.host.level.id);},'ReplayExperience');
                 ui.button('ReturnMap',this.host.t('returnMap'),()=>{void this.host.returnToMap(null);},'ExperienceMap');
-                ui.text('ScoreValue',result.score);
             }else{
                 ui.goals(this.host.app.snapshot().activeRun!.board,this.host.theme,this.host.art);
                 ui.text('LossNote',en?'Try again; visits cost no lives':'换条路线再试试，体验不消耗主线体力');
@@ -39,88 +42,8 @@ export class ResultDialog {
         }
         if (won) {
             const profile=this.host.app.snapshot();
-            const goal=journeyGoal(profile,this.host.level.worldId as GrowthWorld,this.host.preferences.language==='en',
-                {experienceState:this.host.preferences,stage:this.host.level.side?undefined:this.host.level.order});
-            ui.visible('JourneyGoal',goal.kind!=='experience');
-            ui.text('JourneyGoal',goal.kind==='collection'?goal.detail:goal.title);
-            const level=this.host.level;
-            const receipt = result.discoveryReward;
-            ui.visible('CollectionIcon', !!receipt);
-            if (receipt) {
-                const album = gardenAlbum(profile, level.worldId as GrowthWorld);
-                const changed = receipt.slots.map(slot => album[slot]), revealed = changed.filter(row => row.owned);
-                const discovery = revealed[0] || changed[0];
-                const en = this.host.preferences.language === 'en', version = this.host.modalVersion;
-                if (revealed.length && this.host.preferences.resultRunId !== result.runId) {
-                    const celebration = ui.root.getComponentInChildren(DiscoveryCelebrationView)!;
-                    celebration.show(revealed, album.filter(row => row.owned).length, album.length, en);
-                }
-                const gain = (en ? 'Pieces +' : '碎片 +') + receipt.pieces;
-                const label = revealed.length
-                    ? (en ? 'Discovered · ' : '图鉴点亮 · ') + revealed.map(row => en ? row.en : row.name).join('、')
-                    : (en ? 'Mystery ' : '神秘收藏 ') + discovery.held + '/' + discovery.total;
-                const bonusHint = !revealed.length && receipt.bonusStarsNeeded
-                    ? (en ? ' · +' + receipt.bonusStarsNeeded + '★ for 1 more' : ' · 再补' + receipt.bonusStarsNeeded + '星得1片') : '';
-                ui.text('JourneyGoal', discovery.starter && receipt.pieces === 1 ? label : gain + ' · ' + label + bonusHint);
-                const icon=ui.find('CollectionIcon').getComponent(Sprite)!;
-                void growthSprite(discovery.art).then(frame=>{
-                    if(this.host.alive&&this.host.modalVersion===version){
-                        icon.spriteFrame=frame;icon.getComponent(Animation)?.play();
-                    }
-                }).catch(error=>console.warn('[CollectionReward]',error));
-            }
-            ui.text('RewardKind',this.host.preferences.language==='en'?'Victory rewards':'本局奖励');
-            const side = this.host.level.side, dew = result.fruitDew || 0, en = this.host.preferences.language === 'en';
-            if (result.fruitDewJournal) ui.text('RewardKind', en ? `Includes journal bonus +${result.fruitDewJournal} dew` : `已含丰收手册奖励 · 果露${result.fruitDewJournal}`);
-            const forest = this.host.level.worldId === 'world.pet' && !!profile.activeRun?.context.forestReward;
-            const ocean=this.host.level.worldId==='world.ocean'&&!!profile.activeRun?.context.oceanReward;
-            const fruit=this.host.level.worldId==='world.fruit'&&(!!result.fruitDew||!!profile.activeRun?.context.fruitDewScore||!!side);
-            const regional=result.growthReward;
-            const showDew = regional?!!(regional.amount||regional.welcomeBadge):(fruit || forest || ocean) && !!profile.materials;
-            if(ocean&&!result.tidalCrystal)ui.text('RewardKind',en?'This reward tier is already collected; improve your score for the difference':'本关当前档奖励已领取 · 提分可补更高档差额');
-            if (forest) ui.text('RewardKind', result.forestTreasure
-                ? en ? `Includes chest: +${result.forestTreasure} Forest Emblem` : `本局奖励 · 含宝箱森灵徽记 +${result.forestTreasure}`
-                : en ? 'Victory rewards' : '本局奖励');
-            ui.visible('DewReward', showDew);
-            if (showDew) {
-                ui.image('DewIcon', ocean?this.host.art.tidalCrystal!:forest ? this.host.art.forestEmblem! : this.host.art.fruitDew); ui.text('DewValue', this.host.t('earned', { n: ocean?result.tidalCrystal||0:forest ? result.forestEmblem || 0 : dew }));
-                if(regional){
-                    const m=REGIONAL_MATERIALS.find(m=>m.id===regional.material)!,badge=craftedForWorld(m.world),art=regional.amount?m.art:materialArtId(badge),version=this.host.modalVersion;
-                    ui.text('DewValue',this.host.t('earned',{n:regional.amount||regional.welcomeBadge||0}));
-                    void growthSprite(art).then(frame=>{if(this.host.alive&&this.host.modalVersion===version)ui.image('DewIcon',frame);}).catch(e=>console.warn('[RegionalReward]',e));
-                    ui.text('RewardKind',regional.welcomeBadge?'工坊见面礼 · '+MATERIALS.find(x=>x.id===badge)!.name.zh+'＋1 已存入背包':result.forestTreasure?'本局奖励 · 含宝箱'+m.name+'＋'+result.forestTreasure:'本局奖励 · '+m.name+'已存入背包');
-                }
-                const rewards = ui.find('Rewards');
-                // Ocean's authored two-reward row keeps the coin directly under Rewards.
-                let coinColumn = rewards.getChildByName('CoinReward');
-                if (!coinColumn) { coinColumn = new Node('CoinReward'); coinColumn.addComponent(UITransform); coinColumn.parent = rewards; }
-                const columns = [coinColumn, ui.find('DewReward'), ui.find('ExperienceReward')];
-                const icons = ['CoinIcon', 'DewIcon', 'ExperienceIcon'].map(name => ui.find(name));
-                const values = ['CoinValue', 'DewValue', 'ExperienceValue'].map(name => ui.find(name));
-                const template = ui.find('DewValuePlate');
-                columns.forEach((column, i) => {
-                    const icon = icons[i], value = values[i];
-                    const plate = i === 1 ? template : instantiate(template);
-                    if (i !== 1) { plate.name = i ? 'ExperienceValuePlate' : 'CoinValuePlate';
-                        for (const child of Array.from(plate.children)) if (child.getComponent(Label)) { child.removeFromParent(); child.destroy(); }
-                    }
-                    icon.parent = column; value.parent = plate;
-                    for (const child of Array.from(column.children)) child.active = false;
-                    plate.parent = column; plate.active = icon.active = value.active = true;
-                    column.getComponent(UITransform)!.setContentSize(190,170);
-                    column.setPosition((i - 1) * 175, 0); column.setScale(.72, .72, 1);
-                    icon.setPosition(0, 20); icon.setScale(1,1,1);
-                    const size = icon.getComponent(Sprite)!.spriteFrame!.originalSize, fit = Math.min(112 / size.width, 112 / size.height);
-                    icon.getComponent(UITransform)!.setContentSize(size.width * fit, size.height * fit);
-                    plate.setPosition(0, -58); plate.setScale(1,1,1); value.setPosition(0, 0); value.setScale(1,1,1);
-                    value.getComponent(UITransform)!.setContentSize(148, 46); value.getComponent(Label)!.fontSize = 44; value.getComponent(Label)!.lineHeight = 46; value.getComponent(Label)!.color = color('#694124');
-                });
-                for (const child of rewards.children) child.active = columns.includes(child);
-            }
-            if(regional&&!showDew)ui.text('RewardKind',profile.activeRun?.context.growthRun?.unlocked?'当前档材料已领取 · 提分可补差额':'本局奖励已结算');
-            ui.text('ScoreValue', result.score); ui.text('CoinValue', this.host.t('earned', { n: result.coins }));
-            ui.text('ExperienceValue', this.host.t('earned', { n: result.experience }));
-            ui.on('ExperienceReward', () => this.host.showProfile(() => this.host.showResult()));
+            const side = this.host.level.side, en = this.host.preferences.language === 'en';
+            this.showRewards(ui, result, profile, en);
             const proposedNext = side ? undefined : nextChapterLevel(this.host.level,profile);
             const next = proposedNext && this.host.app.canEnter(proposedNext.id) ? proposedNext : undefined;
             const continueAdventure=():void=>{
@@ -140,5 +63,60 @@ export class ResultDialog {
             ui.on('Settings', () => this.host.openPause(), 'LossSettings');
             ui.button('ReturnMap', this.host.t('returnMap'), () => { void this.host.returnToMap(); }, 'LossMap');
         }
+    }
+
+    private showRewards(ui: DialogRuntime, result: RunSettlement, profile: LocalPlayProfile, en: boolean): void {
+        const world = this.host.level.worldId;
+        const regional = result.growthReward;
+        const legacyMaterial = world === 'world.pet' ? 'forestEmblem' : world === 'world.ocean' ? 'tidalCrystal' : 'fruitDew';
+        const badge = craftedForWorld(world);
+        const material = regional ? (regional.amount ? regional.material : badge) : legacyMaterial;
+        const amount = regional ? regional.amount || regional.welcomeBadge || 0 : result[legacyMaterial] || 0;
+        const hasRewards = result.coins > 0 || result.experience > 0 || amount > 0;
+
+        ui.visible('Rewards', hasRewards);
+        ui.visible('BestScore', !hasRewards);
+        if (!hasRewards) {
+            const best = profile.levels[result.levelId]?.bestScore ?? profile.orchardRewards?.challenges[result.levelId]?.bestScore ?? result.score;
+            ui.text('RewardKind', result.discoveryReward ? (en ? 'Level record' : '本关记录') : (en ? 'No new rewards' : '本局无新增奖励'));
+            ui.text('BestScore', best === result.score ? (en ? 'Personal best!' : '已达个人最高分')
+                : (en ? 'Best score  ' : '本关最高分  ') + best);
+            return;
+        }
+
+        ui.text('RewardKind', en ? 'Rewards' : '本局奖励');
+        ui.visible('CoinReward', result.coins > 0);
+        ui.visible('ExperienceReward', result.experience > 0);
+        ui.visible('DewReward', amount > 0);
+        ui.text('CoinCaption', en ? 'Coins' : '金币');
+        ui.text('ExperienceCaption', en ? 'XP' : '经验');
+        ui.text('CoinValue', this.host.t('earned', { n: result.coins }));
+        ui.text('ExperienceValue', this.host.t('earned', { n: result.experience }));
+        ui.on('ExperienceReward', () => this.host.showProfile(() => this.host.showResult()));
+        if (!amount) return;
+
+        const materialName = (id: MaterialId) => MATERIALS.find(entry => entry.id === id)!.name[en ? 'en' : 'zh'];
+        ui.text('DewCaption', materialName(material));
+        ui.text('DewValue', this.host.t('earned', { n: amount }));
+        if (regional) {
+            const version = this.host.modalVersion;
+            void growthSprite(materialArtId(material)).then(frame => {
+                if (this.host.alive && this.host.modalVersion === version) ui.image('DewIcon', frame);
+            }).catch(error => console.warn('[RegionalReward]', error));
+        } else {
+            ui.image('DewIcon', this.host.art[legacyMaterial]!);
+        }
+
+        let note = '';
+        if (regional?.welcomeBadge) {
+            note = en ? 'Workshop welcome gift' : '工坊见面礼';
+            if (regional.amount) note += ' · ' + materialName(badge) + ' +1';
+        } else if (result.fruitDewJournal) {
+            note = (en ? 'Includes journal bonus +' : '含手册奖励 +') + result.fruitDewJournal;
+        } else if (result.forestTreasure) {
+            note = (en ? 'Includes chest bonus +' : '含宝箱奖励 +') + result.forestTreasure;
+        }
+        ui.visible('RewardNote', !!note);
+        ui.text('RewardNote', note);
     }
 }

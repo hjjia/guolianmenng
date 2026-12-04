@@ -89,7 +89,7 @@ const references=new Map(JSON.parse(fs.readFileSync('docs/game-renewal/inventory
         console.log('initial invitation and decline');
         await showWin(3);
         const before=await page.evaluate(()=>f.cc.sys.localStorage.getItem(f.key));
-        assert.equal(await page.evaluate(()=>f.b().dialogs.content.find('JourneyGoal').active),false);
+        assert.equal(await page.evaluate(()=>!!f.b().dialogs.content.section.getChildByName('JourneyGoal')),false);
         assert.equal(await page.evaluate(()=>f.b().dialogs.content.find('ReturnMapCaption').getComponent(f.cc.Label).string),'返回地图');
         await page.screenshot({path:out+'/result-level3.png'});
         await tap('NextLevel');await inviteReady();await frames();
@@ -123,22 +123,22 @@ const references=new Map(JSON.parse(fs.readFileSync('docs/game-renewal/inventory
         await tap('NextLevel');await mainReady('fruit.intro.005');
         checks.push('acknowledgement survives battle reload; next victory continues without another automatic invitation');
 
-        console.log('compact result and prefab editor values');
+        console.log('result headings and prefab editor values');
         await showWin(5,true);
         const compact=await page.evaluate(()=>{
-            const ui=f.b().dialogs.content,n=ui.find('JourneyGoal'),l=n.getComponent(f.cc.Label),t=n.getComponent(f.cc.UITransform);
+            const ui=f.b().dialogs.content,n=ui.find('ScoreHeading'),l=n.getComponent(f.cc.Label),t=n.getComponent(f.cc.UITransform);
             return {active:n.active,text:l.string,font:l.fontSize,height:t.height,wrap:l.enableWrapText};
-        });assert(compact.active);assert(!compact.text.includes('\n'));assert.equal(compact.font,20);assert.equal(compact.height,30);assert.equal(compact.wrap,false);
+        });assert(compact.active);assert.equal(compact.text,'本局得分');assert.equal(compact.wrap,false);
         await page.screenshot({path:out+'/result-compact.png'});
         const preserved=await page.evaluate(()=>{
             const prefab=f.cc.assetManager.getBundle('dialog-ui').get('dialogs/DialogWin',f.cc.Prefab),body=prefab.data.getComponent('DialogContentView');
-            const edits=body.sections.map(section=>{const n=section.getChildByName('JourneyGoal'),l=n.getComponent(f.cc.Label);return {n,l,font:l.fontSize,x:n.position.x};});
+            const edits=body.sections.map(section=>{const n=section.getChildByName('ScoreHeading'),l=n.getComponent(f.cc.Label);return {n,l,font:l.fontSize,x:n.position.x};});
             for(const e of edits){e.l.fontSize=18;e.n.setPosition(e.x+8,e.n.position.y);}
             prefab.compileCreateFunction();f.b().showResult();
-            const n=f.b().dialogs.content.find('JourneyGoal'),ok=n.getComponent(f.cc.Label).fontSize===18&&n.position.x===8;
+            const n=f.b().dialogs.content.find('ScoreHeading'),ok=n.getComponent(f.cc.Label).fontSize===18&&n.position.x===8;
             for(const e of edits){e.l.fontSize=e.font;e.n.setPosition(e.x,e.n.position.y);}prefab.compileCreateFunction();f.b().showResult();return ok;
         });assert(preserved);
-        checks.push('result uses a compact single line; modified native prefab position/font survive a fresh result render');
+        checks.push('result labels the score; modified native prefab position/font survive a fresh result render');
 
         console.log('direct forest visit');
         await showWin(3);await tap('NextLevel');await inviteReady();

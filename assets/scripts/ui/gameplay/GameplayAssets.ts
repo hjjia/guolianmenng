@@ -233,7 +233,7 @@ export class GameplayAssets {
         const normal = Promise.all([
             prefab('effects/connection/connection'), prefab('effects/clear/clear'), prefab('effects/collection/collection'), prefab('effects/score/score'),
             clip('effects/piece/selected'), clip('effects/piece/hide'), clip('effects/piece/landing'),
-            audio('audio/select_piece'), audio('audio/clear_chain'), audio('audio/reveal_bridge'),
+            audio('audio/select_piece'), audio('audio/clear_chain'), audio('audio/reveal_bridge'), prefab('effects/score/MoveRating'),
         ] as const);
         const special = Promise.all([
             prefab('effects/special/star/star'), clip('effects/special/star/star_preview'),
@@ -246,11 +246,11 @@ export class GameplayAssets {
             clip('effects/victory/harvest_intro'), prefab('effects/victory/board_celebration'), clip('effects/special/star/star_bonus'),
             audio('audio/harvest_intro'), audio('audio/harvest_step'),
         ] as const);
-        const [[connection, clear, collection, score, selected, hide, landing, selectSound, clearSound, bridgeSound],
+        const [[connection, clear, collection, score, selected, hide, landing, selectSound, clearSound, bridgeSound, rating],
             [specialStar, preview, fly, arrive, idle, lineMarker, crossMarker, burstMarker, line, burst, hand,
             bonusFont, starSound, lineSound, crossSound, burstSound, harvestIntro, celebration, harvestLaunch, harvestSound, stepSound]] = await Promise.all([normal,special]);
         return {
-            feedback: { connection, clear, collection, score, selected, hide, landing,
+            feedback: { rating, connection, clear, collection, score, selected, hide, landing,
                 victory: { intro: harvestIntro, celebration, launch: harvestLaunch },
                 special: { star: specialStar, preview, fly, arrive, idle, lineMarker, crossMarker, burstMarker, line, burst, hand, bonusFont } },
             sounds: { select: selectSound, clear: clearSound, bridge: bridgeSound, star: starSound,

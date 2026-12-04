@@ -31,7 +31,7 @@
       "id": "hint.single",
       "categoryId": "tools",
       "kind": "tool",
-      "title": "灵光提示",
+      "title": "换位手套",
       "icon": "BT-01",
       "amount": 1,
       "price": {
@@ -40,7 +40,7 @@
         "icon": "CU-01",
         "name": "金币"
       },
-      "description": "在关卡中点亮一条可以连接的路线。",
+      "description": "通关三个主线关后，可交换两颗相邻棋子，不消耗步数。",
       "summary": "已有 3 个",
       "action": "purchase",
       "permanent": false
@@ -85,7 +85,7 @@
       "id": "hint.pack",
       "categoryId": "tools",
       "kind": "bundle",
-      "title": "提示补给",
+      "title": "手套补给",
       "icon": "IC-07-green",
       "amount": 5,
       "price": {
@@ -94,8 +94,8 @@
         "icon": "CU-01",
         "name": "金币"
       },
-      "description": "包含灵光提示 × 5。",
-      "summary": "灵光提示 × 5",
+      "description": "包含换位手套 × 5。",
+      "summary": "换位手套 × 5",
       "action": "purchase",
       "permanent": false
     },

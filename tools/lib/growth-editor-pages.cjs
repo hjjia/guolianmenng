@@ -56,7 +56,7 @@ function gifts(p,r){const list=p.list('Gifts',r,'GiftItem',344,0,0,10);p.preview
 function milestones(p,r){
  worldTabs(p,r);const book=p.node('MilestonePaper',r,0,0,344,445);p.image('WholeJournal',book,'CP-05',0,0,344,445,'fill');p.text('MilestoneTitle',book,'果园 · 第一段旅途',43,25,263,34,25,true);p.progress('MilestoneBar',book,68,68,230,15);p.text('MilestoneProgress',book,'0/30',113,67,140,17,13);
  const vine=p.u.image('Vine',book,'assets/bundles/garden-map-ui/common/solid.png',3,265,44,-243,'#B78B30');for(let i=0;i<5;i++)p.image('VineLeaf_'+i,book,'MT-03',29,130+i*48,27,30);
- for(const [i,step]of [10,20,30].entries()){const y=111+i*78;p.image('MilestoneNode_'+step,book,'UI-10',17,y+4,53,53);p.text('MilestoneNumber_'+step,book,String(step),23,y+16,41,26,23,true);p.image('MilestoneReward_'+step,book,['BT-01','BD-01','IC-08'][i],82,y,49,49);p.text('MilestoneName_'+step,book,step+'关纪念',137,y+1,154,26,21,true);p.text('MilestoneNote_'+step,book,['提示×1','工坊见面礼','永久纪念背景'][i],133,y+28,160,20,13,true);p.button('ClaimMilestone_'+step,book,'未达成',207,y+49,90,29,false,16);}
+ for(const [i,step]of [10,20,30].entries()){const y=111+i*78;p.image('MilestoneNode_'+step,book,'UI-10',17,y+4,53,53);p.text('MilestoneNumber_'+step,book,String(step),23,y+16,41,26,23,true);p.image('MilestoneReward_'+step,book,['BT-01','BD-01','IC-08'][i],82,y,49,49);p.text('MilestoneName_'+step,book,step+'关纪念',137,y+1,154,26,21,true);p.text('MilestoneNote_'+step,book,['手套×1','工坊见面礼','永久纪念背景'][i],133,y+28,160,20,13,true);p.button('ClaimMilestone_'+step,book,'未达成',207,y+49,90,29,false,16);}
  p.image('MilestonePostcard',book,'POST-fruit',105,351,177,66);p.image('PostcardFrame',book,'UI-12',98,345,190,80,'fill');
 }
 function navigation(p,parent,name,shop){

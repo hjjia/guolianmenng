@@ -2,7 +2,7 @@ import {
     BoardState, CellId, CollectObjective, MoveResult, PieceKind, PieceMove,
     LevelDefinition, SpecialEffect, VictoryBonusPlan, bridgeOpenCount, cellId, copyBoard,
 } from './model/BoardState';
-import { areAdjacent, findConnection, getCell, gravitySegments, isFrozen, isGravityPinned, neighbors } from './systems/BoardTopology';
+import { areAdjacent, canAppendLink, findConnection, getCell, gravitySegments, isFrozen, isGravityPinned, neighbors } from './systems/BoardTopology';
 import { SeededRandom } from '../shared/random/SeededRandom';
 import { generatedEffect, planSpecialClear, SPECIAL_EFFECTS, specialLinkIndices } from './systems/SpecialPieces';
 import { gardenMechanic } from './mechanics/GardenMechanics';
@@ -68,8 +68,7 @@ function validateLevel(level: LevelDefinition): void {
     }
 }
 
-/** Strict restoration prevents an invalid cached snapshot from entering the gameplay state machine. */
-export function validateSnapshot(value: unknown, level: LevelDefinition): value is BoardState {
+function validSnapshotState(value: unknown, level: LevelDefinition): value is BoardState {
     if (!value || typeof value !== 'object') return false;
     const state = value as BoardState;
     if (state.freezeIce !== level.freezeIce) return false;
@@ -160,7 +159,42 @@ export function validateSnapshot(value: unknown, level: LevelDefinition): value 
     const won = state.objectives.every(item => item.remaining === 0) && (!state.bridgeRequired || bridge.activated)
         && (!state.crateObjective || state.crateObjective.remaining === 0) && (!state.iceObjective || state.iceObjective.remaining === 0) && (!state.mechanic || rules!.complete(state.mechanic, state));
     const expectedStatus = won ? 'won' : state.steps === 0 ? 'lost' : 'ready';
-    return state.status === expectedStatus && (state.status !== 'ready' || findConnection(state) !== null);
+    return state.status === expectedStatus;
+}
+
+export function validateSnapshot(value: unknown, level: LevelDefinition): value is BoardState {
+    return validSnapshotState(value, level) && (value.status !== 'ready' || findConnection(value) !== null);
+}
+
+function ensurePlayable(board: BoardState, random: SeededRandom): boolean {
+    if (findConnection(board)) return false;
+    const cells = board.cells.filter(cell => cell.active && cell.piece && !isGravityPinned(board, cell));
+    const pieces = cells.map(cell => cell.piece!);
+    for (let attempt = 0; attempt < 12; attempt++) {
+        random.shuffle(pieces);
+        cells.forEach((cell, index) => cell.piece = pieces[index]);
+        if (findConnection(board)) return true;
+    }
+    // Find three cells that really form a path; never manufacture a hint through a hole.
+    const eligible = new Set(cells.map(cell => cell.id));
+    for (const middle of cells) {
+        const around = neighbors(board, middle.id).filter(cell => eligible.has(cell.id));
+        if (around.length < 2) continue;
+        const kind = board.objectives.find(item => item.remaining > 0)?.kind || board.kinds[0];
+        for (const cell of [around[0], middle, around[1]]) cell.piece!.kind = kind;
+        return true;
+    }
+    throw new Error('This board has no traversable three-cell path.');
+}
+
+/** Older glove moves could leave a ready board with only a mixed-colour link. */
+export function recoverGloveDeadlock(saved: BoardState, level: LevelDefinition): BoardState | undefined {
+    if (!validSnapshotState(saved, level) || saved.status !== 'ready'
+        || !saved.cells.some(cell => cell.piece?.effect) || findConnection(saved)) return;
+    const board = copyBoard(saved), random = new SeededRandom(board.randomState);
+    ensurePlayable(board, random);
+    board.randomState = random.getState();
+    return board;
 }
 
 export class LevelSession {
@@ -218,7 +252,7 @@ export class LevelSession {
             cell.piece.kind = item.kind;
         }
         // A guaranteed legal opening uses the same topology rules as input and deadlock detection.
-        this.ensurePlayable();
+        ensurePlayable(this.state, this.random);
         this.saveRandomState();
     }
 
@@ -230,7 +264,7 @@ export class LevelSession {
         if (steps !== 3 || this.state.status !== 'lost' || this.state.adSteps || this.state.discardedSteps) throw new Error('本局不能再次续玩。');
         this.state.adSteps = steps; this.state.steps = steps; this.state.status = 'ready';
         // Terminal boards skip deadlock repair. A paid continuation must become a valid playable save.
-        this.ensurePlayable();
+        ensurePlayable(this.state, this.random);
         this.saveRandomState();
     }
     abandon(): void {
@@ -304,13 +338,27 @@ export class LevelSession {
     submit(path: CellId[]): MoveResult {
         if (this.state.status !== 'ready') return INVALID_RESULT('本局已经结束');
         if (path.length < 3 || new Set(path).size !== path.length) return INVALID_RESULT('至少连接三个不同位置的同类棋子');
-        const cells = path.map(id => getCell(this.state, id));
-        const kind = cells[0]?.piece?.kind;
-        if (!kind || cells.some(cell => !cell?.active || cell.piece?.kind !== kind || isFrozen(this.state, cell))
-            || path.some((id, index) => index > 0 && !areAdjacent(this.state, path[index - 1], id))) {
-            return INVALID_RESULT('只能连接八方向相邻的同类棋子');
+        if (path.some((id, index) => !canAppendLink(this.state, path.slice(0, index), id))) {
+            return INVALID_RESULT('只能连接相邻的同类棋子');
         }
         return this.clearPieces(path, true, this.state.bridge.energyMode === 'connection-bands' ? (path.length >= 10 ? 3 : path.length >= 6 ? 2 : 1) : path.length);
+    }
+
+    swapPieces(first: CellId, second: CellId): MoveResult {
+        const a = getCell(this.state, first), b = getCell(this.state, second);
+        if (this.state.status !== 'ready' || !a?.piece || !b?.piece || !areAdjacent(this.state, first, second)
+            || isGravityPinned(this.state, a) || isGravityPinned(this.state, b)) return INVALID_RESULT('请选择两颗相邻且可移动的棋子');
+        if (a.piece.kind === b.piece.kind && a.piece.effect === b.piece.effect) return INVALID_RESULT('这两颗棋子相同，请换一颗');
+        const left = a.piece, right = b.piece;
+        a.piece = right; b.piece = left;
+        if (!findConnection(this.state)) {
+            a.piece = left; b.piece = right;
+            return INVALID_RESULT('换位后没有可连路线，请换一颗');
+        }
+        return { accepted: true, cleared: [], activated: [], score: 0, reshuffled: false, moves: [
+            { pieceId: left.id, kind: left.kind, from: first, to: second },
+            { pieceId: right.id, kind: right.kind, from: second, to: first },
+        ] };
     }
 
     /** A hammer clears a piece or removes one crate layer without spending a move or charging a device. */
@@ -386,7 +434,7 @@ export class LevelSession {
             && (!this.state.iceObjective || this.state.iceObjective.remaining === 0)
             && (!this.state.mechanic || this.mechanicRules!.complete(this.state.mechanic, this.state));
         this.state.status = completed ? 'won' : this.state.steps === 0 ? 'lost' : 'ready';
-        const reshuffled = this.state.status === 'ready' ? this.ensurePlayable() : false;
+        const reshuffled = this.state.status === 'ready' ? ensurePlayable(this.state, this.random) : false;
         const generated: NonNullable<MoveResult['generated']> = [];
         for (const award of awards) {
             const candidates = this.state.cells.filter(cell => cell.active && cell.piece && !cell.piece.effect && !isFrozen(this.state, cell));
@@ -422,7 +470,7 @@ export class LevelSession {
         const pieces = cells.map(cell => cell.piece);
         this.random.shuffle(pieces);
         cells.forEach((cell, index) => cell.piece = pieces[index]);
-        this.ensurePlayable();
+        ensurePlayable(this.state, this.random);
         this.saveRandomState();
         return true;
     }
@@ -455,27 +503,6 @@ export class LevelSession {
             }
         }
         return moves;
-    }
-
-    private ensurePlayable(): boolean {
-        if (findConnection(this.state)) return false;
-        const cells = this.state.cells.filter(cell => cell.active && cell.piece && !isGravityPinned(this.state, cell));
-        const pieces = cells.map(cell => cell.piece!);
-        for (let attempt = 0; attempt < 12; attempt++) {
-            this.random.shuffle(pieces);
-            cells.forEach((cell, index) => cell.piece = pieces[index]);
-            if (findConnection(this.state)) return true;
-        }
-        // Find three cells that really form a path; never manufacture a hint through a hole.
-        const eligible = new Set(cells.map(cell => cell.id));
-        for (const middle of cells) {
-            const around = neighbors(this.state, middle.id).filter(cell => eligible.has(cell.id));
-            if (around.length < 2) continue;
-            const kind = this.state.objectives.find(item => item.remaining > 0)?.kind || this.state.kinds[0];
-            for (const cell of [around[0], middle, around[1]]) cell.piece!.kind = kind;
-            return true;
-        }
-        throw new Error('This board has no traversable three-cell path.');
     }
 
     private saveRandomState(): void {

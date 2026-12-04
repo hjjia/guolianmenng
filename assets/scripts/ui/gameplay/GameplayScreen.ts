@@ -12,5 +12,6 @@ export class GameplayScreen extends Component {
         this.controller.onLoad();
         void this.controller.start();
     }
+    update(dt: number): void { this.controller?.board?.advanceIdle(dt); }
     onDestroy(): void { this.controller?.onDestroy(); }
 }

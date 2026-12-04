@@ -1,9 +1,13 @@
 {
   "ver": "1.1.45",
   "importer": "prefab",
-  "imported": false,
+  "imported": true,
   "uuid": "3cc6c4fb-1deb-547a-acb8-265cbfecd31e",
-  "files": [],
+  "files": [
+    ".json"
+  ],
   "subMetas": {},
-  "userData": {}
+  "userData": {
+    "syncNodeName": "GardenRankingPage"
+  }
 }

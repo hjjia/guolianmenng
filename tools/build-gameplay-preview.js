@@ -48,8 +48,10 @@ fs.mkdirSync(path.join(project, 'assets/scenes'), { recursive: true });
 const { scenes, previewScenes, startScene, sceneSources = {} } = require('./config/gameplay-build.json');
 const sceneNames = release ? scenes : [...scenes, ...previewScenes];
 const adventureSceneDirectory = 'assets/bundles/adventure-scenes';
+const gardenSceneBundles = splitWechatScenes ? require('./lib/wechat-garden-scenes.cjs').prepareWechatGardenScenes(project) : {};
 const scenePaths = Object.fromEntries(sceneNames.map(name => [name,
-    sceneSources[name] || `${splitWechatScenes && name !== startScene ? adventureSceneDirectory : 'assets/scenes'}/${name}.scene`,
+    sceneSources[name] || (gardenSceneBundles[name] ? `assets/bundles/${gardenSceneBundles[name]}/${name}.scene`
+        : `${splitWechatScenes && name !== startScene ? adventureSceneDirectory : 'assets/scenes'}/${name}.scene`),
 ]));
 for (const [name, destination] of Object.entries(scenePaths)) {
     fs.mkdirSync(path.dirname(path.join(project, destination)), { recursive: true });
@@ -60,7 +62,7 @@ for (const [name, destination] of Object.entries(scenePaths)) {
 if (splitWechatScenes) {
     const metadata = JSON.parse(fs.readFileSync(path.join(root, 'assets/scenes.meta'), 'utf8'));
     metadata.uuid = 'bfac3eb7-890f-4272-9d6c-ad220d46acb8';
-    metadata.userData = { isBundle: true, bundleName: 'adventure-scenes', priority: 6 };
+    metadata.userData = { isBundle: true, bundleName: 'adventure-scenes', priority: 4 };
     fs.writeFileSync(path.join(project, adventureSceneDirectory + '.meta'), JSON.stringify(metadata, null, 2));
 }
 const { excludeEditorAssets, prepareHubPortraits } = require('./lib/gameplay-editor-assets.cjs');
@@ -162,21 +164,31 @@ for (let index = 2; index < digits.length; index += 3) {
 }
 if (!startupBundle.uuids.includes(configurationUuid) && !startupBundle.uuids.includes(compactConfigurationUuid))
     throw Error('启动资源包缺少登录配置，禁止交付会卡在启动页的构建');
-const campUuids = new Set(campBundle.uuids);
-for (const [pack, members] of Object.entries(campBundle.packs)) {
-    for (const id of members) {
-        const present = campUuids.has(id) || !campBundle.debug && /^\d+$/.test(String(id)) && Number(id) < campBundle.uuids.length;
-        if (!present) throw Error(`营地场景资源包 ${pack} 缺少资源索引：${id}`);
+function checkScenePackIndices(bundle) {
+    const uuids = new Set(bundle.uuids);
+    for (const [pack, members] of Object.entries(bundle.packs)) {
+        for (const id of members) {
+            const present = uuids.has(id) || !bundle.debug && /^\d+$/.test(String(id)) && Number(id) < bundle.uuids.length;
+            if (!present) throw Error(`场景资源包 ${bundle.name}/${pack} 缺少资源索引：${id}`);
+        }
     }
 }
+checkScenePackIndices(campBundle);
 if (platform === 'wechatgame') {
     const directory = path.join(root, 'build', buildName, platform);
     if (splitWechatScenes) {
         const readBundle = name => JSON.parse(fs.readFileSync(path.join(directory, 'subpackages', name, 'config.json'), 'utf8'));
         const startup = readBundle('main');
         const adventure = readBundle('adventure-scenes');
+        for (const [scene, name] of Object.entries(gardenSceneBundles)) {
+            const garden = readBundle(name);
+            checkScenePackIndices(garden);
+            if (!Object.hasOwn(garden.scenes, 'db://' + scenePaths[scene]) || startup.deps.includes(name))
+                throw Error('园区地图分包配置错误：' + name);
+        }
         if (Object.keys(startup.scenes).length !== 1 || !Object.hasOwn(startup.scenes, 'db://' + scenePaths[startScene])
-            || startup.deps.includes('adventure-scenes') || Object.values(scenePaths).filter(relative => relative.startsWith(adventureSceneDirectory + '/'))
+            || startup.deps.some(name => ['adventure-scenes', 'garden-map-ui', 'theme-fruit'].includes(name))
+            || Object.values(scenePaths).filter(relative => relative.startsWith(adventureSceneDirectory + '/'))
                 .some(relative => !Object.hasOwn(adventure.scenes, 'db://' + relative))) {
             throw Error('微信启动分包未能与后续场景分离');
         }
@@ -209,22 +221,14 @@ if (platform === 'wechatgame') {
         fs.writeFileSync(settingsFile, JSON.stringify(settings));
         fs.copyFileSync(path.join(root, 'build-templates/wechatgame/boot-logo.png'), path.join(directory, 'logo.png'));
     }
-    const shareBundle = ['subpackages/resources', 'assets/resources'].find(folder => fs.existsSync(path.join(directory, folder, 'config.json')));
-    if (!shareBundle) throw Error('分享封面需要启动时已预载的 resources 资源包');
-    const shareDirectory = path.join(directory, shareBundle, 'share');
-    fs.mkdirSync(shareDirectory, { recursive: true });
+    // The template includes archived posters. Current share cards use WeChat-hosted images.
     fs.rmSync(path.join(directory, 'share'), { recursive: true, force: true });
-    // Moments uses the mini game's account icon; only the friend payload references a local image.
-    fs.rmSync(path.join(directory, 'share/timeline.jpg'), { force: true });
-    for (const name of ['friend.jpg']) {
-        fs.copyFileSync(path.join(root, 'build-templates/wechatgame/share', name), path.join(shareDirectory, name));
-    }
     require('./lib/wechat-project-config.cjs').validateWechatProjectConfig(path.join(directory, 'project.config.json'));
     const bundledEncoder = path.resolve(path.dirname(editor), '../Resources/tools/libwebp_darwin/bin/cwebp');
     const images = require('./lib/wechat-image-compatibility.cjs').prepareWechatImages(directory,
         fs.existsSync(bundledEncoder) ? bundledEncoder : 'cwebp');
     console.log(`微信图片兼容处理通过：${images.adaptedImages} 张；无损压缩 ${images.compressedImages} 张 PNG，节省 ${(images.savedBytes / 1024).toFixed(1)} KiB`);
-    const backgrounds = require('./lib/wechat-background-compression.cjs').prepareWechatBackgrounds(directory, project, {
+    const backgrounds = require('./lib/wechat-background-compression.cjs').prepareWechatBackgrounds(directory, root, {
         encoder: fs.existsSync(bundledEncoder) ? bundledEncoder : 'cwebp',
         decoder: fs.existsSync(path.join(path.dirname(bundledEncoder), 'dwebp')) ? path.join(path.dirname(bundledEncoder), 'dwebp') : 'dwebp',
     });

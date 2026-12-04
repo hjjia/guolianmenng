@@ -20,10 +20,10 @@ test('free stage selection uses the selected route number while leaving actual p
 }));
 test('only genuine first-rule introductions explain themselves; normal, practice and appearance discoveries play without a lesson',()=>preview(({app})=>{
  const p=app.snapshot();
- for(const [n,rule]of [[1,'basics'],[9,'crate'],[21,'bridge'],[41,'plant'],[71,'dual'],[81,'reinforced'],[111,'ice'],[161,'double-ice'],[171,'irrigation']]){
+ for(const [n,rule]of [[1,'basics'],[3,'crate'],[9,'crate'],[21,'bridge'],[41,'plant'],[71,'dual'],[81,'reinforced'],[111,'ice'],[161,'double-ice'],[171,'irrigation']]){
   const l=app.previewLevel(id('fruit',n));assert.equal(l.fruit.recipe.ordinal,n);assert.equal(battleLessonKey(l,p),'fruit.'+rule,n);
  }
- for(const n of [2,3,8,20,22,23,27,40,42,43,70,172,173])assert.equal(shouldExplainBattle(app.previewLevel(id('fruit',n)),p),false,n);
+ for(const n of [2,8,20,22,23,27,40,42,43,70,172,173])assert.equal(shouldExplainBattle(app.previewLevel(id('fruit',n)),p),false,n);
  assert.ok(app.previewLevel(id('fruit',27)).fruit.recipe.variety.discovery);
 }));
 test('acknowledged rules stay acknowledged on failed retries without granting completion or learned mechanics',()=>preview(({app})=>{

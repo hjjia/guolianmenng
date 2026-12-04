@@ -1,5 +1,6 @@
 import { _decorator, Button, Component, instantiate, isValid, Label, Layout, Node, Prefab, sys, UITransform, view } from 'cc';
 import { NativeUserButton } from '../../gameplay/platform/gameapi/wechat';
+import { AccountError } from '../../gameplay/platform/gameapi/types';
 import { ensureGameAccount, authenticateGameAccount, accountMessage, GameAccount, developmentLoginAvailable, gameAccount, gameSyncStatus, gameAccountAuthenticated, observeGameSync, showAccountDiagnostics } from './GameAccountRuntime';
 import { loadAssetBundle } from './AssetBundleLoader';
 import { currentScreenInsets } from './SafeAreaLayout';
@@ -7,6 +8,7 @@ import { DialogSkinFrame } from './DialogSkinFrame';
 import { wechatProfileButtonRect } from './WechatProfileButton';
 import { PlayerAvatarPicker } from './PlayerAvatarPicker';
 const { ccclass, property } = _decorator;
+const profileSetupMessage = '游戏的微信头像授权暂未配置好，请稍后再试';
 
 async function loadAccountDialog(parent: Node): Promise<GameAccountDialog | null> {
     const bundle = await loadAssetBundle('dialog-ui');
@@ -67,7 +69,9 @@ export class GameAccountDialog extends Component {
     private account: GameAccount | null = null;
     private native: NativeUserButton | null = null;
     private alive = true;
-    private operation: 'login' | 'profile' | null = null;
+    private operation: 'login' | 'authorize' | 'profile' | null = null;
+    private profileStep: 'privacy' | 'native' | 'settings' = 'privacy';
+    private profileFeedback = '';
     private justSaved = false;
     private get busy(): boolean { return this.operation !== null; }
     private frame: DialogSkinFrame | null = null;
@@ -90,7 +94,15 @@ export class GameAccountDialog extends Component {
         view.on('canvas-resize', this.layout, this); this.layout();
         this.render();
         this.stopObservingSync = observeGameSync(() => { if (this.alive && this.account && !this.busy) this.render(); });
-        void ensureGameAccount().then(value => { if (this.alive) { this.account = value; this.render(); } }, error => { if (this.alive && !this.busy) this.render(error); });
+        void ensureGameAccount().then(async value => {
+            if (!this.alive) return;
+            this.account = value;
+            this.render();
+            const revision = this.revision;
+            if (value.mode === 'wechat' && await value.profilePrivacyReady() && this.alive && this.revision === revision && !this.busy) {
+                this.profileStep = 'native'; this.render();
+            }
+        }, error => { if (this.alive && !this.busy) this.render(error); });
     }
     private render(loginError?: unknown): void {
         const value = this.account?.client.current();
@@ -115,7 +127,8 @@ export class GameAccountDialog extends Component {
         this.privacyButton!.interactable = !this.busy;
         this.continueLabel!.string = this.rankingResult ? '返回地图' : '继续游戏';
         const caption = this.authorizeButton!.node.getComponentInChildren(Label);
-        if (caption) caption.string = this.operation === 'profile' ? '正在保存…' : saved ? '更新微信头像昵称' : '授权微信头像昵称';
+        if (caption) caption.string = this.operation === 'profile' ? '正在保存…' : this.operation === 'authorize' ? '等待微信确认…'
+            : this.profileStep === 'settings' ? '打开微信授权设置' : saved ? '更新微信头像昵称' : '授权微信头像昵称';
         this.statusLabel!.string = this.operation === 'login' ? '正在连接账号并同步游戏数据…' : this.operation === 'profile' ? '正在同步微信头像和昵称…'
             : preview ? value ? '已连接本地后台，当前使用开发身份' : '连接开发后台，使用默认开发者账号'
                 : this.rankingResult ? '授权后即可查看排名。其他玩家会在榜上看到你的微信头像和昵称。'
@@ -127,8 +140,10 @@ export class GameAccountDialog extends Component {
                 this.statusLabel!.string = issue ? accountMessage(issue) : `已恢复确认进度，${sync.conflicts} 项离线冲突记录已保留`;
             }
         } else if (!this.busy && sync.pending && !this.rankingResult) this.statusLabel!.string = '游戏进度已保存在本机，联网后会自动同步';
+        if (this.operation === 'authorize') this.statusLabel!.string = '请在微信中确认授权';
+        else if (!this.busy && this.profileFeedback) this.statusLabel!.string = this.profileFeedback;
         this.layout();
-        if (!this.authorizeButton!.node.activeInHierarchy) this.clearNative();
+        if (!this.authorizeButton!.node.activeInHierarchy || this.profileStep !== 'native') this.clearNative();
         else if (!this.busy) this.mountNative();
     }
     async login(): Promise<void> {
@@ -141,23 +156,34 @@ export class GameAccountDialog extends Component {
         } catch (error) { if (this.alive && revision === this.revision) { this.operation = null; this.render(error); } }
     }
     async prepareProfile(): Promise<void> {
-        if (this.busy || !this.account || this.account.mode !== 'wechat') return;
+        if (this.busy || this.native || !this.account || this.account.mode !== 'wechat') return;
         const account = this.account;
-        this.operation = 'profile'; this.clearNative(); this.render(); const revision = ++this.revision;
+        const settings = this.profileStep === 'settings';
+        this.operation = 'authorize'; this.profileFeedback = ''; this.render(); const revision = ++this.revision;
         try {
-            if (await account.syncAuthorizedProfile()) {
+            if (await account.syncAuthorizedProfile(settings)) {
                 if (this.alive && revision === this.revision) this.showProfileSaved();
                 return;
             }
             if (!this.alive || revision !== this.revision) return;
-            this.operation = null; this.render();
-            this.statusLabel!.string = this.native ? '点下方授权按钮，使用微信头像和昵称' : '当前环境暂不支持资料授权，可继续游戏';
-        } catch (error) { if (this.alive && revision === this.revision) { this.operation = null; this.render(); this.statusLabel!.string = '已登录，头像昵称未保存，可稍后再试'; } }
+            this.operation = null;
+            this.profileStep = settings ? 'settings' : 'native';
+            this.profileFeedback = settings ? '头像昵称权限仍未开启，可重新设置或返回' : '再点一次「授权微信头像昵称」，在微信中确认';
+            this.nativeUnavailable = false; this.render();
+        } catch (error) {
+            if (!this.alive || revision !== this.revision) return;
+            this.operation = null;
+            this.profileFeedback = settings ? '微信授权设置未完成，可重试或返回' : '微信授权未完成，可重试或返回';
+            if (error instanceof AccountError && error.code === 'profile_setup_missing') this.profileFeedback = profileSetupMessage;
+            if (error instanceof AccountError && error.code === 'privacy_unavailable') this.profileFeedback = '当前微信版本暂不支持资料授权，请更新微信';
+            this.render();
+        }
     }
     private buttonRect(): { left: number; top: number; width: number; height: number } {
         return wechatProfileButtonRect(this.authorizeButton!.node);
     }
     private showProfileSaved(): void {
+        this.profileFeedback = '';
         if (this.rankingResult) { this.close(true); return; }
         this.operation = null;
         this.justSaved = true;
@@ -171,10 +197,21 @@ export class GameAccountDialog extends Component {
         try { this.native = this.account.createProfileButton(rect, status => {
             if (!this.alive) return;
             if (status === 'saved') { this.showProfileSaved(); return; }
-            if (status === 'denied' && this.rankingResult) { this.finish(); return; }
-            this.operation = null; this.clearNative(); this.render();
-            this.statusLabel!.string = status === 'denied' ? '已取消授权，可稍后再来设置' : '头像昵称未保存，可重试或稍后设置';
-            if (status === 'denied') { try { this.account!.client.skipProfilePrompt(); } catch { this.statusLabel!.string = '设置未能保存，可先继续游戏'; } }
+            this.operation = null; this.clearNative();
+            if (status === 'denied') {
+                this.profileStep = this.account?.mode === 'wechat' && this.account.canOpenProfileSettings ? 'settings' : 'native';
+                this.profileFeedback = this.profileStep === 'settings' ? '头像昵称未授权，可打开微信设置或返回' : '头像昵称未授权，可重试或返回';
+                if (!this.rankingResult) {
+                    try { this.account!.client.skipProfilePrompt(); } catch { /* Keep the retry available if local storage is full. */ }
+                }
+            } else if (status === 'failed') {
+                this.profileFeedback = '头像昵称未保存，可重试或返回';
+            } else {
+                this.profileStep = 'privacy';
+                this.profileFeedback = status === 'setup' ? profileSetupMessage
+                    : status === 'privacy' ? '需要先确认微信隐私指引，请点击授权' : '微信未返回头像昵称，请重试';
+            }
+            this.render();
         }, () => {
             if (!this.alive) return;
             this.native?.hide?.();
@@ -182,7 +219,7 @@ export class GameAccountDialog extends Component {
         }); } catch (error) {
             this.nativeUnavailable = true;
             console.warn('[GameAccountDialog] 原生资料按钮暂不可用', error);
-            this.statusLabel!.string = '当前环境暂不支持资料授权，可继续游戏';
+            this.statusLabel!.string = this.profileFeedback = '微信授权按钮暂不可用，可重试或返回';
         }
     }
     protected lateUpdate(): void {

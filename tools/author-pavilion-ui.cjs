@@ -30,7 +30,7 @@ function newProducts(){
   if(!portrait)p.skin('ItemDish',r,'dish',wide?36:58,wide?175:169,wide?170:202,36,false);
   const icon=p.image('Icon',r,portrait?'XF-01':kind==='stamina'?'CU-02':kind==='cosmetic'?'UI-08':'BT-01',portrait?62:wide?50:66,portrait?24:wide?55:15,portrait?194:wide?140:186,portrait?194:wide?150:177);
   if(portrait)p.skin('PortraitRim',r,'portrait-rim',56,18,206,206,false);
-  const title=p.text('Name',r,portrait?'花意药师':wide?'金币体力':'灵光提示',wide?225:12,portrait?234:wide?27:207,wide?407:w-24,46,34);
+  const title=p.text('Name',r,portrait?'花意药师':wide?'金币体力':'换位手套',wide?225:12,portrait?234:wide?27:207,wide?407:w-24,46,34);
   const q=p.skin('QuantityBadge',r,'quantity',wide?150:235,wide?167:166,66,36);const qty=p.text('Quantity',q,'×1',2,0,62,36,27);
   const summary=p.text('Summary',r,wide?'今日可购 3 次':portrait?'永久头像':'已有 3 个',wide?225:18,portrait?279:wide?139:246,wide?400:w-36,28,21);if(kind==='tool')p.u.d[summary]._active=false;
   const description=p.text('Description',r,wide?'每次恢复1格体力':portrait?'永久珍藏':'',wide?225:18,wide?85:279,wide?400:w-36,45,26,true,true);if(kind!=='stamina')p.u.d[description]._active=false;

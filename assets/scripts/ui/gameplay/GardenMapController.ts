@@ -1,6 +1,7 @@
 import { rankNotice } from './GardenRankingData';
 import { confirmRankingProfile } from './GameAccountDialog';
 import { openGardenRanking, takeRankBattleReturn } from './SceneNavigation';
+import { reportOrchardOpening } from './OrchardOpeningMetrics';
 import { gameTransaction } from '../../gameplay/application/GameTransactions';
 import { PLAYER_IDENTITY_CHANGED, gameStorage, observeGameSync, reconcileIdleMapProgress } from './GameAccountRuntime';
 import { worldContinueId, worldReadyBattle, worldRouteNumber } from '../../gameplay/levels/WorldRoutes';
@@ -167,6 +168,8 @@ export class GardenMapController extends Component implements CommonDialogContex
             }
             this.remember();
             this.node.emit(MAP_PAGE_READY);
+            if (!atlasPreviewMode() && this.gardenId === 'chapter.fruit.intro' && this.app.snapshot().nextRunSequence === 1)
+                reportOrchardOpening('map');
             if (!returned && !atlasPreviewMode() && !this.preferences.gardenMapHintSeen
                 && Object.values(this.app.snapshot().levels).some(record => record.clears > 0)) {
                 const world = gardenWorld(gardenDistrict(this.gardenId).worldId);
@@ -175,7 +178,11 @@ export class GardenMapController extends Component implements CommonDialogContex
             this.rankPromptPending = takeRankBattleReturn() && run?.board.status === 'won' && !run.context.side
                 && run.context.worldId === gardenDistrict(this.gardenId).worldId;
             void this.checkRankReminder();
-            this.scheduleOnce(()=>{if(this.alive&&!this.busy)void prepareBattle(this.level.id, this.app.previewLevel(this.level.id)).catch(()=>{});},.15);
+            this.scheduleOnce(() => {
+                if (!this.alive || this.busy || !this.model) return;
+                const id = this.model.continueId;
+                void prepareBattle(id, this.app.previewLevel(id)).catch(() => {});
+            });
         }catch(error){if(!this.alive)return;this.busy=false;this.model=null;this.footer?.render(this.t('loadError'),false);this.message(error instanceof Error?error.message:this.t('loadError'));console.warn('[GardenMapController]',error);}
         finally { if (this.alive) releaseGardenReturnAssets(); }
     }
@@ -238,6 +245,7 @@ export class GardenMapController extends Component implements CommonDialogContex
         this.footer?.render(this.t('preparingBattle'), false);
         try{
             this.remember();
+            if (levelId === 'fruit.intro.001' && !atlasPreviewMode()) reportOrchardOpening('start');
             await enterBattle(this.app,this.preferences,levelId,directPlay,()=>this.alive);
         }catch(error){
             if(this.alive){

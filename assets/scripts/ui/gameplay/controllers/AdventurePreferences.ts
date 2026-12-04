@@ -21,6 +21,7 @@ export interface AdventurePreferences extends WorldExperienceReminderState {
     profileBackground?:GrowthCosmeticId;
     introRunId: string;
     resultRunId: string;
+    gloveSeen: boolean;
     guideSeen: boolean;
     battleGuideSeen: boolean;
     seenBattleLessons: string[];
@@ -31,7 +32,7 @@ export interface AdventurePreferences extends WorldExperienceReminderState {
     mapDistrictId: string;
 }
 export function defaultPreferences(): AdventurePreferences {
-    return { language: 'zh', sound: true, vibration: true, avatar: 'boy', introRunId: '', resultRunId: '', guideSeen: false, battleGuideSeen: false, seenBattleLessons: [],
+    return { language: 'zh', sound: true, vibration: true, avatar: 'boy', introRunId: '', resultRunId: '', gloveSeen: false, guideSeen: false, battleGuideSeen: false, seenBattleLessons: [],
         location: 'map', mapWorldId: '', mapDistrictId: '' };
 }
 /** Preferences can recover independently; gameplay archives remain application-owned. */
@@ -65,6 +66,7 @@ export function loadPreferences(storage: LocalStoragePort): AdventurePreferences
             value.introRunId = saved.introRunId;
         if (typeof saved.resultRunId === 'string')
             value.resultRunId = saved.resultRunId;
+        value.gloveSeen = saved.gloveSeen === true;
         if (typeof saved.guideSeen === 'boolean')
             value.guideSeen = saved.guideSeen;
         if (saved.location === 'game' || saved.location === 'map')

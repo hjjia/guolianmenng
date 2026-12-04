@@ -3,28 +3,16 @@ import { GARDEN_PLAYTEST } from '../../../gameplay/levels/WorldCatalog';
 import { openOtherGardenPlaytest } from '../../../gameplay/application/OtherGardenPlaytest';
 import { openOrchardPlaytest } from '../../../gameplay/application/OrchardPlaytest';
 import { configureWechatSharing } from '../../../gameplay/platform/WechatSharing';
-import type { WechatShareApi } from '../../../gameplay/platform/WechatSharing';
 import { profiler, ResolutionPolicy, sys, view } from 'cc';
-import { loadAssetBundle } from '../AssetBundleLoader';
 import { AdventureMusic } from '../AdventureMusic';
 import { loadPreferences, savePreferences } from './AdventurePreferences';
 import { resetLocalPreview } from '../../../gameplay/application/LocalPreviewReset';
 import { openLocalGardens } from '../../../gameplay/application/LocalGardenPreview';
 import { atlasPreviewMode, selectAtlasFocus } from '../SceneNavigation';
 let checkedPlaytest = false;
-let pendingSharing: Promise<void> | undefined;
-/** Native boot defers resources; optional share artwork must never block scene activation. */
-function prepareSceneSharing(): void {
-    const host = globalThis as unknown as { wx?: WechatShareApi; tt?: unknown };
-    if (host.tt || typeof host.wx?.showShareMenu !== 'function' || pendingSharing) return;
-    pendingSharing = loadAssetBundle('resources')
-        .then(bundle => configureWechatSharing(host, bundle.base + 'share/friend.jpg'))
-        .catch(error => console.warn('[WechatSharing] 分享资源未就绪，后续进入页面时重试。', error))
-        .finally(() => { pendingSharing = undefined; });
-}
 export function configureSceneEnvironment(): boolean {
     let previewReset = false;
-    prepareSceneSharing();
+    configureWechatSharing();
     if (!DEBUG) { GARDEN_PLAYTEST.samples = false; GARDEN_PLAYTEST.unlockAll = false; GARDEN_PLAYTEST.brook = false; GARDEN_PLAYTEST.atlas = false; GARDEN_PLAYTEST.rescue = false; }
     if (!checkedPlaytest && DEBUG && sys.isBrowser && typeof location !== 'undefined') {
         checkedPlaytest = true;

@@ -1,5 +1,5 @@
 import { usesWechatPortrait } from './PlayerIdentity';
-import { gardenAlbum, discoveryHint, discoveryGroupRule } from '../../gameplay/application/GardenDiscoveries';
+import { gardenAlbum } from '../../gameplay/application/GardenDiscoveries';
 import { Node } from 'cc';
 import { LocalPlaySession } from '../../gameplay/application/LocalPlaySession';
 import { COLLECTION_AVATARS, REGIONAL_MATERIALS, REGIONAL_CRAFT_COINS, REGIONAL_RECIPE_UNITS, GROWTH_WORLDS, craftedForWorld, growthWorldName } from '../../gameplay/application/GrowthCatalog';
@@ -18,7 +18,7 @@ import { ownedGrowthItems, filterGrowthItems, compactItemQuantity, signDayClaime
 export const HUB_TITLES={supply:'旅途商店',workshop:'合成工坊',collection:'三园图鉴',backpack:'我的背包',camp:'旅人营地',services:'营地日常',wheel:'幸运花轮',quests:'每日任务',commissions:'采集委托',gifts:'旅途礼物',milestones:'旅途纪念'} as const;
 export const shopPage=(page:string):boolean=>['supply','workshop','collection'].includes(page);
 export interface GrowthViewHost {app:LocalPlaySession;state:HubState;preferences:AdventurePreferences;act(action:string,arg?:string):void;busy:boolean;backCaption:string;sceneName:string;}
-export const rewardCaption=(r:Reward):string=>Object.entries(r).map(([id,n])=>({coins:'金币',hint:'提示',hammer:'锤子',shuffle:'重排',spinTickets:'花轮券'}[id]||id)+'×'+n).join(' · ');
+export const rewardCaption=(r:Reward):string=>Object.entries(r).map(([id,n])=>({coins:'金币',hint:'手套',hammer:'锤子',shuffle:'重排',spinTickets:'花轮券'}[id]||id)+'×'+n).join(' · ');
 const sectorAngle = 360 / SPIN_PRIZES.length;
 
 /** Bind saved data and actions to authored nodes. This class owns no geometry or visual style. */
@@ -86,10 +86,9 @@ export class GrowthHubView {
         if(avatars){
             const rows=gardenAlbum(profile,this.s.world);
             const current = rows.find(row => !row.owned);
-            const hint = current ? discoveryHint(profile, this.s.world, current.starter) + (current.starter ? '' : '。' + discoveryGroupRule()) : '';
             this.b.text(root,'CollectionSummary','已点亮 '+rows.filter(row=>row.owned).length+' / '+rows.length);
             this.b.active(root,'OwnedCollection',false);
-            this.b.list(root,'Collections',rows,(node,row)=>{
+            this.b.list(root,'Collections',rows,(node,row,index)=>{
                 if(!row)return;
                 const showProgress = !row.owned && (row === current || row.held > 0);
                 const sealed = !row.owned && !showProgress;
@@ -100,7 +99,7 @@ export class GrowthHubView {
                 if (row.owned) this.b.text(node,'Name',row.name);
                 this.b.active(node,'FragmentProgress',showProgress);
                 if (showProgress) this.b.text(node,'FragmentProgress','碎片 '+row.held+'/'+row.total);
-                this.b.button(node,'Open',undefined,()=>this.host.act('discovery-info',row.owned?row.name+' · 已收录':row===current?hint:'点亮前面的收藏后开始收集'));
+                this.b.button(node,'Open',undefined,this.act('discovery-info',String(index)));
             });
             return;
         }

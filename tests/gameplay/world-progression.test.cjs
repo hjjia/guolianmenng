@@ -68,7 +68,7 @@ test('reset API clears new-game assets and tutorial state in one write, keeps ot
  disk.fail=true;assert.throws(()=>app.resetProgress(),/quota/);assert.equal(disk.getItem(LOCAL_PLAY_SAVE_KEY),raw);assert.deepEqual(app.snapshot(),before);
  disk.fail=false;const writes=disk.writes;app.resetProgress();const fresh=app.snapshot();
  assert.equal(disk.writes,writes+1);assert.deepEqual(fresh.wallet,{coins:0});assert.deepEqual(fresh.character,{experience:0});assert.deepEqual(fresh.levels,{});
- assert.deepEqual(fresh.inventory,{hint:3,hammer:3,shuffle:3});assert.equal(fresh.activeRun,null);assert.equal(fresh.tutorial.firstConnectionComplete,false);
+ assert.deepEqual(fresh.inventory,{hint:1,hammer:3,shuffle:3});assert.equal(fresh.activeRun,null);assert.equal(fresh.tutorial.firstConnectionComplete,false);
  assert.equal(disk.getItem('old.player.archive'),'untouched');assert.notEqual(app.start(LOCAL_LEVELS[0].id).runId,before.activeRun.context.runId);
  assert.deepEqual(new LocalPlaySession(disk, LOCAL_CAMPAIGN).snapshot(),app.snapshot());
 });

@@ -16,10 +16,15 @@ for(const file of files){
  const expectedFont=file.startsWith('assets/bundles/launch-ui/')?launchFont:font;
  const expectedLookup=file.startsWith('assets/bundles/launch-ui/')?launchLookup:lookup;
  const a=JSON.parse(fs.readFileSync(path.join(root,file)));let count=0;
+ // User-supplied nicknames can contain emoji and characters outside the packaged brush font.
+ const nicknames=new Set(a.flatMap(o=>[o.nickname,o.profileCaption,o.identityLabel,o.confirmationDetail]).filter(r=>r?.__id__!==undefined).map(r=>a[r.__id__]));
  for(const o of a){
   if(o.__type__==='cc.Label'){
    labels++;count++;
-   if(o._font?.__uuid__!==expectedFont||o._fontFamily!=='Ma Shan Zheng'||o._isSystemFontUsed!==false||o._isBold!==false)
+   const correctFont=nicknames.has(o)
+    ? o._font==null&&o._fontFamily==='sans-serif'&&o._isSystemFontUsed===true
+    : o._font?.__uuid__===expectedFont&&o._fontFamily==='Ma Shan Zheng'&&o._isSystemFontUsed===false;
+   if(!correctFont||o._isBold!==false)
     offenders.push({file,node:a[o.node.__id__]._name,text:o._string,font:o._font?.__uuid__||null,system:o._isSystemFontUsed,bold:o._isBold});
    const missing=missingGlyphs(expectedLookup,o._string||'');if(missing.length)offenders.push({file,node:a[o.node.__id__]._name,text:o._string,missingGlyphs:missing});
   }

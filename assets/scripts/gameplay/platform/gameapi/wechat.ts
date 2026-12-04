@@ -4,7 +4,7 @@ import { AccountConfig, AccountError, AccountSnapshot, StoragePort, Transport } 
 interface Callback { success?: (value: any) => void; fail?: (value: any) => void; }
 export interface UserInfo { nickName: string; avatarUrl: string; }
 export interface ButtonRect { left: number; top: number; width: number; height: number; }
-export interface NativeUserButton { onTap(callback: (value: { userInfo?: UserInfo; errMsg?: string }) => void): void; hide?(): void; destroy(): void; }
+export interface NativeUserButton { onTap(callback: (value: { userInfo?: UserInfo; errMsg?: string; errno?: number }) => void): void; hide?(): void; destroy(): void; }
 export interface WechatAPI {
     getLaunchOptionsSync?(): { scene?: number };
     getAccountInfoSync?(): { miniProgram?: { envVersion?: string } };
@@ -12,6 +12,8 @@ export interface WechatAPI {
     checkSession?(options: Callback): void;
     request(options: Callback & { url: string; method: string; data?: unknown; header: Record<string, string>; timeout: number }): void;
     requirePrivacyAuthorize?(options: Callback): void;
+    getPrivacySetting?(options: Callback): void;
+    openSetting?(options: Callback): void;
     openPrivacyContract?(options: Callback): void;
     showToast?(options: { title: string; icon: 'success'; duration: number }): void;
     getSetting(options: Callback): void;
@@ -28,9 +30,13 @@ export function wechatEdition(wx?: Pick<WechatAPI, 'getAccountInfoSync'>): 'deve
 class WechatFailure extends AccountError {
     constructor(code: string, readonly reason: string, readonly errno: number) { super(code); }
 }
+function profileSetupMissing(value?: { errMsg?: string; errno?: number }): boolean {
+    return [112, 1025, 1026].includes(value?.errno || 0) || /not declared|announce your privacy usage|implement the privacy pop-up/i.test(value?.errMsg || '');
+}
 function loginFailure(code: string, value?: { errMsg?: string; errno?: number }): WechatFailure {
     const message = typeof value?.errMsg === 'string' ? value.errMsg : '';
     const errno = value?.errno;
+    if (['privacy_not_authorized', 'user_info_failed'].includes(code) && profileSetupMissing(value)) code = 'profile_setup_missing';
     let reason = 'unknown';
     if (errno === 5 || /time(?:d)?\s*out/i.test(message)) reason = 'timeout';
     else if (/domain list|合法域名/i.test(message)) reason = 'domain';
@@ -90,6 +96,14 @@ export class WechatAccount {
         if (!this.wx.requirePrivacyAuthorize) throw new AccountError('privacy_unavailable');
         await callback(options => this.wx.requirePrivacyAuthorize!(options), 'privacy_not_authorized', 120000);
     }
+    async profilePrivacyReady(): Promise<boolean> {
+        if (!this.wx.getPrivacySetting) return false;
+        try {
+            const result = await callback<{ needAuthorization: boolean }>(options => this.wx.getPrivacySetting!(options), 'privacy_unavailable');
+            return result?.needAuthorization === false;
+        } catch { return false; } // An explicit tap can still request privacy consent.
+    }
+    get canOpenProfileSettings(): boolean { return !!this.wx.openSetting; }
     signIn(): Promise<AccountSnapshot> {
         if (!this.loginFlight) this.loginFlight = this.performLogin().finally(() => { this.loginFlight = undefined; });
         return this.loginFlight;
@@ -140,14 +154,17 @@ export class WechatAccount {
         if (saved.source !== 'wechat') throw new AccountError('invalid_user_info');
         try { this.profileSaved?.(); } catch { /* Presentation cannot change a confirmed save. */ }
     }
-    async syncAuthorizedProfile(): Promise<boolean> {
-        await this.privacy();
-        const setting = await callback<{ authSetting: Record<string, boolean> }>(options => this.wx.getSetting(options), 'user_setting_failed');
+    async syncAuthorizedProfile(fromSettings = false): Promise<boolean> {
+        const player = this.client.current()?.player.id;
+        if (!fromSettings) await this.privacy();
+        const setting = await callback<{ authSetting: Record<string, boolean> }>(options => fromSettings
+            ? this.wx.openSetting!(options) : this.wx.getSetting(options), 'user_setting_failed');
         if (!setting.authSetting?.['scope.userInfo']) return false;
         const result = await callback<{ userInfo: UserInfo }>(options => this.wx.getUserInfo(options), 'user_info_failed');
+        if (!player || this.client.current()?.player.id !== player) throw new AccountError('account_changed');
         await this.save(result.userInfo); return true;
     }
-    createProfileButton(rect: ButtonRect, result: (status: 'saved' | 'denied' | 'failed') => void, started: () => void = () => {}): NativeUserButton {
+    createProfileButton(rect: ButtonRect, result: (status: 'saved' | 'denied' | 'privacy' | 'setup' | 'unavailable' | 'failed') => void, started: () => void = () => {}): NativeUserButton {
         const player = this.client.current()?.player.id;
         const button = this.wx.createUserInfoButton({ type: 'text', text: '', withCredentials: false, lang: 'zh_CN',
             style: { ...rect, backgroundColor: 'transparent', color: 'transparent', borderWidth: 0, fontSize: 1 } });
@@ -157,7 +174,14 @@ export class WechatAccount {
         button.onTap(value => {
             if (!active || busy) return;
             if (!player || this.client.current()?.player.id !== player) { result('failed'); return; }
-            if (!value.userInfo) { result('denied'); return; }
+            if (!value?.userInfo || (value.errMsg && !/:ok\b/i.test(value.errMsg))) {
+                const reason = value?.errMsg || '';
+                if (profileSetupMissing(value)) result('setup');
+                else if (value?.errno === 104 || /privacy/i.test(reason)) result('privacy');
+                else if (/(?:auth|user)\s*deny|cancel/i.test(reason)) result('denied');
+                else result('unavailable');
+                return;
+            }
             busy = true;
             started();
             void this.save(value.userInfo).then(() => { if (active) result('saved'); }, () => { if (active) result('failed'); }).finally(() => { busy = false; });

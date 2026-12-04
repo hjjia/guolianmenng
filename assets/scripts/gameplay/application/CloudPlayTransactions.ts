@@ -33,6 +33,11 @@ function supportsCommands(snapshot: PlaySnapshot): boolean {
         || (CLOUD_COMMAND_CONTRACT === 'guolianmeng.commands.v1' && orderBasedGardenRules.has(snapshot.rules_version));
 }
 function requiresNewerRules(command: GameCommand, snapshot: PlaySnapshot): boolean {
+    // These deployed revisions share the v1 envelope but predate the swap command.
+    if (command.name === 'swapPieces') return orderBasedGardenRules.has(snapshot.rules_version)
+        || snapshot.rules_version === milestoneSinglePurchase
+        || snapshot.rules_version === '5221a22ed6a6bb27d618ae696668028669ba838a7fd947be0da1cdc19e1737be'
+        || snapshot.rules_version === 'ea94ea2943e92d94bd6974c16d2fd9a1aa733cd1e15e8ecff968a1d637a63741';
     const singlePurchaseOnly = snapshot.rules_version === orderBasedSinglePurchase || snapshot.rules_version === milestoneSinglePurchase;
     if (command.name === 'purchaseOffer') {
         const quantity = command.args[3];
@@ -55,7 +60,7 @@ function validatedProfile(profile: LocalPlayProfile): string {
     LocalPlaySession.browse({ getItem: () => raw, setItem: (_key, value) => { raw = value; } }, LOCAL_CAMPAIGN);
     return raw;
 }
-const boardCommands = new Set(['submit', 'useBooster', 'useHint', 'finishExploration', 'finalizeLoss', 'switchTheme', 'leaveOrchardChallenge']);
+const boardCommands = new Set(['submit', 'useBooster', 'useHint', 'swapPieces', 'finishExploration', 'finalizeLoss', 'switchTheme', 'leaveOrchardChallenge']);
 function critical(profile: LocalPlayProfile): string {
     const value = durableProfile(profile); value.features.daily.connections = 0;
     if (value.tutorial) value.tutorial.firstConnectionComplete = false;
@@ -160,7 +165,7 @@ export class CloudPlayTransactions implements GameTransactionPort {
         const id = operationID(), starting = command.name === 'start' || command.name === 'startOrchardChallenge';
         const run = next.activeRun;
         if (starting && run && !run.context.syncId && (!before?.activeRun || run.context.runId !== before.activeRun.context.runId)) run.context.syncId = id;
-        const intent: GameCommand = { name: command.name, args: ['submit', 'finishExploration'].includes(command.name) ? [] : command.name === 'useBooster' ? [command.args[0]] : clone(command.args) };
+        const intent: GameCommand = { name: command.name, args: ['submit', 'swapPieces', 'finishExploration'].includes(command.name) ? [] : command.name === 'useBooster' ? [command.args[0]] : clone(command.args) };
         const summary = runSummary(next), previous = before && runSummary(before);
         if (summary) intent.summary = summary;
         if (previous) intent.before = previous;

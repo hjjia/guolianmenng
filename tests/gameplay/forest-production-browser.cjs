@@ -134,7 +134,7 @@ function oldFixture(){
                 const home=events.slice(i+1).find(e=>e.kind==='home');assert(home);
                 assert.equal(events.filter(e=>e.kind==='yield-end'&&e.at>=events[i].at&&e.at<=home.at).length,events[i].visiblePieces);
             }
-            assert.deepEqual(s.profile.inventory,{hint:3,hammer:3,shuffle:3});
+            assert.deepEqual(s.profile.inventory,{hint:1,hammer:3,shuffle:3});
             await page.screenshot({path:output+'/production-stage-'+stage+'-won.png'});
             cases.push({stage,candidate:s.recipe.companion.candidate,steps:before.steps,turns:s.board.turn,features:Object.keys(before.mechanic.devices||{}),events});
             fs.writeFileSync(output+'/browser-progress.json',JSON.stringify({cases,errors},null,2)+'\n');

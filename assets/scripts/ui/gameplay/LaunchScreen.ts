@@ -3,7 +3,7 @@ import { _decorator, Animation, Button, Color, Component, Director, director, Gr
 import { EDITOR } from 'cc/env';
 import { launchAccountProvider, LaunchLoginMethod, validLaunchIdentity } from '../../gameplay/application/LaunchAccount';
 import { LaunchViewport } from './LaunchViewport';
-import { atlasPreviewMode, loadAdventureScene, preloadAdventureScene, prepareBattle, selectGardenMap } from './SceneNavigation';
+import { atlasPreviewMode, loadAdventureScene, preloadAdventureScene, prepareBattle, selectGardenMap, warmLaunchGarden } from './SceneNavigation';
 import { configureSceneEnvironment } from './controllers/SceneEnvironment';
 import { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } from '../../gameplay/application/LocalPlaySession';
 import { ProfileReadError, profileReadDiagnostic, readStoredProfile } from '../../gameplay/application/ProfileRepository';
@@ -59,6 +59,7 @@ export class LaunchScreen extends Component {
     private editorSignature = '';
     private archiveDiagnostic: string | null = null;
     private stopObservingSync?: () => void;
+    private releaseWarmGarden?: () => void;
     private readonly bindings: { button: Button; action: () => void }[] = [];
     private get config(): LaunchConfiguration { return gameAccountConfiguration(this.configuration?.json || {}); }
 
@@ -97,6 +98,10 @@ export class LaunchScreen extends Component {
     private onLaunchDrawn(): void {
         startGameAccountSync();
         if (GARDEN_PLAYTEST.brook || GARDEN_PLAYTEST.atlas) void this.begin();
+        else if (!this.busy && !this.previewReset && !atlasPreviewMode()) {
+            // The actual tap resolves the current archive again, including any intervening cloud restore.
+            this.releaseWarmGarden = warmLaunchGarden();
+        }
     }
     protected update(): void {
         if (!EDITOR) return;
@@ -110,6 +115,7 @@ export class LaunchScreen extends Component {
     protected onDestroy(): void {
         this.alive = false; this.revision++;
         director.off(Director.EVENT_AFTER_DRAW, this.onLaunchDrawn, this);
+        this.releaseWarmGarden?.();
         this.stopObservingSync?.(); this.unschedule(this.clearSyncNotice);
         const statusNode = this.status && isValid(this.status, true) ? this.status.node : null;
         if (statusNode && isValid(statusNode, true)) statusNode.off(Node.EventType.TOUCH_END, this.copyArchiveDiagnostic, this);
@@ -138,6 +144,10 @@ export class LaunchScreen extends Component {
             return;
         }
         try {
+            if (destination === 'GardenMap') {
+                await loadAdventureScene(destination, holdGameSyncRestore);
+                return;
+            }
             await preloadAdventureScene(destination);
             if (!this.alive) return;
             holdGameSyncRestore();

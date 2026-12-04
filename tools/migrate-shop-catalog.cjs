@@ -24,7 +24,7 @@ function native(file){const data=JSON.parse(fs.readFileSync(path.join(root,file)
 {
  const p=new P('ShopProductItem',142,142*1491/1055),h=p.box(p.root)._contentSize.height;
  const bg=p.image('Background',p.root,'SHOP-ITEM',0,0,142,h);p.widget(bg,45);
- const name=p.text('Name',p.root,'灵光提示',142*.16,h*.11,142*.68,h*.12,17,true);
+ const name=p.text('Name',p.root,'换位手套',142*.16,h*.11,142*.68,h*.12,17,true);
  const icon=p.image('Icon',p.root,'BT-01',142*.17,h*.28,142*.66,h*.39);
  const detail=p.hit('Details',p.root,142*.14,h*.26,142*.72,h*.43);
  const quantity=p.text('Quantity',p.root,'×1',142*.69,h*.61,142*.19,h*.09,14);

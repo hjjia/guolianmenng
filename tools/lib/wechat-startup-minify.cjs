@@ -1,12 +1,17 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto'), vm = require('node:vm');
 const { minifySync } = require('@swc/core');
 
-/** Remove formatting from the exported startup helpers; keep names, strings and behavior. */
+/** Compact static member access in the exported adapters while preserving property and function names. */
 function prepareWechatStartup(directory) {
     const startupScripts = ['boot.js', 'first-screen.js', 'application.js', 'game.js', 'web-adapter.js', 'engine-adapter.js'];
     const changes = startupScripts.map(name => {
         const file = path.join(directory, name), source = fs.readFileSync(file, 'utf8');
-        const { code } = minifySync(source, { compress: false, mangle: false, format: { comments: 'some' } });
+        const { code } = minifySync(source, {
+            ecma: 5,
+            compress: { defaults: false, properties: true },
+            mangle: { topLevel: false, keepFnNames: true, keepClassNames: true },
+            format: { comments: 'some' },
+        });
         new vm.Script(code, { filename: name });
         return { file, name, code, beforeBytes: Buffer.byteLength(source), afterBytes: Buffer.byteLength(code),
             beforeSha256: crypto.createHash('sha256').update(source).digest('hex'), afterSha256: crypto.createHash('sha256').update(code).digest('hex') };

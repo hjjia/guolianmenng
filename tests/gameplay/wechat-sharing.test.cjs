@@ -1,5 +1,5 @@
 const test = require('node:test'), assert = require('node:assert/strict');
-const { configureWechatSharing, WECHAT_SHARE_TITLES } = require('../../temp/gameplay-tests/gameplay/platform/WechatSharing.js');
+const { configureWechatSharing, WECHAT_SHARE_TITLES, WECHAT_SHARE_IMAGES } = require('../../temp/gameplay-tests/gameplay/platform/WechatSharing.js');
 const { LocalPlaySession, LOCAL_PLAY_SAVE_KEY } = require('../../temp/gameplay-tests/gameplay/application/LocalPlaySession.js');
 const { LOCAL_CAMPAIGN } = require('../../temp/gameplay-tests/gameplay/levels/LocalLevelCatalog.js');
 function sdk(overrides = {}) {
@@ -10,11 +10,25 @@ function sdk(overrides = {}) {
     return { api, calls };
 }
 
-test('the preloaded bundle artwork path updates without registering duplicate native handlers',()=>{
-    const {api,calls}=sdk();configureWechatSharing({wx:api},'subpackages/resources/share/friend.jpg');
-    assert.equal(calls.friendPayload().imageUrl,'subpackages/resources/share/friend.jpg');
-    configureWechatSharing({wx:api},'assets/resources/share/friend.jpg');
-    assert.equal(calls.friendPayload().imageUrl,'assets/resources/share/friend.jpg');assert.equal(calls.friend,1);
+test('friend cards rotate three paired WeChat covers across scenes independently from the square Moments cover', () => {
+    const { api, calls } = sdk();
+    const covers = new Map(WECHAT_SHARE_IMAGES.friend.map(image => [image.imageUrl, image.imageUrlId]));
+    assert.equal(covers.size, 3);
+    let previous;
+    for (let round = 0; round < 4; round++) {
+        const seen = new Set();
+        for (let i = 0; i < covers.size; i++) {
+            configureWechatSharing({ wx: api });
+            const { imageUrl, imageUrlId } = calls.friendPayload();
+            assert.ok(covers.has(imageUrl)); assert.equal(covers.get(imageUrl), imageUrlId);
+            assert.notEqual(imageUrl, previous);
+            previous = imageUrl; seen.add(imageUrl);
+            const timeline = calls.timelinePayload();
+            assert.equal(timeline.imageUrl, WECHAT_SHARE_IMAGES.timeline.imageUrl);
+            assert.equal(timeline.imageUrlId, WECHAT_SHARE_IMAGES.timeline.imageUrlId);
+        }
+        assert.equal(seen.size, 3);
+    }
 });
 
 test('WeChat friends and Moments handlers register once across repeated scene entries and return fresh channel payloads', () => {
@@ -25,14 +39,9 @@ test('WeChat friends and Moments handlers register once across repeated scene en
     for (const [channel, callback] of [['friend', calls.friendPayload], ['timeline', calls.timelinePayload]]) {
         const payload = callback(); assert.match(payload.title, /果连萌/);
         assert.equal(new URLSearchParams(payload.query).get('source'), channel);
-        assert.deepEqual(Object.keys(payload).sort(), channel === 'friend' ? ['imageUrl', 'query', 'title'] : ['query', 'title']);
-        if (channel === 'friend') {
-            assert.equal(payload.imageUrl, 'share/friend.jpg');
-            assert.ok(require('node:fs').statSync(require('node:path').join(__dirname, '../../build-templates/wechatgame', payload.imageUrl)).size > 0);
-        } else {
-            assert.equal(Object.hasOwn(payload, 'imageUrl'), false);
-            assert.equal(Object.hasOwn(payload, 'imageUrlId'), false);
-        }
+        assert.deepEqual(Object.keys(payload).sort(), ['imageUrl', 'imageUrlId', 'query', 'title']);
+        assert.equal(new URL(payload.imageUrl).host, 'mmocgame.qpic.cn');
+        assert.ok(payload.imageUrlId);
         payload.title = 'SDK mutation'; assert.notEqual(callback().title, payload.title);
     }
 });
@@ -66,7 +75,8 @@ test('friend and Moments title rotations advance independently and payload mutat
         }
     }
     assert.deepEqual([...timeline].sort(), [...WECHAT_SHARE_TITLES.timeline].sort());
-    const next = calls.friendPayload(); assert.ok(WECHAT_SHARE_TITLES.friend.includes(next.title)); assert.equal(next.imageUrl, 'share/friend.jpg');
+    const next = calls.friendPayload(); assert.ok(WECHAT_SHARE_TITLES.friend.includes(next.title));
+    assert.ok(WECHAT_SHARE_IMAGES.friend.some(image => image.imageUrl === next.imageUrl && image.imageUrlId === next.imageUrlId));
 });
 
 test('desktop previews, non-WeChat hosts and older SDKs remain usable with only supported native menus', () => {

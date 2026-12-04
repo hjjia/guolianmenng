@@ -1,10 +1,12 @@
+import { reportOrchardOpening } from '../OrchardOpeningMetrics';
+import { inlineAppleLesson, openingAppleLink } from '../../../gameplay/levels/fruit/OrchardOpening';
 import { gameTransaction } from '../../../gameplay/application/GameTransactions';
 import { platformAds, adNotice } from '../PlatformAds';
 import type { RewardedAdService } from '../../../gameplay/application/RewardedAds';
 import { boardGoals } from '../BoardGoals';
 import { oceanOpeningGuide } from '../../../gameplay/mechanics/ocean/OceanDeliveryGuide';
 import { isValid, Node, Vec3, view, sys } from 'cc';
-import { BoosterId, RunSettlement } from '../../../gameplay/application/LocalPlaySession';
+import { BoosterId, HintRequest, RunSettlement, swapGloveUnlocked } from '../../../gameplay/application/LocalPlaySession';
 import type { InventoryId } from '../../../gameplay/application/FeatureEconomy';
 import { localLevel, LOCAL_LEVELS, LocalLevel } from '../../../gameplay/levels/LocalLevelCatalog';
 import { BoardState, CellId, copyBoard, MoveResult } from '../../../gameplay/model/BoardState';
@@ -36,6 +38,7 @@ import { worldExperienceInvitationDue } from '../../../gameplay/application/Worl
 import { WorldExperienceInviteDialog } from '../dialogs/WorldExperienceInviteDialog';
 export class BattleController extends SceneController {
     private gardenMapEntry=false;
+    private measuredReadyRun = '';
     get level():LocalLevel {
         const id=this.app.snapshot().activeRun!.context.levelId;
         const level=this.app.level(id)! as LocalLevel;
@@ -47,7 +50,7 @@ export class BattleController extends SceneController {
     hud!: GameplayHud;
     theme!: GameplayTheme;
     armedHammer = false;
-    private lastHintUntil = 0;
+    private gloveRequest: HintRequest | null = null;
     private presentation: {
         board: BoardState;
         coins: number;
@@ -90,7 +93,7 @@ export class BattleController extends SceneController {
             !directBrook && this.preferences.introRunId!==run.context.runId&&needsBattleIntro(this.level,this.app.snapshot(),this.preferences)?'Intro':null;
         const [common,theme]=await Promise.all([
             this.assets.loadCommon(run.context.themeId, run.board.mechanic?.kind),this.assets.theme(run.context.themeId, this.level.piecePalette),
-            this.assets.editorUI('battle',[...(initialDialog?[initialDialog]:[]),...(!directBrook&&!this.preferences.battleGuideSeen&&!this.app.settlement()?['BattleGuide']:[])])
+            this.assets.editorUI('battle',[...(initialDialog?[initialDialog]:[]),...(!directBrook&&!inlineAppleLesson(this.level)&&!this.preferences.battleGuideSeen&&!this.app.settlement()?['BattleGuide']:[])])
         ]);
         if (!this.alive) return;
         if (this.hud) {
@@ -104,11 +107,12 @@ export class BattleController extends SceneController {
         this.theme = theme;
         installGameSkin(this.art);
         this.hud = new GameplayHud(this.node, this.art, {
-            pause: () => this.openPause(), hint: () => this.hint(), hammer: () => this.armHammer(),
+            pause: () => this.openPause(), swap: () => this.armSwap(), hammer: () => this.armHammer(),
             shuffle: () => this.useBooster('shuffle'), bridge: () => this.showBridgeInfo(), finish: async () => { if (!this.busy && this.dialogs.kind === 'none') { try { this.present(await gameTransaction(this.app, () => this.app.finishExploration())); } catch (error) { this.operationError(error); } } },
         });
         this.hud.root.active = false;
         this.board = new BoardView(this.node, this.art, common.feedback, common.sounds, this.audio, () => new Vec3(this.hud.energyPosition.x, this.hud.energyPosition.y, 0), () => this.hud.bridgeEffectTarget, { submit: path => this.submit(path), hammer: id => this.useBooster('hammer', id),
+            swap: (first, second) => this.swapPieces(first, second), mechanicHint: () => this.app.hint(),
             selection: count => this.selectionMessage(count), touchPiece: () => touchHaptics.pulse(this.preferences.vibration) }, () => new Vec3(this.hud.scoreX, this.hud.scoreY, 0), () => this.preferences.language);
         this.board.setVisible(false);
         this.board.feedback.setSound(this.preferences.sound);
@@ -128,7 +132,7 @@ export class BattleController extends SceneController {
             this.showResult();
         else if (GARDEN_PLAYTEST.brook && this.level.board.mechanic?.kind === 'brook-irrigation')
             this.closeDialog();
-        else if (!this.preferences.battleGuideSeen)
+        else if (!this.preferences.battleGuideSeen && !inlineAppleLesson(this.level))
             this.prepareDialog(['BattleGuide'],()=>this.guideDialog.show(()=>this.enterReadyBattle()));
         else if (this.preferences.introRunId !== this.app.snapshot().activeRun!.context.runId && needsBattleIntro(this.level,this.app.snapshot(),this.preferences))
             this.showIntro();
@@ -238,6 +242,9 @@ export class BattleController extends SceneController {
         }
     }
     showResult(): void {
+        const run = this.app.snapshot().activeRun;
+        if (run?.context.levelId === 'fruit.intro.001' && run.board.status !== 'ready')
+            reportOrchardOpening(run.board.status === 'won' ? 'win' : 'loss');
         if (this.app.canContinueWithAd()) this.routeContinuation('offer');
         else this.prepareDialog([this.app.settlement()?.outcome === 'won' ? 'Win' : 'Loss'], () => this.resultDialog.show());
     }
@@ -323,13 +330,24 @@ export class BattleController extends SceneController {
         this.board.root.setScale(this.hud.boardScale, this.hud.boardScale, 1);
         this.board.root.setPosition(this.hud.boardX,this.hud.boardY);
         this.hud.hammerMode(this.armedHammer);
+        this.hud.swapMode(!!this.gloveRequest);
         this.selectionMessage(0);
     }
     public syncInput(): void {
         const enabled = this.location === 'game' && !this.busy && this.dialogs.kind === 'none' && !this.app.settlement();
         this.board?.setEnabled(enabled);
         this.hud?.setToolAvailability(enabled);
-        const currentBoard = this.app.snapshot().activeRun?.board;
+        const run = this.app.snapshot().activeRun;
+        const currentBoard = run?.board;
+        if (enabled && run && this.measuredReadyRun !== run.context.runId
+            && (run.context.levelId === 'fruit.intro.001' || run.context.levelId === 'fruit.intro.002')) {
+            this.measuredReadyRun = run.context.runId;
+            reportOrchardOpening(run.context.levelId === 'fruit.intro.001' ? 'ready' : 'level_2');
+        }
+        if (enabled && !this.preferences.gloveSeen && run && swapGloveUnlocked(this.app.snapshot()) && !this.gloveRequest) {
+            this.preferences.gloveSeen = true; this.savePreferences();
+            this.hud.message(this.preferences.language === 'en' ? 'New tool: tap the glove to swap two neighbors.' : '换位手套已解锁！点下方手套，再点两颗相邻棋子');
+        }
         if (enabled && this.level.id === 'ocean.intro.001' && currentBoard?.turn === 0) {
             const path = oceanOpeningGuide(currentBoard); if (path) this.board.showGuide(path);
         }
@@ -341,7 +359,7 @@ export class BattleController extends SceneController {
         }
         if (enabled && !(this.app.snapshot().tutorial?.firstConnectionComplete ?? this.preferences.guideSeen) && this.level.id === LOCAL_LEVELS[0].id && this.app.snapshot().activeRun!.board.turn === 0
             && !this.app.snapshot().levels[LOCAL_LEVELS[0].id]) {
-            const path = this.app.hint();
+            const path = (inlineAppleLesson(this.level) ? openingAppleLink(currentBoard!) : null) || this.app.hint();
             if (path)
                 this.board.showGuide(path);
         }
@@ -349,16 +367,31 @@ export class BattleController extends SceneController {
     public selectionMessage(_count: number): void {
         if (!this.hud)
             return;
-        this.hud.message('');
+        this.hud.message(this.gloveRequest ? this.t(this.board?.waitingForSwapNeighbor ? 'swapNext' : 'swapPick') : '');
     }
     public async submit(path: CellId[]): Promise<void> {
-        if (this.busy || this.dialogs.kind !== 'none' || this.armedHammer)
+        if (this.busy || this.dialogs.kind !== 'none' || this.armedHammer || this.gloveRequest)
             return;
+        const opening = this.level.id === 'fruit.intro.001';
+        this.lockMove();
         try {
             const result = await gameTransaction(this.app, () => this.app.submit(path));
-            if (result.accepted) this.lastHintUntil = 0;
-            if (result.accepted && this.level.id === LOCAL_LEVELS[0].id && !this.preferences.guideSeen) {
+            if (!this.alive) return;
+            if (!result.accepted) { this.releaseMove(); return; }
+            if (this.board.showMoveRating(result.score))
+                touchHaptics.pulse(this.preferences.vibration);
+            if (opening) {
+                const count = this.app.snapshot().activeRun!.validConnections;
+                if (count === 1 || count === 2) reportOrchardOpening(count === 1 ? 'link_1' : 'link_2');
+            }
+            if (this.level.worldId === 'world.fruit' && !this.level.side && this.level.order <= 10) {
+                if (path.length >= 6) reportOrchardOpening('first_six');
+                if (result.triggered?.some(item => path.includes(item.cell))) reportOrchardOpening('special_used');
+            }
+            if (this.level.id === LOCAL_LEVELS[0].id
+                && (!this.preferences.guideSeen || inlineAppleLesson(this.level) && !this.preferences.battleGuideSeen)) {
                 this.preferences.guideSeen = true;
+                if (inlineAppleLesson(this.level)) this.preferences.battleGuideSeen = true;
                 this.savePreferences();
             }
             this.present(result);
@@ -376,14 +409,15 @@ export class BattleController extends SceneController {
             this.showShop(id);
             return;
         }
+        if (this.gloveRequest) this.cancelHammer();
+        this.lockMove();
         try {
             const result = await gameTransaction(this.app, () => this.app.useBooster(id, target));
-            if (result.accepted) this.lastHintUntil = 0;
-            if (result.accepted) {
-                this.armedHammer = false;
-                this.board.setHammer(false);
-                this.hud.hammerMode(false);
-            }
+            if (!this.alive) return;
+            if (!result.accepted) { this.releaseMove(); return; }
+            this.armedHammer = false;
+            this.board.setHammer(false);
+            this.hud.hammerMode(false);
             this.present(result, id === 'shuffle' ? 'shuffle' : 'move');
         }
         catch (error) {
@@ -460,19 +494,40 @@ export class BattleController extends SceneController {
     }
     public operationError(error: unknown): void {
         console.warn('[GameplayScreen] 操作未提交。', error);
-        this.board.cancel();
+        if (!this.alive) return;
+        this.releaseMove();
         this.hud.message(this.t('savingError'));
-        this.syncInput();
     }
-    public async hint(): Promise<void> {
-        if (this.busy || this.dialogs.kind !== 'none' || this.app.settlement() || Date.now() < this.lastHintUntil) return;
+    private lockMove(): void {
+        this.busy = true;
+        this.board.setEnabled(false, false);
+        this.hud.setToolAvailability(false);
+    }
+    private releaseMove(): void {
+        this.busy = false; this.board.cancel(); this.syncInput();
+    }
+    public armSwap(): void {
+        if (this.busy || this.dialogs.kind !== 'none' || this.app.settlement()) return;
+        const profile = this.app.snapshot(), run = profile.activeRun;
+        const wasArmed = !!this.gloveRequest;
         this.cancelHammer();
+        if (wasArmed || !run || !swapGloveUnlocked(profile)) return;
+        if (profile.inventory.hint < 1) { this.showShop('hint'); return; }
+        this.gloveRequest = { runId: run.context.runId, boardRevision: run.boardRevision, sequence: run.hintSequence };
+        this.board.stopGuide();
+        this.board.setSwap(true); this.hud.swapMode(true); this.selectionMessage(0);
+    }
+    private async swapPieces(first: CellId, second: CellId): Promise<void> {
+        const request = this.gloveRequest;
+        if (!request || this.busy || this.dialogs.kind !== 'none') return;
+        this.cancelHammer(); this.lockMove();
         try {
-            if (this.app.snapshot().inventory.hint < 1) { this.showShop('hint'); return; }
-            const run = this.app.snapshot().activeRun!;
-            const path = await gameTransaction(this.app, () => this.app.useHint({ runId: run.context.runId, boardRevision: run.boardRevision, sequence: run.hintSequence }));
-            if (path) {
-                this.lastHintUntil = Date.now() + 1800; this.board.showHint(path); this.updateHud();
+            const result = await gameTransaction(this.app, () => this.app.swapPieces(first, second, request));
+            if (!this.alive) return;
+            if (result.accepted) this.present(result);
+            else {
+                this.releaseMove();
+                this.hud.message(this.preferences.language === 'en' ? 'Choose two different, movable neighbors.' : result.reason || '这两颗棋子不能换位');
             }
         } catch (error) { this.operationError(error); }
     }
@@ -483,6 +538,7 @@ export class BattleController extends SceneController {
             this.cancelHammer();
             return;
         }
+        this.cancelHammer();
         const profile = this.app.snapshot();
         if (profile.inventory.hammer < 1) {
             this.showShop('hammer');
@@ -495,6 +551,9 @@ export class BattleController extends SceneController {
         this.selectionMessage(0);
     }
     public cancelHammer(): void {
+        this.gloveRequest = null;
+        this.board?.setSwap(false);
+        this.hud?.swapMode(false);
         this.armedHammer = false;
         this.board?.setHammer(false);
         this.hud?.hammerMode(false);

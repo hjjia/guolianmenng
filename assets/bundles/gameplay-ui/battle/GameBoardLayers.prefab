@@ -712,7 +712,9 @@
     "effects": {
       "__id__": 17
     },
-    "_id": ""
+    "_id": "",
+    "idleHintDelay": 5,
+    "idleHintStep": 0.19
   },
   {
     "__type__": "cc.PrefabInfo",

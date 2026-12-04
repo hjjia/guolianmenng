@@ -5,6 +5,9 @@ import type { BattleDialogContext } from '../dialogs/DialogContext';
 import { growthPrefab, growthSprite, materialArtId } from '../GrowthAssets';
 import { GrowthImageSlot } from '../GrowthImageSlot';
 import { REGIONAL_MATERIALS, craftedForWorld } from '../../../gameplay/application/GrowthCatalog';
+import type { GrowthWorld } from '../../../gameplay/application/GrowthCatalog';
+import { gardenAlbum } from '../../../gameplay/application/GardenDiscoveries';
+import { DiscoveryCelebrationView } from '../DiscoveryCelebrationView';
 export class RewardPresenter {
     private rewardNodes = new Set<Node>();
     private rewardCounters = new Set<object>();
@@ -14,6 +17,18 @@ export class RewardPresenter {
             return;
         this.host.preferences.resultRunId = result.runId;
         this.host.savePreferences();
+        if (result.discoveryReward) {
+            const album = gardenAlbum(this.host.app.snapshot(), this.host.level.worldId as GrowthWorld);
+            const overlay = this.host.dialogs.content.root.getComponentInChildren(DiscoveryCelebrationView)!;
+            const version = this.host.modalVersion;
+            overlay.show(result.discoveryReward, album, this.host.preferences.language === 'en', () => {
+                if (this.host.alive && this.host.modalVersion === version) this.playPayout(result);
+            });
+            return;
+        }
+        this.playPayout(result);
+    }
+    private playPayout(result: RunSettlement): void {
         this.regionalArrival(result);
         if (result.coins === 0) return;
         const wallet = this.host.app.snapshot().wallet.coins;

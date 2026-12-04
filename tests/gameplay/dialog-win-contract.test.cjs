@@ -7,7 +7,7 @@ test('every victory skin provides the live result labels, reward interaction and
  for(const [skin,name]of ['adventure','fruit','forest','ocean'].entries()){
   const index=body.sectionSkinMasks.findIndex((mask,i)=>body.sectionStates[i]===0&&(mask&(1<<skin)));
   assert.ok(index>=0,name);const section=data[body.sections[index].__id__];
-  for(const key of ['RewardKind','ScoreValue','CoinValue','ExperienceValue'])assert.ok(component(find(section,key),'cc.Label'),name+': '+key);
+  for(const key of ['ScoreHeading','ScoreValue','RewardKind','BestScore','CoinValue','DewValue','ExperienceValue'])assert.ok(component(find(section,key),'cc.Label'),name+': '+key);
   for(const key of ['ExperienceReward','Next','Replay','ReturnMap']){
    const node=find(section,key);assert.ok(node,name+': missing '+key);assert.ok(component(node,'cc.UITransform'),name+': '+key+' has no hit area');
   }
@@ -16,9 +16,17 @@ test('every victory skin provides the live result labels, reward interaction and
   assert.ok(find(reward,'ExperienceValue'),name+': experience amount must belong to the clickable reward');
  }
 });
-test('the ocean reward binding preserves its approved icon and amount positions',()=>{
- const section=data[body.sections[body.sectionSkinMasks.indexOf(8)].__id__],rewards=find(section,'Rewards');
- const relative=(node)=>node===rewards?{x:0,y:0}:(()=>{const parent=relative(data[node._parent.__id__]);return {x:parent.x+node._lpos.x,y:parent.y+node._lpos.y};})();
- assert.deepEqual(relative(find(section,'ExperienceIcon')),{x:70,y:0});
- assert.deepEqual(relative(find(section,'ExperienceValue')),{x:177,y:0});
+test('each victory skin can center just the rewards earned in this run',()=>{
+ for(const entry of body.sections){
+  const section=data[entry.__id__], row=find(section,'Rewards');
+  const layout=component(row,'cc.Layout');
+  assert.equal(layout._layoutType,1,'horizontal layout');
+  assert.equal(layout._resizeMode,1,'container follows visible children');
+  assert.deepEqual(row._children.map(ref=>data[ref.__id__]._name),['CoinReward','DewReward','ExperienceReward']);
+  for(const kind of ['Coin','Dew','Experience']){
+   const tile=find(row,kind+'Reward');
+   for(const suffix of ['Icon','Value','Caption'])assert.ok(find(tile,kind+suffix));
+  }
+  assert.equal(find(section,'JourneyGoal'),undefined);
+ }
 });

@@ -98,7 +98,7 @@ test('the current opening teaches a real six-fruit chain and reserves pressure f
  for(let cleared=0;cleared<8;cleared++){
   const p=app.snapshot();for(let n=1;n<=cleared;n++)p.levels['fruit.intro.'+String(n).padStart(3,'0')]={clears:1,bestStars:2,bestScore:3000};
   storage.setItem(LOCAL_PLAY_SAVE_KEY,JSON.stringify(p));const current=new LocalPlaySession(storage,LOCAL_CAMPAIGN),l=current.level('fruit.intro.'+String(cleared+1).padStart(3,'0'));
-  assert.ok(!['hard','trial'].includes(l.fruit.difficulty));assert.equal(l.board.requireBridge,false);assert.equal(l.board.obstacles,undefined);
+  assert.ok(!['hard','trial'].includes(l.fruit.difficulty));assert.equal(l.board.requireBridge,false);if(cleared===2)assert.deepEqual(l.board.obstacles,[{cell:'r3c3',hp:1}]);else assert.equal(l.board.obstacles,undefined);
   if(cleared===2){const game=new LevelSession(l.board,123),r=game.submit(Array.from({length:6},(_,c)=>'r1c'+c));assert.equal(r.accepted,true);assert.equal(r.generated.length,1);}
  }
 });
@@ -124,4 +124,22 @@ test('milestones introduce permanent template eligibility and learned rules can 
   if(lesson==='reinforced')assert.ok(level.board.obstacles.some(c=>c.hp===2));
   if(lesson==='double-ice')assert.ok(level.board.covers.some(c=>c.hp===2));
  }
+});
+
+test('the orchard opening preserves published v12 attempts and leaves a turning apple chain after the teaching move',()=>{
+ const id='fruit.intro.001', {storage,app}=fixture(0,0);
+ const old=app.snapshot(), ref={...app.previewLevel(id).fruit.recipe};delete ref.openingCourse;
+ old.fruitCampaign={version:1,learned:0,recipes:{[id]:ref}};
+ storage.setItem(LOCAL_PLAY_SAVE_KEY,JSON.stringify(old));
+ const legacy=new LocalPlaySession(storage,LOCAL_CAMPAIGN);legacy.start(id);
+ assert.equal(legacy.level(id).fruit.recipe.openingCourse,undefined);
+ assert.ok(legacy.submit(legacy.hint()).accepted);
+ const before=legacy.snapshot().activeRun;
+ assert.deepEqual(new LocalPlaySession(storage,LOCAL_CAMPAIGN).snapshot().activeRun,before);
+
+ const fresh=fixture(0,0).app;fresh.start(id);
+ assert.ok(fresh.submit(['r0c1','r0c2','r1c2']).accepted);
+ assert.equal(fresh.snapshot().activeRun.board.objectives[0].remaining,9);
+ assert.ok(fresh.submit(['r4c4','r4c5','r5c5','r5c6','r6c6','r6c5']).accepted);
+ assert.equal(fresh.snapshot().activeRun.board.objectives[0].remaining,3);
 });

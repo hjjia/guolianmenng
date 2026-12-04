@@ -1098,7 +1098,7 @@
         "__expectedType__": "cc.SpriteFrame"
       },
       {
-        "__uuid__": "0b3c6bf9-c9dc-5a48-a97e-bdc3ac4cbe23@f9941",
+        "__uuid__": "31d164d1-0fe5-4d7e-8c85-26ab3abb5c5e@f9941",
         "__expectedType__": "cc.SpriteFrame"
       },
       {
@@ -1106,7 +1106,7 @@
         "__expectedType__": "cc.SpriteFrame"
       },
       {
-        "__uuid__": "3de855dc-319b-5e9e-a83c-3e3e93194692@f9941",
+        "__uuid__": "fa2677cc-04fb-4fc9-bf20-66c33c9babbb@f9941",
         "__expectedType__": "cc.SpriteFrame"
       },
       {
@@ -1124,9 +1124,7 @@
       "__uuid__": "7059d1e6-cdae-5536-afd7-c6bd0e58e524",
       "__expectedType__": "cc.Material"
     },
-    "routeCrossfadeTiles": [
-      2
-    ],
+    "routeCrossfadeTiles": [],
     "routeLandmarks": {
       "__uuid__": "5613e59d-bd65-55ba-adb2-89c61e0c1a63",
       "__expectedType__": "cc.Prefab"

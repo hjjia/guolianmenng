@@ -12,11 +12,11 @@ test('shop and stale battle instances share the latest wallet, board, inventory 
  const {storage,app}=setup(),battle=new LocalPlaySession(storage,levels);battle.start(levels[0].id);
  const sequence=app.snapshot().features.purchaseSequence,old=app.snapshot().wallet.coins;
  assert(app.purchaseOffer('hint.pack',sequence));assert(!app.purchaseOffer('hint.pack',sequence));
- battle.submit(path);const after=app.snapshot();assert.equal(after.inventory.hint,8);assert.equal(after.wallet.coins,old-price('hint.pack'));assert.equal(after.activeRun.board.status,'won');
+ battle.submit(path);const after=app.snapshot();assert.equal(after.inventory.hint,6);assert.equal(after.wallet.coins,old-price('hint.pack'));assert.equal(after.activeRun.board.status,'won');
 });
 test('hint stock persists across runs, can be used beyond three times, and uses no coins or steps',()=>{
  const {app}=setup();assert(app.purchaseOffer('hint.pack'));app.start(levels[0].id);const before=app.snapshot();
- for(let i=0;i<6;i++)assert(app.useHint());let after=app.snapshot();assert.equal(after.inventory.hint,2);assert.equal(after.wallet.coins,before.wallet.coins);assert.deepEqual(after.activeRun.board,before.activeRun.board);
+ for(let i=0;i<4;i++)assert(app.useHint());let after=app.snapshot();assert.equal(after.inventory.hint,2);assert.equal(after.wallet.coins,before.wallet.coins);assert.deepEqual(after.activeRun.board,before.activeRun.board);
  app.start(levels[1].id);assert.equal(app.snapshot().inventory.hint,2);assert(app.useHint());assert(app.useHint());assert.equal(app.useHint(),null);assert(app.hint());
 });
 test('hammer replenishment enables a fourth and later use in the same run',()=>{
